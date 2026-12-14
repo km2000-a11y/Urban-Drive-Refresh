@@ -1,0 +1,69 @@
+# Urban Drive — audit fixes
+
+Changes on top of the original commit (`3rtr`).
+
+**Tested in Godot 4.4.1:** fresh import (no `.godot` folder), every menu screen, and races in all modes (Normal, Duel, Elimination, Cop Chase, Radar) across the six tracks, with no script errors. Driving feel still needs a human playtest.
+
+## Opening the project crashed (fixed)
+- `project.godot` pointed at the start scene and icon by internal ID (`uid://…`). A copy without the `.godot` cache folder (a fresh download or zip) crashed Godot on open. They're now normal file paths. This affected the original repo too.
+
+## Critical bugs
+- Debug shortcuts (G anywhere; G/M/N on Championships; 2 on car select) only work in debug builds.
+- A lap only counts after driving 60% of the waypoint loop (no more reversing over the line).
+- Fixed: missing traffic car path (Bogotá, Split), null position label on the player car, double countdowns, double career save, race clock running ~2% slow, shared lap cooldown in Duel.
+
+- Race cars were never added to the `cars` group (only police were), so the AI's car-ahead check, the finish freeze and the mini-map couldn't see them.
+- AI driver name assignment had a type error (fixed).
+
+## Race positions
+- All modes rank cars by continuous progress along the waypoints instead of "nearest waypoint".
+
+## Driving
+- Head-on wall hits keep 55% of speed; scraping slows you (walls used to speed you up).
+- Nitro adds 35% acceleration (it used to only raise the speed cap).
+- Throttle is analog (triggers work); brakes no longer get stronger with weight.
+- Steering upgrade's grip bonus no longer erased each frame.
+- Steering responds ~3x faster; drifting needs 35 km/h and some steering.
+- Skid sound fixed; RPM/gears calculated once per frame; rear-ending keeps 85% speed.
+- Hold brake at a stop to reverse (R still toggles reverse).
+- Tuning constants at the top of `Scripts/base_car.gd`: `WALL_HIT_SPEED_KEPT`, `NITRO_ACCEL_BOOST`, `REAR_END_SPEED_KEPT`, `DRIFT_MIN_SPEED_KMH`.
+
+## AI
+- Brakes for corners two waypoints ahead; sees civilian traffic; uses nitro on straights when behind; backs out when stuck.
+- Easy / Normal / Hard setting (main menu). No duplicate driver names in a race.
+
+## Camera
+- FOV widens with speed and nitro; shake on wall hits and above 200 km/h; Z (change camera) now works.
+
+## HUD
+- Position large top-left, lap and time below; speed large bottom-right with gear, RPM bar and 5 nitro bottles.
+- Everything pinned to screen corners inside a 24 px margin (works on any aspect ratio).
+- New: mini-map, WRONG WAY warning, last-place warning in Elimination, controls card for the first 3 races.
+
+## Menus
+- One theme built in code (`ui_theme.gd`): Noto Sans, accent orange, visible keyboard/gamepad focus.
+- Main menu: title, left column, master/music/engine volume sliders, AI difficulty.
+- Car select: Speed/Acceleration/Handling/Braking bars; full specs behind a "Specs" toggle.
+- Results: time and gap to the winner per car; 1.2 s finish moment before the results card.
+- Pause menu shows the controls.
+
+## Text, audio and controls
+- Noto Sans actually loads now (`noto_sans.tres` had no font data); Noto Sans Arabic added as fallback.
+- Leaving Arabic restores each screen's original text alignment.
+- All new text translated into the 9 languages.
+- Gamepad bindings (Xbox layout) for driving and menus.
+- Music and engine on their own audio buses; volume and language no longer overwrite each other's saved settings.
+
+## Repo
+- UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
+- Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
+
+## Known, from the original
+- AI cars spend a lot of time stuck against walls on some tracks (the original AI does too; the new version is somewhat better). Worth a dedicated pass.
+
+## Needs a decision
+- All 67 car scripts override `_ready()` without `super._ready()`, so the stability/oversteer/layout/engine tables in `base_car.gd` never apply. Left as is: turning them on changes how every car drives.
+- SUVs brake later now that braking doesn't scale with mass; tune `brake_strength` per car if needed.
+
+## Not done (needs art or scene work)
+New in-engine cover, per-city colour grade and landmarks, sponsor branding on barriers, 3D car behind the main menu, moving scripts into folders.

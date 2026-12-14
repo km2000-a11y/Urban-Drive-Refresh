@@ -1,0 +1,202 @@
+extends Camera3D
+
+#Nice
+
+@export var target: Node3D
+@onready var forward_ref: Node3D = target.get_node("ForwardRef")
+
+# --- Chase cam settings ---
+@export var chase_distance := 8.0
+@export var chase_height := 2.0
+@export var smooth_speed := 10.0
+@export var collision_offset := 0.2
+var countdown_mode := false
+var front_cam_mode := false
+var countdown_stage := 0
+@export var min_distance := 3.0
+
+# --- Windshield cam (half meter in front) ---
+@export var windshield_offset := Vector3(0, 1.2, -0.5)
+
+# --- Camera mode toggle ---
+var alt_cam_mode := false
+
+# --- Rear view toggle ---
+var rear_view := false
+
+# --- Nitro shake ---
+var shake_strength := 0.0
+
+# --- Speed feel: FOV widens with speed, extra shake on impacts and nitro ---
+@export var fov_min_extra := 0.0      # extra degrees at standstill
+@export var fov_max_extra := 14.0     # extra degrees at FOV_FULL_SPEED_KMH
+@export var fov_nitro_extra := 6.0
+const FOV_FULL_SPEED_KMH := 260.0
+var base_fov := -1.0
+var impact_shake := 0.0
+
+func add_impact_shake(amount: float) -> void:
+	impact_shake = maxf(impact_shake, amount)
+
+func _update_speed_feel(delta: float, nitro_on: bool) -> void:
+	if base_fov < 0.0:
+		base_fov = fov
+	var speed_kmh := 0.0
+	if target is CarController:
+		speed_kmh = (target as CarController).current_speed
+	var k := clampf(speed_kmh / FOV_FULL_SPEED_KMH, 0.0, 1.0)
+	var target_fov := base_fov + lerpf(fov_min_extra, fov_max_extra, k * k)
+	if nitro_on:
+		target_fov += fov_nitro_extra
+	fov = lerpf(fov, target_fov, clampf(delta * 3.0, 0.0, 1.0))
+	impact_shake = move_toward(impact_shake, 0.0, delta * 1.5)
+
+
+func _physics_process(delta):
+	if target == null:
+		return
+	if countdown_mode:
+		var car_pos := target.global_transform.origin
+		var forward := -target.global_transform.basis.z.normalized()
+		var right := target.global_transform.basis.x.normalized()
+
+		match countdown_stage:
+			0: # Front view
+				global_position = car_pos + forward * 5.0 + Vector3.UP * 1.5
+
+			1: # Side view
+				global_position = car_pos + right * 5.0 + Vector3.UP * 1.5
+
+			2: # Rear view
+				global_position = car_pos - forward * 5.0 + Vector3.UP * 1.5
+
+		look_at(car_pos, Vector3.UP)
+		return
+	# ---------------------------------------------------------
+	# CAMERA MODE TOGGLE
+	# ---------------------------------------------------------
+	# ---------------------------------------------------------
+	# REAR VIEW TOGGLE
+	# ---------------------------------------------------------
+	if Input.is_action_just_pressed("rear_view"):
+		rear_view = not rear_view
+		front_cam_mode = !front_cam_mode
+
+	# Z switches between chase and windshield camera (the action existed but did nothing).
+	if Input.is_action_just_pressed("change_cam"):
+		alt_cam_mode = not alt_cam_mode
+
+	# ---------------------------------------------------------
+	# NITRO SHAKE (smooth sinusoidal)
+	# ---------------------------------------------------------
+	var nitro_on := false
+	if target.has_node("Exhaust/GPUParticles3D"):
+		nitro_on = target.get_node("Exhaust/GPUParticles3D").visible
+
+	# Base shake: nitro, plus a little at very high speed, plus impacts.
+	var speed_shake := 0.0
+	if target is CarController and (target as CarController).current_speed > 200.0:
+		speed_shake = clampf(((target as CarController).current_speed - 200.0) / 200.0, 0.0, 1.0) * 0.03
+	var wanted_shake := (0.08 if nitro_on else 0.0) + speed_shake + impact_shake
+	if wanted_shake > shake_strength:
+		shake_strength = lerp(shake_strength, wanted_shake, delta * 6.0)
+	else:
+		shake_strength = lerp(shake_strength, wanted_shake, delta * 4.0)
+
+	_update_speed_feel(delta, nitro_on)
+
+	var t := Time.get_ticks_msec() * 0.005
+	var shake_offset := Vector3(
+		sin(t * 12.0) * shake_strength,
+		cos(t * 15.0) * shake_strength * 0.5,
+		0.0
+	)
+
+	# ---------------------------------------------------------
+	# CAR POSITION + DIRECTIONS
+	# ---------------------------------------------------------
+	var car_pos := target.global_transform.origin
+	var forward := -target.global_transform.basis.z.normalized()
+	var car_forward :Vector3 = (forward_ref.global_transform.origin - car_pos).normalized()
+
+	# ---------------------------------------------------------
+	# ALT CAMERA (windshield cam IN FRONT of car)
+	# ---------------------------------------------------------
+		# ---------------------------------------------------------
+	# FRONT SHOWCASE CAMERA
+	# Same camera used during countdown "3"
+	# ---------------------------------------------------------
+	if front_cam_mode:
+
+		var front_pos := car_pos + forward * 5.0 + Vector3.UP * 1.5
+
+		global_position = global_position.lerp(
+			front_pos + shake_offset,
+			delta * smooth_speed
+		)
+
+		var look_target := car_pos.lerp(
+		car_pos + car_forward * 2.0,
+			0.5
+		)
+
+		look_at(look_target, Vector3.UP)
+
+		return
+	if alt_cam_mode:
+		var forward_dist := car_pos.distance_to(forward_ref.global_transform.origin)
+
+		var base := car_pos
+		base += target.global_transform.basis.x * windshield_offset.x
+		base.y += windshield_offset.y
+		base += car_forward * (forward_dist * 0.35)
+
+		global_transform.origin = global_transform.origin.lerp(base + shake_offset, delta * smooth_speed)
+
+		# Look forward normally
+		look_at(car_pos + car_forward * 3.0, Vector3.UP)
+
+		# Apply rear-view rotation if toggled
+		if rear_view:
+			rotate_y(deg_to_rad(180))
+
+		return
+#Good
+
+	# ---------------------------------------------------------
+	# NORMAL CHASE CAMERA
+	# ---------------------------------------------------------
+	var ideal_pos := car_pos - forward * chase_distance
+	ideal_pos.y += chase_height
+
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(car_pos, ideal_pos)
+	query.exclude = [target]
+
+	var hit := space.intersect_ray(query)
+	var final_pos := ideal_pos
+
+	if hit:
+		var wall_pos :Vector3 = hit.position + hit.normal * collision_offset
+		var wall_dist := car_pos.distance_to(wall_pos)
+
+		if wall_dist < min_distance:
+			final_pos = car_pos - forward * min_distance
+			final_pos.y += chase_height
+		else:
+			final_pos = wall_pos
+
+	global_transform.origin = global_transform.origin.lerp(final_pos + shake_offset, delta * smooth_speed)
+
+	# Look forward normally
+	look_at(car_pos, Vector3.UP)
+
+	# Apply rear-view rotation if toggled
+	if rear_view:
+		rotate_y(deg_to_rad(180))
+func set_countdown_view(stage:int):
+	countdown_mode = true
+	countdown_stage = stage
+
+func end_countdown_view():
+	countdown_mode = false

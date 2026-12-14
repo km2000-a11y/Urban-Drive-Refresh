@@ -1,0 +1,762 @@
+extends Node
+
+# ============================================================
+#  FULL CLASS LIST (LOCAL — SELF-CONTAINED)
+# ============================================================
+var completed_cups: Array = []
+var cash_rewards := {
+	"colossus": 2500,
+"street_tuners": 3000,
+"muscle_hustle": 4000,
+
+"v6_engines": 5000,
+"zenith_competition": 6000,
+
+"businessman_racers": 7500,
+"japanese_cup": 9000,
+"diesel_masters": 10000,
+
+"all_wheel_grip": 12000,
+"urban_performance_cars": 14000,
+
+"eisenach_cup": 16000,
+"speedster_tournament":10000,
+"colin_tribute": 18000,
+
+"drop_top_challenge": 20000,
+"low_displacement_challenge": 22000,
+"under_400_hp": 25000,
+
+"german_cup": 30000,
+"swedish_cup": 35000,
+
+"england_vs_italy": 40000,
+"gentleman_racers": 45000,
+
+"american_thunder": 50000,
+"british_invasion": 55000,
+"v8_fury": 60000,
+
+"kestrel_max": 70000,
+"sport_racing": 80000,
+
+"v12_engines": 100000,
+"supercars": 125000,
+"track_cars": 150000
+}
+var class_lists: Dictionary = {
+	"suv": [
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Strandberg Colosso",
+		"Mir Cars Nightwolf"
+	],
+
+	"compact": [
+		"Straeda Volant",
+		"Eisenach Bengal",
+		"Schroder Atrix Q32",
+		"Berkshire Siamese"
+	],
+
+	"muscle": [
+		"Brutus Viper",
+		"Mir Cars Hutch"
+	],
+
+	"sedans": [
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Strandberg Regent",
+		"Berkshire Mocha"
+	],
+
+	"urban": [
+		"Brutus Mammoth",
+		"Strandberg Predator",
+		"Zenith Stingray",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
+	],
+
+	"sport": [
+		"Zenith Horizon",
+		"Brutus Dragster",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt"
+	],
+
+	"sport_racing": [
+		"Brutus Venom",
+		"Kestrel Battleaxe",
+		"Berkshire Tempest",
+		"Berkshire V12-S",
+		"Bartoli Cruiser"
+	],
+
+	"supercars": [
+		"Linetti Shepherd",
+		"Linetti Firestorm",
+		"Mir Cars Raptor",
+		"Linetti Terror"
+	],
+
+	"track_cars": [
+		"Kestrel Guillotine",
+		"Bartoli Track Cruiser",
+		"Brutus Thunderbolt",
+		"Mir Cars Athletic C70"
+	],
+
+	"special": [
+		"Berkshire Sheriff"
+	],
+
+	"v6_engines": [
+		"Schroder Atrix Q32",
+		"Zenith Horizon"
+	],
+
+	"zenith_competition": [
+		"Zenith Horizon",
+		"Zenith Diplomat",
+		"Zenith Stingray"
+	],
+
+	"businessman_racers": [
+		"Brutus Miami",
+		"Kuro Vault",
+		"Strandberg Regent",
+		"Strandberg Predator",
+		"Zenith Diplomat",
+		"Mir Cars Goblin",
+		"Zenith Stingray",
+		"Berkshire Mocha",
+		"Berkshire Siamese",
+		"Brutus Mammoth",
+		"Strandberg Colosso",
+		"Schroder Prince"
+	],
+
+	"japanese_cup": [
+		"Zenith Horizon",
+		"Mir Cars Nightwolf",
+		"Kuro Vault",
+		"Zenith Stingray",
+		"Zenith Diplomat"
+	],
+
+	"diesel_masters": [
+		"Berkshire Siamese",
+		"Strandberg Regent"
+	],
+
+	"all_wheel_grip": [
+		"Schroder Atrix Q32",
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Schroder Prince",
+		"Mir Cars Nightwolf",
+		"Strandberg Colosso",
+		"Strandberg Regent",
+		"Berkshire Siamese"
+	],
+
+	"urban_performance_cars": [
+		"Brutus Mammoth",
+		"Strandberg Predator",
+		"Zenith Stingray",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
+	],
+
+	"eisenach_cup": [
+		"Eisenach Bengal"
+	],
+
+	"v8_fury": [
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Kuro Vault",
+		"Mir Cars Goblin",
+		"Zenith Diplomat",
+		"Bartoli Cruiser",
+		"Zenith Stingray",
+		"Brutus Mammoth",
+		"Strandberg Colosso",
+		"Brutus Miami",
+		"Kronstadt Atrocity",
+		"Berkshire Mocha",
+		"Berkshire Blunt",
+		"Kestrel Speedster"
+	],
+
+	"berkshire_cup": [
+		"Berkshire Siamese",
+		"Berkshire Blunt",
+		"Berkshire Mocha",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Berkshire Sheriff"
+	],
+
+	"drop_top_challenge": [
+		"Straeda Volant",
+		"Schroder Atrix Q32",
+		"Kestrel Speedster",
+		"Berkshire Blunt"
+	],
+
+	"under_400_hp": [
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Mir Cars Nightwolf",
+		"Strandberg Colosso",
+		"Straeda Volant",
+		"Schroder Atrix Q32",
+		"Eisenach Bengal",
+		"Berkshire Siamese",
+		"Zenith Horizon",
+		"Strandberg Regent",
+		"Berkshire Mocha",
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Schroder Prince",
+		"Brutus Mammoth",
+		"Strandberg Predator",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt"
+	],
+
+	"low_displacement_challenge": [
+		"Straeda Volant",
+		"Kestrel Seabird",
+		"Berkshire Siamese"
+	],
+
+	"swedish_cup": [
+		"Strandberg Predator",
+		"Strandberg Colosso",
+		"Strandberg Regent"
+	],
+
+	"gentleman_racers": [
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire V12-S",
+		"Zenith Stingray",
+		"Strandberg Predator",
+		"Bartoli Cruiser",
+		"Berkshire Mocha",
+		"Berkshire Tempest"
+	],
+
+	"american_thunder": [
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Brutus Dragster",
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Brutus Mammoth",
+		"Brutus Venom",
+		"Brutus Thunderbolt"
+	],
+
+	"british_invasion": [
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Siamese",
+		"Berkshire Blunt",
+		"Berkshire Mocha",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Kestrel Battleaxe",
+		"Kestrel Guillotine",
+		"Berkshire Sheriff"
+	],
+
+	"grand_touring": [
+		"Bartoli Cruiser",
+		"Brutus Dragster",
+		"Berkshire Blunt",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Zenith Stingray"
+	],
+
+	"german_cup": [
+		"Schroder Atrix Q32",
+		"Eisenach Bengal",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
+	],
+
+	"kestrel_max": [
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Kestrel Battleaxe",
+		"Kestrel Guillotine"
+	],
+
+	"v12_engines": [
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Linetti Firestorm",
+		"Linetti Terror",
+		"Bartoli Track Cruiser",
+		"Mir Cars Athletic C70"
+	],
+
+	"england_vs_italy": [
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Kestrel Battleaxe",
+		"Kestrel Guillotine",
+		"Berkshire Siamese",
+		"Berkshire Blunt",
+		"Berkshire Mocha",
+		"Berkshire V12-S",
+		"Berkshire Tempest",
+		"Berkshire Sheriff",
+		"Bartoli Cruiser",
+		"Bartoli Track Cruiser",
+		"Linetti Shepherd",
+		"Linetti Firestorm",
+		"Linetti Terror"
+	],
+
+	"japan_vs_germany": [
+		"Zenith Horizon",
+		"Zenith Diplomat",
+		"Kuro Vault",
+		"Mir Cars Nightwolf",
+		"Zenith Stingray",
+		"Schroder Atrix Q32",
+		"Eisenach Bengal",
+		"Kronstadt Atrocity",
+		"Schroder Prince"
+	],
+
+	"colin_tribute": [
+		"Kestrel Seabird"
+	],
+
+	"speedster_tournament": [
+		"Kestrel Speedster"
+	],
+
+	"stingray_competition": [
+		"Zenith Stingray"
+	]
+}
+var cup_rewards: Dictionary = {
+	"colossus": "Eisenach Bengal",
+
+	"street_tuners": "Brutus Viper",
+	"muscle_hustle": "Schroder Atrix Q32",
+
+	"v6_engines": "Zenith Horizon",
+	"zenith_competition": "Mir Cars Goblin",
+
+	"businessman_racers": "Kuro Vault",
+
+	"japanese_cup": "Berkshire Mocha",
+	"diesel_masters": "Schroder Suppressor",
+
+	"all_wheel_grip": "Zenith Touring",
+
+	"urban_performance_cars": "Kronstadt Atrocity",
+
+	"eisenach_cup": "Eisenach Monarch",
+
+	"low_displacement_challenge": "Kestrel Seabird",
+
+	"speedster_tournament": "Kestrel Speedster",
+
+	"colin_tribute": "Brutus Mammoth",
+
+	"japan_vs_germany": "Berkshire Blunt",
+
+	"drop_top_challenge": "Bartoli Cruiser",
+
+	"british_invasion": "Strandberg Predator",
+
+	"stingray_competition": "Brutus Dragster",
+
+	"under_400_hp": "Berkshire V12-S",
+
+	"german_cup": "Zenith Stingray",
+
+	"swedish_cup": "Berkshire Mocha",
+
+	"england_vs_italy": "Berkshire Tempest",
+
+	"gentleman_racers": "Kestrel Battleaxe",
+
+	"american_thunder": "Brutus Venom",
+
+	"v8_fury": "Linetti Shepherd",
+
+	"kestrel_max": "Kestrel Guillotine",
+
+	"sport_racing": "Linetti Firestorm",
+
+	"v12_engines": "Linetti Terror",
+
+	"supercars": "Bartoli Track Cruiser",
+
+	"track_cars": "Mir Cars Athletic C70"
+}
+var career_order: Array = [
+	"colossus",
+
+	"street_tuners",
+	"muscle_hustle",
+
+	"v6_engines",
+	"zenith_competition",
+
+	"businessman_racers",
+
+	"japanese_cup",
+	"diesel_masters",
+
+	"all_wheel_grip",
+
+	"urban_performance_cars",
+
+	"eisenach_cup",
+
+	"low_displacement_challenge",
+	
+	"speedster_tournament",
+
+	"colin_tribute",
+	"japan_vs_germany",
+	
+	"drop_top_challenge",
+	"british_invasion",
+	"stingray_competition",
+
+	"under_400_hp",
+
+	"german_cup",
+	"swedish_cup",
+	"england_vs_italy",
+	"gentleman_racers",
+	
+	"american_thunder",
+	
+	"v8_fury",
+
+	"kestrel_max",
+
+	"sport_racing",
+
+	"v12_engines",
+
+	"supercars",
+
+	"track_cars"
+]
+
+var current_stage: int = 0
+var unlocked_cups: Array = ["colossus"]  # starter cup
+
+func get_current_cup() -> String:
+	return career_order[current_stage]
+
+func is_cup_unlocked(cup_id: String) -> bool:
+	return unlocked_cups.has(cup_id)
+func complete_cup(cup_id: String) -> void:
+	print("COMPLETE_CUP CALLED:", cup_id)
+
+	if not completed_cups.has(cup_id):
+		completed_cups.append(cup_id)
+
+	var idx = career_order.find(cup_id)
+
+	if idx != -1 and idx == current_stage:
+		current_stage += 1
+
+		if current_stage < career_order.size():
+			var next_cup = career_order[current_stage]
+
+			if not unlocked_cups.has(next_cup):
+				unlocked_cups.append(next_cup)
+
+			print("Unlocked next cup:", next_cup)
+	if cup_rewards.has(cup_id):
+		var reward_car: String = cup_rewards[cup_id]
+
+		Cars.unlock_car(reward_car, "championship")
+		print("Unlocked reward car:", reward_car)
+	if cash_rewards.has(cup_id):
+		var reward_cash: int = cash_rewards[cup_id]
+
+		Cars.add_money(reward_cash)
+		print("Awarded cash:", reward_cash)
+	print("ACTIVE CUP:", ChampionshipState.active_cup)
+	save_progress()
+var cups: Dictionary = {
+
+	"colossus": {
+		"eligible_classes": ["suv"]
+	},
+
+	"street_tuners": {
+		"eligible_classes": ["compact"]
+	},
+
+	"muscle_hustle": {
+		"eligible_classes": ["muscle"]
+	},
+
+	"v6_engines": {
+		"eligible_classes": ["v6_engines"]
+	},
+
+	"zenith_competition": {
+		"eligible_classes": ["zenith_competition"]
+	},
+
+	"businessman_racers": {
+		"eligible_classes": ["businessman_racers"]
+	},
+
+	"japanese_cup": {
+		"eligible_classes": ["japanese_cup"]
+	},
+
+	"diesel_masters": {
+		"eligible_classes": ["diesel_masters"]
+	},
+
+	"all_wheel_grip": {
+		"eligible_classes": ["all_wheel_grip"]
+	},
+
+	"speedster_tournament": {
+		"eligible_classes": ["speedster_tournament"]
+	},
+
+	"urban_performance_cars": {
+		"eligible_classes": ["urban_performance_cars"]
+	},
+
+	"low_displacement_challenge": {
+		"eligible_classes": ["low_displacement_challenge"]
+	},
+
+	"eisenach_cup": {
+		"eligible_classes": ["eisenach_cup"]
+	},
+	"japan_vs_germany":{
+		"eligible_classes":["japan_vs_germany"]
+	},
+
+	"berkshire_cup": {
+		"eligible_classes": ["berkshire_cup"]
+	},
+
+	"drop_top_challenge": {
+		"eligible_classes": ["drop_top_challenge"]
+	},
+	"colin_tribute": {
+		"eligible_classes": ["colin_tribute"]
+	},
+	"england_vs_italy":{
+		"eligible_classes":["england_vs_italy"]
+	},
+
+	"under_400_hp": {
+		"eligible_classes": ["under_400_hp"]
+	},
+
+	"german_cup": {
+		"eligible_classes": ["german_cup"]
+	},
+
+	"swedish_cup": {
+		"eligible_classes": ["swedish_cup"]
+	},
+
+	"american_thunder": {
+		"eligible_classes": ["american_thunder"]
+	},
+
+	"british_invasion": {
+		"eligible_classes": ["british_invasion"]
+	},
+
+	"stingray_competition": {
+		"eligible_classes": ["stingray_competition"]
+	},
+
+	"v8_fury": {
+		"eligible_classes": ["v8_fury"]
+	},
+
+	"gentleman_racers": {
+		"eligible_classes": ["gentleman_racers"]
+	},
+
+	"kestrel_max": {
+		"eligible_classes": ["kestrel_max"]
+	},
+
+	"sport_racing": {
+		"eligible_classes": ["sport_racing"]
+	},
+
+	"v12_engines": {
+		"eligible_classes": ["v12_engines"]
+	},
+
+	"supercars": {
+		"eligible_classes": ["supercars"]
+	},
+
+	"track_cars": {
+		"eligible_classes": ["track_cars"]
+	}
+}
+
+# ============================================================
+#  MAIN FILTER FUNCTION (MENU + AI)
+# ============================================================
+func _ready():
+	load_progress()
+	get_shuffled_under_400_hp()
+		
+func get_available_cars(cup_id: String) -> Array[String]:
+
+	var cup: Dictionary = cups[cup_id]
+
+	var result: Array[String] = []
+
+	for class_id in cup["eligible_classes"]:
+
+		if class_lists.has(class_id):
+
+			for car_name in class_lists[class_id]:
+
+				if not result.has(car_name):
+					result.append(car_name)
+
+	return result
+	
+var save_path := "user://career_progress.json"
+var career_progress: Dictionary = {}  # cup_id -> { "normal":false, "duel":false, "elimination":false, "radar":false }
+
+func save_progress():
+	var file = FileAccess.open(save_path, FileAccess.WRITE)
+	if file:
+		file.store_string(JSON.stringify({
+	"current_stage": current_stage,
+	"unlocked_cups": unlocked_cups,
+	"completed_cups": completed_cups,
+	"career_progress": career_progress
+}))
+		file.close()
+		print("Career progress saved")
+
+func load_progress():
+	if not FileAccess.file_exists(save_path):
+		print("No career save found, starting fresh")
+		return
+
+	var file = FileAccess.open(save_path, FileAccess.READ)
+	if file:
+		var text = file.get_as_text()
+		var data = JSON.parse_string(text)
+		if typeof(data) == TYPE_DICTIONARY:
+			current_stage = data.get("current_stage", 0)
+			unlocked_cups = data.get("unlocked_cups", ["colossus"])
+			career_progress = data.get("career_progress", {})
+			completed_cups = data.get("completed_cups", [])
+			print("Career progress loaded")
+		file.close()
+	
+func get_shuffled_under_400_hp() -> Array:
+	var cars: Array = class_lists["under_400_hp"].duplicate()
+	cars.shuffle()
+	return cars
+func is_cup_completed(cup_id: String) -> bool:
+	return completed_cups.has(cup_id)
+func debug_reset_career():
+	current_stage = 0
+	unlocked_cups = ["colossus"]
+	completed_cups = []
+	career_progress.clear()
+
+	save_progress()
+
+	print("DEBUG: Career reset")
+func debug_unlock_next_cup():
+	if current_stage >= career_order.size() - 1:
+		print("DEBUG: Already at final cup")
+		return
+
+	current_stage += 1
+
+	var next_cup = career_order[current_stage]
+
+	if not unlocked_cups.has(next_cup):
+		unlocked_cups.append(next_cup)
+
+	save_progress()
+
+	print("DEBUG: Unlocked ", next_cup)
+func debug_complete_current_cup():
+	if current_stage >= career_order.size():
+		return
+
+	var cup_id = career_order[current_stage]
+
+	print("DEBUG: Completing ", cup_id)
+
+	complete_cup(cup_id)
+func debug_unlock_all_cups():
+	unlocked_cups.clear()
+
+	for cup_id in career_order:
+		unlocked_cups.append(cup_id)
+
+	current_stage = career_order.size() - 1
+
+	save_progress()
+
+	print("DEBUG: All cups unlocked")
+func get_cup_details_text(cup_id: String) -> String:
+	var text := ""
+
+	text += "Reward Car: "
+	text += cup_rewards.get(cup_id, "None")
+	text += "\n"
+
+	text += "Cash Reward: $"
+	text += str(cash_rewards.get(cup_id, 0))
+	text += "\n\n"
+
+	text += "Eligible Cars:\n"
+
+	for car in get_available_cars(cup_id):
+		text += "• " + car + "\n"
+
+	return text
+func debug_complete_career():
+	while current_stage < career_order.size():
+		debug_complete_current_cup()
+
+	save_progress()
+
+	print("DEBUG: Career completed")

@@ -1,0 +1,20 @@
+# Godot editor cache (regenerated automatically)
+.godot/
+
+# Builds: publish these as GitHub Releases instead
+*.exe
+*.pck
+*.x86_64
+*.zip
+export/
+build/
+
+# Media exports and temp files
+*.mp4
+*.avi
+*.mov
+*.tmp
+
+# OS clutter
+.DS_Store
+Thumbs.db

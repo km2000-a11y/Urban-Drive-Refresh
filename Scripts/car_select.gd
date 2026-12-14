@@ -1,0 +1,2529 @@
+extends CanvasLayer
+
+#Hi
+# -------------------------
+# CAR SELECT STATE
+# -------------------------
+var stability_factor := 1.0
+var body_kit := 0
+
+var car_class := ""
+var car_name := ""
+var car_index := 0
+var color_index := 0
+var upgrade_mode:=false
+var top_speed_kmh: float
+var zero_to_hundred: float
+
+var unlocked_cars := {}
+var car_prices := {
+	# 4x4 SUV
+	"Colossus Behemoth": 0,
+	"Mir Cars Nightwolf": 25000,
+	"Strandberg Colosso": 55000,
+	"Colossus Titan Max": 50000,
+
+	# Muscle
+	"Brutus Viper": 40000,
+	"Mir Cars Hutch": 55000,
+
+	# Compact
+	"Straeda Volant": 35000,
+	"Eisenach Bengal": 45000,
+	"Schroder Atrix Q32": 55000,
+	"Berkshire Siamese":43000,
+	"Zenith Horizon": 65000,
+
+	# Torque Monsters
+	"Strandberg Regent": 55000,
+	"Schroder Suppressor": 70000,
+	"Berkshire Mocha": 80000,
+	"Eisenach Monarch": 90000,
+
+	# Executive
+	"Mir Cars Goblin": 60000,
+	"Brutus Miami": 75000,
+	"Kuro Vault": 85000,
+	"Zenith Diplomat": 89600,
+	"Schroder Prince": 95000,
+	"Zenith Touring": 105000,
+
+	# Urban Performance
+	"Zenith Stingray": 230000,
+	"Brutus Mammoth":90000,
+	"Kestrel Seabird": 125000,
+	"Kestrel Speedster": 135000,
+	"Kronstadt Atrocity": 145000,
+	"Berkshire Blunt": 155000,
+
+	# Sport Coupe
+	"Strandberg Predator": 165000,
+	"Bartoli Cruiser": 175000,
+	"Brutus Dragster": 190000,
+	"Berkshire V12-S": 220000,
+
+	# Sport Racing
+	"Brutus Venom": 235000,
+	"Berkshire Tempest": 255000,
+	"Kestrel Battleaxe": 275000,
+	"Linetti Shepherd": 300000,
+
+	# Supercars
+	"Kestrel Guillotine": 320000,
+	"Linetti Firestorm": 360000,
+	"Mir Cars Raptor": 410000,
+	"Linetti Terror": 460000,
+
+	# Track Cars
+	"Brutus Thunderbolt": 500000,
+	"Bartoli Track Cruiser": 600000,
+	"Mir Cars Athletic C70": 700000,
+}
+var car_sell_prices := {
+	# 4x4 SUV
+	"Colossus Behemoth": 0,
+	"Mir Cars Nightwolf": 18750,
+	"Strandberg Colosso": 41250,
+	"Colossus Titan Max": 37500,
+
+	# Muscle
+	"Brutus Viper": 30000,
+	"Mir Cars Hutch": 41250,
+
+	# Compact
+	"Straeda Volant": 26250,
+	"Eisenach Bengal": 33750,
+	"Schroder Atrix Q32": 41250,
+	"Zenith Horizon": 48750,
+
+	# Torque Monsters
+	"Strandberg Regent": 41250,
+	"Schroder Suppressor": 52500,
+	"Berkshire Mocha": 60000,
+	"Eisenach Monarch": 67500,
+
+	# Executive
+	"Mir Cars Goblin": 45000,
+	"Berkshire Siamese":32000,
+	"Brutus Miami": 56250,
+	"Kuro Vault": 63750,
+	"Zenith Diplomat": 61050,
+	"Schroder Prince": 71250,
+	"Zenith Touring": 78750,
+
+	# Urban Performance
+	"Brutus Mammoth": 67500,
+	"Kestrel Seabird": 93750,
+	"Kestrel Speedster": 101250,
+	"Kronstadt Atrocity": 108750,
+	"Berkshire Blunt": 116250,
+
+	# Sport Coupe
+	"Strandberg Predator": 123750,
+	"Bartoli Cruiser": 131250,
+	"Brutus Dragster": 142500,
+	"Berkshire V12-S": 165000,
+	"Zenith Stingray": 172500,
+
+	# Sport Racing
+	"Brutus Venom": 176250,
+	"Berkshire Tempest": 191250,
+	"Kestrel Battleaxe": 206250,
+	"Linetti Shepherd": 225000,
+
+	# Supercars
+	"Kestrel Guillotine": 240000,
+	"Linetti Firestorm": 270000,
+	"Mir Cars Raptor": 307500,
+	"Linetti Terror": 345000,
+
+	# Track Cars
+	"Brutus Thunderbolt": 375000,
+	"Bartoli Track Cruiser": 450000,
+	"Mir Cars Athletic C70": 525000,
+}
+
+
+# 3D Preview
+@onready var preview_holder: Node3D = $SubViewportContainer/SubViewport/CarPreview/CarHolder
+var preview_car: Node3D = null
+var rotation_speed := 1.0
+
+# -------------------------
+# COLOR DATA
+# -------------------------
+var car_colors = {
+
+# SUV
+"Strandberg Predator":[
+
+	Color8(235,235,235), # Arctic White (default)
+
+	Color8(15,15,15),    # Jet Black
+
+	Color8(185,185,185), # Silver Metallic
+
+	Color8(235,210,95), # 850R Cream Yelloweam Beige
+
+	Color8(0,35,85),     # Nautic Blue
+
+	Color8(15,45,120),   # Dark Sapphire Blue
+
+	Color8(135,15,15),   # Garnet Red
+
+	Color8(25,90,45)     # Dark Olive Green
+
+],
+"Colossus Titan Max":[
+	Color8(255,0,0),
+	Color8(255,255,0),
+	Color8(0,0,0)
+],
+
+"Colossus Behemoth":[
+	Color8(255,255,0),
+	Color8(255,0,0),
+	Color8(0,0,0)
+],
+
+"Strandberg Colosso": [
+	Color8(180, 180, 180), # Default silver
+	Color8(255, 255, 255), # White
+	Color8(60, 60, 60),    # Dark grey
+	Color8(0, 70, 120),    # Deep blue
+	Color8(0, 60, 20),     # Dark green
+	Color8(120, 0, 0)      # Burgundy red
+],
+
+"Mir Cars Nightwolf":[
+	Color8(0,0,192),
+	Color8(255,255,255),
+	Color8(64,64,64),
+	Color8(0,80,160),
+	Color8(20,20,20)
+],
+
+# COMPACT
+
+"Kuro Zephyr":[
+	Color8(240,240,240),
+	Color8(120,20,20),
+	Color8(0,110,130),
+	Color8(70,70,70),
+	Color8(255,140,0),
+	Color8(255,255,255)
+],
+
+"Straeda Volant":[
+	Color8(132, 132, 132), # Classic Grey (Default)
+	Color8(20, 20, 20),    # Midnight Black
+	Color8(245, 245, 245), # Cream White
+	Color8(200, 30, 50),   # Chili Red
+	Color8(25, 70, 180),   # Electric Blue
+	Color8(20, 120, 70),   # British Racing Green
+	Color8(255, 200, 0),   # Sunny Yellow
+	Color8(255, 160, 200), # Rose Pink
+	Color8(190, 150, 90),  # Mocha Brown
+	Color8(140, 40, 180)   # Velvet Purple
+],
+"Schroder Atrix Q32":[
+	Color8(192,192,192),
+	Color8(255,255,255),
+	Color8(140,0,255),
+	Color8(0,120,160),
+	Color8(200,40,40),
+	Color8(20,20,20),
+	Color8(255,140,0),
+	Color8(255,215,0)
+],
+
+"Eisenach Bengal":[
+	Color8(255,255,255),
+	Color8(255,99,71),
+	Color8(185,155,185),
+	Color8(60,60,60),
+	Color8(0,0,0),
+	Color8(0,90,180),
+	Color8(255,200,0)
+],
+
+"Zenith Horizon":[
+	Color8(255,116,49),
+	Color8(255,255,255),
+	Color8(0,90,180),
+	Color8(180,180,180),
+	Color8(20,20,20),
+	Color8(200,40,40),
+	Color8(120,0,180),
+	Color8(255,215,0)
+],
+
+# MUSCLE
+
+"Brutus Viper":[
+	Color8(0,0,128),
+	Color8(255,255,255),
+	Color8(200,200,200),
+	Color8(160,0,0),
+	Color8(0,0,0),
+	Color8(255,140,0),
+	Color8(255,215,0),
+	Color8(0,70,40)
+],
+
+"Mir Cars Hutch":[
+	Color8(228,31,36),
+	Color8(255,255,255),
+	Color8(160,160,160),
+	Color8(0,40,120),
+	Color8(20,20,20),
+	Color8(255,140,0)
+],
+
+# URBAN
+
+"Kuro Serenity":[
+	Color8(20,40,60),
+	Color8(255,255,255),
+	Color8(180,180,180),
+	Color8(60,60,60),
+	Color8(0,0,0),
+	Color8(90,70,50)
+],
+"Zenith Touring":[
+	Color8(255,255,255),  # White (default)
+	Color8(20,20,20),     # Black
+	Color8(192,192,192),  # Silver
+	Color8(90,90,90),     # Gunmetal
+	Color8(25,35,80),     # Midnight Blue
+	Color8(120,20,20),    # Burgundy
+	Color8(145,145,125),  # Champagne
+	Color8(0,66,37)       # Emerald Green
+],
+"Kestrel Seabird":[
+	Color8(50,205,50),
+	Color8(255,80,20),
+	Color8(255,255,255),
+	Color8(255,200,0),
+	Color8(0,120,200),
+	Color8(200,40,40),
+	Color8(20,20,20),
+	Color8(180,180,180),
+	Color8(140,0,255),
+	Color8(0,70,40)
+],
+
+"Kestrel Speedster":[
+	Color8(180,180,180),
+	Color8(255,255,255),
+	Color8(20,20,20),
+	Color8(0,70,40),
+	Color8(0,90,180),
+	Color8(255,140,0),
+	Color8(255,220,0),
+	Color8(90,90,90)
+],
+
+"Zenith Stingray":[
+	Color8(255,255,255),   # Pearl White (default)
+	Color8(15,15,15),      # Obsidian Black
+	Color8(95,95,105),     # Gunmetal Grey
+	Color8(125,0,0)        # Deep Burgundy
+],
+
+
+"Berkshire Blunt":[
+	Color8(0,66,37),
+	Color8(173,69,67),
+	Color8(180,180,180),
+	Color8(172,213,243),
+	Color8(0,0,0),
+	Color8(255,255,255),
+	Color8(120,0,0),
+	Color8(90,70,50),
+	Color8(40,40,80),
+	Color8(160,160,160)
+],
+"Berkshire Mocha":[
+	Color8(139,69,19),    # Mocha Brown (default)
+	Color8(0,0,0),        # Black
+	Color8(255,255,255),  # White
+	Color8(192,192,192),  # Silver
+	Color8(25,35,80),     # Sapphire Blue
+	Color8(110,20,20),    # Burgundy Red
+	Color8(0,66,37),      # British Racing Green
+	Color8(90,90,90),     # Gunmetal Grey
+	Color8(145,145,125),  # Willow Green
+	Color8(220,200,170)   # Champagne Gold
+],
+"Bartoli Cruiser":[
+	Color8(0,157,196),
+	Color8(180,180,180),
+	Color8(255,255,255),
+	Color8(20,20,20),
+	Color8(120,0,0),
+	Color8(0,70,120),
+	Color8(90,90,90)
+],
+
+# EXECUTIVE
+
+"Brutus Miami":[
+	Color8(245,245,240),   # White Diamond (default)
+	Color8(20,20,20),      # Jet Black
+	Color8(185,185,175),   # Silver Frost
+	Color8(60,60,70),      # Gunmetal Grey
+	Color8(145,145,125),   # Champagne Beige
+	Color8(90,70,50),      # Cashmere Brown
+	Color8(25,35,80),      # Midnight Blue
+	Color8(123,3,35),      # Crimson Pearl
+	Color8(150,150,170),   # Platinum Mist
+	Color8(0,66,37)        # Emerald Green
+],
+"Mir Cars Goblin":[
+	Color8(20,20,20),     # Black
+	Color8(255,255,255),  # White
+	Color8(180,180,180),  # Silver
+	Color8(60,80,130),    # Executive Blue
+	Color8(120,30,30),    # Burgundy Red
+	Color8(90,100,80)     # Sage Green
+],
+
+"Mir Cars Regent":[
+	Color8(20,40,60),
+	Color8(225,225,220),
+	Color8(110,120,140),
+	Color8(90,70,50)
+],
+
+"Kuro Vault":[
+	Color8(123,3,35),
+	Color8(255,255,255),
+	Color8(60,60,60),
+	Color8(0,70,120),
+	Color8(180,180,180),
+	Color8(20,40,60)
+],
+
+"Zenith Diplomat":[
+	Color8(0,0,0),        # Black (default)
+	Color8(255,255,255),  # White
+	Color8(128,128,128),  # Silver
+	Color8(25,35,80),     # Midnight Blue
+	Color8(80,20,20)      # Burgundy
+],
+
+"Schroder Prince": [
+	Color8(0, 0, 50),      # Midnight Blue (default)
+	Color8(185, 185, 175), # Reflex Silver
+	Color8(25, 25, 25),    # Black Magic Pearl
+	Color8(40, 65, 105),   # Indigo Blue
+	Color8(90, 95, 90),    # Platinum Grey
+	Color8(65, 75, 65),    # Dark Forest Green
+	Color8(125, 115, 105), # Mocha Beige
+	Color8(245, 245, 240)  # Alpine White
+],
+
+"Schroder Suppressor":[
+	Color8(75,78,71),
+	Color8(180,180,180),
+	Color8(60,60,60),
+	Color8(0,70,120),
+	Color8(255,255,255)
+],
+
+# SPORT COUPE
+
+"Strandberg Pilot":[
+
+	Color8(0,192,192),    # Turquoise Pearl (default)
+
+	Color8(255,255,255),  # Polar White
+
+	Color8(190,190,190),  # Silver Metallic
+
+	Color8(120,20,20),    # Burgundy Red
+
+	Color8(20,20,20),     # Black Sapphire
+
+	Color8(0,50,110),     # Nautic Blue
+
+	Color8(110,70,140),   # Volvo Purple
+
+	Color8(140,140,160)   # Blue Grey Metallic
+
+],
+
+"Eisenach Roadstar":[
+	Color8(199,55,47),     # Crimson Red (default)
+	Color8(192,192,192),   # Titanium Silver
+	Color8(255,255,255),   # Alpine White
+	Color8(15,15,15),      # Sapphire Black
+	Color8(25,35,80),      # Monaco Blue
+	Color8(0,66,37),       # Oxford Green
+	Color8(145,145,125),   # Champagne Beige
+	Color8(90,70,50)       # Sepang Bronze
+],
+"Eisenach Monarch":[
+	Color8(0,0,80),        # Orient Blue (default)
+	Color8(0,0,0),         # Black
+	Color8(255,255,255),   # White
+	Color8(192,192,192),   # Titanium Silver
+	Color8(80,80,80),      # Graphite
+	Color8(120,20,20),     # Burgundy
+	Color8(0,66,37),       # Oxford Green
+	Color8(145,145,125)    # Champagne
+],
+
+"Berkshire V12-S":[
+	Color8(46,54,64),
+	Color8(255,255,255),
+	Color8(80,120,160),
+	Color8(160,160,160),
+	Color8(0,0,0),
+	Color8(120,0,0)
+],
+"Strandberg Sovereign":[
+
+	Color8(255,255,255), # Ice White (default)
+
+	Color8(20,20,20),    # Black Sapphire
+
+	Color8(190,190,190), # Silver Metallic
+
+	Color8(60,60,60),    # Dark Grey
+
+	Color8(0,40,100),    # Nautic Blue
+
+	Color8(125,80,165),  # Volvo Purple
+
+	Color8(120,20,20),   # Burgundy
+
+	Color8(160,180,200)  # Ice Blue Metallic
+
+],
+
+"Kestrel Touring":[
+	Color8(255,54,35),
+	Color8(160,40,200),
+	Color8(120,255,40),
+	Color8(255,90,20),
+	Color8(255,255,255),
+	Color8(20,20,20),
+	Color8(255,215,0),
+	Color8(0,90,180),
+	Color8(180,180,180),
+	Color8(120,0,0)
+],
+
+# SPORT RACING
+
+"Kestrel Battleaxe":[
+	Color8(180,20,35),
+	Color8(255,255,255),
+	Color8(255,140,0),
+	Color8(200,40,80),
+	Color8(120,255,40),
+	Color8(160,40,200),
+	Color8(20,20,20),
+	Color8(255,215,0),
+	Color8(0,90,180),
+	Color8(180,180,180)
+],
+
+"Berkshire Tempest":[
+	Color8(192,192,192),
+	Color8(255,255,255),
+	Color8(0,80,120),
+	Color8(160,160,160),
+	Color8(0,0,0),
+	Color8(120,0,0)
+],
+
+"Brutus Venom":[
+	Color8(255,0,0),
+	Color8(255,255,255),
+	Color8(180,180,180),
+	Color8(0,0,0),
+	Color8(0,40,120),
+	Color8(255,140,0),
+	Color8(255,215,0),
+	Color8(140,0,255)
+],
+
+"Linetti Shepherd":[
+	Color8(50,220,40),
+	Color8(255,255,255),
+	Color8(255,200,0),
+	Color8(0,160,80),
+	Color8(255,120,0),
+	Color8(20,20,20),
+	Color8(255,215,0),
+	Color8(180,180,180),
+	Color8(0,90,180),
+	Color8(200,40,40)
+],
+"Berkshire Falcon":[
+	Color8(0,66,37),
+	Color8(232,214,179),  # Platinum Silver (default)
+	Color8(180,180,180),   # Champagne Gold
+	Color8(25,35,80),     # Sapphire Blue
+	Color8(110,20,20),    # Bordeaux Red
+	Color8(255,248,220),  # Ivory White
+	Color8(70,70,70),     # Anthracite Grey
+	Color8(0,0,0),        # Black
+	Color8(48, 78, 58),
+	Color8(145,145,125)   # Willow Green Metallic
+],
+"Mir Cars Blazer": [
+	Color8(15, 15, 15),    # Obsidian Black (default)
+	Color8(192, 192, 192), # Brilliant Silver
+	Color8(255, 255, 255), # Polar White
+	Color8(55, 75, 145),   # Tanzanite Blue
+	Color8(20, 65, 35),    # Designo Green
+	Color8(120, 20, 20)    # Designo Red
+],
+"Strandberg Regent": [
+
+	Color8(245, 245, 245), # Ice White (default)
+
+	Color8(20, 20, 20),    # Onyx Black
+
+	Color8(185, 185, 185), # Scandinavian Silver
+
+	Color8(105, 105, 105), # Granite Grey
+
+	Color8(20, 40, 80),    # Nautic Blue
+
+	Color8(135, 155, 170), # Ice Blue Metallic
+
+	Color8(35, 65, 45),    # Pine Green
+
+	Color8(115, 105, 90),  # Nordic Beige
+
+	Color8(110, 20, 20),   # Deep Bordeaux
+
+	Color8(70, 85, 105)    # Fjord Blue Grey
+
+],
+
+
+# SUPERCARS
+"Kestrel Guillotine":[
+	Color8(120,0,180),     # Default TVR purple
+	Color8(255,255,255),   # Crystal white
+	Color8(255,220,40),    # Metallic yellow
+	Color8(255,140,0),     # Volcano orange
+	Color8(220,0,0),       # Rosso red
+	Color8(0,170,255),     # Electric blue
+	Color8(0,255,180),     # Chameleon turquoise
+	Color8(40,40,40),      # Anthracite
+	Color8(255,105,180),   # TVR pink madness
+	Color8(180,255,120)    # Lime green
+],
+
+"Linetti Firestorm":[
+	Color8(225,220,40),
+	Color8(255,255,255),
+	Color8(255,80,0),
+	Color8(200,160,0),
+	Color8(200,20,20),
+	Color8(20,20,20),
+	Color8(180,180,180),
+	Color8(0,90,180),
+	Color8(140,0,255),
+	Color8(0,70,40)
+],
+
+"Mir Cars Raptor":[
+	Color8(225,20,40),
+	Color8(255,255,255),
+	Color8(160,160,160),
+	Color8(0,40,80),
+	Color8(0,0,0),
+	Color8(0,90,180),
+],
+
+"Linetti Terror":[
+	Color8(65,66,76),
+	Color8(255,255,255),
+	Color8(255,200,0),
+	Color8(160,160,160),
+	Color8(255,120,0),
+	Color8(200,20,20),
+	Color8(20,20,20),
+	Color8(140,0,255),
+	Color8(0,90,180),
+	Color8(0,70,40)
+],
+
+# TRACK
+
+"Bartoli Track Cruiser":[
+	Color8(0,157,192),
+	Color8(255,255,255),
+	Color8(180,180,180),
+	Color8(0,90,160)
+],
+
+"Brutus Thunderbolt":[
+	Color8(255,0,0),
+	Color8(255,255,255),
+	Color8(60,60,60),
+	Color8(0,40,120)
+],
+
+"Mir Cars Athletic C70":[
+	Color8(255,80,20),
+	Color8(255,255,255),
+	Color8(60,60,60),
+	Color8(0,90,160),
+	Color8(255,215,0),
+	Color8(140,0,255),
+	Color8(200,40,40),
+	Color8(20,20,20)
+],
+"Brutus Dragster": [
+	Color8(255, 255, 0),    # Bright Yellow (default)
+	Color8(20, 20, 20),     # Black
+	Color8(255, 255, 255),  # White
+	Color8(180, 180, 180),  # Silver
+	Color8(120, 15, 15),    # Dark Red
+	Color8(30, 60, 120),    # Deep Blue
+	Color8(214, 198, 161),  # Champagne Metallic
+	Color8(40, 80, 40)      # Dark Green
+],
+"Kronstadt Atrocity": [
+	Color8(192,192,192),  # Brilliant Silver (default)
+	Color8(15,15,15),     # Obsidian Black
+	Color8(255,255,255),  # Polar White
+	Color8(160,20,20)     # AMG Crimson Red
+],
+"Brutus Mammoth": [
+	Color8(45,45,45),      # Fleet Black (default)
+	Color8(255,255,255),   # Police White
+	Color8(20,40,80),      # Dark Navy Blue
+	Color8(110,110,110),   # Steel Grey
+	Color8(190,190,180),   # Silver Frost
+	Color8(205,185,140),   # Champagne Beige
+	Color8(90,50,25),      # Tobacco Brown
+	Color8(120,0,0),       # Dark Red Metallic
+	Color8(0,90,0),        # Dark Forest Green
+	Color8(70,70,120),     # Medium Blue
+	Color8(160,160,170),   # Titanium Silver
+	Color8(220,210,180)    # Grandpa Gold
+],
+"Berkshire Siamese":[
+	Color8(0,0,0),        # Black (default)
+	Color8(255,255,255),  # White
+	Color8(192,192,192),  # Silver
+	Color8(90,90,90),     # Graphite Grey
+	Color8(25,35,80),     # Midnight Blue
+	Color8(0,66,37),      # British Racing Green
+	Color8(110,20,20),    # Burgundy Red
+	Color8(145,145,125),  # Champagne Gold
+	Color8(90,70,50),     # Mocha Brown
+	Color8(135,155,170)   # Ice Blue Metallic
+],
+
+}
+
+# -------------------------
+# CAR LISTS
+# -------------------------
+
+var suv_list = [
+	"Colossus Titan Max",
+	"Colossus Behemoth",
+	"Strandberg Colosso",
+	"Mir Cars Nightwolf",
+]
+
+
+var muscle_list = [
+	"Brutus Viper",
+	"Mir Cars Hutch"
+]
+
+var compact_list = [
+	"Straeda Volant",
+	"Eisenach Bengal",
+	"Schroder Atrix Q32",
+	"Berkshire Siamese"
+]
+
+var urban_list = [
+	"Brutus Mammoth",
+	"Strandberg Predator",
+	"Zenith Stingray",
+	"Kronstadt Atrocity",
+	"Schroder Prince",
+]
+
+var sedans_list = [
+	"Mir Cars Goblin",
+	"Brutus Miami",
+	"Zenith Diplomat",
+	"Kuro Vault",
+	"Strandberg Regent",
+	"Berkshire Mocha",
+]
+
+var torque_monsters_list = [
+]
+
+var sports_roadster_list = [
+]
+
+var sport_list = [
+	"Zenith Horizon",
+	"Brutus Dragster",
+	"Kestrel Seabird",
+	"Kestrel Speedster",
+	"Berkshire Blunt",
+]
+
+var sport_racing_list = [
+	"Brutus Venom",
+	"Kestrel Battleaxe",
+	"Berkshire Tempest",
+	"Berkshire V12-S",
+	"Bartoli Cruiser",
+]
+
+var supercars_list = [
+	"Linetti Shepherd",
+	"Linetti Firestorm",
+	"Mir Cars Raptor",
+	"Linetti Terror",
+]
+
+var track_cars_list = [
+	"Kestrel Guillotine",
+	"Bartoli Track Cruiser",
+	"Brutus Thunderbolt",
+	"Mir Cars Athletic C70",
+]
+
+
+# -------------------------
+# CAR STATS (PP omitted)
+# -------------------------
+var suv = {
+	"Colossus Titan Max":[
+		"", "Country: USA", "HP: 195", "WEIGHT: 3500 KG",
+		"0-100 KM/H: 15.0s", "TOP SPEED: 180 KM/H",
+		"ENGINE: V8 6.5L DIESEL", "ASPIRATION: Turbo", "TORQUE: 583 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Colossus Behemoth":[
+		"", "Country: USA", "HP: 316", "WEIGHT: 2900 KG",
+		"0-100 KM/H: 10.2s", "TOP SPEED: 198 KM/H",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 488 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Strandberg Colosso":[
+	"",
+	"Country: Sweden",
+	"HP: 311",
+	"WEIGHT: 2175 KG",
+	"0-100 KM/H: 7.3s",
+	"TOP SPEED: 215 KM/H",
+	"ENGINE: V8 4.4L",
+	"ASPIRATION: NA",
+	"TORQUE: 440 NM",
+	"TRANSMISSION: FOUR-WHEEL DRIVE"
+],
+	"Mir Cars Nightwolf":[
+		"", "Country: UAE", "HP: 220", "WEIGHT: 2668 KG",
+		"0-100 KM/H: 12.0s", "TOP SPEED: 195 KM/H",
+		"ENGINE: V8 6.6L", "ASPIRATION: NA", "TORQUE: 450 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	]
+}
+
+var compact = {
+	"Straeda Volant":[
+		"", "Country: UK", "HP: 180", "WEIGHT: 1375 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 238 KM/H",
+		"ENGINE: L4 1.6L", "ASPIRATION: Turbo", "TORQUE: 260 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+	"Eisenach Bengal":[
+		"", "Country: Germany", "HP: 265", "WEIGHT: 1430 KG",
+		"0-100 KM/H: 6.1s", "TOP SPEED: 246 KM/H",
+		"ENGINE: L6 3.0L", "ASPIRATION: NA", "TORQUE: 320 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Schroder Atrix Q32":[
+		"", "Country: Germany", "HP: 247", "WEIGHT: 1470 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 320 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Berkshire Siamese":[
+		"", "Country: UK", "HP: 247", "WEIGHT: 1470 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L4 2.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 360 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	
+}
+
+var muscle = {
+	"Brutus Viper":[
+		"", "Country: USA", "HP: 355", "WEIGHT: 1650 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 216 KM/H",
+		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 540 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Mir Cars Hutch":[
+		"", "Country: UAE", "HP: 372", "WEIGHT: 1780 KG",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 221 KM/H",
+		"ENGINE: V8 7.1L", "ASPIRATION: NA", "TORQUE: 560 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	]
+}
+
+var torque_monsters = {
+	
+}
+
+var sedans = {
+	"Mir Cars Goblin":[
+		"", "Country: USA", "HP: 230", "WEIGHT: 1580 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 380 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Berkshire Mocha":[
+		"", "Country: UK", "HP: 400", "WEIGHT: 1810 KG",
+		"0-100 KM/H: 5.0s", "TOP SPEED: 259 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA",
+		"TORQUE: 420 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Strandberg Regent":[
+		"", "Country: Germany", "HP: 233", "WEIGHT: 1665 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo",
+		"TORQUE: 410 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Zenith Touring":[
+		"", "Country: Japan", "HP: 340", "WEIGHT: 1850 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 360 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Brutus Miami":[
+	"",
+	"Country: USA",
+	"HP: 300",
+	"WEIGHT: 1810 KG",
+	"0-100 KM/H: 6.2s",
+	"TOP SPEED: 250 KM/H",
+	"ENGINE: V8 4.6L",
+	"ASPIRATION: NA",
+	"TORQUE: 400 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
+],
+	"Kuro Vault":[
+		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
+		"0-100 KM/H: 6.1s", "TOP SPEED: 256 KM/H",
+		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	
+	"Zenith Diplomat":[
+	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
+	"0-100 KM/H: 6.7s", "TOP SPEED: 259 KM/H",
+	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
+}
+
+var urban_racers = {
+	"Brutus Mammoth":[
+		"", "Country: USA", "HP: 400", "WEIGHT: 1785 KG",
+		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: Supercharged", "TORQUE: 530 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Strandberg Predator":[
+		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
+		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
+		"ENGINE: L5 2.3L", "ASPIRATION: Turbo",
+		"TORQUE: 350 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Zenith Stingray":[
+		"", "Country: Japan", "HP: 420", "WEIGHT: 1880 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 284 KM/H",
+		"ENGINE: V8 5.6L", "ASPIRATION: NA", "TORQUE: 565 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kronstadt Atrocity":[
+		"",
+		"Country: Germany",
+		"HP: 476",
+		"WEIGHT: 1835 KG",
+		"0-100 KM/H: 5.0s",
+		"TOP SPEED: 245 KM/H",
+		"ENGINE: V8 5.4L",
+		"ASPIRATION: Supercharged",
+		"TORQUE: 700 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Schroder Prince":[
+		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
+		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	]
+}
+
+var sports_roadster = {
+
+}
+
+var sport = {
+	"Zenith Horizon":[
+		"", "Country: Japan", "HP: 287", "WEIGHT: 1460 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Brutus Dragster":[
+		"", "Country: USA", "HP: 612", "WEIGHT: 2080 KG",
+		"0-100 KM/H: 4.3s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 500 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kestrel Seabird":[
+		"", "Country: UK", "HP: 192", "WEIGHT: 875 KG",
+		"0-100 KM/H: 5.2s", "TOP SPEED: 246 KM/H",
+		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 181 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kestrel Speedster":[
+		"", "Country: UK", "HP: 362", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
+		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire Blunt":[
+		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
+		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	]
+}
+
+var sport_racing = {
+	"Brutus Venom":[
+		"", "Country: USA", "HP: 415", "WEIGHT: 1560 KG",
+		"0-100 KM/H: 4.1s", "TOP SPEED: 300 KM/H",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 565 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire Tempest":[
+		"", "Country: UK", "HP: 460", "WEIGHT: 1780 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 311 KM/H",
+		"ENGINE: V12 5.9L", "ASPIRATION: NA", "TORQUE: 580 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kestrel Battleaxe":[
+		"", "Country: UK", "HP: 406", "WEIGHT: 1078 KG",
+		"0-100 KM/H: 3.9s", "TOP SPEED: 293 KM/H",
+		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 475 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire V12-S":[
+		"", "Country: UK", "HP: 420", "WEIGHT: 1740 KG",
+		"0-100 KM/H: 5.0s", "TOP SPEED: 295 KM/H",
+		"ENGINE: V12 5.9L", "ASPIRATION: NA", "TORQUE: 570 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Bartoli Cruiser":[
+		"", "Country: Italy", "HP: 434", "WEIGHT: 1880 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 295 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 450 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	]
+}
+
+var supercars = {
+	"Linetti Shepherd":[
+		"", "Country: Italy", "HP: 500", "WEIGHT: 1430 KG",
+		"0-100 KM/H: 4.2s", "TOP SPEED: 305 KM/H",
+		"ENGINE: V10 5.0L", "ASPIRATION: NA", "TORQUE: 510 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Linetti Firestorm":[
+		"", "Country: Italy", "HP: 493", "WEIGHT: 1625 KG",
+		"0-100 KM/H: 4.2s", "TOP SPEED: 328 KM/H",
+		"ENGINE: V12 5.7L", "ASPIRATION: NA", "TORQUE: 580 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Mir Cars Raptor":[
+		"", "Country: USA", "HP: 532", "WEIGHT: 1378 KG",
+		"0-100 KM/H: 3.8s", "TOP SPEED: 327 KM/H",
+		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 700 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Linetti Terror":[
+		"", "Country: Italy", "HP: 572", "WEIGHT: 1630 KG",
+		"0-100 KM/H: 3.7s", "TOP SPEED: 330 KM/H",
+		"ENGINE: V12 6.2L", "ASPIRATION: NA", "TORQUE: 650 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	]
+}
+
+var track_cars = {
+	"Kestrel Guillotine":[
+		"", "Country: UK", "HP: 440", "WEIGHT: 1100 KG",
+		"0-100 KM/H: 3.6s", "TOP SPEED: 315 KM/H",
+		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 450 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Bartoli Track Cruiser":[
+		"", "Country: Italy", "HP: 621", "WEIGHT: 1335 KG",
+		"0-100 KM/H: 3.4s", "TOP SPEED: 335 KM/H",
+		"ENGINE: V12 6.0L", "ASPIRATION: NA", "TORQUE: 652 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Brutus Thunderbolt":[
+		"", "Country: USA", "HP: 605", "WEIGHT: 1390 KG",
+		"0-100 KM/H: 3.6s", "TOP SPEED: 338 KM/H",
+		"ENGINE: V10 6.4L", "ASPIRATION: NA", "TORQUE: 640 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Mir Cars Athletic C70":[
+		"", "Country: UAE", "HP: 655", "WEIGHT: 1378 KG",
+		"0-100 KM/H: 3.65s", "TOP SPEED: 342 KM/H",
+		"ENGINE: V12 7.5L", "ASPIRATION: NA", "TORQUE: 650 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	]
+}
+
+
+
+# -------------------------
+# SCENE PATHS
+# -------------------------
+
+func _ready():
+
+	Localization.language_changed.connect(
+		_on_language_changed
+	)
+
+	_build_stat_bars()
+
+	RoadChallengeSave.load_progress()
+
+	MusicManager.play_menu_music()
+
+	unlocked_cars = Cars.unlocked_cars
+
+	# -------------------------
+	# DEFAULT UI
+	# -------------------------
+
+	$UpgradeMenu.hide()
+	$MoneyLabel.hide()
+	$Control/GarageInfo.hide()
+	$Control/UpgradesButton.hide()
+
+	$Control/BodyKit1Button.visible = false
+	$Control/BodyKit2Button.visible = false
+	$StockBtn.visible = false
+
+	# -------------------------
+	# GARAGE MODE
+	# -------------------------
+
+	if Cars.garage_mode:
+
+		$Select.hide()
+
+		var owned_cars := Cars.unlocked_cars.size()
+
+		$Control/GarageInfo.text = \
+			Localization.translate(
+				"you_have_cars"
+			) % owned_cars
+
+		$Control/GarageInfo.show()
+
+		if GameMode.game_mode == "Club Cups":
+			$Control/UpgradesButton.show()
+
+	# -------------------------
+	# DEALERSHIP MODE
+	# -------------------------
+
+	elif Cars.dealership_mode:
+
+		_apply_dealership_ui()
+
+	# -------------------------
+	# NORMAL CAR SELECT
+	# -------------------------
+
+	else:
+
+		$Select.show()
+
+	if upgrade_mode:
+		$Select.hide()
+
+	_update_class_locks()
+
+	# -------------------------
+	# CLUB CUPS LOCKS
+	# -------------------------
+
+	if GameMode.game_mode == "Club Cups":
+
+		$Control/ClassList/SUV.disabled = \
+			not _class_has_eligible(suv_list)
+
+		$Control/ClassList/CompactCars.disabled = \
+			not _class_has_eligible(compact_list)
+
+		$Control/ClassList/MuscleCars.disabled = \
+			not _class_has_eligible(muscle_list)
+
+		$Control/ClassList/UrbanRacers.disabled = \
+			not _class_has_eligible(urban_list)
+
+		$Control/ClassList/Sedans.disabled = \
+			not _class_has_eligible(sedans_list)
+
+		$Control/ClassList/SportsRoadsters.disabled = \
+			not _class_has_eligible(sports_roadster_list)
+
+		$Control/ClassList/TorqueMonsters.disabled = \
+			not _class_has_eligible(
+				torque_monsters_list
+			)
+
+		$Control/ClassList/SportCoupe.disabled = \
+			not _class_has_eligible(sport_list)
+
+		$Control/ClassList/SportRacing.disabled = \
+			not _class_has_eligible(
+				sport_racing_list
+			)
+
+		$Control/ClassList/Supercars.disabled = \
+			not _class_has_eligible(
+				supercars_list
+			)
+
+		$Control/ClassList/TrackCars.disabled = \
+			not _class_has_eligible(
+				track_cars_list
+			)
+
+	
+func _apply_dealership_ui():
+	$MoneyLabel.show()
+	$Control/CarStats/PriceLabel.show()
+	$Select.show()
+
+	$Select.text = "BUY"
+	$Select.disabled = false
+	$Control/UpgradesButton.hide()
+
+	# Update balance + price
+	if GameMode.game_mode=="Club Cups":
+		$MoneyLabel.text = "BALANCE: " + str(Cars.player_money)
+	
+var car_scene_paths = {
+	"Colossus Titan Max":"res://Scenes/hummer_h1.tscn",
+	"Colossus Behemoth":"res://Scenes/hummer_h2.tscn",
+	"Berkshire Mocha":"res://Scenes/jaguar_s_type.tscn",
+	"Mir Cars Nightwolf":"res://Scenes/lexus_lx470.tscn",
+	"Straeda Pitbull":"res://Scenes/vw_touareg_v10.tscn",
+
+	"Schroder Atrix Q32":"res://Scenes/audi_tt.tscn",
+	"Straeda B32":"res://Scenes/cooper_s.tscn",
+	"Zenith Horizon":"res://Scenes/nissan_350z.tscn",
+	"Straeda G25":"res://Scenes/golf_v_gti.tscn",
+	"Schroder D-20":"res://Scenes/audi_a3.tscn",
+	"Mir Cars Crawler":"res://Scenes/volvo_xc90.tscn",
+	"Eisenach Escorter":"res://Scenes/bmw_x5.tscn",
+	"Strandberg Regent":"res://Scenes/e320.tscn",
+
+
+	"Kestrel Seabird":"res://Scenes/lotus_exige_s.tscn",
+	"Eisenach Roadstar":"res://Scenes/bmw_z8.tscn",
+	"Zenith Stingray":"res://Scenes/infiniti_m56.tscn",
+	"Kuro Zephyr V6":"res://Scenes/lexus_is350.tscn",
+	"Kestrel Speedster":"res://Scenes/morgan_aero_8.tscn",
+	"Berkshire Blunt":"res://Scenes/jaguar_xkr.tscn",
+	"Brutus Viper":"res://Scenes/gt500.tscn",
+	"Mir Cars Hutch":"res://Scenes/chevelle_ss.tscn",
+	"Strandberg Colosso":"res://Scenes/audi_q7.tscn",
+	"Eisenach Black Panda":"res://Scenes/bmw_330d.tscn",
+	"Eisenach Bengal":"res://Scenes/bmw_135.tscn",
+	"Schroder Prince":"res://Scenes/passat.tscn",
+	"Mir Cars Athletic C70":"res://Scenes/zonda.tscn",
+	"Bartoli Track Cruiser":"res://Scenes/mc12.tscn",
+	"Berkshire Siamese":"res://Scenes/jaguar_x_type.tscn",
+	"Brutus Thunderbolt":"res://Scenes/ford_cobra.tscn",
+	"Eisenach Monarch":"res://Scenes/bmw_745.tscn",
+	"Straeda Volant":"res://Scenes/cooper_s.tscn",
+	"Strandberg Predator":"res://Scenes/s60r.tscn",
+	"Bartoli Cruiser":"res://Scenes/4200_gt.tscn",
+	"Kronstadt Atrocity":"res://Scenes/sl_65.tscn",
+
+	"Mir Cars Transporter":"res://Scenes/audi_a8.tscn",
+	"Berkshire Falcon":"res://Scenes/xk8.tscn",
+	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
+	"Kronstadt Crest":"res://Scenes/slk.tscn",
+	"Zenith Diplomat":"res://Scenes/q45.tscn",
+	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
+	"Brutus Mammoth":"res://Scenes/crown_vic.tscn",
+	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
+	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
+	"Brutus Dragster":"res://Scenes/pontiac_gto.tscn",
+	"Mir Cars Regent":"res://Scenes/gs300.tscn",
+	"Brutus Miami":"res://Scenes/mg_zt_260.tscn",
+	"Kuro Serenity":"res://Scenes/lexus_sc.tscn",
+	"Eisenach Goblin":"res://Scenes/bmw_1m.tscn",
+	"Mir Cars Goblin":"res://Scenes/ford_mondeo.tscn",
+
+
+	"Schroder Atrocity":"res://Scenes/audi_s6.tscn",
+	"Kestrel Battleaxe":"res://Scenes/sagaris.tscn",
+	"Linetti Shepherd":"res://Scenes/gallardo.tscn",
+	"Brutus Venom":"res://Scenes/corvette_z06.tscn",
+	"Kuro Persian":"res://Scenes/lexus_gs430.tscn",
+	"Kronstadt Fortress":"res://Scenes/s600.tscn",
+	"Zenith Touring":"res://Scenes/infiniti_g35.tscn",
+
+	"Linetti Terror":"res://Scenes/murcielago.tscn",
+	"Linetti Firestorm":"res://Scenes/diablo_road.tscn",
+	"Kestrel Guillotine":"res://Scenes/tvr_tuscan.tscn",
+	"Mir Cars Raptor":"res://Scenes/saleen_s7.tscn",
+	"Kuro Zephyr":"res://Scenes/lexus_is250.tscn",
+	"Schroder Suppressor":"res://Scenes/audi_a4.tscn",
+	"Schroder Fastback":"res://Scenes/audi_a5_tdi.tscn",
+	"Mir Cars Blazer":"res://Scenes/sl500.tscn",
+	"Kestrel Touring":"res://Scenes/tvr_cerbera.tscn"
+
+}
+
+# -------------------------
+# UI UPDATE
+# -------------------------
+func _get_filtered_list(raw_list: Array) -> Array:
+
+	# Dealership -> show everything except starter H2
+	if Cars.dealership_mode:
+		var filtered := []
+
+		for car_name in raw_list:
+			if car_name != "Colossus Behemoth":
+				filtered.append(car_name)
+
+		return filtered
+
+	# Garage -> owned cars only
+	if Cars.garage_mode:
+		var filtered := []
+
+		for car_name in raw_list:
+			if Cars.unlocked_cars.has(car_name) and Cars.unlocked_cars[car_name]["unlocked"]:
+				filtered.append(car_name)
+
+		return filtered
+
+	# rest of function...
+	# Free Race -> all cars available
+	if GameMode.game_mode == "Free Race":
+		return raw_list
+
+	# Club Cups -> only unlocked + eligible cars
+	if GameMode.game_mode == "Club Cups" and ChampionshipState.championship_mode:
+		var allowed := ClubCups.get_available_cars(ChampionshipState.active_cup)
+		var filtered := []
+
+		for car_name in raw_list:
+			if allowed.has(car_name) and unlocked_cars.has(car_name) and unlocked_cars[car_name]["unlocked"]:
+				filtered.append(car_name)
+
+		return filtered
+
+	# Road Challenge
+	if GameMode.game_mode == "Road Challenge":
+		var filtered := []
+
+		for car_name in raw_list:
+			if RoadChallengeSave.unlocked.get(car_class, false):
+				filtered.append(car_name)
+
+		return filtered
+
+	return raw_list
+	
+func find_car_controller(node: Node) -> Node:
+	if node == null:
+		return null
+
+	var script :GDScript= node.get_script()
+	if script != null:
+		var base := script
+		while base != null:
+			if base == CarController:
+				return node
+			base = base.get_base_script()
+
+	for child in node.get_children():
+		var found = find_car_controller(child)
+		if found != null:
+			return found
+
+	return null
+
+func get_base_stats_for(name: String) -> Array:
+	if suv.has(name):
+		return suv[name]
+	if compact.has(name):
+		return compact[name]
+	if muscle.has(name):
+		return muscle[name]
+	if urban_racers.has(name):
+		return urban_racers[name]
+	if sports_roadster.has(name):
+		return sports_roadster[name]
+	if sedans.has(name):
+		return sedans[name]
+	if sport.has(name):
+		return sport[name]
+	if torque_monsters.has(name):
+		return torque_monsters[name]
+	if sport_racing.has(name):
+		return sport_racing[name]
+	if supercars.has(name):
+		return supercars[name]
+	if track_cars.has(name):
+		return track_cars[name]
+
+	return []
+
+func update_car_ui(stats: Array, name: String):
+
+	var final_stats = stats.duplicate()
+
+	$Control/Cars/CarName.text = name
+
+	$Control/CarStats/CountryLabel.text = \
+	localize_stat_line(final_stats[1])
+
+	var engine_value = final_stats[6].split(":")[1].strip_edges()
+	$Control/CarStats/EngineLabel.text = \
+		Localization.translate("engine") + ": " + engine_value
+
+	var torque_value = final_stats[8].split(":")[1].strip_edges()
+	$Control/CarStats/TorqueLabel.text = \
+		Localization.translate("torque") + ": " + torque_value
+
+	$Control/CarStats/AspirationLabel.text = \
+		localize_stat_line(final_stats[7])
+	var zero_value = final_stats[4].split(":")[1].strip_edges()
+
+	$Control/CarStats/ZeroToHundredLabel.text = \
+		Localization.translate("zero_to_hundred") + ": " + zero_value
+
+	$Control/CarStats/TransmissionLabel.text = \
+		localize_stat_line(final_stats[9])
+
+	# Default / stock values
+	$Control/CarStats/HPLabel.text = final_stats[2]
+	$Control/CarStats/WeightLabel.text = final_stats[3]
+
+	var zero_text = final_stats[4]
+	var top_text = final_stats[5]
+
+	var zero_val = float(zero_text.split(" ")[2].replace("s", ""))
+	var top_val = float(top_text.split(" ")[2])
+
+	if SpeedSettings.SPEED_UNIT == "mph":
+		$Control/CarStats/ZeroToHundredLabel.text = \
+			"0-62 MPH: %.2fs" % zero_val
+
+		$Control/CarStats/TopSpeedLabel.text = \
+			"TOP SPEED: %d MPH" % int(top_val * 0.621371)
+	else:
+		$Control/CarStats/ZeroToHundredLabel.text = \
+			"0-100 KM/H: %.2fs" % zero_val
+
+		$Control/CarStats/TopSpeedLabel.text = \
+			"TOP SPEED: %d KM/H" % int(top_val)
+
+	# Show ACTUAL upgraded stats whenever available
+	# Show upgraded stats only outside dealership
+	if preview_car != null:
+			var cc = find_car_controller(preview_car)
+
+			if cc != null:
+				_update_live_stats(cc)
+
+	# Dealership pricing
+	if Cars.dealership_mode:
+
+		var price: int = car_prices.get(name, 0)
+		var sale_price: int = car_sell_prices.get(name, 0)
+
+		$MoneyLabel.text = \
+			Localization.translate("balance") + ": $" + str(Cars.player_money)
+
+		$Control/Label.text = ""
+		$Control/Label.modulate = Color.WHITE
+
+		if Cars.unlocked_cars.has(name) and Cars.unlocked_cars[name]["unlocked"]:
+
+			$Control/CarStats/PriceLabel.text = \
+				"%s: $%d" % [
+					Localization.translate("sale_price"),
+					sale_price
+				]
+
+			$Select.text = Localization.translate("sell")
+			$Select.disabled = false
+
+		else:
+
+			$Control/CarStats/PriceLabel.text = \
+				Localization.translate("price") + ": $" + str(price)
+
+			$Select.text = Localization.translate("buy")
+			$Select.disabled = false
+
+			if Cars.player_money < price:
+				$Control/Label.text = Localization.translate("insufficient_cash")
+				$Control/Label.modulate = Color.RED
+				$Select.disabled = true
+	# 3D PREVIEW LOADING
+# -------------------------
+func load_preview_car(path: String):
+
+	if preview_car:
+		preview_car.queue_free()
+		preview_car = null
+
+	var car_scene: PackedScene = load(path)
+
+	if car_scene == null:
+		return
+
+	var car = car_scene.instantiate()
+
+	if car == null:
+		return
+
+	preview_holder.add_child(car)
+
+	preview_car = car
+
+	car.car_name = car_name
+
+	if car.has_method("apply_stats"):
+		car.apply_stats()
+
+	var model_root: Node3D
+
+	if car.has_node("ModelRoot"):
+		model_root = car.get_node("ModelRoot")
+	else:
+		model_root = car
+
+	model_root.scale = Vector3.ONE * 1.5
+	model_root.position = Vector3.ZERO
+
+	# -------------------------
+	# BODY KIT SUPPORT
+	# -------------------------
+
+	var supports_kits := car_has_bodykits()
+
+	var show_bodykit_buttons := supports_kits \
+		and Cars.garage_mode \
+		and not Cars.dealership_mode
+
+	$Control/BodyKit1Button.visible = show_bodykit_buttons
+	$Control/BodyKit2Button.visible = show_bodykit_buttons
+	$StockBtn.visible = show_bodykit_buttons
+
+	if not supports_kits:
+		body_kit = 0
+	else:
+
+		var saved_kit := 0
+
+		if Cars.unlocked_cars.has(car_name):
+			saved_kit = Cars.unlocked_cars[car_name].get(
+				"body_kit",
+				0
+			)
+
+		body_kit = saved_kit
+
+		var kit1 = car.get_node_or_null("ModelRoot/BodyKit1")
+		var kit2 = car.get_node_or_null("ModelRoot/BodyKit2")
+
+		if kit1:
+			kit1.visible = (saved_kit == 1)
+
+		if kit2:
+			kit2.visible = (saved_kit == 2)
+
+		if saved_kit == 2:
+			color_index = 0
+			apply_color_to_preview(Color.WHITE)
+			$Control/ColorSelector.hide()
+		else:
+			$Control/ColorSelector.show()
+	var cc = find_car_controller(car)
+
+	if cc != null:
+		_update_live_stats(cc)
+func _process(delta):
+	if Cars.dealership_mode:
+		if not $MoneyLabel.visible:
+			_apply_dealership_ui()
+
+
+	if preview_car == null:
+		return
+
+	var model_root: Node3D = null
+	if preview_car.has_node("ModelRoot"):
+		model_root = preview_car.get_node("ModelRoot")
+	else:
+		model_root = preview_car
+
+	model_root.rotate_y(rotation_speed * delta)
+
+# -------------------------
+# CLASS BUTTONS
+# -------------------------
+
+func _on_4x4suv_pressed():
+	
+	car_class = "suv"
+
+	var list = _get_filtered_list(suv_list)
+	car_index = 0
+
+	if list.is_empty():
+		return
+
+	car_name = list[car_index]
+	update_car_ui(suv[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+func _on_compact_cars_pressed():
+	car_class = "compact"
+
+	var list = _get_filtered_list(compact_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(compact[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+func _on_muscle_cars_pressed():
+	car_class = "muscle"
+
+	var list = _get_filtered_list(muscle_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(muscle[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+func _on_urban_racers_pressed():
+	car_class = "urban"
+
+	var list = _get_filtered_list(urban_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(urban_racers[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+func _on_sedans_pressed():
+	car_class = "sedans"
+
+	var list = _get_filtered_list(sedans_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(sedans[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+func _on_sport_coupe_pressed():
+	car_class = "sport"
+
+	var list = _get_filtered_list(sport_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(sport[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+func _on_supercars_pressed():
+	car_class = "supercars"
+
+	var list = _get_filtered_list(supercars_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(supercars[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+func _on_sport_racing_pressed():
+	car_class = "sport_racing"
+
+	var list = _get_filtered_list(sport_racing_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(sport_racing[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+
+# -------------------------
+# INPUT
+# -------------------------
+
+func _input(event):
+	# Ignore color inputs when no car class is selected (main menu)
+	if upgrade_mode:
+		return
+	if car_class == "":
+		if event.is_action_pressed("car_select_left") or event.is_action_pressed("car_select_right"):
+			return
+		if event.is_action_pressed("color_select_up") or event.is_action_pressed("color_select_down"):
+			return
+
+	# Normal behavior inside car select
+	if event.is_action_pressed("car_select_left"):
+		switch_car(-1)
+	if event.is_action_pressed("car_select_right"):
+		switch_car(1)
+
+	if event.is_action_pressed("color_select_up"):
+		change_color(-1)
+	if event.is_action_pressed("color_select_down"):
+		change_color(1)
+		
+	# CHEAT: Unlock all classes with F9
+	if OS.is_debug_build() and event.is_action_pressed("ui_debug"):   # key "2", debug builds only
+		RoadChallengeSave.unlocked["suv"] = true
+		RoadChallengeSave.unlocked["compact"] = true
+		RoadChallengeSave.unlocked["muscle"] = true
+		RoadChallengeSave.unlocked["urban"] = true
+		RoadChallengeSave.unlocked["sedans"] = true
+		RoadChallengeSave.unlocked["sport"] = true
+		RoadChallengeSave.unlocked["sport_racing"] = true
+		RoadChallengeSave.unlocked["supercars"] = true
+		RoadChallengeSave.unlocked["track_cars"] = true
+		RoadChallengeSave.save_progress()
+
+		print("CHEAT ACTIVATED: All classes unlocked!")
+		_update_class_locks()
+
+		
+
+
+# -------------------------
+func switch_car(direction: int):
+	if upgrade_mode:
+		return
+
+	var list = _get_filtered_list(get_list_for_class(car_class))
+	if list.is_empty():
+		return
+
+	car_index = (car_index + direction) % list.size()
+	car_name = list[car_index]
+
+	update_car_ui(get_stats_for(car_name), car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+# -------------------------
+# COLOR SYSTEM
+# -------------------------
+
+
+func _reset_color():
+	color_index = 0
+
+	if Cars.dealership_mode:
+		$Control/ColorSelector.hide()
+		return
+
+	$Control/ColorSelector.show()
+	apply_color_to_preview(car_colors[car_name][0])
+	update_color_ui()
+
+func change_color(direction: int) -> void:
+	if body_kit == 2:
+		return  
+	var colors: Array = car_colors.get(car_name, [])  
+	if colors.is_empty():  
+		return  
+	color_index = posmod(color_index + direction, colors.size())  
+	var chosen_color: Color = colors[color_index]  
+	Cars.selected_color = chosen_color  
+	apply_color_to_preview(chosen_color)  
+	update_color_ui()  
+	if multiplayer.multiplayer_peer != null:  
+		LanManager.rpc(  
+			"sync_my_color",  
+			chosen_color.r,  
+			chosen_color.g,  
+			chosen_color.b  
+		)
+func apply_color_to_preview(color: Color):
+	if preview_car == null:
+		return
+
+	if preview_car.has_node("ModelRoot/Body"):
+		var body: Node3D = preview_car.get_node("ModelRoot/Body")
+		for child in body.get_children():
+			if child is MeshInstance3D:
+				var mat = child.get_active_material(0)
+				if mat:
+					mat.albedo_color = color
+
+func update_color_ui():
+
+	if Cars.dealership_mode:
+		return
+
+	var colors = car_colors[car_name]
+
+	for child in $Control/ColorSelector.get_children():
+		child.queue_free()
+
+	for i in range(colors.size()):
+
+		var box := ColorRect.new()
+
+		box.custom_minimum_size = Vector2(16, 32)
+		box.color = colors[i]
+
+		if i == color_index:
+			box.modulate = Color.WHITE
+		else:
+			box.modulate = Color(0.6, 0.6, 0.6)
+
+		$Control/ColorSelector.add_child(box)
+# -------------------------
+# SELECT BUTTON
+# -------------------------
+
+# -------------------------
+# SELECT BUTTON (LAN FIX)
+# -------------------------
+func _on_select_pressed() -> void:
+	if upgrade_mode:
+		return
+
+	if Cars.dealership_mode:
+
+		var price: int = car_prices.get(car_name, 0)
+		var sale_price: int = car_sell_prices.get(car_name, 0)
+
+		# =========================
+		# SELL CAR
+		# =========================
+		if Cars.unlocked_cars.has(car_name) and Cars.unlocked_cars[car_name]["unlocked"]:
+
+			if car_name == "Colossus Behemoth":
+				$Control/Label.text = Localization.translate("starter_car")
+				$Control/Label.modulate = Color.RED
+				return
+
+			Cars.add_money(sale_price)
+
+			Cars.unlocked_cars.erase(car_name)
+
+			# Remove upgrades
+			if Cars.upgrades.has(car_name):
+				Cars.upgrades.erase(car_name)
+				Cars.save_upgrades()
+
+			Cars.save_unlocked_cars()
+
+			$Control/Label.text = Localization.translate("sold")
+			$Control/Label.modulate = Color.GREEN
+
+			$MoneyLabel.text = \
+				Localization.translate("balance") + ": $" + str(Cars.player_money)
+
+			update_car_ui(get_stats_for(car_name), car_name)
+			return
+
+		# =========================
+		# BUY CAR
+		# =========================
+
+		if Cars.player_money < price:
+			$Control/Label.text = Localization.translate("insufficient_cash")
+			$Control/Label.modulate = Color.RED
+			return
+
+		Cars.spend_money(price)
+		Cars.unlock_car(car_name, "dealership")
+
+		# Fresh stock upgrades
+		Cars.upgrades[car_name] = {
+			"engine": 0,
+			"weight": 0,
+			"steering": 0,
+			"brakes": 0
+		}
+
+		Cars.save_upgrades()
+
+		$Control/Label.text = Localization.translate("purchased")
+		$Control/Label.modulate = Color.GREEN
+
+		$MoneyLabel.text = \
+			Localization.translate("balance") + ": $" + str(Cars.player_money)
+
+		update_car_ui(get_stats_for(car_name), car_name)
+		return
+
+	# =========================
+	# NORMAL CAR SELECT
+	# =========================
+
+	Cars.on_car_selected(car_name)
+	Cars.selected_car_name = car_name
+	Cars.selected_car = Cars.car_scene_paths.get(car_name, "")
+	Cars.selected_color = car_colors.get(car_name, [])[color_index]
+
+	Cars.save_color()
+	Cars.selected_body_kit = body_kit
+	get_tree().change_scene_to_file("res://Scenes/track_select.tscn")
+func _on_back_btn_pressed() -> void:
+
+	if Cars.dealership_mode:
+		Cars.dealership_mode = false
+		Cars.garage_mode = false
+		get_tree().change_scene_to_file("res://Scenes/career.tscn")
+		return
+
+	if upgrade_mode:
+		upgrade_mode = false
+		$Control.show()
+		$UpgradeMenu.hide()
+		$Select.show()
+
+		if Cars.garage_mode:
+			$Control/UpgradesButton.show()
+
+		return
+
+	if GameMode.game_mode == "Road Challenge":
+		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+
+	elif GameMode.game_mode == "Club Cups":
+		get_tree().change_scene_to_file("res://Scenes/career.tscn")
+
+	else:
+		get_tree().change_scene_to_file("res://Scenes/mode_select.tscn")
+
+	Cars.garage_mode = false
+	Cars.dealership_mode = false
+func _on_track_cars_pressed():
+	car_class = "track_cars"
+
+	var list = _get_filtered_list(track_cars_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(track_cars[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+
+func _update_class_locks():
+	# Free Race and Road Challenge share unlocks
+	RoadChallengeSave.load_progress()
+	if GameMode.game_mode == "Road Challenge":
+		await get_tree().process_frame
+		$Control/ClassList/SUV.disabled = false
+		$Control/ClassList/MuscleCars.disabled = not RoadChallengeSave.unlocked["muscle"]
+		$Control/ClassList/CompactCars.disabled = not RoadChallengeSave.unlocked["compact"]
+		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
+		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
+		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
+		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
+		$Control/ClassList/Supercars.disabled = not RoadChallengeSave.unlocked["supercars"]
+		$Control/ClassList/TrackCars.disabled = not RoadChallengeSave.unlocked["track_cars"]
+		return
+
+	# Normal modes → unlock everything
+	for btn in $Control/ClassList.get_children():
+		btn.disabled = false
+func attempt_purchase(car_name: String):
+	var price = car_prices.get(car_name, 0)
+
+	if Cars.unlocked_cars.has(car_name) and Cars.unlocked_cars[car_name]["unlocked"]:
+		print("Already owned:", car_name)
+		return
+
+	if Cars.player_money < price:
+		print("Not enough money! Balance:", Cars.player_money)
+		return
+
+	# Deduct money and unlock car
+	Cars.spend_money(price)
+	Cars.unlock_car(car_name, "dealership")
+
+	print("Purchased:", car_name, "for $", price)
+
+	# Refresh UI
+	$MoneyLabel.text = Localization.translate("balance") + ": $" + str(Cars.player_money)
+	$Control/PriceLabel.text = "Price: $" + str(price)
+
+
+func _on_upgrades_pressed() -> void:
+	if GameMode.game_mode != "Club Cups":
+		return  # upgrades disabled outside Club Cups
+	upgrade_mode=true
+	if car_name == "":
+		return
+
+	upgrade_mode = true
+
+	$Control.hide()
+	$UpgradeMenu.show()
+	$Select.hide()
+	$MoneyLabel.show()
+	$MoneyLabel.text = Localization.translate("balance") + ": $" + str(Cars.player_money)
+	_update_upgrade_menu()
+func _update_upgrade_menu():
+	if not Cars.upgrades.has(car_name):
+		return
+
+	var u = Cars.upgrades[car_name]
+
+	$UpgradeMenu/VBoxContainer/CarLabel.text = car_name
+
+	# Section Titles
+	$UpgradeMenu/VBoxContainer/WeightReduction/Label.text = Localization.translate("weight_reduction")
+	$UpgradeMenu/VBoxContainer/EngineTune/Label.text = Localization.translate("engine_tune")
+	$UpgradeMenu/VBoxContainer/Steering/Label.text = Localization.translate("steering")
+	$UpgradeMenu/VBoxContainer/Brakes/Label.text = Localization.translate("brakes")
+
+	# Weight Reduction
+	$UpgradeMenu/VBoxContainer/WeightReduction/Stage.text = \
+		Localization.translate("stage") + ": " + str(u["weight"])
+	$UpgradeMenu/VBoxContainer/WeightReduction/Price.text = \
+		"$" + str(2000 * (u["weight"] + 1))
+
+	# Engine Tune
+	$UpgradeMenu/VBoxContainer/EngineTune/Stage.text = \
+		Localization.translate("stage") + ": " + str(u["engine"])
+	$UpgradeMenu/VBoxContainer/EngineTune/Price.text = \
+		"$" + str(2500 * (u["engine"] + 1))
+
+	# Steering
+	$UpgradeMenu/VBoxContainer/Steering/Stage.text = \
+		Localization.translate("stage") + ": " + str(u["steering"])
+	$UpgradeMenu/VBoxContainer/Steering/Price.text = \
+		"$" + str(1500 * (u["steering"] + 1))
+
+	# Brakes
+	$UpgradeMenu/VBoxContainer/Brakes/Stage.text = \
+		Localization.translate("stage") + ": " + str(u["brakes"])
+	$UpgradeMenu/VBoxContainer/Brakes/Price.text = \
+		"$" + str(1800 * (u["brakes"] + 1))
+
+	# Money
+	$MoneyLabel.text = Localization.translate("balance") + ": $" + str(Cars.player_money)
+func get_list_for_class(class_id: String) -> Array:
+	match class_id:
+		"suv":
+			return suv_list
+		"compact":
+			return compact_list
+		"muscle":
+			return muscle_list
+		"sports_roadster":
+			return sports_roadster_list
+		"torque_monsters":
+			return torque_monsters_list
+		"urban":
+			return urban_list
+		"sedans":
+			return sedans_list
+		"sport":
+			return sport_list
+		"sport_racing":
+			return sport_racing_list
+		"supercars":
+			return supercars_list
+		"track_cars":
+			return track_cars_list
+		_:
+			return []
+func get_stats_for(name: String) -> Array:
+	match car_class:
+		"suv":
+			return suv[name]
+		"compact":
+			return compact[name]
+		"muscle":
+			return muscle[name]
+		"urban":
+			return urban_racers[name]
+		"sedans":
+			return sedans[name]
+		"torque_monsters":
+			return torque_monsters[name]
+		"sports_roadster":
+			return sports_roadster[name]
+		"sport":
+			return sport[name]
+		"sport_racing":
+			return sport_racing[name]
+		"supercars":
+			return supercars[name]
+		"track_cars":
+			return track_cars[name]
+		_:
+			return []
+
+
+func _on_buy_btn_pressed() -> void:
+	if GameMode.game_mode != "Club Cups":
+		return
+
+	var u = Cars.upgrades[car_name]
+	if u["steering"] >= 3:
+		return
+
+	var cost = 1500 * (u["steering"] + 1)
+	if not Cars.spend_money(cost):
+		return
+
+	u["steering"] += 1
+	Cars.save_upgrades()
+	_update_upgrade_menu()
+
+
+
+func _on_buy_btn_2_pressed() -> void:
+	if GameMode.game_mode != "Club Cups":
+		return
+
+	var u = Cars.upgrades[car_name]
+	if u["engine"] >= 3:
+		return
+
+	var cost = 2500 * (u["engine"] + 1)
+	if not Cars.spend_money(cost):
+		return
+
+	u["engine"] += 1
+	Cars.save_upgrades()
+	_update_upgrade_menu()
+
+
+
+func _on_buy_btn_3_pressed() -> void:
+	if GameMode.game_mode != "Club Cups":
+		return
+
+	var u = Cars.upgrades[car_name]
+	if u["weight"] >= 3:
+		return
+
+	var cost = 2000 * (u["weight"] + 1)
+	if not Cars.spend_money(cost):
+		return
+
+	u["weight"] += 1
+	Cars.save_upgrades()
+	_update_upgrade_menu()
+
+
+func _on_buy_btn_4_pressed() -> void:
+	if GameMode.game_mode != "Club Cups":
+		return
+
+	var u = Cars.upgrades[car_name]
+	if u["brakes"] >= 3:
+		return
+
+	var cost = 1800 * (u["brakes"] + 1)
+	if not Cars.spend_money(cost):
+		return
+
+	u["brakes"] += 1
+	Cars.save_upgrades()
+	_update_upgrade_menu()
+func _class_has_eligible(raw_list: Array) -> bool:
+	var filtered := _get_filtered_list(raw_list)
+	return not filtered.is_empty()
+func _kmh_to_mph(kmh: float) -> float:
+	return kmh * 0.621371
+
+func _zero_to_hundred_to_mph(time: float) -> float:
+	# 0–100 km/h → 0–62 mph
+	return time  # acceleration time stays the SAME
+
+func _apply_speed_unit_to_ui():
+
+	var zero_label = $Control/CarStats/ZeroToHundredLabel
+	var top_label = $Control/CarStats/TopSpeedLabel
+
+	var zero_text = zero_label.text
+	var top_text = top_label.text
+
+	var zero_val := 0.0
+	var top_val := 0.0
+
+	if ":" in zero_text:
+		zero_val = float(
+			zero_text.split(":")[1]
+			.strip_edges()
+			.replace("s", "")
+		)
+
+	if ":" in top_text:
+		var speed_part = top_text.split(":")[1].strip_edges()
+		top_val = float(speed_part.split(" ")[0])
+
+	if SpeedSettings.SPEED_UNIT == "mph":
+
+		zero_label.text = \
+			"0-62 MPH: %.2fs" % zero_val
+
+		top_label.text = \
+			Localization.translate("top_speed") + ": " \
+			+ str(int(top_val * 0.621371)) \
+			+ " MPH"
+
+	else:
+
+		zero_label.text = \
+			Localization.translate("zero_to_hundred") + ": " \
+			+ ("%.2fs" % zero_val)
+
+		top_label.text = \
+			Localization.translate("top_speed") + ": " \
+			+ str(int(top_val)) \
+			+ " " \
+			+ Localization.translate("kmh")
+# =========================================================
+# STAT BARS
+# Speed / Acceleration / Handling / Braking as bars at the top of the stat
+# column, so cars can be compared at a glance. The full spec sheet is still
+# there, behind a "Specs" toggle. Ranges cover every car in the game.
+# =========================================================
+const STAT_RANGES := {
+	"speed": [160.0, 350.0],        # top speed, km/h
+	"acceleration": [14.0, 3.0],    # 0-100 time, s (lower is better)
+	"handling": [1.3, 3.8],         # turn_speed
+	"braking": [8.0, 24.0],         # brake_strength
+}
+var stat_bars := {}
+var spec_labels: Array[Control] = []
+var specs_button: Button
+
+func _build_stat_bars() -> void:
+	# Same dark background as the main menu (this screen was engine-default grey).
+	var bg := ColorRect.new()
+	bg.color = Color("#0E1014")
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$Control.add_child(bg)
+	$Control.move_child(bg, 0)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.offset_right = 4000
+	bg.offset_bottom = 4000
+	# Let the 3D car preview sit on the dark background instead of a grey box.
+	var preview_vp := get_node_or_null("SubViewportContainer/SubViewport") as SubViewport
+	if preview_vp:
+		preview_vp.transparent_bg = true
+
+	var stats_box: VBoxContainer = $Control/CarStats
+	# Start the stat column below the colour swatches so they don't overlap.
+	stats_box.offset_top = maxf(stats_box.offset_top, 312.0)
+	var bar_fill := StyleBoxFlat.new()
+	bar_fill.bg_color = Color("#FF5A1F")
+	bar_fill.set_corner_radius_all(4)
+	var bars := VBoxContainer.new()
+	bars.name = "StatBars"
+	bars.add_theme_constant_override("separation", 4)
+	stats_box.add_child(bars)
+	stats_box.move_child(bars, 0)
+
+	for key in ["speed", "acceleration", "handling", "braking"]:
+		var row := HBoxContainer.new()
+		var name_label := Label.new()
+		name_label.text = Localization.translate("stat_" + key)
+		name_label.custom_minimum_size.x = 130
+		name_label.add_theme_font_size_override("font_size", 18)
+		var bar := ProgressBar.new()
+		bar.min_value = 0.0
+		bar.max_value = 1.0
+		bar.step = 0.001
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(150, 12)
+		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		bar.add_theme_stylebox_override("fill", bar_fill)
+		row.add_child(name_label)
+		row.add_child(bar)
+		bars.add_child(row)
+		stat_bars[key] = bar
+
+	# Spec sheet behind a toggle (price and PP stay visible).
+	for child in stats_box.get_children():
+		if child is Label and str(child.name) not in ["PriceLabel", "PPLabel"]:
+			spec_labels.append(child)
+	specs_button = Button.new()
+	specs_button.toggle_mode = true
+	specs_button.text = Localization.translate("specs")
+	specs_button.add_theme_font_size_override("font_size", 16)
+	specs_button.toggled.connect(_set_specs_visible)
+	stats_box.add_child(specs_button)
+	stats_box.move_child(specs_button, 1)
+	_set_specs_visible(false)
+
+func _set_specs_visible(on: bool) -> void:
+	for l in spec_labels:
+		l.visible = on
+
+func _stat_ratio(key: String, value: float) -> float:
+	var r: Array = STAT_RANGES[key]
+	return clampf((value - r[0]) / (r[1] - r[0]), 0.04, 1.0)
+
+func _update_stat_bars(cc) -> void:
+	if cc == null or stat_bars.is_empty():
+		return
+	var drivetrain := 1.0
+	if cc.transmission == "Four wheel drive":
+		drivetrain = 1.08
+	elif cc.transmission == "Rear wheel drive":
+		drivetrain = 0.96
+	stat_bars["speed"].value = _stat_ratio("speed", cc.top_speed_kmh)
+	stat_bars["acceleration"].value = _stat_ratio("acceleration", cc.zero_to_hundred)
+	stat_bars["handling"].value = _stat_ratio("handling", cc.turn_speed * drivetrain)
+	stat_bars["braking"].value = _stat_ratio("braking", cc.brake_strength)
+
+func _update_live_stats(cc):
+
+	if cc == null:
+		return
+
+	_update_stat_bars(cc)
+
+	$Control/CarStats/HPLabel.text = \
+		Localization.translate("hp") + ": " + str(int(cc.horsepower))
+
+	$Control/CarStats/WeightLabel.text = \
+		Localization.translate("weight") + ": " + str(int(cc.mass)) + " KG"
+
+	if SpeedSettings.SPEED_UNIT == "mph":
+
+		$Control/CarStats/ZeroToHundredLabel.text = \
+			"0-62 MPH: %.2fs" % cc.zero_to_hundred
+
+		$Control/CarStats/TopSpeedLabel.text = \
+			Localization.translate("top_speed") + ": " \
+			+ str(int(cc.top_speed_kmh * 0.621371)) \
+			+ " MPH"
+
+	else:
+
+		$Control/CarStats/ZeroToHundredLabel.text = \
+			Localization.translate("zero_to_hundred") + ": " \
+			+ ("%.2fs" % cc.zero_to_hundred)
+
+		$Control/CarStats/TopSpeedLabel.text = \
+			Localization.translate("top_speed") + ": " \
+			+ str(int(cc.top_speed_kmh)) \
+			+ " " \
+			+ Localization.translate("kmh")
+func _on_language_changed():
+	if car_name != "":
+		update_car_ui(get_stats_for(car_name), car_name)
+func localize_stat_line(line: String) -> String:
+	var parts = line.split(":")
+
+	if parts.size() != 2:
+		return line
+
+	var left = Localization.normalize_key(parts[0])
+	var right = Localization.normalize_key(parts[1].strip_edges())
+
+	return Localization.translate(left) + ": " + \
+		Localization.translate(right)
+
+
+func _on_torque_monsters_pressed() -> void:
+	car_class = "torque_monsters"
+
+	var list = _get_filtered_list(torque_monsters_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(torque_monsters[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+
+func _on_sports_roadsters_pressed() -> void:
+	car_class = "sports_roadster"
+
+	var list = _get_filtered_list(sports_roadster_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(sports_roadster[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+
+func _on_body_kit_1_button_pressed() -> void:
+
+	if not car_has_bodykits():
+		return
+
+	var kit1 = preview_car.get_node_or_null("ModelRoot/BodyKit1")
+	var kit2 = preview_car.get_node_or_null("ModelRoot/BodyKit2")
+
+	if body_kit != 1:
+
+		if Cars.player_money < 3000:
+			$Control/Label.text = "NEED $3000"
+			$Control/Label.modulate = Color.RED
+			return
+
+		Cars.spend_money(3000)
+
+	body_kit = 1
+
+	if kit1:
+		kit1.visible = true
+
+	if kit2:
+		kit2.visible = false
+
+	$Control/ColorSelector.show()
+
+	if Cars.unlocked_cars.has(car_name) and Cars.garage_mode:
+		Cars.unlocked_cars[car_name]["body_kit"] = body_kit
+		Cars.save_unlocked_cars()
+func _on_body_kit_2_button_pressed() -> void:
+	if not car_has_bodykits():
+		return
+
+	var kit1 = preview_car.get_node_or_null("ModelRoot/BodyKit1")
+	var kit2 = preview_car.get_node_or_null("ModelRoot/BodyKit2")
+
+	if body_kit != 2:
+
+		if Cars.player_money < 8000:
+			$Control/Label.text = "NEED $8000"
+			$Control/Label.modulate = Color.RED
+			return
+
+		Cars.spend_money(8000)
+
+	body_kit = 2
+
+	if kit1:
+		kit1.visible = false
+
+	if kit2:
+		kit2.visible = true
+
+	color_index = 0
+	apply_color_to_preview(Color.WHITE)
+
+	$Control/ColorSelector.hide()
+
+	if GameMode.game_mode == "Club Cups":
+		Cars.unlocked_cars[car_name]["body_kit"] = 2
+		Cars.save_unlocked_cars()
+func _on_stock_btn_pressed() -> void:
+	body_kit = 0
+
+	var kit1 = preview_car.get_node_or_null("ModelRoot/BodyKit1")
+	var kit2 = preview_car.get_node_or_null("ModelRoot/BodyKit2")
+
+	if kit1:
+		kit1.visible = false
+
+	if kit2:
+		kit2.visible = false
+
+	$Control/ColorSelector.show()
+
+	Cars.unlocked_cars[car_name]["body_kit"] = 0
+	Cars.save_unlocked_cars()
+func car_has_bodykits() -> bool:
+	return car_name in [
+		"Zenith Horizon",
+		"Berkshire Blunt",
+		"Eisenach Bengal",
+		"Schroder Prince",
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Kestrel Speedster",
+		"Schroder Atrix Q32",
+		"Strandberg Predator",
+		"Brutus Dragster",
+		"Brutus Mammoth",
+		"Straeda Volant",
+	]
