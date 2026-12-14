@@ -959,12 +959,12 @@ var urban_racers = {
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
-	"Zenith Stingray":[
-		"", "Country: Japan", "HP: 420", "WEIGHT: 1880 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 284 KM/H",
-		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 460 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
+	"Zenith Stingray": [
+	"", "Country: Japan", "HP: 255", "WEIGHT: 1475 KG",
+	"0-100 KM/H: 6.3s", "TOP SPEED: 252 KM/H",
+	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
+],
 
 	"Kronstadt Atrocity":[
 		"",

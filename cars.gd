@@ -44,6 +44,7 @@ var class_lists: Dictionary = {
 		"Brutus Miami",
 		"Kuro Vault",
 		"Zenith Diplomat",
+		"Zenith Stingray",
 		"Strandberg Regent",
 		"Berkshire Mocha"
 	],
@@ -51,7 +52,6 @@ var class_lists: Dictionary = {
 	"urban": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
-		"Zenith Stingray",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],
@@ -92,7 +92,8 @@ var class_lists: Dictionary = {
 
 	"v6_engines": [
 		"Schroder Atrix Q32",
-		"Zenith Horizon"
+		"Zenith Horizon",
+		"Zenith Stingray"
 	],
 
 	"zenith_competition": [
@@ -143,7 +144,6 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
-		"Zenith Stingray",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],
@@ -159,7 +159,6 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
 		"Bartoli Cruiser",
-		"Zenith Stingray",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Brutus Miami",
@@ -264,8 +263,7 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
-		"Berkshire Tempest",
-		"Zenith Stingray"
+		"Berkshire Tempest"
 	],
 
 	"german_cup": [

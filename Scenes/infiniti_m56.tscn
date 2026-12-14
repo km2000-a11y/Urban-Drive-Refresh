@@ -136,7 +136,7 @@ albedo_color = Color(0.752941, 0, 0.2, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_e7hmh"]
 left_to_right = 0.9
-size = Vector3(0.2, 0.1, 0.1)
+size = Vector3(0.15, 0.1, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy2k6"]
 
@@ -157,7 +157,7 @@ size = Vector3(0.1, 0.35, 0.6)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qalyc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ca205"]
-size = Vector3(0.7, 0.3, 0.25)
+size = Vector3(0.7, 0.3, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cq7lp"]
 albedo_color = Color(0, 0, 0, 1)
@@ -262,7 +262,7 @@ mesh = SubResource("CylinderMesh_15un8")
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.069337, 0.35162, -0.18459)
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.069337, 0.35162, -0.269726)
 material_override = SubResource("StandardMaterial3D_4uc46")
 mesh = SubResource("CylinderMesh_15un8")
 
@@ -298,19 +298,19 @@ material_override = SubResource("StandardMaterial3D_d2egj")
 mesh = SubResource("BoxMesh_lhruq")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 7.10543e-15, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -0.309163, 0.110533, 1.13786)
+transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, -0.309163, 0.151321, 1.13786)
 material_override = SubResource("StandardMaterial3D_gd0s4")
 mesh = SubResource("PrismMesh_s1xu1")
 script = ExtResource("6_qstan")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(-1, 2.99003e-08, 8.21505e-08, 0, 0.939693, -0.34202, -8.74228e-08, -0.34202, -0.939693, 0.171613, 0.132552, 1.12896)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.171613, 0.132552, 1.12896)
 material_override = SubResource("StandardMaterial3D_gd0s4")
 mesh = SubResource("PrismMesh_s1xu1")
 script = ExtResource("6_qstan")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 0, 0, 1, -0.0610516, 0.136824, 1.21393)
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 1.42109e-14, 0, 1, -0.0610516, 0.136824, 1.18894)
 material_override = SubResource("StandardMaterial3D_un6ec")
 mesh = SubResource("BoxMesh_l8eqy")
 
