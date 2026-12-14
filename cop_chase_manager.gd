@@ -14,8 +14,8 @@ const INITIAL_COPS := 6
 const SQUAD_SIZE := 3
 
 var next_spawn_waypoint := 5
-var total_time := 150.0
-var time_left := 150.0
+var total_time := 135.0
+var time_left := 135.0
 
 var hud: Node = null
 var main_scene: Node = null
@@ -352,7 +352,7 @@ func update_chase(delta: float) -> void:
 		player_car.race_finished = true
 
 		emit_signal(
-			"chase_completed"
+			"chase_failed"
 		)
 func player_completed_lap():
 

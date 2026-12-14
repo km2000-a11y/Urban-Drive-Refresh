@@ -8,19 +8,22 @@ extends CarController
 # 2 = Roadblock
 @export var police_role := 0
 
-# Horizontal facing offset in degrees applied when matching player spawn direction
 @export var spawn_yaw_degrees := 0.0
-# If true, align yaw with target_car's forward direction on spawn
 @export var match_player_direction_on_spawn := true
-# Optional: turn toward target_car right when spawning (if valid)
 @export var face_target_on_spawn := false
 
-var pursuit_distance := 35.0
-var attack_distance := 12.0
+# Aggressive tuning with anti-pinning guardrails
+@export var min_player_clearance := 6.2
+@export var final_wps_to_calm := 2
+@export var final_wp_clearance := 10.5
+
+var pursuit_distance := 40.0
+var attack_distance := 15.0
 
 var _flank_side := 0.0
 var _flank_timer := 0.0
 var _smooth_steer := 0.0
+var _ram_cooldown := 0.0
 
 
 func _ready() -> void:
@@ -48,8 +51,17 @@ func _ready() -> void:
 	if not is_zero_approx(spawn_yaw_degrees):
 		rotate_y(deg_to_rad(spawn_yaw_degrees))
 
-	# Alternate left/right flanking bias using instance ID so cops spread out naturally
 	_flank_side = -1.0 if (get_instance_id() % 2 == 0) else 1.0
+	_flank_timer = randf_range(2.5, 4.5)
+
+
+func _is_near_final_waypoints() -> bool:
+	if final_wps_to_calm <= 0 or not is_instance_valid(target_car):
+		return false
+	var wp_count := target_car.waypoints.size()
+	if wp_count <= final_wps_to_calm:
+		return false
+	return target_car.current_wp >= wp_count - final_wps_to_calm
 
 
 func _update_ai_inputs(delta: float) -> void:
@@ -59,141 +71,162 @@ func _update_ai_inputs(delta: float) -> void:
 		ai_steer = 0.0
 		return
 
+	if _ram_cooldown > 0.0:
+		_ram_cooldown = maxf(_ram_cooldown - delta, 0.0)
+
 	var to_player := target_car.global_position - global_position
 	to_player.y = 0.0
 	var distance := to_player.length()
-	var rubberband := 1.0
-
-	if distance > 400.0:
-		rubberband = 1.6
-	elif distance > 250.0:
-		rubberband = 1.4
-	elif distance > 150.0:
-		rubberband = 1.25
-	elif distance > 75.0:
-		rubberband = 1.1
-	elif distance < 15.0:
-		rubberband = 0.9
-
-	# Interceptors cheat a little more
-	if police_role == 1:
-		rubberband += 0.15
-
-	# Roadblocks don't need much boost
-	if police_role == 2:
-		rubberband = minf(rubberband, 1.15)
 	if distance < 0.1:
 		ai_throttle = 0.0
 		ai_brake = 1.0
 		ai_steer = 0.0
 		return
 
+	var near_end := _is_near_final_waypoints()
+	var active_clearance := final_wp_clearance if near_end else min_player_clearance
+
+	# High-aggression rubberband when behind, pacing when right beside you
+	var rubberband := 1.0
+	if distance > 350.0:
+		rubberband = 1.65
+	elif distance > 200.0:
+		rubberband = 1.45
+	elif distance > 100.0:
+		rubberband = 1.28
+	elif distance > 45.0:
+		rubberband = 1.15
+	elif distance < active_clearance:
+		rubberband = 0.85
+
+	if police_role == 1:
+		rubberband += 0.14
+	elif police_role == 2:
+		rubberband = minf(rubberband, 1.18)
+
 	var player_forward := -target_car.transform.basis.z
 	player_forward.y = 0.0
-	if player_forward.length_squared() < 0.0001:
-		player_forward = Vector3.FORWARD
-	else:
-		player_forward = player_forward.normalized()
+	player_forward = player_forward.normalized() if player_forward.length_squared() > 0.0001 else Vector3.FORWARD
 
 	var player_right := Vector3.UP.cross(player_forward).normalized()
 
 	var my_forward := -transform.basis.z
 	my_forward.y = 0.0
-	if my_forward.length_squared() < 0.0001:
-		my_forward = Vector3.FORWARD
-	else:
-		my_forward = my_forward.normalized()
+	my_forward = my_forward.normalized() if my_forward.length_squared() > 0.0001 else Vector3.FORWARD
 
-	# Hold flanking side for several seconds so cops pressure both sides calmly/relentlessly
 	if _flank_timer > 0.0:
 		_flank_timer -= delta
 	else:
 		_flank_side *= -1.0
-		_flank_timer = randf_range(3.0, 5.5)
+		_flank_timer = randf_range(2.5, 4.5)
 
 	var player_vel_flat := target_car.velocity
 	player_vel_flat.y = 0.0
-	var lead_dist := clampf(player_vel_flat.length() * 1.1, 15.0, 65.0)
+	var player_speed := player_vel_flat.length()
+	var lead_dist := clampf(player_speed * 1.1, 15.0, 65.0)
 
 	var target_position := target_car.global_position
 
 	match police_role:
-		# Chaser: relentless pack pressure & quarter-panel boxing
+		# Chaser: aggressive side-swipe & rear-quarter PIT pressure, leaving front escape lane open
 		0:
-			if distance > 14.0:
-				target_position = target_car.global_position + player_right * (_flank_side * 3.8)
-			else:
-				target_position = target_car.global_position + player_right * (_flank_side * 1.6)
+			var side_gap := 3.8 if near_end else 2.7
+			var rear_offset := -3.5 if near_end else -1.2
+			target_position = (
+				target_car.global_position
+				+ player_forward * rear_offset
+				+ player_right * (_flank_side * side_gap)
+			)
 
-		# Interceptor: cuts ahead of the player's trajectory
+		# Interceptor: cuts diagonally across the front-quarter without dead-stopping on the bumper
 		1:
-			var intercept_lead := lead_dist if distance > 18.0 else 6.0
+			var intercept_lead := lead_dist if distance > 18.0 else (11.0 if near_end else 6.5)
+			var side_gap := 3.6 if near_end else 2.4
 			target_position = (
 				target_car.global_position
 				+ player_forward * intercept_lead
-				+ player_right * (_flank_side * 2.5)
+				+ player_right * (_flank_side * side_gap)
 			)
 
-		# Roadblock: stages ahead and swings across to block escape
+		# Roadblock: stages ahead on one side so there is always a tight gap to thread
 		2:
-			if distance > 35.0:
-				target_position = target_car.global_position + player_forward * minf(lead_dist + 20.0, 85.0)
-			elif distance > 12.0:
-				target_position = target_car.global_position + player_right * (_flank_side * 3.5)
+			if distance > 32.0:
+				target_position = (
+					target_car.global_position
+					+ player_forward * minf(lead_dist + 22.0, 85.0)
+					+ player_right * (_flank_side * 2.2)
+				)
 			else:
-				target_position = target_car.global_position
+				target_position = (
+					target_car.global_position
+					+ player_forward * 4.0
+					+ player_right * (_flank_side * 3.8)
+				)
 
-	# Close-range aggressive closing / t-bone pressure
-	var ramming := distance < attack_distance
+	var ramming := (
+		distance < attack_distance
+		and distance > active_clearance
+		and _ram_cooldown <= 0.0
+		and police_role != 2
+	)
 	if ramming:
-		target_position = target_car.global_position + player_right * (_flank_side * 0.9)
+		# Aim for a hard side-slam / PIT angle rather than pinning the front grille
+		target_position = (
+			target_car.global_position
+			- player_forward * 0.8
+			+ player_right * (_flank_side * 1.35)
+		)
+
+	# Trigger brief rebound cooldown if already body-to-body so cops don't glue to you
+	if distance <= active_clearance:
+		_ram_cooldown = 0.65
 
 	var desired_direction := target_position - global_position
 	desired_direction.y = 0.0
-
-	if desired_direction.length() < 0.1:
-		desired_direction = my_forward
-	else:
-		desired_direction = desired_direction.normalized()
+	desired_direction = desired_direction.normalized() if desired_direction.length_squared() > 0.01 else my_forward
 
 	var angle := my_forward.signed_angle_to(desired_direction, Vector3.UP)
-	var steer_strength := 4.2 if ramming else 3.4
+	var steer_strength := 4.4 if ramming else 3.5
 	var raw_steer := clampf(angle * steer_strength, -1.0, 1.0)
-	var steer_lerp_speed := 10.0 if ramming else 6.5
-	_smooth_steer = lerpf(_smooth_steer, raw_steer, delta * steer_lerp_speed)
+	var steer_lerp_speed := 10.5 if ramming else 7.0
+	_smooth_steer = lerpf(_smooth_steer, raw_steer, clampf(delta * steer_lerp_speed, 0.0, 1.0))
 
 	ai_steer = clampf(_smooth_steer, -1.0, 1.0)
-	ai_throttle = 1.3 if ramming else 1.05
-	ai_brake = 0.0
 
-	# Minimal braking only on very sharp hairpins so pursuit stays relentless
-	if absf(angle) > 2.7 and not ramming:
-		ai_brake = 0.05
+	var base_throttle := (1.32 if ramming else 1.12) * rubberband
 
-	# Unstuck logic: aggressive push forward/angled toward target
+	# Prevent nose-pinning: if too close or player is nearly stopped, match pace instead of bulldozing
+	if distance < active_clearance:
+		var player_slow := player_speed < 8.0
+		base_throttle = 0.35 if player_slow else minf(base_throttle, 0.78)
+		if near_end:
+			base_throttle = minf(base_throttle, 0.55)
+
+	ai_throttle = clampf(base_throttle, 0.0, 1.4)
+	ai_brake = 0.12 if (distance < active_clearance * 0.85 and player_speed < 10.0) else 0.0
+
+	if absf(angle) > 2.6 and not ramming:
+		ai_brake = maxf(ai_brake, 0.1)
+
+	# Unstuck logic: back/peel outward laterally first so they don't wedge into the player
 	if avg_speed < 5.0:
 		stuck_time += delta
 	else:
 		stuck_time = 0.0
 
-	if stuck_time > 1.5 and not unstucking:
+	if stuck_time > 1.3 and not unstucking:
 		unstucking = true
-		unstuck_time = 1.1
+		unstuck_time = 0.95
 		stuck_time = 0.0
 
 	if unstucking:
 		unstuck_time -= delta
-		ai_throttle = 1.25
+		ai_throttle = 0.95
 		ai_brake = 0.0
-
-		var escape_direction := target_car.global_position - global_position
-		escape_direction.y = 0.0
-		if escape_direction.length() > 0.1:
-			var escape_angle := my_forward.signed_angle_to(
-				escape_direction.normalized(),
-				Vector3.UP
-			)
-			ai_steer = clampf(escape_angle * 4.5, -1.0, 1.0)
+		# Peel toward assigned flank side first, then re-aim at target
+		var peel_dir := (desired_direction + player_right * (_flank_side * 1.4)).normalized()
+		var escape_angle := my_forward.signed_angle_to(peel_dir, Vector3.UP)
+		ai_steer = clampf(escape_angle * 4.5, -1.0, 1.0)
 
 		if unstuck_time <= 0.0:
 			unstucking = false
