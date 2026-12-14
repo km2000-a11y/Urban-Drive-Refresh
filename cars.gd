@@ -191,6 +191,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
 		"Straeda Volant",
+		"Zenith Stingray",
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
 		"Berkshire Siamese",

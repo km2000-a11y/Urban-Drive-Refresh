@@ -212,6 +212,7 @@ var class_lists: Dictionary = {
 
 	"under_400_hp": [
 		"Colossus Titan Max",
+		"Zenith Stingray",
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",

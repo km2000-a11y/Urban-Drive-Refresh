@@ -49,7 +49,7 @@ var car_prices := {
 	"Zenith Touring": 105000,
 
 	# Urban Performance
-	"Zenith Stingray": 230000,
+	"Zenith Stingray": 150000,
 	"Brutus Mammoth":90000,
 	"Kestrel Seabird": 125000,
 	"Kestrel Speedster": 135000,
@@ -962,7 +962,7 @@ var urban_racers = {
 	"Zenith Stingray":[
 		"", "Country: Japan", "HP: 420", "WEIGHT: 1880 KG",
 		"0-100 KM/H: 4.7s", "TOP SPEED: 284 KM/H",
-		"ENGINE: V8 5.6L", "ASPIRATION: NA", "TORQUE: 565 NM",
+		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 460 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
