@@ -20,8 +20,8 @@ var car_prices := {
 	# 4x4 SUV
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 25000,
-	"Strandberg Colosso": 55000,
 	"Colossus Titan Max": 50000,
+	"Strandberg Colosso": 55000,
 
 	# Muscle
 	"Brutus Viper": 40000,
@@ -29,46 +29,42 @@ var car_prices := {
 
 	# Compact
 	"Straeda Volant": 35000,
+	"Berkshire Siamese": 43000,
 	"Eisenach Bengal": 45000,
 	"Schroder Atrix Q32": 55000,
-	"Berkshire Siamese":43000,
-	"Zenith Horizon": 65000,
-
-	# Torque Monsters
-	"Strandberg Regent": 55000,
-	"Schroder Suppressor": 70000,
-	"Berkshire Mocha": 80000,
-	"Eisenach Monarch": 90000,
 
 	# Executive
 	"Mir Cars Goblin": 60000,
+	"Strandberg Regent": 55000,
 	"Brutus Miami": 75000,
+	"Berkshire Mocha": 80000,
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
-	"Schroder Prince": 95000,
-	"Zenith Touring": 105000,
 
 	# Urban Performance
+	"Schroder Prince": 95000,
+	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
-	"Brutus Mammoth":90000,
-	"Kestrel Seabird": 125000,
-	"Kestrel Speedster": 135000,
+	"Strandberg Predator": 165000,
 	"Kronstadt Atrocity": 145000,
-	"Berkshire Blunt": 155000,
 
 	# Sport Coupe
-	"Strandberg Predator": 165000,
-	"Bartoli Cruiser": 175000,
+	"Zenith Horizon": 65000,
+	"Kestrel Seabird": 125000,
+	"Kuro Serenity": 140000,
+	"Kestrel Speedster": 135000,
+	"Berkshire Blunt": 155000,
 	"Brutus Dragster": 190000,
-	"Berkshire V12-S": 220000,
 
 	# Sport Racing
-	"Brutus Venom": 235000,
+	"Berkshire V12-S": 220000,
+	"Bartoli Cruiser": 175000,
 	"Berkshire Tempest": 255000,
+	"Brutus Venom": 235000,
 	"Kestrel Battleaxe": 275000,
-	"Linetti Shepherd": 300000,
 
 	# Supercars
+	"Linetti Shepherd": 300000,
 	"Kestrel Guillotine": 320000,
 	"Linetti Firestorm": 360000,
 	"Mir Cars Raptor": 410000,
@@ -83,8 +79,8 @@ var car_sell_prices := {
 	# 4x4 SUV
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 18750,
-	"Strandberg Colosso": 41250,
 	"Colossus Titan Max": 37500,
+	"Strandberg Colosso": 41250,
 
 	# Muscle
 	"Brutus Viper": 30000,
@@ -92,46 +88,42 @@ var car_sell_prices := {
 
 	# Compact
 	"Straeda Volant": 26250,
+	"Berkshire Siamese": 32250,
 	"Eisenach Bengal": 33750,
 	"Schroder Atrix Q32": 41250,
-	"Zenith Horizon": 48750,
-
-	# Torque Monsters
-	"Strandberg Regent": 41250,
-	"Schroder Suppressor": 52500,
-	"Berkshire Mocha": 60000,
-	"Eisenach Monarch": 67500,
 
 	# Executive
 	"Mir Cars Goblin": 45000,
-	"Berkshire Siamese":32000,
+	"Strandberg Regent": 41250,
 	"Brutus Miami": 56250,
+	"Berkshire Mocha": 60000,
 	"Kuro Vault": 63750,
-	"Zenith Diplomat": 61050,
-	"Schroder Prince": 71250,
-	"Zenith Touring": 78750,
+	"Zenith Diplomat": 67200,
 
 	# Urban Performance
+	"Schroder Prince": 71250,
 	"Brutus Mammoth": 67500,
-	"Kestrel Seabird": 93750,
-	"Kestrel Speedster": 101250,
+	"Zenith Stingray": 112500,
+	"Strandberg Predator": 123750,
 	"Kronstadt Atrocity": 108750,
-	"Berkshire Blunt": 116250,
 
 	# Sport Coupe
-	"Strandberg Predator": 123750,
-	"Bartoli Cruiser": 131250,
+	"Zenith Horizon": 48750,
+	"Kestrel Seabird": 93750,
+	"Kuro Serenity": 105000,
+	"Kestrel Speedster": 101250,
+	"Berkshire Blunt": 116250,
 	"Brutus Dragster": 142500,
-	"Berkshire V12-S": 165000,
-	"Zenith Stingray": 172500,
 
 	# Sport Racing
-	"Brutus Venom": 176250,
+	"Berkshire V12-S": 165000,
+	"Bartoli Cruiser": 131250,
 	"Berkshire Tempest": 191250,
+	"Brutus Venom": 176250,
 	"Kestrel Battleaxe": 206250,
-	"Linetti Shepherd": 225000,
 
 	# Supercars
+	"Linetti Shepherd": 225000,
 	"Kestrel Guillotine": 240000,
 	"Linetti Firestorm": 270000,
 	"Mir Cars Raptor": 307500,

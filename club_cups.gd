@@ -5,44 +5,44 @@ extends Node
 # ============================================================
 var completed_cups: Array = []
 var cash_rewards := {
-	"colossus": 2500,
-"street_tuners": 3000,
-"muscle_hustle": 4000,
+	"colossus": 15000,
+	"street_tuners": 17500,
+	"muscle_hustle": 20000,
 
-"v6_engines": 5000,
-"zenith_competition": 6000,
+	"v6_engines": 22500,
+	"zenith_competition": 25000,
 
-"businessman_racers": 7500,
-"japanese_cup": 9000,
-"diesel_masters": 10000,
+	"businessman_racers": 27500,
+	"japanese_cup": 30000,
+	"diesel_masters": 35000,
 
-"all_wheel_grip": 12000,
-"urban_performance_cars": 14000,
+	"all_wheel_grip": 40000,
+	"urban_performance_cars": 45000,
 
-"eisenach_cup": 16000,
-"speedster_tournament":10000,
-"colin_tribute": 18000,
+	"eisenach_cup": 50000,
+	"speedster_tournament": 55000,
+	"colin_tribute": 60000,
 
-"drop_top_challenge": 20000,
-"low_displacement_challenge": 22000,
-"under_400_hp": 25000,
+	"drop_top_challenge": 70000,
+	"low_displacement_challenge": 80000,
+	"under_400_hp": 90000,
 
-"german_cup": 30000,
-"swedish_cup": 35000,
+	"german_cup": 100000,
+	"swedish_cup": 110000,
 
-"england_vs_italy": 40000,
-"gentleman_racers": 45000,
+	"england_vs_italy": 125000,
+	"gentleman_racers": 140000,
 
-"american_thunder": 50000,
-"british_invasion": 55000,
-"v8_fury": 60000,
+	"american_thunder": 160000,
+	"british_invasion": 180000,
+	"v8_fury": 200000,
 
-"kestrel_max": 70000,
-"sport_racing": 80000,
+	"kestrel_max": 225000,
+	"sport_racing": 250000,
 
-"v12_engines": 100000,
-"supercars": 125000,
-"track_cars": 150000
+	"v12_engines": 300000,
+	"supercars": 400000,
+	"track_cars": 500000
 }
 var class_lists: Dictionary = {
 	"suv": [

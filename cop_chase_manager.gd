@@ -10,17 +10,17 @@ var waypoint_list := []
 
 var cops_spawned := 0
 
-const INITIAL_COPS := 6
+const INITIAL_COPS := 4
 const SQUAD_SIZE := 3
 
 var next_spawn_waypoint := 5
-var total_time := 135.0
-var time_left := 135.0
+var total_time := 180.0
+var time_left := 180.0
 
 var hud: Node = null
 var main_scene: Node = null
 
-const COP_COUNT := 20
+const COP_COUNT := 25
 const COP_SCENE := preload("res://Scenes/police_caprice.tscn")
 
 signal chase_failed()
