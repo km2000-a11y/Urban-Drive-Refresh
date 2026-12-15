@@ -1,26 +1,16 @@
 [gd_scene load_steps=24 format=3 uid="uid://bosrka0n87x30"]
 
 [ext_resource type="Script" uid="uid://bl6s5amr84tgr" path="res://Scripts/jaguar_xkr_2003.gd" id="1_8csix"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_8csix"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_8csix"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_hckqp"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_pf3kd"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_gnug7"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xkr/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xkr/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xkr/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xkr/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xkr/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0.258824, 0.145098, 1)
@@ -32,6 +22,11 @@ roughness = 0.32
 albedo_color = Color(0.04, 0.05, 0.12, 1)
 roughness = 0.4
 
+[sub_resource type="TextMesh" id="TextMesh_8csix"]
+text = "68"
+font_size = 32
+depth = 0.004
+
 [sub_resource type="TextMesh" id="TextMesh_ssfej"]
 text = "URBAN COLA"
 depth = 0.004
@@ -39,11 +34,6 @@ depth = 0.004
 [sub_resource type="TextMesh" id="TextMesh_y3djm"]
 text = "BERKSHIRE PERFORMANCE"
 font_size = 10
-depth = 0.004
-
-[sub_resource type="TextMesh" id="TextMesh_8csix"]
-text = "68"
-font_size = 32
 depth = 0.004
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
