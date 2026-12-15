@@ -57,12 +57,13 @@ var class_lists: Dictionary = {
 	],
 
 	"sport": [
-		"Zenith Horizon",
-		"Brutus Dragster",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Berkshire Blunt"
-	],
+	"Zenith Horizon",
+	"Brutus Dragster",
+	"Kuro Serenity",
+	"Kestrel Seabird",
+	"Kestrel Speedster",
+	"Berkshire Blunt"
+],
 
 	"sport_racing": [
 		"Brutus Venom",
@@ -118,12 +119,13 @@ var class_lists: Dictionary = {
 	],
 
 	"japanese_cup": [
-		"Zenith Horizon",
-		"Mir Cars Nightwolf",
-		"Kuro Vault",
-		"Zenith Stingray",
-		"Zenith Diplomat"
-	],
+	"Zenith Horizon",
+	"Mir Cars Nightwolf",
+	"Kuro Vault",
+	"Kuro Serenity",
+	"Zenith Stingray",
+	"Zenith Diplomat"
+],
 
 	"diesel_masters": [
 		"Berkshire Siamese",
@@ -159,6 +161,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
 		"Bartoli Cruiser",
+		"Kuro Serenity",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Brutus Miami",
@@ -185,29 +188,30 @@ var class_lists: Dictionary = {
 	],
 
 	"under_400_hp": [
-		"Colossus Titan Max",
-		"Colossus Behemoth",
-		"Mir Cars Nightwolf",
-		"Strandberg Colosso",
-		"Straeda Volant",
-		"Zenith Stingray",
-		"Schroder Atrix Q32",
-		"Eisenach Bengal",
-		"Berkshire Siamese",
-		"Zenith Horizon",
-		"Strandberg Regent",
-		"Berkshire Mocha",
-		"Mir Cars Goblin",
-		"Brutus Miami",
-		"Kuro Vault",
-		"Zenith Diplomat",
-		"Schroder Prince",
-		"Brutus Mammoth",
-		"Strandberg Predator",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Berkshire Blunt"
-	],
+	"Colossus Titan Max",
+	"Colossus Behemoth",
+	"Mir Cars Nightwolf",
+	"Strandberg Colosso",
+	"Straeda Volant",
+	"Zenith Stingray",
+	"Schroder Atrix Q32",
+	"Eisenach Bengal",
+	"Berkshire Siamese",
+	"Zenith Horizon",
+	"Kuro Serenity",
+	"Strandberg Regent",
+	"Berkshire Mocha",
+	"Mir Cars Goblin",
+	"Brutus Miami",
+	"Kuro Vault",
+	"Zenith Diplomat",
+	"Schroder Prince",
+	"Brutus Mammoth",
+	"Strandberg Predator",
+	"Kestrel Seabird",
+	"Kestrel Speedster",
+	"Berkshire Blunt"
+],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
@@ -225,6 +229,7 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
+		"Kuro Serenity",
 		"Zenith Stingray",
 		"Strandberg Predator",
 		"Bartoli Cruiser",
@@ -314,6 +319,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Zenith Stingray",
 		"Schroder Atrix Q32",
+		"Kuro Serenity",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
 		"Schroder Prince"

@@ -776,6 +776,7 @@ var sports_roadster_list = [
 ]
 
 var sport_list = [
+	"Kuro Serenity",
 	"Zenith Horizon",
 	"Brutus Dragster",
 	"Kestrel Seabird",
@@ -1019,7 +1020,12 @@ var sport = {
 		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
+	"Kuro Serenity":[
+		"", "Country: Japan", "HP: 362", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
+		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
 	"Berkshire Blunt":[
 		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",

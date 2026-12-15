@@ -69,6 +69,7 @@ var class_lists: Dictionary = {
 		"Brutus Miami",
 		"Kuro Vault",
 		"Zenith Diplomat",
+		"Zenith Stingray",
 		"Strandberg Regent",
 		"Berkshire Mocha"
 	],
@@ -76,18 +77,18 @@ var class_lists: Dictionary = {
 	"urban": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
-		"Zenith Stingray",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],
 
 	"sport": [
-		"Zenith Horizon",
-		"Brutus Dragster",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Berkshire Blunt"
-	],
+	"Zenith Horizon",
+	"Brutus Dragster",
+	"Kuro Serenity",
+	"Kestrel Seabird",
+	"Kestrel Speedster",
+	"Berkshire Blunt"
+],
 
 	"sport_racing": [
 		"Brutus Venom",
@@ -117,7 +118,8 @@ var class_lists: Dictionary = {
 
 	"v6_engines": [
 		"Schroder Atrix Q32",
-		"Zenith Horizon"
+		"Zenith Horizon",
+		"Zenith Stingray"
 	],
 
 	"zenith_competition": [
@@ -142,12 +144,13 @@ var class_lists: Dictionary = {
 	],
 
 	"japanese_cup": [
-		"Zenith Horizon",
-		"Mir Cars Nightwolf",
-		"Kuro Vault",
-		"Zenith Stingray",
-		"Zenith Diplomat"
-	],
+	"Zenith Horizon",
+	"Mir Cars Nightwolf",
+	"Kuro Vault",
+	"Kuro Serenity",
+	"Zenith Stingray",
+	"Zenith Diplomat"
+],
 
 	"diesel_masters": [
 		"Berkshire Siamese",
@@ -168,7 +171,6 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
-		"Zenith Stingray",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],
@@ -184,7 +186,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
 		"Bartoli Cruiser",
-		"Zenith Stingray",
+		"Kuro Serenity",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Brutus Miami",
@@ -211,29 +213,30 @@ var class_lists: Dictionary = {
 	],
 
 	"under_400_hp": [
-		"Colossus Titan Max",
-		"Zenith Stingray",
-		"Colossus Behemoth",
-		"Mir Cars Nightwolf",
-		"Strandberg Colosso",
-		"Straeda Volant",
-		"Schroder Atrix Q32",
-		"Eisenach Bengal",
-		"Berkshire Siamese",
-		"Zenith Horizon",
-		"Strandberg Regent",
-		"Berkshire Mocha",
-		"Mir Cars Goblin",
-		"Brutus Miami",
-		"Kuro Vault",
-		"Zenith Diplomat",
-		"Schroder Prince",
-		"Brutus Mammoth",
-		"Strandberg Predator",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Berkshire Blunt"
-	],
+	"Colossus Titan Max",
+	"Colossus Behemoth",
+	"Mir Cars Nightwolf",
+	"Strandberg Colosso",
+	"Straeda Volant",
+	"Zenith Stingray",
+	"Schroder Atrix Q32",
+	"Eisenach Bengal",
+	"Berkshire Siamese",
+	"Zenith Horizon",
+	"Kuro Serenity",
+	"Strandberg Regent",
+	"Berkshire Mocha",
+	"Mir Cars Goblin",
+	"Brutus Miami",
+	"Kuro Vault",
+	"Zenith Diplomat",
+	"Schroder Prince",
+	"Brutus Mammoth",
+	"Strandberg Predator",
+	"Kestrel Seabird",
+	"Kestrel Speedster",
+	"Berkshire Blunt"
+],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
@@ -251,6 +254,7 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
+		"Kuro Serenity",
 		"Zenith Stingray",
 		"Strandberg Predator",
 		"Bartoli Cruiser",
@@ -289,8 +293,7 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
-		"Berkshire Tempest",
-		"Zenith Stingray"
+		"Berkshire Tempest"
 	],
 
 	"german_cup": [
@@ -341,6 +344,7 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Zenith Stingray",
 		"Schroder Atrix Q32",
+		"Kuro Serenity",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
@@ -369,14 +373,14 @@ var cup_rewards: Dictionary = {
 
 	"businessman_racers": "Kuro Vault",
 
-	"japanese_cup": "Berkshire Mocha",
-	"diesel_masters": "Schroder Suppressor",
+	"japanese_cup": "Berkshire Siamese",
+	"diesel_masters": "Strandberg Regent",
 
-	"all_wheel_grip": "Zenith Touring",
+	"all_wheel_grip": "Zenith Stingray",
 
-	"urban_performance_cars": "Kronstadt Atrocity",
+	"urban_performance_cars": "Schroder Prince",
 
-	"eisenach_cup": "Eisenach Monarch",
+	"eisenach_cup": "Berkshire Mocha",
 
 	"low_displacement_challenge": "Kestrel Seabird",
 
@@ -384,29 +388,27 @@ var cup_rewards: Dictionary = {
 
 	"colin_tribute": "Brutus Mammoth",
 
-	"japan_vs_germany": "Berkshire Blunt",
+	"japan_vs_germany": "Kuro Serenity",
 
-	"drop_top_challenge": "Bartoli Cruiser",
+	"drop_top_challenge": "Berkshire Blunt",
 
 	"british_invasion": "Strandberg Predator",
 
 	"stingray_competition": "Brutus Dragster",
 
-	"under_400_hp": "Berkshire V12-S",
+	"under_400_hp": "Kronstadt Atrocity",
 
-	"german_cup": "Zenith Stingray",
+	"swedish_cup": "Berkshire V12-S",
 
-	"swedish_cup": "Berkshire Mocha",
+	"england_vs_italy": "Bartoli Cruiser",
 
-	"england_vs_italy": "Berkshire Tempest",
-
-	"gentleman_racers": "Kestrel Battleaxe",
+	"gentleman_racers": "Berkshire Tempest",
 
 	"american_thunder": "Brutus Venom",
 
 	"v8_fury": "Linetti Shepherd",
 
-	"kestrel_max": "Kestrel Guillotine",
+	"kestrel_max": "Kestrel Battleaxe",
 
 	"sport_racing": "Linetti Firestorm",
 

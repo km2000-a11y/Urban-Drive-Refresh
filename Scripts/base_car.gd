@@ -48,6 +48,7 @@ var torque_character_values := {
 	"Berkshire Madman": TorqueCharacter.TORQUEY,
 	"Kuro Vault": TorqueCharacter.NORMAL,
 	"Schroder Prince": TorqueCharacter.NORMAL,
+	"Kuro Serenity": TorqueCharacter.TORQUEY,
 	"Zenith Touring": TorqueCharacter.NORMAL,
 
 	# Urban Performance
@@ -326,6 +327,7 @@ var engine_type_values = {
 	"Bartoli Cruiser": EngineType.V8_EXOTIC,
 	"Brutus Dragster": EngineType.V8_MUSCLE,
 	"Berkshire V12-S": EngineType.V12_GT,
+	"Kuro Serenity":EngineType.V8_LUXURY,
 	"Strandberg Predator": EngineType.I5_TURBO,
 
 	# Sport Racing
@@ -462,6 +464,7 @@ var layout_values := {
 	"Brutus Venom": Layout.FR,
 	"Berkshire Tempest": Layout.FR,
 	"Kestrel Battleaxe": Layout.FR,
+	"Kuro Serenity":Layout.FR,
 	"Linetti Shepherd": Layout.MR,
 
 	# Supercars

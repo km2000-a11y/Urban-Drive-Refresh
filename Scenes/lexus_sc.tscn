@@ -118,7 +118,7 @@ script = ExtResource("2_g5vhw")
 target = NodePath("..")
 
 [node name="ModelRoot" type="Node3D" parent="."]
-transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, -0.315375, 0)
+transform = Transform3D(-1, 0, -1.50996e-07, 0, 0.8, 0, 1.50996e-07, 0, -1, 0, -0.315375, 0)
 
 [node name="WheelHolder" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
@@ -188,12 +188,12 @@ material_override = SubResource("StandardMaterial3D_kceoh")
 mesh = SubResource("CapsuleMesh_56vir")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1.1, 0, 0, 0, -8.74228e-09, -1, 0, 0.2, -4.37114e-08, -0.0767429, 0.40001, 1.09959)
+transform = Transform3D(1.1, 0, 0, 0, -8.74228e-09, -1, 0, 0.2, -4.37114e-08, -0.116504, 0.373323, 1.04929)
 material_override = SubResource("StandardMaterial3D_kceoh")
 mesh = SubResource("CapsuleMesh_56vir")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1.1, 0, 0, 0, -8.74228e-09, -1, 0, 0.2, -4.37114e-08, 0.165984, 0.40001, 1.09959)
+transform = Transform3D(1.09987, -0.00308911, 6.75147e-10, 0, -8.74228e-09, -1, 0.0169901, 0.199976, -4.37062e-08, 0.135712, 0.363777, 1.04146)
 material_override = SubResource("StandardMaterial3D_kceoh")
 mesh = SubResource("CapsuleMesh_56vir")
 

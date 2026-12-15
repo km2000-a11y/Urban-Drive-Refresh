@@ -2,11 +2,16 @@ class_name PoliceController
 extends CarController
 
 @export var target_car: CarController
-
+var police_weight: float = 2050
 # 0 = Chaser
 # 1 = Interceptor
 # 2 = Roadblock
+
+var wrecked: bool = false
 @export var police_role := 0
+@export var police_health: float = 100.0
+@export var wreck_speed_threshold: float = 20.0
+
 
 @export var spawn_yaw_degrees := 0.0
 @export var match_player_direction_on_spawn := true
@@ -230,3 +235,73 @@ func _update_ai_inputs(delta: float) -> void:
 
 		if unstuck_time <= 0.0:
 			unstucking = false
+func take_player_hit(player_car: CarController) -> void:
+	if wrecked:
+		return
+
+	var player_weight: float = player_car.weight_kg
+	var police_weight: float = 2050
+
+	var relative_speed: float = (
+		player_car.velocity - velocity
+	).length()
+
+	if relative_speed < wreck_speed_threshold:
+		return
+
+	var weight_factor: float = player_weight / maxf(police_weight, 1.0)
+
+	var damage: float = (
+	(relative_speed - wreck_speed_threshold)
+	* weight_factor
+	* 5.0
+)
+
+	if police_role == 2:
+		damage *= 1.5
+
+	police_health -= damage
+
+	if police_health <= 0.0:
+		wreck_police_car(player_car)
+func wreck_police_car(player_car: CarController) -> void:
+	if wrecked:
+		return
+
+	wrecked = true
+
+	var hit_dir: Vector3 = (
+		global_position - player_car.global_position
+	).normalized()
+
+	velocity += hit_dir * 40.0
+	velocity.y += 12.0
+
+	ai_throttle = 0.0
+	ai_brake = 1.0
+	ai_steer = 0.0
+
+	set_collision_layer_value(1, false)
+	set_collision_mask_value(1, false)
+
+	var tween: Tween = create_tween()
+
+	tween.parallel().tween_property(
+		self,
+		"rotation:y",
+		rotation.y + randf_range(8.0, 16.0),
+		1.5
+	)
+
+	tween.parallel().tween_property(
+		self,
+		"global_position:y",
+		global_position.y + 2.0,
+		0.4
+	)
+
+	tween.tween_interval(2.5)
+
+	tween.finished.connect(func():
+		queue_free()
+	)
