@@ -47,6 +47,26 @@ const OVERTAKE_MIN_CORNER_DIST := 45.0
 
 const NITRO_MIN_STRAIGHT := 160.0    # metres of clear road before nitro is considered
 
+## Path tracking: the car is always matched to the stretch of road it is really on,
+## so a missed or skipped waypoint never makes it turn around and drive back.
+const PROJECT_AHEAD := 160.0         # metres of road searched ahead for the car's real position
+const PROJECT_MAX_DIST := 40.0       # further than this from the road = "lost", do a full search
+const RESYNC_JUMP := 60.0            # a jump this big (respawn/teleport) also triggers a full search
+
+## Wall whiskers: forward rays that see walls coming and steer/brake early.
+const WHISKER_ANGLES := [-0.70, -0.32, 0.0, 0.32, 0.70]   # radians, + = left
+const WHISKER_WEIGHTS := [0.55, 0.9, 0.0, 0.9, 0.55]
+const WHISKER_MIN := 8.0
+const WHISKER_MAX := 55.0
+const WHISKER_TIME := 1.3            # seconds of travel the whiskers look ahead
+const WALL_STEER_GAIN := 0.0         # angled-ray steering off: on narrow roads it made cars weave
+const WALL_STOP_MARGIN := 5.0        # metres kept between the nose and a wall dead ahead
+
+## Traffic safety (predictive, works in corners too)
+const SAFE_RADIUS := 2.4             # closest approach that counts as a near miss
+const THREAT_HORIZON := 2.6          # seconds ahead that are checked
+const DODGE_GAIN := 0.9
+
 const STUCK_SPEED_KMH := 4.0
 const STUCK_TIME := 1.2
 
@@ -107,6 +127,18 @@ var _last_err := 0.0
 # Nitro
 var _nitro_roll := 0.0
 var _was_straight := false
+
+# Path tracking
+var _synced := false
+var _last_sync_pos := Vector3.ZERO
+
+# Walls / threats
+var _whisk := PackedFloat32Array()   # hit distance per whisker (INF = clear)
+var _whisk_len := WHISKER_MIN
+var _wall_ahead := INF
+var _threat_cap_ms := INF
+var _dodge := 0.0
+var _aim := Vector3.ZERO
 
 # Stuck recovery
 var _stuck_time := 0.0
@@ -189,6 +221,7 @@ func update(delta: float) -> void:
 
 	# 2. Traffic: follow or overtake
 	var blocker := _find_blocker(forward, right)
+	_threat_check(forward, right)
 	_update_lane(delta, forward, right, blocker)
 
 	# 3. Steering (pure pursuit with room-clamped lateral line)
@@ -219,6 +252,14 @@ func update(delta: float) -> void:
 		var yaw_needed := 2.0 * maxf(speed_ms, 7.0) * sin(err) / maxf(dist_t, 4.0)
 		steer_target = clampf(yaw_needed / max_yaw, -1.0, 1.0)
 
+	# Wall + traffic avoidance on top of the racing line
+	steer_target = clampf(steer_target + _wall_steer() + _dodge, -1.0, 1.0)
+	# Nose up against something at low speed: calmly drive round it toward the
+	# side with more free space (no reversing unless that doesn't work).
+	if _nose_blocked(speed_kmh):
+		steer_target = _free_side()
+	_aim = to_t / dist_t
+
 	var rate := lerpf(14.0, 7.0, clampf(speed_kmh / 250.0, 0.0, 1.0))
 	_smooth_steer = lerpf(_smooth_steer, steer_target, clampf(delta * rate, 0.0, 1.0))
 
@@ -230,7 +271,10 @@ func update(delta: float) -> void:
 
 	var target_kmh := minf(env_ms * 3.6 * diff_mult * (1.0 + rubber), cap_kmh)
 	target_kmh = minf(target_kmh, _follow_cap_ms * 3.6)
+	target_kmh = minf(target_kmh, _threat_cap_ms * 3.6)
+	target_kmh = minf(target_kmh, _wall_cap_ms() * 3.6)
 	if absf(err) > 1.7:
+		# Only happens after a real spin: turn round calmly at walking pace.
 		target_kmh = minf(target_kmh, 25.0)
 
 	# 5. Throttle / brake with hysteresis
@@ -271,6 +315,8 @@ func update(delta: float) -> void:
 		and absf(err) < 0.12
 		and not _emergency
 		and _follow_cap_ms > 1.0e8
+		and _threat_cap_ms > 1.0e8
+		and _wall_ahead > 80.0
 	)
 	if straight and not _was_straight:
 		_nitro_roll = randf()
@@ -386,9 +432,17 @@ func _max_yaw(speed_kmh: float) -> float:
 # WAYPOINTS
 # ----------------------------------------------------------------------------
 ## The only place current_wp is advanced for AI cars.
+## First the car is matched to the road it is really on (never backwards), then the
+## usual reached / passed checks run. A target behind the car can't survive this,
+## so the car never U-turns to chase a waypoint it already went past.
 func _advance_waypoint() -> void:
 	var n := _pos.size()
 	var my := car.global_position
+	if not _synced or my.distance_to(_last_sync_pos) > RESYNC_JUMP:
+		_full_sync()
+	else:
+		_project_forward()
+	_last_sync_pos = my
 	for _i in 4:
 		var idx := car.current_wp
 		var incoming := _dir[(idx - 1 + n) % n]
@@ -407,6 +461,81 @@ func _advance_waypoint() -> void:
 			car.current_wp = (idx + 1) % n
 		else:
 			break
+
+
+## Distance from p to segment a-b in the ground plane, and how far along it (0..1).
+func _seg_dist(p: Vector3, a: Vector3, b: Vector3) -> Vector2:
+	var ab := Vector2(b.x - a.x, b.z - a.z)
+	var ap := Vector2(p.x - a.x, p.z - a.z)
+	var l2 := ab.length_squared()
+	var t := 0.0 if l2 < 0.0001 else clampf(ap.dot(ab) / l2, 0.0, 1.0)
+	return Vector2((ap - ab * t).length(), t)
+
+
+func _heading() -> Vector3:
+	var v := car.velocity
+	v.y = 0.0
+	if v.length() > 3.0:
+		return v.normalized()
+	var f := -car.transform.basis.z
+	f.y = 0.0
+	return f.normalized() if f.length_squared() > 0.0001 else Vector3(0.0, 0.0, -1.0)
+
+
+## Whole-track search (race start, respawn, or after getting badly lost).
+## Picks the closest stretch of road that runs the way the car is pointing.
+func _full_sync() -> void:
+	var n := _pos.size()
+	var my := car.global_position
+	var fwd := -car.transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized() if fwd.length_squared() > 0.0001 else Vector3(0.0, 0.0, -1.0)
+	var best := -1
+	var best_score := INF
+	for i in n:
+		var r := _seg_dist(my, _pos[i], _pos[(i + 1) % n])
+		var score := r.x
+		if _dir[i].dot(fwd) < 0.0:
+			score += 60.0          # a road running the other way is very unlikely to be ours
+		if score < best_score:
+			best_score = score
+			best = i
+	if best >= 0:
+		car.current_wp = (best + 1) % n
+	_synced = true
+
+
+## Normal tick: move current_wp forward once the car has really driven past it.
+## "Past" = beyond the waypoint's crossing line AND closer to the next stretch of road
+## than to the one leading into it. Unlike a plain distance limit this also catches
+## waypoints missed by running wide, and unlike a nearest-segment search it can't
+## jump ahead to a far stretch of road that merely passes close by.
+func _project_forward() -> void:
+	var n := _pos.size()
+	var my := car.global_position
+	for _k in 6:
+		var idx := car.current_wp
+		var prev := (idx - 1 + n) % n
+		var nxt := (idx + 1) % n
+		var cross := (_dir[prev] + _dir[idx]).normalized() if (_dir[prev] + _dir[idx]).length_squared() > 0.01 else _dir[prev]
+		var rel := my - _pos[idx]
+		rel.y = 0.0
+		var beyond := rel.dot(cross) > 0.0
+		if not beyond:
+			break
+		var d_cur := _seg_dist(my, _pos[prev], _pos[idx]).x
+		var d_next := _seg_dist(my, _pos[idx], _pos[nxt]).x
+		if d_next <= d_cur + 1.0:
+			car.current_wp = nxt
+		else:
+			break
+	# Badly lost (spun off far, pushed off the road)? Re-find the road.
+	var p2 := (car.current_wp - 1 + n) % n
+	var d_now := _seg_dist(my, _pos[p2], _pos[car.current_wp]).x
+	if d_now > PROJECT_MAX_DIST:
+		var d_after := _seg_dist(my, _pos[car.current_wp], _pos[(car.current_wp + 1) % n]).x
+		if d_after > PROJECT_MAX_DIST:
+			_full_sync()
 
 
 func _lookahead_point(dist_ahead: float) -> Vector3:
@@ -540,6 +669,131 @@ func _probe_room() -> void:
 		else:
 			_room_right = room
 
+	# Forward whiskers (cars are ignored here; traffic has its own logic)
+	var fwd := -car.transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized() if fwd.length_squared() > 0.0001 else Vector3(0.0, 0.0, -1.0)
+	var spd := car.velocity.length()
+	_whisk_len = clampf(spd * WHISKER_TIME + WHISKER_MIN, WHISKER_MIN, WHISKER_MAX)
+	_whisk.resize(WHISKER_ANGLES.size())
+	_wall_ahead = INF
+	for w in WHISKER_ANGLES.size():
+		var ang: float = WHISKER_ANGLES[w]
+		var dir := fwd.rotated(Vector3.UP, ang)
+		if absf(ang) < 0.01 and _aim != Vector3.ZERO:
+			# The "dead ahead" ray follows the racing line, so the outside wall of a
+			# bend the car is about to turn through doesn't count as a wall ahead.
+			dir = _aim
+		var reach := _whisk_len * (1.0 if absf(ang) < 0.01 else lerpf(0.85, 0.6, absf(ang)))
+		var q := PhysicsRayQueryParameters3D.create(origin, origin + dir * reach, wall_mask, exclude)
+		var hit := space.intersect_ray(q)
+		var d := INF
+		if not hit.is_empty() and not _is_vehicle(hit.get("collider")):
+			var hp: Vector3 = hit["position"]
+			var nrm: Vector3 = hit.get("normal", Vector3.UP)
+			if absf(nrm.y) < 0.6:          # ramps and kerbs are not walls
+				d = origin.distance_to(hp) / reach
+		_whisk[w] = d
+		if absf(ang) < 0.01 and d != INF:
+			_wall_ahead = d * reach
+
+
+func _nose_blocked(speed_kmh: float) -> bool:
+	return _wall_ahead < WALL_STOP_MARGIN + 2.0 and speed_kmh < 15.0
+
+
+## +1 = more room on the left, -1 = more room on the right (from the angled whiskers).
+func _free_side() -> float:
+	if _whisk.size() < 5:
+		return 1.0 if _room_left >= _room_right else -1.0
+	var l := minf(_whisk[3], _whisk[4])
+	var r := minf(_whisk[0], _whisk[1])
+	if is_equal_approx(l, r):
+		return 1.0 if _room_left >= _room_right else -1.0
+	return 1.0 if l > r else -1.0
+
+
+func _is_vehicle(o) -> bool:
+	if o == null or not (o is Node):
+		return false
+	var nd := o as Node
+	return nd.is_in_group("cars") or nd.is_in_group("traffic") or nd is CharacterBody3D or nd is RigidBody3D
+
+
+## Steering correction from the whiskers and the side probes (+ = left).
+func _wall_steer() -> float:
+	var s := 0.0
+	for w in _whisk.size():
+		var d: float = _whisk[w]
+		if d == INF:
+			continue
+		var ang: float = WHISKER_ANGLES[w]
+		var urgency := (1.0 - d) * (1.0 - d)
+		if absf(ang) < 0.01:
+			# Wall dead ahead: turn toward the side with more room.
+			var side := 1.0 if _room_left >= _room_right else -1.0
+			s += side * urgency * 0.8
+		else:
+			s -= signf(ang) * urgency * float(WHISKER_WEIGHTS[w])
+	# Side probes: never rub a wall
+	if _room_left < ROOM_CLEARANCE:
+		s -= (ROOM_CLEARANCE - _room_left) / ROOM_CLEARANCE * 0.7
+	if _room_right < ROOM_CLEARANCE:
+		s += (ROOM_CLEARANCE - _room_right) / ROOM_CLEARANCE * 0.7
+	return clampf(s * WALL_STEER_GAIN, -1.0, 1.0)
+
+
+## Speed that still lets the car stop before a wall straight ahead.
+func _wall_cap_ms() -> float:
+	if _wall_ahead == INF:
+		return INF
+	var decel := maxf(car.brake_strength * 1.4 * BRAKE_MARGIN, 1.0)
+	var room := maxf(_wall_ahead - WALL_STOP_MARGIN, 0.0)
+	# A wall ahead is normal at a bend; the corner planner already handles those.
+	# This cap only bites when the wall is closer than the bend logic expects.
+	if _wall_ahead < WALL_STOP_MARGIN + 2.0:
+		return 3.0                         # nose at a wall: creep and turn, don't push
+	return maxf(sqrt(2.0 * decel * room), MIN_CORNER_MS * 0.6)
+
+
+## Predict near-misses with every nearby car or traffic vehicle (closest point of
+## approach over the next few seconds) and slow down / sidestep before contact.
+func _threat_check(forward: Vector3, right: Vector3) -> void:
+	_threat_cap_ms = INF
+	var dodge := 0.0
+	var my_v := car.velocity
+	my_v.y = 0.0
+	var my_fwd := maxf(my_v.dot(forward), 0.0)
+	for i in _neigh.size():
+		var other = _neigh[i]
+		if not is_instance_valid(other):
+			continue
+		var p: Vector3 = (other as Node3D).global_position - car.global_position
+		p.y = 0.0
+		if p.dot(forward) < -1.0:
+			continue                       # behind us: their job to avoid us
+		var v: Vector3 = (_neigh_vel[i] as Vector3) - my_v
+		var vv := v.length_squared()
+		var tca := 0.0 if vv < 0.01 else clampf(-p.dot(v) / vv, 0.0, THREAT_HORIZON)
+		var miss := (p + v * tca).length()
+		if miss > SAFE_RADIUS or (tca <= 0.0 and p.length() > SAFE_RADIUS * 1.6):
+			continue
+		# How much forward speed we can keep and still not reach them.
+		var other_fwd := maxf((_neigh_vel[i] as Vector3).dot(forward), 0.0)
+		var gap := maxf(p.dot(forward) - CAR_LENGTH, 0.0)
+		var decel := maxf(car.brake_strength * 1.4 * BRAKE_MARGIN, 1.0)
+		var safe := sqrt(other_fwd * other_fwd + 2.0 * decel * gap)
+		var sev := 1.0 - clampf(tca / THREAT_HORIZON, 0.0, 1.0)
+		_threat_cap_ms = minf(_threat_cap_ms, lerpf(my_fwd, safe, clampf(sev * 1.5, 0.0, 1.0)))
+		if tca < 0.7 and gap < 6.0:
+			_emergency = true
+		# sidestep away from where they will be, if there is room
+		var lat := (p + v * tca).dot(right)
+		var away := -signf(lat) if absf(lat) > 0.05 else (1.0 if _room_left > _room_right else -1.0)
+		if (away > 0.0 and _room_left > OVERTAKE_MIN_ROOM * 0.6) or (away < 0.0 and _room_right > OVERTAKE_MIN_ROOM * 0.6):
+			dodge += away * sev * DODGE_GAIN * (1.0 - clampf(miss / SAFE_RADIUS, 0.0, 1.0))
+	_dodge = clampf(dodge, -0.6, 0.6)
+
 
 func _room(side: float) -> float:
 	return _room_left if side < 0.0 else _room_right
@@ -559,7 +813,12 @@ func _find_blocker(forward: Vector3, right: Vector3) -> Dictionary:
 			continue
 		var lat := rel.dot(right)
 		if absf(lat) > BLOCK_WIDTH:
-			continue
+			# In a corner the car ahead sits off our nose but on our line: check that too.
+			if _aim == Vector3.ZERO:
+				continue
+			var aim_r := Vector3(-_aim.z, 0.0, _aim.x)
+			if absf(rel.dot(aim_r)) > BLOCK_WIDTH or rel.dot(_aim) < 1.0:
+				continue
 		var gap := ahead - CAR_LENGTH
 		if gap < best_gap:
 			best_gap = gap
@@ -593,7 +852,7 @@ func _lane_free(side: float, forward: Vector3, right: Vector3) -> bool:
 		var rear_window := -7.0 - maxf(closing_from_behind * 1.2, 0.0)
 		if ahead < rear_window or ahead > 35.0:
 			continue
-		if absf(rel.dot(right) - lane_lat) < 2.8:
+		if absf(rel.dot(right) - lane_lat) < 3.2:
 			return false
 	return true
 
@@ -630,9 +889,9 @@ func _update_lane(delta: float, forward: Vector3, right: Vector3, blocker: Dicti
 			_try_start_overtake(float(blocker["lateral"]), forward, right)
 
 		if _side == 0.0 or absf(_offset) < 1.8:
-			var desired_gap := 5.0 + my_ms * 0.35
+			var desired_gap := 5.5 + my_ms * 0.42
 			_follow_cap_ms = maxf(b_ms + clampf((gap - desired_gap) * 0.6, -8.0, 6.0), 0.0)
-			if ttc < 0.8 or (gap < 2.0 and closing > 1.0):
+			if ttc < 1.1 or (gap < 3.0 and closing > 0.5):
 				_emergency = true
 
 	var desired := 0.0
@@ -694,7 +953,10 @@ func _check_stuck(delta: float, thr: float) -> void:
 		_stuck_time = 0.0
 		return
 
-	if thr > 0.35 and car.current_speed < STUCK_SPEED_KMH:
+	# Waiting behind traffic or braking on purpose is not "stuck".
+	var waiting := _follow_cap_ms < 3.0 or _threat_cap_ms < 3.0 or _emergency
+	var pinned := car.current_speed < STUCK_SPEED_KMH and _wall_ahead < WALL_STOP_MARGIN
+	if (thr > 0.35 and car.current_speed < STUCK_SPEED_KMH and not waiting) or pinned:
 		_stuck_time += delta * (1.5 if car.was_wall_blocked else 1.0)
 	else:
 		_stuck_time = maxf(_stuck_time - delta * 2.0, 0.0)
@@ -712,7 +974,7 @@ func _begin_unstuck() -> void:
 	_side = 0.0
 	_hold_timer = 0.0
 
-	# Short reverse only.
+	# Short, straight reverse only (then the car drives round the obstacle).
 	_unstuck_left = 0.6
 
 	# Keep steering nearly straight.
@@ -720,6 +982,7 @@ func _begin_unstuck() -> void:
 
 func _run_unstuck(delta: float) -> void:
 	_unstuck_left -= delta
+	_probe_room()          # keep the wall-ahead distance fresh while backing out
 
 	# Check if we're already pointing roughly toward the next waypoint.
 	var target_dir := _pos[car.current_wp] - car.global_position
@@ -732,9 +995,10 @@ func _run_unstuck(delta: float) -> void:
 		forward.y = 0.0
 		forward = forward.normalized()
 
-		# If we're not facing backwards anymore,
-		# cancel recovery immediately.
-		if forward.dot(target_dir) > 0.0:
+		# If we're not facing backwards anymore, cancel recovery,
+		# unless the nose is still right up against a wall (pinned in a corner):
+		# then keep backing out until there is room to drive round it.
+		if forward.dot(target_dir) > 0.0 and _wall_ahead > WALL_STOP_MARGIN:
 			_unstuck_left = 0.0
 
 	car.reversing = true
@@ -765,7 +1029,8 @@ func _fallback() -> void:
 
 
 func debug_state() -> String:
-	return "wp %d | off %.1f side %d | braking %s | corner %.0fm | stuck %.1f | skill %.2f agg %.2f" % [
+	return "wp %d | off %.1f side %d | braking %s | corner %.0fm | wall %.0fm | stuck %.1f | skill %.2f agg %.2f" % [
 		car.current_wp, _offset, int(_side), str(_braking),
-		_corner_dist if _corner_dist != INF else -1.0, _stuck_time, skill, aggression
+		_corner_dist if _corner_dist != INF else -1.0,
+		_wall_ahead if _wall_ahead != INF else -1.0, _stuck_time, skill, aggression
 	]
