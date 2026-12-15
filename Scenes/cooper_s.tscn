@@ -1,129 +1,34 @@
-[gd_scene load_steps=53 format=3 uid="uid://biqgwfdnkllcs"]
+[gd_scene load_steps=23 format=3 uid="uid://biqgwfdnkllcs"]
 
 [ext_resource type="Script" uid="uid://cb582snb2vx44" path="res://Scripts/new_beetle_rsi_2001.gd" id="1_tvxdm"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_j5fgl"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_j5fgl"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_wl4c8"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_0410h"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_2xi30"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_08euy"]
-albedo_color = Color(0, 0, 0, 1)
+[ext_resource type="ArrayMesh" path="res://Models/Cars/cooper_s/shell.res" id="ud_shell"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_nfu50"]
-top_radius = 0.15
-bottom_radius = 0.15
-height = 0.2
+[ext_resource type="ArrayMesh" path="res://Models/Cars/cooper_s/details.res" id="ud_details"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a3aj"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.517647, 0.517647, 0.517647, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_xdn64"]
-size = Vector3(0.8, 0.1, 0.7)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4kjj"]
-albedo_color = Color(1, 0.921569, 0.705882, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_84q0w"]
-size = Vector3(0.15, 0.32, 0.05)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlomc"]
-albedo_color = Color(1, 0.901961, 0.705882, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_5qip3"]
-size = Vector3(0.15, 0.2, 0.2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rmgjl"]
-albedo_color = Color(0.831373, 0.654902, 0.545098, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6bss6"]
-size = Vector3(0.1, 0.1, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qgki"]
-albedo_color = Color(0.133333, 0.545098, 0.133333, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_owfad"]
-size = Vector3(0.2, 0.2, 0.15)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jw1jt"]
-albedo_color = Color(0.831373, 0.654902, 0.545098, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2pwc0"]
-size = Vector3(0.05, 0.05, 0.25)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnpfa"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_o8t3h"]
-size = Vector3(0.1, 0.1, 0.5)
+metallic = 0.12
+metallic_specular = 0.6
+roughness = 0.32
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f03w0"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mbnah"]
 size = Vector3(0.65, 0.2, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yhflt"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jo26m"]
-size = Vector3(0.4, 0.1, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wyww5"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ilgse"]
-size = Vector3(0.65, 0.3, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keixs"]
-albedo_color = Color(1, 0.752941, 0, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_jfguo"]
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.03
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2unij"]
-albedo_color = Color(0.933333, 0, 0.2, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_jptas"]
-top_radius = 0.08
-bottom_radius = 0.05
-height = 0.1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q1kep"]
-albedo_color = Color(0.517647, 0.517647, 0.517647, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_xwjyd"]
-size = Vector3(0.8, 0.35, 0.08)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21584"]
-albedo_color = Color(0.517647, 0.517647, 0.517647, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_2unij"]
-size = Vector3(0.8, 0.1, 0.4)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgevx"]
-albedo_color = Color(0.517647, 0.517647, 0.517647, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_fny71"]
-size = Vector3(0.1, 0.3, 0.7)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3s8yo"]
-albedo_color = Color(0.517647, 0.517647, 0.517647, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_tihv4"]
-size = Vector3(0.65, 0.6, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nj1on"]
-albedo_color = Color(0.752941, 0.752941, 0.752941, 1)
-metallic = 0.8
-
-[sub_resource type="TorusMesh" id="TorusMesh_yb7l6"]
-inner_radius = 0.05
-outer_radius = 0.15
-rings = 32
-ring_segments = 8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvxdm"]
 albedo_color = Color(0, 0, 0, 1)
@@ -181,212 +86,74 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, -0.
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.0148076, 0.154294, -0.0129118)
-material_override = SubResource("StandardMaterial3D_08euy")
-mesh = SubResource("CylinderMesh_nfu50")
+transform = Transform3D(0, -0.09936, 0, 0.1098, 0, 0, 0, 0, 0.1098, 0.0552379, 0.215879, 0.108879)
+mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.163586, 0.27673, -0.00604457)
-material_override = SubResource("StandardMaterial3D_08euy")
-mesh = SubResource("CylinderMesh_nfu50")
+transform = Transform3D(0, 0.09936, 0, 0.1098, 0, 0, 0, 0, -0.1098, 0.0524803, 0.377309, 0.116039)
+mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0.0153757, 0.999882, 4.37062e-08, 0, -4.37114e-08, 1, 0.999882, -0.0153757, -6.72093e-10, 0.238301, 0.227079, 0.417228)
-material_override = SubResource("StandardMaterial3D_08euy")
-mesh = SubResource("CylinderMesh_nfu50")
+transform = Transform3D(0, -0.09936, 0, 0.1098, 0, 0, 0, 0, 0.1098, 0.341363, 0.258635, 0.582287)
+mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.211133, 0.290405, 0.0268991)
-material_override = SubResource("StandardMaterial3D_08euy")
-mesh = SubResource("CylinderMesh_nfu50")
-
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.109253, 0.166732, 0.229173)
-material_override = SubResource("StandardMaterial3D_0a3aj")
-mesh = SubResource("BoxMesh_xdn64")
-
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189819, 0.281953, -0.102022)
-material_override = SubResource("StandardMaterial3D_n4kjj")
-mesh = SubResource("BoxMesh_84q0w")
-
-[node name="MeshInstance3D22" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 0.825, 0, 0, 0, 1, 0.199253, 0.169781, -0.344438)
-material_override = SubResource("StandardMaterial3D_n4kjj")
-mesh = SubResource("BoxMesh_84q0w")
-
-[node name="MeshInstance3D23" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 0.825, 0, 0, 0, 1, -0.185894, 0.169781, -0.344438)
-material_override = SubResource("StandardMaterial3D_n4kjj")
-mesh = SubResource("BoxMesh_84q0w")
-
-[node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195803, 0.281953, -0.102022)
-material_override = SubResource("StandardMaterial3D_n4kjj")
-mesh = SubResource("BoxMesh_84q0w")
-
-[node name="MeshInstance3D13" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.199898, 0.0864743, 0.00377692)
-material_override = SubResource("StandardMaterial3D_hlomc")
-mesh = SubResource("BoxMesh_5qip3")
-
-[node name="MeshInstance3D22" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7/MeshInstance3D13"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0443421, 0.31593, -0.00812563)
-material_override = SubResource("StandardMaterial3D_rmgjl")
-mesh = SubResource("BoxMesh_6bss6")
-
-[node name="MeshInstance3D23" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7/MeshInstance3D13"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0247121, 0.157751, 0.000984371)
-material_override = SubResource("StandardMaterial3D_2qgki")
-mesh = SubResource("BoxMesh_owfad")
-
-[node name="MeshInstance3D24" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7/MeshInstance3D13"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0618139, 0.203249, 0.0572683)
-material_override = SubResource("StandardMaterial3D_jw1jt")
-mesh = SubResource("BoxMesh_2pwc0")
-
-[node name="MeshInstance3D25" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7/MeshInstance3D13"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.113343, 0.199788, 0.0572684)
-material_override = SubResource("StandardMaterial3D_jw1jt")
-mesh = SubResource("BoxMesh_2pwc0")
-
-[node name="MeshInstance3D19" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.199898, 0.0329812, -0.288716)
-material_override = SubResource("StandardMaterial3D_hlomc")
-mesh = SubResource("BoxMesh_5qip3")
-
-[node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.201184, 0.0329812, -0.300912)
-material_override = SubResource("StandardMaterial3D_hlomc")
-mesh = SubResource("BoxMesh_5qip3")
-
-[node name="MeshInstance3D14" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.183846, 0.0864743, -0.011191)
-material_override = SubResource("StandardMaterial3D_hlomc")
-mesh = SubResource("BoxMesh_5qip3")
-
-[node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.23517e-08, 0.170945, -0.0696061)
-material_override = SubResource("StandardMaterial3D_tnpfa")
-mesh = SubResource("BoxMesh_o8t3h")
-
-[node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72529e-08, 0.243454, 0.240576)
-material_override = SubResource("StandardMaterial3D_f03w0")
-mesh = SubResource("BoxMesh_mbnah")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0813594, 0.191955, 0.942408)
-material_override = SubResource("StandardMaterial3D_yhflt")
-mesh = SubResource("BoxMesh_jo26m")
-
-[node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -0.122036, 0.491998, 0.520073)
-material_override = SubResource("StandardMaterial3D_wyww5")
-mesh = SubResource("BoxMesh_ilgse")
+transform = Transform3D(0, 0.09936, 0, 0.1098, 0, 0, 0, 0, -0.1098, 0.239242, 0.33468, 0.113159)
+mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.216349, 0.15598, 0.972311)
-material_override = SubResource("StandardMaterial3D_keixs")
-mesh = SubResource("CylinderMesh_jfguo")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.123146, 0.209981, 0.8289)
 script = ExtResource("3_j5fgl")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -0.393987, 0.15598, 0.97231)
-material_override = SubResource("StandardMaterial3D_keixs")
-mesh = SubResource("CylinderMesh_jfguo")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.347146, 0.209981, 0.8289)
 script = ExtResource("3_j5fgl")
-
-[node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(0.56, 0, 0, 0, -3.49691e-08, 0.8, 0, -0.8, -3.49691e-08, 0.147033, 0.358259, -0.414355)
-material_override = SubResource("StandardMaterial3D_2unij")
-mesh = SubResource("CylinderMesh_jptas")
-
-[node name="MeshInstance3D19" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(0.56, 0, 0, 0, -3.49691e-08, 0.8, 0, -0.8, -3.49691e-08, -0.304565, 0.358259, -0.414355)
-material_override = SubResource("StandardMaterial3D_2unij")
-mesh = SubResource("CylinderMesh_jptas")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13856, 0.0833176, 0.933156)
-material_override = SubResource("StandardMaterial3D_q1kep")
-mesh = SubResource("BoxMesh_xwjyd")
-skeleton = NodePath("../..")
+[node name="Shell" type="MeshInstance3D" parent="ModelRoot/Body"]
+material_override = SubResource("StandardMaterial3D_udpaint")
+mesh = ExtResource("ud_shell")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, -0.113163, 0.274659, 0.722405)
-material_override = SubResource("StandardMaterial3D_21584")
-mesh = SubResource("BoxMesh_2unij")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.464496, 0.301578, 0.22714)
-material_override = SubResource("StandardMaterial3D_sgevx")
-mesh = SubResource("BoxMesh_fny71")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.263792, 0.261387, 0.22714)
-material_override = SubResource("StandardMaterial3D_sgevx")
-mesh = SubResource("BoxMesh_fny71")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="ModelRoot/Body"]
-transform = Transform3D(1.1, 0, 0, 0, 0.65, 0, 0, 0, 3, -0.128153, 0.277335, -0.270697)
-material_override = SubResource("StandardMaterial3D_3s8yo")
-mesh = SubResource("BoxMesh_tihv4")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot/Body/MeshInstance3D5"]
-transform = Transform3D(0.5, -2.84217e-14, 1.69407e-21, 0, -3.0598e-08, -1.5, 0, 0.7, -6.55671e-08, 0.160361, 0.314073, 0.00723197)
-material_override = SubResource("StandardMaterial3D_nj1on")
-mesh = SubResource("TorusMesh_yb7l6")
-
-[node name="MeshInstance3D12" type="MeshInstance3D" parent="ModelRoot/Body/MeshInstance3D5"]
-transform = Transform3D(0.5, -5.68434e-14, 5.0822e-21, 0, -3.0598e-08, -1.5, 0, 0.7, -6.55671e-08, -0.171869, 0.303342, 0.00723194)
-material_override = SubResource("StandardMaterial3D_nj1on")
-mesh = SubResource("TorusMesh_yb7l6")
+[node name="Details" type="MeshInstance3D" parent="ModelRoot"]
+mesh = ExtResource("ud_details")
 
 [node name="BodyKit1" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.589788, 0, 0, 0, 0.929161, -0.000894542, 0.0911382, -0.0943926)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.133674, 0.0114926, 0.971241)
 material_override = SubResource("StandardMaterial3D_tvxdm")
 mesh = SubResource("BoxMesh_j5fgl")
-skeleton = NodePath("../..")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.109802, 0.504543, -0.435651)
 material_override = SubResource("StandardMaterial3D_tvxdm")
 mesh = SubResource("BoxMesh_j5fgl")
-skeleton = NodePath("../..")
 
 [node name="BodyKit2" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.589788, 0, 0, 0, 0.929161, -0.000894542, 0.0911382, -0.0943926)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.133674, 0.0114926, 0.971241)
 material_override = SubResource("StandardMaterial3D_tvxdm")
 mesh = SubResource("BoxMesh_j5fgl")
-skeleton = NodePath("../..")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
 transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 3, -0.109802, 0.504543, -0.533603)
 material_override = SubResource("StandardMaterial3D_tvxdm")
 mesh = SubResource("BoxMesh_j5fgl")
-skeleton = NodePath("../..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit2/MeshInstance3D2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.21541e-08, 0, 0.101828)
@@ -402,19 +169,16 @@ mesh = SubResource("BoxMesh_wl4c8")
 transform = Transform3D(0.1, 0, 0, 0, 1, 0, 0, 0, 5, 0.286641, 0.551597, 0.20023)
 material_override = SubResource("StandardMaterial3D_f03w0")
 mesh = SubResource("BoxMesh_mbnah")
-skeleton = NodePath("../../MeshInstance3D7")
 
 [node name="MeshInstance3D24" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
 transform = Transform3D(0.1, 0, 0, 0, 1, 0, 0, 0, 5, -0.407346, 0.551597, 0.20023)
 material_override = SubResource("StandardMaterial3D_f03w0")
 mesh = SubResource("BoxMesh_mbnah")
-skeleton = NodePath("../../MeshInstance3D7")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3, -0.109253, 0.410186, -0.0527497)
 material_override = SubResource("StandardMaterial3D_f03w0")
 mesh = SubResource("BoxMesh_mbnah")
-skeleton = NodePath("../../MeshInstance3D7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0383226, 0.144474, -0.156084)

@@ -1,0 +1,470 @@
+"""Parametric low-poly car body. Design space: X right (+), Y up from ground, U from front bumper (0) to rear (L)."""
+import math, numpy as np
+from scipy.interpolate import PchipInterpolator
+from geom import MB
+
+def merge_stations(cands, L, mind):
+    cands = sorted(set(round(c, 6) for c in cands if -1e-9 <= c <= L + 1e-9))
+    out = []
+    for c in cands:
+        if out and c - out[-1] < mind:
+            continue
+        out.append(c)
+    if out[-1] < L - 1e-6:
+        if L - out[-1] < mind: out[-1] = L
+        else: out.append(L)
+    out[0] = 0.0
+    return out
+
+def rrect(cx, cy, w, h, r=0.3, n=3):
+    """rounded rectangle (normalized coords), CCW, r = corner radius as fraction of min(w,h)/2"""
+    rr = r * min(w, h) / 2
+    pts = []
+    for (qx, qy, a0) in ((cx + w / 2 - rr, cy - h / 2 + rr, -90), (cx + w / 2 - rr, cy + h / 2 - rr, 0),
+                         (cx - w / 2 + rr, cy + h / 2 - rr, 90), (cx - w / 2 + rr, cy - h / 2 + rr, 180)):
+        for i in range(n + 1):
+            a = math.radians(a0 + 90 * i / n)
+            pts.append((qx + rr * math.cos(a), qy + rr * math.sin(a)))
+    return pts
+
+def ellipse(cx, cy, w, h, n=10):
+    return [(cx + w / 2 * math.cos(2 * math.pi * i / n), cy + h / 2 * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+class Car:
+    def __init__(self, p):
+        self.p = p
+        L, H, W = p["L"], p["H"], p["W"]
+        self.L, self.H, self.W = L, H, W
+        self.r = p["r"]; self.uf = p["uf"]; self.ur = p["ur"]
+        f = lambda v: v * L
+        h = lambda v: v * H
+        ws, bw = f(p["ws"]), f(p["bw"])
+        top = [(0.0, h(p["nose_top"])), (f(0.018), h(0.5 * (p["nose_top"] + p["hood_f"]) + p.get("nose_bulge", 0.02))),
+               (f(p["hood_u"]), h(p["hood_f"])), (ws, h(p["cowl"]))]
+        belt_r = p.get("belt_r", p["cowl"] + 0.03)
+        top.append((0.5 * (ws + bw), h(0.5 * (p["cowl"] + belt_r))))
+        top.append((bw, h(belt_r)))
+        if p["bw"] < 0.955:
+            top.append((f(0.5 * (p["bw"] + 0.965)), h(0.5 * (belt_r + p["deck"]) + p.get("deck_bulge", 0.0))))
+            top.append((f(0.965), h(p["deck"])))
+        top.append((f(0.988), h(0.5 * (p["deck"] + p["tail_top"]))))
+        top.append((L, h(p["tail_top"])))
+        top = sorted(dict(top).items())
+        self.top_f = PchipInterpolator([t[0] for t in top], [t[1] for t in top])
+        bot = [(0.0, h(p["nose_bot"])), (f(0.07), h(p["sill"])), (f(0.93), h(p["sill"])), (L, h(p["tail_bot"]))]
+        self.bot_f = PchipInterpolator([b[0] for b in bot], [b[1] for b in bot])
+        self.Ra = self.r * p.get("arch_gap", 1.12)
+        self.st = None
+
+    # ---------------- profile helpers ----------------
+    def top(self, u):
+        y = float(self.top_f(u))
+        return y + self.lift(u)
+    def lift(self, u):
+        """smoothly raise the hood / deck line where it would sit below the tyre"""
+        if not hasattr(self, "_lift"):
+            self._lift = []
+            mt = self.p.get("lift_margin", 0.10) * self.H
+            for uw in (self.uf, self.ur):
+                need = (self.r + self.Ra + mt) - float(self.top_f(uw)) - self.p.get("fender", 0.0) * self.H * 0.7
+                self._lift.append((uw, max(0.0, need) if self.p.get("lift", True) else 0.0))
+        out = 0.0
+        for uw, amt in self._lift:
+            d = (u - uw) / (self.Ra * 3.2)
+            if abs(d) < 1: out = max(out, amt * (1 - d * d) ** 2)
+        return out
+    def fender(self, u):
+        p = self.p
+        fen = p.get("fender", 0.0) * self.H
+        if p.get("fender_local", True):
+            k = 0
+            for uw in (self.uf, self.ur):
+                d = abs(u - uw) / (self.Ra * p.get("fender_len", 2.2))
+                k = max(k, max(0, 1 - d * d))
+            fen = p.get("fender_base", 0.0) * self.H + fen * k
+        # automatic clearance: the fender must always cover the tyre
+        need = 0.0
+        mt = p.get("min_thick", 0.14) * self.H * 0.6
+        for uw in (self.uf, self.ur):
+            d = abs(u - uw)
+            span = self.Ra * 1.6
+            if d < span:
+                arch_top = self.r + self.Ra * math.sqrt(max(0.0, 1 - (d / span) ** 2))
+                need = max(need, arch_top + mt - self.top(u))
+        return max(fen, need)
+    def bottoms(self, u):
+        p = self.p
+        base = float(self.bot_f(u))
+        yo = base
+        for uw in (self.uf, self.ur):
+            d = abs(u - uw)
+            if d < self.Ra:
+                yo = max(yo, self.r + math.sqrt(self.Ra ** 2 - d ** 2))
+        mt = p.get("min_thick", 0.14) * self.H
+        yt = self.top(u)
+        yo = min(yo, yt + self.fender(u) - mt)
+        yc = min(base, yt + p.get("crown", 0.01) * self.H - mt)
+        return yc, max(yo, yc)
+    def half_w(self, u):
+        p, L, W = self.p, self.L, self.W
+        hw = W / 2
+        rn, rt = p.get("nose_round", 0.11) * L, p.get("tail_round", 0.07) * L
+        if u < rn: hw *= 1 - p.get("nose_pinch", 0.12) * (1 - u / rn) ** 2.2
+        if u > L - rt: hw *= 1 - p.get("tail_pinch", 0.07) * ((u - (L - rt)) / rt) ** 2.2
+        fl = p.get("flare", 0.0)
+        if fl:
+            for uw, fk in ((self.uf, p.get("flare_f", 0.8)), (self.ur, p.get("flare_r", 1.2))):
+                d = (u - uw) / (self.Ra * 1.6)
+                if abs(d) < 1: hw += W * fl * fk * (1 - d * d) ** 2
+        wa = p.get("waist", 0.0)
+        if wa:
+            um = 0.5 * (self.uf + self.ur); d = (u - um) / (0.5 * (self.ur - self.uf))
+            if abs(d) < 1: hw -= W * wa * (1 - d * d)
+        return hw
+
+    def section(self, u):
+        """Half section points from bottom centre (0) to top centre (10)."""
+        p = self.p
+        ybc, ybo = self.bottoms(u)
+        yt, hw = self.top(u), self.half_w(u)
+        fen = self.fender(u)
+        hh = (yt + fen) - ybo
+        rho = p.get("rho", 0.8)
+        cr = p.get("crown", 0.01) * self.H
+        sh = p.get("shoulder", 0.70)
+        wi = p.get("well_in", 0.50)
+        return [(0.0, ybc), (wi * hw, ybc), ((wi + 0.05) * hw, ybo), (0.80 * hw, ybo),
+                (0.955 * hw, ybo + 0.09 * hh), (1.0 * hw, ybo + 0.42 * hh), (0.985 * hw, ybo + sh * hh),
+                ((0.965 - 0.07 * rho) * hw, yt + fen - (0.03 + 0.07 * rho) * hh),
+                ((0.84 - 0.10 * rho) * hw, yt + fen),
+                (0.42 * hw, yt + 0.5 * (fen + cr) + p.get("hood_ridge", 0.0) * self.H),
+                (0.0, yt + cr)]
+
+    def top_y_at(self, u, x):
+        pts = self.section(u)[7:]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if x1 <= x <= x0:
+                t = (x - x1) / (x0 - x1 + 1e-12)
+                return y1 + t * (y0 - y1)
+        return pts[0][1]
+
+    # ---------------- stations ----------------
+    def stations(self):
+        if self.st: return self.st
+        p, L = self.p, self.L
+        c = [0, .006, .016, .03, .05, .075, .105, .14]
+        c += list(np.arange(0.18, 0.86, 0.045))
+        c += [.87, .9, .925, .948, .966, .98, .991, 1.0]
+        c = [x * L for x in c]
+        for uw in (self.uf, self.ur):
+            for th in np.linspace(0, math.pi, 9):
+                c.append(uw + self.Ra * math.cos(th))
+            c += [uw - self.Ra * 1.25, uw + self.Ra * 1.25]
+        for k in ("ws", "bw", "hood_u"):
+            c.append(p[k] * L)
+        if p.get("cockpit"):
+            c += [p["cockpit"][0] * L, p["cockpit"][1] * L]
+        self.st = merge_stations(c, L, 0.008 * L)
+        self.rings = [self.section(u) for u in self.st]
+        return self.st
+
+    def body_tag(self, um, k):
+        p, L = self.p, self.L
+        u = um / L
+        if k <= 2: return "under"
+        if k == 3: return "under" if (p.get("dark_rocker") or any(abs(um - uw) < self.Ra * 1.3 for uw in (self.uf, self.ur))) else "paint"
+        ck = p.get("cockpit")
+        if ck and ck[0] <= u <= ck[1] and k >= 8: return "interior"
+        return "paint"
+
+    # ---------------- surface sampling for decals ----------------
+    def faceted_section(self, u):
+        st = self.stations()
+        i = max(0, min(len(st) - 2, int(np.searchsorted(st, u) - 1)))
+        t = (u - st[i]) / (st[i + 1] - st[i])
+        a, b = np.array(self.rings[i]), np.array(self.rings[i + 1])
+        return a * (1 - t) + b * t
+    def _row(self, u):
+        pts = self.faceted_section(u)[4:]
+        seg = np.linalg.norm(np.diff(pts, axis=0), axis=1)
+        cum = np.concatenate([[0], np.cumsum(seg)])
+        return pts, cum
+    def s_to_q(self, u, s):
+        """arc-length fraction -> polyline index (knots at integers)"""
+        pts, cum = self._row(u)
+        d = s * cum[-1]
+        j = max(0, min(len(cum) - 2, int(np.searchsorted(cum, d) - 1)))
+        return j + (d - cum[j]) / max(cum[j + 1] - cum[j], 1e-9)
+    def surf_q(self, u, q):
+        pts, _ = self._row(u)
+        j = max(0, min(len(pts) - 2, int(math.floor(q))))
+        t = q - j
+        p = pts[j] * (1 - t) + pts[j + 1] * t
+        return np.array([p[0], p[1], u])
+    def patch(self, mb, u0, u1, sfun, tag, eps=0.006, nu=6, isl=80):
+        L = self.L
+        st = self.stations()
+        us = sorted(set([u0 * L + (u1 - u0) * L * i / nu for i in range(nu + 1)] + [x for x in st if u0 * L < x < u1 * L]))
+        um = us[len(us) // 2]
+        sa, sb = sfun(0.5)
+        qa, qb = self.s_to_q(um, sa), self.s_to_q(um, sb)
+        knots = [k for k in range(7) if qa + 0.05 < k < qb - 0.05]
+        grid = []
+        for u in us:
+            t = min(1.0, max(0.0, (u / L - u0) / max(u1 - u0, 1e-9)))
+            sa, sb = sfun(t)
+            qa, qb = self.s_to_q(u, sa), self.s_to_q(u, sb)
+            qs = [qa] + [min(max(k, qa), qb) for k in knots] + [qb]
+            grid.append([self.surf_q(u, q) for q in qs])
+        G = np.array(grid)
+        ns = G.shape[1] - 1
+        e = eps * self.H
+        Gs = np.zeros_like(G)
+        for i in range(len(us)):
+            for j in range(ns + 1):
+                di = G[min(i + 1, len(us) - 1), j] - G[max(i - 1, 0), j]
+                dj = G[i, min(j + 1, ns)] - G[i, max(j - 1, 0)]
+                n = np.cross(dj, di)
+                n /= (np.linalg.norm(n) + 1e-12)
+                Gs[i, j] = G[i, j] + n * e
+        for i in range(len(us) - 1):
+            for j in range(ns):
+                mb.quad(Gs[i, j], Gs[i, j + 1], Gs[i + 1, j + 1], Gs[i + 1, j], tag, island=isl)
+
+    def cap_frame(self, front):
+        u = 0.0 if front else self.L
+        pts = self.section(u)
+        hw = max(x for x, y in pts); yb = min(y for x, y in pts); yt = max(y for x, y in pts)
+        return u, hw, yb, yt
+    def cap_poly(self, mb, poly, tag, front, layer=1, isl=90):
+        u, hw, yb, yt = self.cap_frame(front)
+        e = 0.004 * self.H * layer
+        z = u - e if front else u + e
+        P = [(x * hw, yb + y * (yt - yb), z) for x, y in poly]
+        c = np.mean(np.array(P), axis=0)
+        for a, b in zip(P, P[1:] + P[:1]):
+            if front: mb.tri(c, b, a, tag, island=isl)
+            else: mb.tri(c, a, b, tag, island=isl)
+
+    # ---------------- build ----------------
+    def build(self):
+        mb = MB()
+        p, L, H = self.p, self.L, self.H
+        st = self.stations()
+        rings = [[(x, y, u) for (x, y) in r] for u, r in zip(st, self.rings)]
+        n = len(rings[0])
+        for i in range(len(st) - 1):
+            um = 0.5 * (st[i] + st[i + 1])
+            for k in range(n - 1):
+                a, b = rings[i][k], rings[i][k + 1]
+                c, d = rings[i + 1][k + 1], rings[i + 1][k]
+                mb.quad(a, b, c, d, self.body_tag(um, k), island=0)
+        self._cap(mb, rings[0], front=True)
+        self._cap(mb, rings[-1], front=False)
+        if p["kind"] in ("closed", "wagon"):
+            self._greenhouse(mb)
+        else:
+            self._roadster(mb)
+        self._mirrors(mb)
+        if p.get("wing"): self._wing(mb)
+        self._decals(mb)
+        full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
+        self._plate(full)
+        return full
+
+    def _cap(self, mb, ring, front):
+        ys = [q[1] for q in ring]; yb, yt = min(ys), max(ys)
+        u = ring[0][2]
+        cy = yb + (yt - yb) * 0.45
+        ctr = (0.0, cy, u)
+        for k in range(len(ring) - 1):
+            a, b = ring[k], ring[k + 1]
+            tag = ("trim" if front else "under") if k <= 3 else "paint"
+            if front: mb.tri(ctr, b, a, tag, island=12)
+            else: mb.tri(ctr, a, b, tag, island=13)
+
+    # ---------------- lights, grilles, intakes ----------------
+    def _decals(self, mb):
+        p = self.p
+        for d in p.get("decals", []):
+            kind = d[0]
+            if kind == "patch":          # ("patch", tag, u0, u1, (sa0, sb0), (sa1, sb1))
+                _, tag, u0, u1, s0, s1 = d[:6]
+                ease = d[6] if len(d) > 6 else 1.0
+                def sf(t, s0=s0, s1=s1, ease=ease):
+                    tt = t ** ease
+                    return (s0[0] + (s1[0] - s0[0]) * tt, s0[1] + (s1[1] - s0[1]) * tt)
+                self.patch(mb, u0, u1, sf, tag)
+            elif kind == "cap":          # ("cap", tag, front, poly, layer)
+                _, tag, front, poly = d[:4]
+                layer = d[4] if len(d) > 4 else 1
+                self.cap_poly(mb, poly, tag, front, layer)
+
+    def _gh_roof(self, u):
+        p, L, H = self.p, self.L, self.H
+        ws, rf, rr, bw = (p[k] * L for k in ("ws", "rf", "rr", "bw"))
+        roof = p.get("roof", 1.0) * H
+        if u <= rf:
+            t = (u - ws) / (rf - ws)
+            e = p.get("ws_curve", 0.35)
+            base = self.top(ws)
+            return base + (roof - base) * (t * (1 + e) - e * t * t)
+        if u <= rr:
+            t = (u - rf) / (rr - rf)
+            return roof - p.get("roof_drop", 0.02) * H * t * t
+        t = (u - rr) / max(bw - rr, 1e-6)
+        r2 = roof - p.get("roof_drop", 0.02) * H
+        end = p.get("rear_end", None)
+        tgt = self.top(bw) if end is None else end * H
+        e = p.get("rear_curve", 0.2)
+        return r2 - (r2 - tgt) * (t * (1 - e) + e * t * t)
+
+    def _greenhouse(self, mb):
+        p, L, H = self.p, self.L, self.H
+        ws, rf, rr, bw = (p[k] * L for k in ("ws", "rf", "rr", "bw"))
+        c = [ws + 0.004 * L]
+        c += [ws + t * (rf - ws) for t in (.15, .35, .55, .78, 1.0)]
+        c += [rf + t * (rr - rf) for t in (.33, .66, 1.0)]
+        c += [rr + t * (bw - rr) for t in (.2, .42, .64, .84, 1.0)]
+        sge = p.get("side_glass_end", 0.5)
+        sge_u = rr + sge * (bw - rr)
+        c += [sge_u]
+        bp = p.get("bpillar")
+        if bp: c += [bp * L - 0.012 * L, bp * L + 0.012 * L]
+        sgs = p.get("side_glass_start")
+        if sgs: c += [sgs * L]
+        st = merge_stations(c, L, 0.004 * L)
+        st = [u for u in st if ws < u <= bw + 1e-9]
+        tumble = p.get("tumble", 0.33)
+        inset = p.get("gh_inset", 0.90)
+        rings = []
+        for u in st:
+            hw = self.half_w(u)
+            gw0 = hw * inset
+            yb = self.top_y_at(u, gw0) - 0.006 * H
+            yr = max(self._gh_roof(u), yb + 0.004 * H)
+            gh = yr - yb
+            gwr = gw0 - tumble * gh
+            tp = p.get("roof_taper", 0.0)
+            if u > rr: gwr *= 1 - tp * (u - rr) / max(bw - rr, 1e-6)
+            rc = p.get("roof_crown", 0.025) * H * min(1.0, gh / (0.25 * H))
+            gt = p.get("glass_top", 0.84)
+            pts = [(gw0, yb),
+                   (gw0 + (gwr - gw0) * 0.45, yb + 0.45 * gh * gt / 0.84),
+                   (gw0 + (gwr - gw0) * gt, yb + gt * gh),
+                   (gwr * 0.97 - 0.012 * self.W, yb + 0.975 * gh),
+                   (gwr * 0.55, yr + rc * 0.75),
+                   (0.0, yr + rc)]
+            rings.append([(x, y, u) for x, y in pts])
+        roofs, roofe = rf - 0.002 * L, rr + 0.002 * L
+        for i in range(len(st) - 1):
+            um = 0.5 * (st[i] + st[i + 1])
+            for k in range(5):
+                if k <= 1:
+                    tag = "glass"
+                    if um > sge_u: tag = "paint"
+                    if sgs and um < sgs * L: tag = "paint"
+                    if bp and abs(um - bp * L) < 0.012 * L: tag = "paint" if p.get("bpillar_paint", False) else "trim"
+                elif k == 2:
+                    tag = "paint"
+                else:
+                    tag = "paint" if roofs <= um <= roofe else "glass"
+                a, b = rings[i][k], rings[i][k + 1]
+                c2, d = rings[i + 1][k + 1], rings[i + 1][k]
+                mb.quad(a, b, c2, d, tag, island=20)
+        last = rings[-1]
+        if last[-1][1] - last[0][1] > 0.03 * H:
+            u = last[0][2]
+            yb = last[0][1]
+            cy = 0.5 * (yb + last[-1][1])
+            ctr = (0.0, cy, u)
+            s = 0.82
+            inner = [(q[0] * s, cy + (q[1] - cy) * s, u) for q in last]
+            for k in range(len(last) - 1):
+                a, b, c2, d = last[k], last[k + 1], inner[k + 1], inner[k]
+                mb.quad(a, b, c2, d, "paint", island=21)
+                mb.tri(ctr, inner[k], inner[k + 1], "glass", island=22)
+            mb.quad((0.0, yb, u), last[0], inner[0], (0.0, cy + (yb - cy) * s, u), "paint", island=21)
+
+    def _roadster(self, mb):
+        p, L, H, W = self.p, self.L, self.H, self.W
+        u0 = p["ws"] * L
+        u1 = u0 + p.get("screen_len", 0.07) * L
+        hscr = p.get("screen_h", 0.25) * H
+        hw = self.half_w(u0) * 0.86
+        yb = self.top_y_at(u0, hw * 0.5) - 0.004 * H
+        cols = [0.0, 0.5, 0.85, 1.0]
+        def pt(t, c):
+            x = hw * c * (1 - 0.12 * t)
+            bend = 0.04 * L * c * c
+            return (x, yb + hscr * t, u0 + (u1 - u0) * t + bend)
+        for j in range(len(cols) - 1):
+            a, b = pt(0, cols[j]), pt(0, cols[j + 1])
+            c, d = pt(0.9, cols[j + 1]), pt(0.9, cols[j])
+            mb.quad(a, b, c, d, "glass", island=30)
+            mb.quad(a, d, c, b, "glass", island=31)
+            e, f = pt(1.0, cols[j + 1]), pt(1.0, cols[j])
+            mb.quad(d, c, e, f, "paint", island=32)
+            mb.quad(d, f, e, c, "paint", island=33)
+        a, b = pt(0, 1.0), pt(1.0, 1.0)
+        t = 0.012 * W
+        mb.quad(a, b, (b[0] + t, b[1], b[2]), (a[0] + t, a[1], a[2]), "paint", island=34)
+        mb.quad(a, (a[0] + t, a[1], a[2]), (b[0] + t, b[1], b[2]), b, "paint", island=35)
+        ck = p.get("cockpit", (p["ws"] + 0.06, p["ws"] + 0.25))
+        us = (ck[0] + 0.55 * (ck[1] - ck[0])) * L
+        x0 = 0.05 * W; x1 = 0.33 * W
+        yseat = self.top_y_at(us, 0.2 * W) - 0.02 * H
+        box(mb, (x0, yseat - 0.05 * H, us - 0.035 * L), (x1, yseat + 0.20 * H, us + 0.01 * L), "interior", 36)
+        if p.get("hoops", True):
+            uh = us + 0.02 * L
+            yh = self.top_y_at(uh, 0.2 * W)
+            box(mb, (x0 + 0.04 * W, yh - 0.02 * H, uh), (x1 - 0.03 * W, yh + 0.09 * H, uh + 0.05 * L), "paint", 37)
+
+    def _mirrors(self, mb):
+        p, L, H, W = self.p, self.L, self.H, self.W
+        u = (p["ws"] + p.get("mirror_u", 0.035)) * L
+        hw = self.half_w(u) * p.get("gh_inset", 0.90)
+        y = self.top_y_at(u, hw) + 0.06 * H
+        box(mb, (hw + 0.01 * W, y, u), (hw + 0.075 * W, y + 0.055 * H, u + 0.03 * L), "paint", 40, taper=0.7)
+        box(mb, (hw - 0.01 * W, y - 0.05 * H, u + 0.012 * L), (hw + 0.025 * W, y + 0.01 * H, u + 0.022 * L), "trim", 41)
+
+    def _wing(self, mb):
+        p, L, H, W = self.p, self.L, self.H, self.W
+        uw, hgt, chord, span = p["wing"]
+        u0 = uw * L
+        y0 = self.top(u0) + hgt * H
+        x1 = span * W / 2
+        th = 0.025 * H
+        box(mb, (0.0, y0, u0), (x1, y0 + th, u0 + chord * L), "paint", 50, open_x0=True)
+        box(mb, (x1, y0 - 0.06 * H, u0 - 0.005 * L), (x1 + 0.012 * W, y0 + 0.07 * H, u0 + chord * L + 0.005 * L), "paint", 51)
+        xs = x1 * 0.6
+        box(mb, (xs - 0.01 * W, self.top_y_at(u0, xs) - 0.01 * H, u0 + chord * 0.3 * L), (xs + 0.01 * W, y0, u0 + chord * 0.6 * L), "trim", 52)
+
+    def _plate(self, mb):
+        p, L, H, W = self.p, self.L, self.H, self.W
+        u = L + 0.006 * H
+        yc_, yo = self.bottoms(L)
+        yt = self.top(L)
+        yc = yc_ + (yt - yc_) * p.get("plate_y", 0.45)
+        w, h = 0.11 * W, 0.045 * H
+        mb.quad((-w, yc - h, u), (w, yc - h, u), (w, yc + h, u), (-w, yc + h, u), "plate", island=70)
+
+def box(mb, lo, hi, tag, island, taper=1.0, open_x0=False):
+    x0, y0, z0 = lo; x1, y1, z1 = hi
+    zc = 0.5 * (z0 + z1)
+    def P(x, y, z):
+        if x == x1 and taper != 1.0:
+            yc = 0.5 * (y0 + y1)
+            return (x, yc + (y - yc) * taper, zc + (z - zc) * taper)
+        return (x, y, z)
+    v = {}
+    for xi, x in enumerate((x0, x1)):
+        for yi, y in enumerate((y0, y1)):
+            for zi, z in enumerate((z0, z1)):
+                v[(xi, yi, zi)] = P(x, y, z)
+    faces = [((1,0,0),(1,1,0),(1,1,1),(1,0,1)), ((0,0,0),(0,0,1),(0,1,1),(0,1,0)),
+             ((0,1,0),(0,1,1),(1,1,1),(1,1,0)), ((0,0,0),(1,0,0),(1,0,1),(0,0,1)),
+             ((0,0,1),(1,0,1),(1,1,1),(0,1,1)), ((0,0,0),(0,1,0),(1,1,0),(1,0,0))]
+    for fi, f in enumerate(faces):
+        if open_x0 and fi == 1: continue
+        mb.quad(*[v[i] for i in f], tag, island=island * 10 + fi)
