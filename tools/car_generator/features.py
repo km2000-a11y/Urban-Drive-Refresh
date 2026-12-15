@@ -357,3 +357,22 @@ def build_kit(car, items):
         else: raise ValueError(k)
     full = MB(); full.extend(right); full.extend(right.mirrored_x()); full.extend(full_extra)
     return full
+
+
+def exhausts(car, mb, n=1, x0=0.30, gap=0.07, r=0.028):
+    """round-ish tail pipes poking out under the rear bumper (right half; mirrored)."""
+    L, H, W = car.L, car.H, car.W
+    yb = car.bottoms(L)[1] + 0.05 * H
+    for i in range(n):
+        x = (x0 - i * gap) * W
+        beam(mb, (x, yb, L - 0.03 * L), (x, yb, L + 0.025 * L), 2.2 * r * H, 2.2 * r * H, "chrome", 960 + i * 8)
+        box(mb, (x - 0.8 * r * H, yb - 0.8 * r * H, L + 0.0255 * L), (x + 0.8 * r * H, yb + 0.8 * r * H, L + 0.026 * L), "under", 975 + i)
+
+def side_exhaust(car, mb):
+    """pipes exiting the sill just ahead of the rear wheel (Sagaris style)."""
+    L, H, W = car.L, car.H, car.W
+    u = car.ur - car.Ra * 1.25
+    y = car.bottoms(u)[1] + 0.05 * H
+    x = car.half_w(u)
+    for i, dy in enumerate((0.0, 0.07 * H)):
+        beam(mb, (x - 0.06 * W, y + dy, u - 0.02 * L), (x + 0.015 * W, y + dy, u - 0.02 * L), 0.035 * H, 0.035 * H, "chrome", 980 + i)

@@ -1,30 +1,32 @@
 [gd_scene load_steps=26 format=3 uid="uid://w2tv6db2io6j"]
 
 [ext_resource type="Script" uid="uid://cal1vadg8ruea" path="res://Scripts/morgan_aero_8.gd" id="1_y0xy8"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_y0xy8"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_1wrt1"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_s080k"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_y0xy8"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_4nw15"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/kit2.res" id="ud_kit2"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/shell.res" id="ud_shell"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/details.res" id="ud_details"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.752941, 0.752941, 0.752941, 1)
 metallic = 0.12
 metallic_specular = 0.6
 roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlqbx"]
-albedo_color = Color(0, 0, 1, 1)
-
-[sub_resource type="TextMesh" id="TextMesh_8cjtc"]
-text = "19"
-font_size = 32
-depth = 0.004
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uddecal"]
 albedo_color = Color(0.04, 0.05, 0.12, 1)
@@ -40,6 +42,14 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="TextMesh" id="TextMesh_suri6"]
 text = "KESTREL MOTORSPORT"
 font_size = 10
+depth = 0.004
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlqbx"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_8cjtc"]
+text = "19"
+font_size = 32
 depth = 0.004
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]

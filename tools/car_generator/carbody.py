@@ -143,8 +143,17 @@ class Car:
                 (0.955 * hw, ybo + 0.09 * hh), (1.0 * hw, ybo + 0.42 * hh), (0.985 * hw, ybo + sh * hh),
                 ((0.965 - 0.07 * rho) * hw, yt + fen - (0.03 + 0.07 * rho) * hh),
                 ((0.84 - 0.10 * rho) * hw, yt + fen),
-                (0.42 * hw, yt + 0.5 * (fen + cr) + p.get("hood_ridge", 0.0) * self.H),
-                (0.0, yt + cr)]
+                (0.42 * hw, yt + 0.5 * (fen + cr) + self._ridge(u) * 0.5),
+                (0.0, yt + cr + self._ridge(u))]
+
+    def _ridge(self, u):
+        """power bulge along the middle of the bonnet only"""
+        r = self.p.get("hood_ridge", 0.0)
+        if not r: return 0.0
+        a, b = self.p["hood_u"] * self.L, (self.p["ws"] - 0.02) * self.L
+        if u <= a or u >= b: return 0.0
+        t = (u - a) / (b - a)
+        return r * self.H * math.sin(math.pi * t) ** 0.6
 
     def top_y_at(self, u, x):
         pts = self.section(u)[7:]
@@ -283,6 +292,9 @@ class Car:
             elif name == "running_boards": features.running_boards(self, mb, *args)
             elif name == "flares": features.fender_flares(self, mb, *args)
             elif name == "grille_bars": features.grille_bars(self, mb, *args)
+            elif name == "ducktail": features.ducktail(self, mb, "paint")
+            elif name == "exhaust": features.exhausts(self, mb, *args)
+            elif name == "side_exhaust": features.side_exhaust(self, mb)
         full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
         self._plate(full)
         for ex in p.get("extras", []):
@@ -314,6 +326,13 @@ class Car:
                     tt = t ** ease
                     return (s0[0] + (s1[0] - s0[0]) * tt, s0[1] + (s1[1] - s0[1]) * tt)
                 self.patch(mb, u0, u1, sf, tag)
+            elif kind in ("fvent", "rvent"):   # ("fvent", tag, du, length, s0, s1)
+                _, tag, du, ln, s0, s1 = d[:6]
+                if kind == "fvent":
+                    u0 = (self.uf + self.Ra * 1.08) / self.L + du
+                else:
+                    u0 = (self.ur - self.Ra * 1.08) / self.L - du - ln
+                self.patch(mb, u0, u0 + ln, lambda t, s0=s0, s1=s1: (s0, s1), tag, nu=3)
             elif kind == "cap":          # ("cap", tag, front, poly, layer)
                 _, tag, front, poly = d[:4]
                 layer = d[4] if len(d) > 4 else 1
@@ -387,7 +406,7 @@ class Car:
                 elif k == 2:
                     tag = "paint"
                 else:
-                    tag = "paint" if roofs <= um <= roofe else "glass"
+                    tag = p.get("roof_tag", "paint") if roofs <= um <= roofe else "glass"
                 a, b = rings[i][k], rings[i][k + 1]
                 c2, d = rings[i + 1][k + 1], rings[i + 1][k]
                 mb.quad(a, b, c2, d, tag, island=20)

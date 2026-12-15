@@ -16,7 +16,7 @@
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/crown_vic/details.res" id="ud_details"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_dish.res" id="ud_wheel"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/crown_vic/kit1.res" id="ud_kit1"]
 

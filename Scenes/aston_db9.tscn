@@ -1,13 +1,21 @@
 [gd_scene load_steps=18 format=3 uid="uid://bh6i0v8m5aont"]
 
 [ext_resource type="Script" uid="uid://c7j4r626feeqh" path="res://Scripts/aston_db9_2007.gd" id="1_mmf8n"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_mmf8n"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_ati5w"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_mmf8n"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_tf7do"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_q8w4g"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/aston_db9/details.res" id="ud_details"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/aston_db9/shell.res" id="ud_shell"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/aston_db9/details.res" id="ud_details"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]

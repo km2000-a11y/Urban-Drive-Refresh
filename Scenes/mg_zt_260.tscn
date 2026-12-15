@@ -134,9 +134,9 @@ mesh = ExtResource("ud_shell")
 mesh = ExtResource("ud_details")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.294568, 0.248355, 1.06182)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.294568, 0.234868, 1.06182)
 script = ExtResource("6_gb32h")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.237311, 0.248355, 1.06182)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.237311, 0.234868, 1.06182)
 script = ExtResource("6_gb32h")
