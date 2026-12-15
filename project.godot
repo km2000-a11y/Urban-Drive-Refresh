@@ -18,7 +18,7 @@ config/name="Urban Drive "
 run/main_scene="res://Scenes/main_menu.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="uid://bfxg1tguer21d"
+config/icon="uid://qj0qvhh8okwb"
 run/disable_stdout.template_release=true
 
 [autoload]
