@@ -396,7 +396,13 @@ func _advance_waypoint() -> void:
 		to.y = 0.0
 		var dist := to.length()
 		var reached := dist < REACH_RADIUS
-		var passed := dist < PASS_MAX_DIST and incoming.dot(to) < 0.0
+		var facing_forward := (-car.transform.basis.z).dot(incoming) > 0.0
+
+		var passed := (
+			dist < PASS_MAX_DIST
+			and incoming.dot(to) < 0.0
+			and facing_forward
+		)
 		if passed or reached:
 			car.current_wp = (idx + 1) % n
 		else:
@@ -698,35 +704,55 @@ func _check_stuck(delta: float, thr: float) -> void:
 
 
 func _begin_unstuck() -> void:
-	_unstuck_count = mini(_unstuck_count + 1, 4)
-	_unstuck_left = minf(0.9 + 0.35 * float(_unstuck_count), 2.2)
-	# Steer opposite to _last_err while reversing so the nose pivots toward the path
-	if absf(_last_err) > 0.3:
-		_unstuck_steer = -signf(_last_err) * 0.9
-	else:
-		_unstuck_steer = (-1.0 if randf() < 0.5 else 1.0) * 0.6
 	_stuck_time = 0.0
 	_free_time = 0.0
 	_braking = false
+
 	_offset = 0.0
 	_side = 0.0
 	_hold_timer = 0.0
 
+	# Short reverse only.
+	_unstuck_left = 0.6
+
+	# Keep steering nearly straight.
+	_unstuck_steer = 0.0
 
 func _run_unstuck(delta: float) -> void:
 	_unstuck_left -= delta
+
+	# Check if we're already pointing roughly toward the next waypoint.
+	var target_dir := _pos[car.current_wp] - car.global_position
+	target_dir.y = 0.0
+
+	if target_dir.length_squared() > 1.0:
+		target_dir = target_dir.normalized()
+
+		var forward := -car.transform.basis.z
+		forward.y = 0.0
+		forward = forward.normalized()
+
+		# If we're not facing backwards anymore,
+		# cancel recovery immediately.
+		if forward.dot(target_dir) > 0.0:
+			_unstuck_left = 0.0
+
 	car.reversing = true
 	car.current_gear = -1
+
 	car.ai_throttle = 1.0
 	car.ai_brake = 0.0
-	car.ai_steer = _unstuck_steer
+	car.ai_steer = 0.0
 	car.ai_wants_nitro = false
+
 	if _unstuck_left <= 0.0:
 		car.reversing = false
 		car.current_gear = 1
-		_smooth_steer = 0.0
-		_unstuck_cooldown = 1.5
 
+		_smooth_steer = 0.0
+		_stuck_time = 0.0
+
+		_unstuck_cooldown = 1.5
 
 # ----------------------------------------------------------------------------
 # MISC

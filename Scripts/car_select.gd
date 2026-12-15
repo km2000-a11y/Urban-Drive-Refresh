@@ -1567,7 +1567,7 @@ func load_preview_car(path: String):
 	else:
 		model_root = car
 
-	model_root.scale = Vector3.ONE * 1.5
+	model_root.scale = Vector3.ONE * 1.9
 	model_root.position = Vector3.ZERO
 
 	# -------------------------

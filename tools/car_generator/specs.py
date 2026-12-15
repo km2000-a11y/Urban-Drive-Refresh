@@ -1,4 +1,7 @@
 from carbody import rrect, ellipse
+def P(tag, u0, u1, s0, s1, ease=1.0): return ("patch", tag, u0, u1, s0, s1, ease)
+def F(tag, poly, layer=1): return ("cap", tag, True, poly, layer)
+def R(tag, poly, layer=1): return ("cap", tag, False, poly, layer)
 """Per-car design specs. Real-world dimensions in metres (approximate), scaled into game units.
 u-values are fractions of body length from the front bumper; heights are fractions of total height.
 Decals: ("patch", tag, u0, u1, (s_lo, s_hi) at u0, (s_lo, s_hi) at u1[, ease]) sits on the body surface;
@@ -43,15 +46,18 @@ ARCH = {
 
 # name: (scene, arch, L, W, H, WB, FO, tyreD, overrides)
 CARS = {
- "Colossus Titan Max":   ("hummer_h1", "box_suv", 4.69, 2.20, 1.90, 3.30, 0.62, 0.94, dict(wheel="dish", flare=.0, sill=.30, tire_w=.36, roof=1.0, hood_f=.58, nose_top=.56, cowl=.62, belt_r=.62, deck=.62, rf=.43, ws=.38)),
- "Colossus Behemoth":    ("hummer_h2", "box_suv", 4.82, 2.06, 2.01, 3.12, 0.74, 0.88, dict(wheel="spoke7", rho=.15, tumble=.10, rr=.93, bw=.975, rear_end=.88, ws=.35, rf=.42)),
- "Strandberg Colosso":   ("audi_q7", "suv", 4.80, 1.90, 1.78, 2.86, 0.92, 0.76, dict(wheel="spoke5")),
- "Mir Cars Nightwolf":   ("lexus_lx470", "suv", 4.89, 1.94, 1.85, 2.85, 0.88, 0.78, dict(rho=.4, tumble=.14, rear_end=.88, wheel="spoke7", nose_top=.53)),
+ "Colossus Titan Max":   ("hummer_h1", "box_suv", 4.69, 2.20, 1.90, 3.30, 0.62, 0.94, dict(wheel="dish", sill=.30, tire_w=.36, nose_top=.56, hood_f=.63, hood_u=.14, cowl=.68, fender=.03, fender_base=.03, fender_len=3.0, belt_r=.67, deck=.67, tail_top=.66, ws=.41, rf=.45, rr=.97, bw=.99, rear_end=.98, glass_top=.80, tumble=.03, roof_crown=.0, bpillar=.62, side_glass_end=.9, nose_round=.03, decals=[F("grille", rrect(x, .58, .08, .48, .5), 1) for x in (0.0, .20, .40)] + [F("headlight", ellipse(.74, .62, .16, .27, 12), 2), F("trim", rrect(0, .12, 1.9, .2, .1)), R("taillight", rrect(.88, .70, .10, .26, .2)), R("trim", rrect(0, .14, 1.9, .2, .1))])),
+ "Colossus Behemoth":    ("hummer_h2", "box_suv", 4.82, 2.06, 2.01, 3.12, 0.74, 0.88, dict(wheel="spoke7", rho=.18, tumble=.10, ws=.34, rf=.45, rr=.90, bw=.975, rear_end=.86, rear_curve=.1, glass_top=.86, belt_r=.60, cowl=.60, deck=.60, nose_top=.52, hood_f=.58, hood_u=.06, roof_crown=.01, extras=["roof_rack", "flares", "running_boards", "spare"], decals=[F("chrome", rrect(0, .62, 1.24, .54, .1), 1)] + [F("grille", rrect(x, .62, .10, .40, .5), 2) for x in (0.0, .22, .44)] + [F("headlight", rrect(.82, .64, .20, .26, .9), 2), F("chrome", rrect(.82, .64, .25, .32, .9), 1), F("trim", rrect(0, .14, 1.9, .2, .1)), R("taillight", rrect(.88, .72, .12, .34, .2)), R("trim", rrect(0, .14, 1.9, .2, .1))])),
+ "Strandberg Colosso":   ("audi_q7", "suv", 4.80, 1.90, 1.78, 2.86, 0.92, 0.76, dict(wheel="spoke5", rho=.80, rr=.78, bw=.965, rear_end=.66, rear_curve=.35, roof_drop=.035, ws=.33, rf=.45, side_glass_end=.55, dark_rocker=True, extras=["roof_rails", ("grille_bars", 3, .42, .86, .34)], decals=[F("headlight", rrect(.70, .70, .48, .22, .6), 2), F("grille", rrect(0, .64, .62, .40, .3)), F("chrome", rrect(0, .64, .68, .46, .3), 1), F("trim", rrect(0, .18, 1.6, .22, .3)), P("taillight", .93, 1.0, (.26, .86), (.26, .88)), R("taillight", rrect(.86, .66, .16, .56, .3)), R("trim", rrect(0, .12, 1.6, .18, .2))])),
+ "Mir Cars Nightwolf":   ("lexus_lx470", "suv", 4.89, 1.94, 1.85, 2.85, 0.88, 0.78, dict(rho=.30, tumble=.12, rr=.94, bw=.975, rear_end=.92, rear_curve=0, ws=.34, rf=.44, nose_top=.56, hood_f=.60, hood_u=.05, roof_crown=.01, wheel="spoke7", extras=["roof_rails", "running_boards", ("grille_bars", 5, .34, .88, .52)], decals=[F("headlight", rrect(.78, .66, .32, .30, .2), 2), F("grille", rrect(0, .62, 1.0, .56, .15)), F("chrome", rrect(0, .62, 1.08, .62, .15), 1), F("chrome", rrect(0, .20, 1.7, .05, .2), 2), F("trim", rrect(0, .12, 1.7, .14, .2)), P("taillight", .955, 1.0, (.22, .48), (.22, .48)), R("taillight", rrect(.80, .66, .26, .26, .2)), R("chrome", rrect(0, .70, 1.2, .06, .2)), R("trim", rrect(0, .12, 1.7, .16, .2))])),
  "Brutus Viper":         ("gt500", "muscle_fb", 4.75, 1.83, 1.30, 2.74, 0.98, 0.66, dict(scoopless=True)),
  "Mir Cars Hutch":       ("chevelle_ss", "muscle_co", 5.15, 1.92, 1.35, 2.84, 1.00, 0.68, dict(rr=.64, bw=.80, rear_curve=.3, side_glass_end=.1)),
- "Straeda Volant":       ("cooper_s", "roadster", 3.72, 1.68, 1.41, 2.47, 0.62, 0.61, dict(nose_top=.48, hood_f=.60, hood_u=.06, cowl=.66, belt_r=.68, deck=.68, tail_top=.62, ws=.36, bw=.80, cockpit=(.42, .78), sill=.16, screen_h=.36, screen_len=.12, rho=.6, wheel="spoke5", nose_round=.15)),
- "Eisenach Bengal":      ("bmw_135", "hatch", 4.24, 1.75, 1.42, 2.66, 0.70, 0.64, dict(ws=.39, rf=.55, nose_top=.42, hood_f=.52, cowl=.62, belt_r=.66, wheel="spoke10", grille="kidney")),
- "Schroder Atrix Q32":   ("audi_tt", "roadster", 4.04, 1.76, 1.35, 2.42, 0.82, 0.64, dict(rho=1.0, nose_top=.40, hood_f=.55, cowl=.66, belt_r=.70, deck=.70, tail_top=.62, ws=.39, cockpit=(.44, .72), flare=.02, wheel="y5", nose_round=.18, tail_round=.12)),
+ "Straeda Volant":       ("cooper_s", "roadster", 3.72, 1.68, 1.41, 2.47, 0.62, 0.61, dict(nose_top=.48, hood_f=.60, hood_u=.06, cowl=.66, belt_r=.68, deck=.68, tail_top=.62, ws=.36, bw=.80, cockpit=(.40, .86), rear_seats=True, drive="R", hoops_tag="trim", sill=.16, screen_h=.36, screen_len=.12, rho=.6, wheel="spoke5", nose_round=.15)),
+ "Eisenach Bengal":      ("bmw_135", "hatch", 4.24, 1.75, 1.42, 2.66, 0.70, 0.64, dict(ws=.39, rf=.55, nose_top=.42, hood_f=.52, cowl=.62, belt_r=.66, wheel="spoke10",
+        decals=[F("headlight", rrect(.72, .68, .40, .24, .5), 2), F("chrome", rrect(0, .58, .64, .30, .45), 1), F("grille", rrect(0, .58, .58, .24, .45), 2),
+                F("grille", rrect(0, .22, 1.0, .16, .5)), F("trim", rrect(.62, .22, .16, .14, .6), 2),
+                P("taillight", .955, 1.0, (.24, .48), (.26, .48)), R("taillight", rrect(.78, .70, .30, .26, .4))])),
+ "Schroder Atrix Q32":   ("audi_tt", "roadster", 4.04, 1.76, 1.35, 2.42, 0.82, 0.64, dict(rho=1.0, nose_top=.40, hood_f=.55, cowl=.66, belt_r=.70, deck=.70, tail_top=.62, ws=.39, cockpit=(.44, .72), drive="L", flare=.02, wheel="y5", nose_round=.18, tail_round=.12)),
  "Berkshire Siamese":    ("jaguar_x_type", "sedan", 4.67, 1.79, 1.39, 2.71, 0.88, 0.64, dict(rho=.9, nose_top=.40, hood_f=.53, wheel="spoke5")),
  "Mir Cars Goblin":      ("ford_mondeo", "sedan", 4.93, 1.86, 1.45, 2.91, 0.92, 0.66, dict(wheel="spoke7")),
  "Brutus Miami":         ("mg_zt_260", "lux", 5.10, 1.90, 1.40, 2.85, 1.05, 0.68, dict(rho=.55, bw=.83, rr=.68, wheel="multi")),
@@ -62,13 +68,21 @@ CARS = {
  "Brutus Mammoth":       ("crown_vic", "box_sedan", 5.39, 1.99, 1.47, 2.91, 1.10, 0.69, dict(wheel="spoke5")),
  "Strandberg Predator":  ("s60r", "wagon", 4.71, 1.76, 1.43, 2.66, 0.92, 0.64, dict(wheel="spoke5", grille="wide")),
  "Zenith Stingray":      ("infiniti_m56", "sedan", 4.92, 1.78, 1.41, 2.70, 1.00, 0.66, dict(rho=.9, rr=.69, wheel="spoke7")),
- "Kronstadt Atrocity":   ("sl_65", "sedan", 4.82, 1.82, 1.45, 2.85, 0.92, 0.66, dict(rho=.8, wheel="multi", flare=.01)),
+ "Kronstadt Atrocity":   ("sl_65", "sedan", 4.82, 1.82, 1.45, 2.85, 0.92, 0.66, dict(rho=.8, wheel="multi", flare=.01,
+        decals=[F("chrome", ellipse(.61, .66, .22, .42, 14), 1), F("chrome", ellipse(.80, .67, .25, .46, 14), 1),
+                F("headlight", ellipse(.61, .66, .18, .35, 14), 2), F("headlight", ellipse(.80, .67, .21, .39, 14), 2),
+                F("grille", rrect(0, .60, .38, .34, .25)), F("chrome", rrect(0, .60, .42, .38, .25), .5), F("grille", rrect(0, .22, 1.0, .14, .6)),
+                P("taillight", .962, 1.0, (.20, .44), (.20, .46)), R("taillight", rrect(.72, .70, .40, .24, .4))])),
  "Schroder Prince":      ("passat", "sedan", 4.70, 1.74, 1.46, 2.70, 0.92, 0.64, dict(rho=.9, rf=.48, rr=.68, roof_drop=.04, wheel="spoke5")),
  "Zenith Horizon":       ("nissan_350z", "coupe", 4.31, 1.82, 1.32, 2.65, 0.85, 0.66, dict(ws=.36, rf=.52, rr=.62, bw=.88, rear_curve=.5, rho=.9, roof_drop=.05, wheel="spoke7", flare=.03, tail_top=.62)),
  "Brutus Dragster":      ("pontiac_gto", "coupe", 4.82, 1.84, 1.39, 2.79, 0.95, 0.66, dict(rear_curve=.2, rr=.68, bw=.84, rho=.85, wheel="spoke5")),
  "Kestrel Seabird":      ("lotus_exige_s", "mid", 3.80, 1.72, 1.16, 2.30, 0.75, 0.60, dict(ws=.30, rf=.48, rr=.58, bw=.84, wing=(.92, .10, .07, .92), wheel="spoke5")),
  "Kuro Serenity":        ("lexus_sc", "coupe", 4.89, 1.80, 1.35, 2.69, 1.05, 0.64, dict(rho=1.0, rr=.65, bw=.86, rear_curve=.35, wheel="spoke7")),
- "Kestrel Speedster":    ("morgan_aero_8", "roadster", 4.15, 1.77, 1.20, 2.53, 0.68, 0.64, dict(flare=.05, waist=.03, rho=1.0, nose_top=.38, hood_f=.50, cowl=.66, belt_r=.66, ws=.47, cockpit=(.52, .74), bw=.74, wheel="multi", nose_round=.2, tail_round=.12)),
+ "Kestrel Speedster":    ("morgan_aero_8", "roadster", 4.15, 1.77, 1.20, 2.53, 0.68, 0.64, dict(flare=.05, waist=.03, rho=1.0, nose_top=.40, hood_f=.50, cowl=.66, belt_r=.66, ws=.47, cockpit=(.52, .74), drive="R", bw=.74, wheel="multi", nose_round=.2, tail_round=.12,
+        decals=[F("grille", ellipse(0, .40, .46, .40, 16)), F("chrome", ellipse(0, .40, .52, .46, 16), 0.5),
+                F("chrome", ellipse(.60, .64, .36, .44, 14, -22), 1), F("headlight", ellipse(.60, .64, .30, .38, 14, -22), 2),
+                F("trim", ellipse(.52, .62, .10, .13, 10), 3),
+                P("taillight", .958, 1.0, (.22, .44), (.22, .46)), R("taillight", ellipse(.72, .68, .22, .26, 12))])),
  "Berkshire Blunt":      ("jaguar_xkr", "gt", 4.76, 1.83, 1.29, 2.59, 1.05, 0.68, dict(rho=1.0, ws=.42, rf=.57, rr=.66, wheel="spoke5", flare=.01)),
  "Berkshire V12-S":      ("aston_db9", "gt", 4.71, 1.875, 1.27, 2.74, 0.93, 0.68, dict()),
  "Bartoli Cruiser":      ("4200_gt", "gt", 4.52, 1.82, 1.31, 2.44, 0.95, 0.66, dict(rr=.67, bw=.86, rear_curve=.3, wheel="spoke7", flare=.015)),
@@ -76,19 +90,16 @@ CARS = {
  "Brutus Venom":         ("corvette_z06", "gt", 4.46, 1.94, 1.24, 2.69, 0.95, 0.68, dict(ws=.45, rf=.59, rr=.67, bw=.89, nose_top=.32, hood_f=.45, wheel="spoke10", flare=.03, grille="intake")),
  "Kestrel Battleaxe":    ("sagaris", "gt", 4.05, 1.85, 1.20, 2.36, 0.85, 0.64, dict(ws=.43, rf=.58, rr=.66, bw=.88, wheel="race", flare=.03, wing=(.94, .02, .05, .7))),
  "Linetti Shepherd":     ("gallardo", "mid", 4.30, 1.90, 1.165, 2.56, 0.95, 0.66, dict()),
- "Linetti Firestorm":    ("diablo_road", "mid", 4.47, 2.04, 1.12, 2.65, 1.00, 0.68, dict(kind="roadster", screen_h=.22, screen_len=.11, cockpit=(.33, .55), hoops=False, wheel="spoke5")),
+ "Linetti Firestorm":    ("diablo_road", "mid", 4.47, 2.04, 1.12, 2.65, 1.00, 0.68, dict(kind="roadster", screen_h=.22, screen_len=.11, cockpit=(.33, .55), hoops=False, drive="L", wheel="spoke5")),
  "Linetti Terror":       ("murcielago", "mid", 4.58, 2.05, 1.135, 2.665, 1.00, 0.68, dict(wheel="spoke5")),
  "Mir Cars Raptor":      ("saleen_s7", "mid", 4.77, 1.99, 1.04, 2.70, 1.05, 0.68, dict(ws=.29, rf=.45, rr=.52, bw=.66, wing=(.88, .06, .08, .8), wheel="multi")),
  "Kestrel Guillotine":   ("tvr_tuscan", "gt", 4.24, 1.81, 1.20, 2.36, 0.90, 0.64, dict(ws=.42, rf=.58, rr=.66, bw=.86, wheel="spoke5", flare=.035)),
- "Brutus Thunderbolt":   ("ford_cobra", "roadster", 4.19, 1.92, 1.15, 2.50, 0.85, 0.70, dict(flare=.06, waist=.03, rho=.95, nose_top=.40, hood_f=.53, cowl=.66, belt_r=.66, ws=.48, bw=.74, cockpit=(.53, .74), wheel="spoke5", grille="wide")),
+ "Brutus Thunderbolt":   ("ford_cobra", "roadster", 4.19, 1.92, 1.15, 2.50, 0.85, 0.70, dict(flare=.06, waist=.03, rho=.95, nose_top=.40, hood_f=.53, cowl=.66, belt_r=.66, ws=.48, bw=.74, cockpit=(.53, .74), drive="L", helmet=True, wheel="spoke5", grille="wide")),
  "Mir Cars Athletic C70":("zonda", "mid", 4.35, 2.06, 1.15, 2.73, 0.85, 0.68, dict(rf=.44, rr=.55, bw=.74, roof_drop=.06, rear_curve=.4, wing=(.93, .04, .05, .5), wheel="multi")),
  "Bartoli Track Cruiser":("mc12", "mid", 5.14, 2.10, 1.21, 2.80, 1.25, 0.70, dict(ws=.32, rf=.47, rr=.55, bw=.70, wing=(.93, .10, .07, .98), wheel="race")),
 }
 
 
-def P(tag, u0, u1, s0, s1, ease=1.0): return ("patch", tag, u0, u1, s0, s1, ease)
-def F(tag, poly, layer=1): return ("cap", tag, True, poly, layer)
-def R(tag, poly, layer=1): return ("cap", tag, False, poly, layer)
 
 DECALS = {
  "sedan": [F("headlight", rrect(.72, .68, .42, .24, .3), 2),
@@ -134,3 +145,35 @@ DECALS = {
 def spec_decals(arch, ov):
     d = list(DECALS[arch]) if "decals" not in ov else list(ov["decals"])
     return d + list(ov.get("extra_decals", []))
+
+
+# ---------------------------------------------------------------- body kits
+# Hidden by default; Body Kit 1 / Body Kit 2 in the garage switch them on.
+# Kit 2 is the race livery (the game paints the car white for it).
+def C(h): return "col:" + h
+KITS = {
+ "Zenith Horizon":      {1: [("splitter",), ("skirts",), ("wing", .93, .05, .05, .85)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .92, .09, .06, .95), ("stripes", C("1a3fd1"), .05, .03)]},
+ "Berkshire Blunt":     {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .9), ("stripes", C("c41e2a"), .05, .03)]},
+ "Eisenach Bengal":     {1: [("splitter",), ("skirts",), ("roof_wing",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("roof_wing",), ("stripes", C("1c3f94"), .035, .02), ("stripes", C("d62828"), .02, .11)]},
+ "Schroder Prince":     {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .935, .06, .05, .85), ("stripes", C("b3121d"), .05, .03)]},
+ "Brutus Viper":        {1: [("splitter",), ("ducktail",), ("scoop",)],
+                         2: [("splitter",), ("ducktail",), ("scoop", "trim", True), ("stripes", C("0d2a73"), .07, .03)]},
+ "Mir Cars Hutch":      {1: [("splitter",), ("ducktail",), ("scoop",)],
+                         2: [("ducktail",), ("scoop", "trim", True), ("stripes", C("151515"), .06, .03)]},
+ "Kestrel Speedster":   {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("roll_hoop",), ("wing", .93, .08, .05, .8), ("stripes", C("0a5c2e"), .05, .03)]},
+ "Schroder Atrix Q32":  {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("roll_hoop",), ("wing", .93, .08, .05, .85), ("stripes", C("c41e2a"), .05, .03)]},
+ "Strandberg Predator": {1: [("splitter",), ("roof_wing",)],
+                         2: [("splitter",), ("skirts",), ("roof_wing",), ("stripes", C("0b4ea2"), .05, .03), ("stripes", C("ffcc00"), .025, .13)]},
+ "Brutus Dragster":     {1: [("splitter",), ("ducktail",), ("scoop",)],
+                         2: [("splitter",), ("skirts",), ("wing", .93, .08, .05, .9), ("scoop", "trim", True), ("stripes", C("151515"), .06, .03)]},
+ "Brutus Mammoth":      {1: [("splitter",), ("ducktail",)],
+                         2: [("pushbar",), ("lightbar",), ("side_band", C("1a3fa0"))]},
+ "Straeda Volant":      {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("stripes", C("151515"), .045, .035, 0.0, 0.5)]},
+}

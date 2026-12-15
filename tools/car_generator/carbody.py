@@ -27,8 +27,14 @@ def rrect(cx, cy, w, h, r=0.3, n=3):
             pts.append((qx + rr * math.cos(a), qy + rr * math.sin(a)))
     return pts
 
-def ellipse(cx, cy, w, h, n=10):
-    return [(cx + w / 2 * math.cos(2 * math.pi * i / n), cy + h / 2 * math.sin(2 * math.pi * i / n)) for i in range(n)]
+def ellipse(cx, cy, w, h, n=10, rot=0.0):
+    r = math.radians(rot); cr, sr = math.cos(r), math.sin(r)
+    out = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        x, y = w / 2 * math.cos(a), h / 2 * math.sin(a)
+        out.append((cx + x * cr - y * sr, cy + x * sr + y * cr))
+    return out
 
 class Car:
     def __init__(self, p):
@@ -268,8 +274,21 @@ class Car:
         self._mirrors(mb)
         if p.get("wing"): self._wing(mb)
         self._decals(mb)
+        import features
+        for ex in p.get("extras", []):
+            name, args = (ex, ()) if isinstance(ex, str) else (ex[0], ex[1:])
+            if name == "roof_rails": features.roof_rails(self, mb, *args)
+            elif name == "roof_rack": features.roof_rails(self, mb, True, *args)
+            elif name == "bullbar": features.bullbar(self, mb, *args)
+            elif name == "running_boards": features.running_boards(self, mb, *args)
+            elif name == "flares": features.fender_flares(self, mb, *args)
+            elif name == "grille_bars": features.grille_bars(self, mb, *args)
         full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
         self._plate(full)
+        for ex in p.get("extras", []):
+            if ex == "spare": features.spare_on_tailgate(self, full)
+        if p["kind"] == "roadster" and p.get("driver", True):
+            features.driver(self, full)
         return full
 
     def _cap(self, mb, ring, front):
@@ -410,15 +429,14 @@ class Car:
         t = 0.012 * W
         mb.quad(a, b, (b[0] + t, b[1], b[2]), (a[0] + t, a[1], a[2]), "paint", island=34)
         mb.quad(a, (a[0] + t, a[1], a[2]), (b[0] + t, b[1], b[2]), b, "paint", island=35)
-        ck = p.get("cockpit", (p["ws"] + 0.06, p["ws"] + 0.25))
-        us = (ck[0] + 0.55 * (ck[1] - ck[0])) * L
-        x0 = 0.05 * W; x1 = 0.33 * W
-        yseat = self.top_y_at(us, 0.2 * W) - 0.02 * H
-        box(mb, (x0, yseat - 0.05 * H, us - 0.035 * L), (x1, yseat + 0.20 * H, us + 0.01 * L), "interior", 36)
+        import features
+        if not p.get("cockpit"):
+            p["cockpit"] = (p["ws"] + 0.06, p["ws"] + 0.25)
+        features.seats(self, mb)
         if p.get("hoops", True):
-            uh = us + 0.02 * L
+            uh = self.seat_rows[-1] + 0.02 * L
             yh = self.top_y_at(uh, 0.2 * W)
-            box(mb, (x0 + 0.04 * W, yh - 0.02 * H, uh), (x1 - 0.03 * W, yh + 0.09 * H, uh + 0.05 * L), "paint", 37)
+            box(mb, (0.05 * W + 0.04 * W, yh - 0.02 * H, uh), (0.33 * W - 0.03 * W, yh + 0.09 * H, uh + 0.05 * L), p.get("hoops_tag", "paint"), 37)
 
     def _mirrors(self, mb):
         p, L, H, W = self.p, self.L, self.H, self.W

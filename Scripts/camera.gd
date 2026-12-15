@@ -6,7 +6,7 @@ extends Camera3D
 @onready var forward_ref: Node3D = target.get_node("ForwardRef")
 
 # --- Chase cam settings ---
-@export var chase_distance := 8.0
+@export var chase_distance := 6.0
 @export var chase_height := 2.0
 @export var smooth_speed := 10.0
 @export var collision_offset := 0.2

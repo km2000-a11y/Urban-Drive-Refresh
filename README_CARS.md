@@ -1,29 +1,41 @@
-# Urban Drive – new race-car models
+# Urban Drive – race-car models (update 3)
 
-Drop the contents of this zip into the project root (same folder as `project.godot`) and let it overwrite.
-Then open the project in the Godot editor once.
+## Install
+1. Close Godot and back up your project folder.
+2. Extract this zip anywhere, open the extracted folder, select everything inside it (Ctrl+A), copy it.
+3. Paste into the folder that contains `project.godot` and choose "Replace the files in the destination".
+4. Delete the extracted folder if it ended up inside your project, then open the project in Godot.
 
-## What's in here
-- `Models/Cars/<car>/shell.res` – painted body (sits under `ModelRoot/Body`, so the colour picker still works)
-- `Models/Cars/<car>/details.res` – glass, grille, trim, head/tail lights (under `ModelRoot/Details`)
-- `Models/Cars/Wheels/wheel_*.res` – 9 shared wheel styles
-- `Scenes/*.tscn` – the 40 race-car scenes, updated
-- `tools/car_generator/` – the generator, if you want to tweak shapes
-- `previews/` – renders of every car
+## What's new in update 3
+- Colossus Titan Max: body-coloured nose with five grille slots and round lamps (bull bar removed).
+- Colossus Behemoth: chrome grille panel with five slots.
+- Eisenach Bengal: single wide grille with a chrome surround instead of twin kidneys.
+- Kronstadt Atrocity: twin-oval "peanut" headlights.
 
-## What changed in the scenes (and what didn't)
-Changed: the old box meshes under `ModelRoot` were removed; `Body` now holds one `Shell` mesh;
-a `Details` mesh was added; each wheel holder's mesh child got the new wheel mesh (re-positioned visually).
-Headlight glow nodes were kept and moved onto the new headlights. BodyKit1/2 were re-fitted onto the new bodies.
+## Earlier changes (update 2)
+- Open-top cars (Straeda Volant, Schroder Atrix Q32, Kestrel Speedster, Brutus Thunderbolt, Linetti Firestorm)
+  now have seats and a driver with steering wheel. UK cars are right-hand drive; the Thunderbolt driver wears a helmet.
+- Straeda Volant has rear seats and a folded black soft top.
+- Kestrel Speedster has its cross-eyed headlights and oval grille.
+- The four SUVs are distinct:
+  Titan Max = slab-sided with a slatted grille and bull bar;
+  Behemoth = roof rack, tailgate spare wheel, black fender flares, chrome bar grille, side steps;
+  Colosso = rounded with a raked tailgate, tall pillar tail lights, roof rails, grey cladding;
+  Nightwolf = upright with a big chrome grille, chrome trim, roof rails and running boards.
+- Body kits rebuilt for the 12 cars that have them, sized to the new bodies.
+  Still hidden by default (BodyKit1 / BodyKit2 have visible = false) and switched on by the
+  Body Kit 1 / Body Kit 2 buttons in the garage, exactly as before.
+  Kit 1 = sport kit (splitter, skirts, ducktail or wing, hood scoop on the muscle cars).
+  Kit 2 = race livery (stripes, wing, splitter, your sponsor texts and race numbers on doors and roof/bonnet);
+  Brutus Mammoth's Kit 2 is the police version (light bar, push bar, blue door panels).
 
-Not changed: `ModelRoot`, `Body`, `WheelHolder`–`WheelHolder4` transforms (wheelbase / handling identical),
-collision shapes, scripts, sounds, camera, exhaust, everything outside the 40 race cars.
+## Files
+- `Models/Cars/<car>/` – shell.res (paint), details.res (glass, lights, trim, driver), kit1.res / kit2.res
+- `Models/Cars/Wheels/` – shared wheels
+- `Scenes/` – the 40 race-car scenes
+- `tools/car_generator/` – the generator (edit `specs.py`, then run `rebuild.py`)
+- `previews/` – renders
 
-## Tweaking a car
-Edit its line in `tools/car_generator/specs.py` (dimensions, roofline `ws/rf/rr/bw`, `wheel=` style, `wing=`, lights in
-`DECALS`), then run:
-
-    python tools/car_generator/rebuild.py --godot "C:/path/to/Godot_v4.4-stable_win64.exe" "Berkshire V12-S"
-
-Needs Python 3 with `numpy` and `scipy` (`pip install numpy scipy`). Leave out the car name to rebuild all.
-`placement.json` stores where the original models sat, so this works on the already-converted scenes.
+## Tweaking
+    python tools/car_generator/rebuild.py --godot "C:/path/to/Godot.exe" "Straeda Volant"
+Needs Python 3 with numpy and scipy. Body kits are defined at the bottom of `specs.py` (KITS).

@@ -18,6 +18,10 @@
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
+[ext_resource type="ArrayMesh" path="res://Models/Cars/s60r/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/s60r/kit2.res" id="ud_kit2"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
 metallic = 0.12
@@ -29,12 +33,7 @@ albedo_color = Color(1, 0.52549, 0, 1)
 
 [sub_resource type="TextMesh" id="TextMesh_dva8b"]
 text = "SVERIGE"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upglh"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8vqw1"]
-size = Vector3(0.8, 0.2, 0.2)
+depth = 0.004
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -122,37 +121,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21304, 0.258412, 0.996461)
 script = ExtResource("3_57b4m")
 
 [node name="BodyKit1" type="Node3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.899961, 0, 0, 0, 0.937246, 0.000272834, -0.0780975, 0.0671095)
 visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
-transform = Transform3D(-4.37113e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.415086, 0.496628, 0.25354)
+[node name="Kit" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+mesh = ExtResource("ud_kit1")
+
+[node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+transform = Transform3D(0, 0, 0.219375, 0, 0.32175, 0, -0.17875, 0, 0, 0.318731, 0.137159, 0.399359)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.419841, 0.496628, 0.25354)
+[node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+transform = Transform3D(0, 0, -0.219375, 0, 0.32175, 0, 0.17875, 0, 0, -0.296913, 0.137159, 0.399358)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 
 [node name="BodyKit2" type="Node3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.899961, 0, 0, 0, 0.937246, 0.000272834, -0.0780975, 0.0671095)
 visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(-4.37113e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.415086, 0.496628, 0.25354)
+[node name="Kit" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+mesh = ExtResource("ud_kit2")
+
+[node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(0, 0, 0.219375, 0, 0.32175, 0, -0.17875, 0, 0, 0.318731, 0.137159, 0.399359)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.419841, 0.496628, 0.25354)
+[node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(0, 0, -0.219375, 0, 0.32175, 0, 0.17875, 0, 0, -0.296913, 0.137159, 0.399358)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 0, 0, 1, 4.58418e-08, 0.724198, -0.222637)
-material_override = SubResource("StandardMaterial3D_upglh")
-mesh = SubResource("BoxMesh_8vqw1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0383226, 0.144474, -0.156084)

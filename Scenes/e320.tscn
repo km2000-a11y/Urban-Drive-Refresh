@@ -1,21 +1,13 @@
 [gd_scene load_steps=17 format=3 uid="uid://brvgrsxad74wv"]
 
 [ext_resource type="Script" uid="uid://cecgroqf5slhq" path="res://Scenes/e_320.gd" id="1_4pf88"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_4mwud"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_4mwud"]
-
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://SFX/diesel.mp3" id="3_4pf88"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_wt33b"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_thw0x"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/e320/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/e320/details.res" id="ud_details"]
-
+[ext_resource type="ArrayMesh" path="res://Models/Cars/e320/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]

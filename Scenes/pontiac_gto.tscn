@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://2coywwrg776p"]
+[gd_scene load_steps=22 format=3 uid="uid://2coywwrg776p"]
 
 [ext_resource type="Script" uid="uid://cuflgetirww6p" path="res://Scenes/pontiac_gto.gd" id="1_2f6ge"]
 
@@ -18,23 +18,15 @@
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_gto/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_gto/kit2.res" id="ud_kit2"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(1, 1, 0.207843, 1)
 metallic = 0.12
 metallic_specular = 0.6
 roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ppk0h"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_a5byg"]
-size = Vector3(0.8, 0.05, 0.1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y1yg8"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_la6jr"]
-size = Vector3(0.8, 0.05, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ne8xm"]
 albedo_color = Color(0, 0, 0, 1)
@@ -42,6 +34,7 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="TextMesh" id="TextMesh_ovb63"]
 text = "50 STAR SILICON"
 font_size = 10
+depth = 0.004
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -190,55 +183,24 @@ mesh = ExtResource("ud_shell")
 mesh = ExtResource("ud_details")
 
 [node name="BodyKit1" type="Node3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.658973, 0, 0, 0, 0.981284, -0.00111632, 0.152113, 0.0775052)
 visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0313079, -0.0729388, 1.1311)
-material_override = SubResource("StandardMaterial3D_ppk0h")
-mesh = SubResource("BoxMesh_a5byg")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0274778, 0.386439, -0.362496)
-material_override = SubResource("StandardMaterial3D_ppk0h")
-mesh = SubResource("BoxMesh_a5byg")
+[node name="Kit" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+mesh = ExtResource("ud_kit1")
 
 [node name="BodyKit2" type="Node3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.658973, 0, 0, 0, 0.981284, 5.89851e-05, 0.152113, 0.0791677)
 visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0313079, 0.0114926, 1.1311)
-material_override = SubResource("StandardMaterial3D_y1yg8")
-mesh = SubResource("BoxMesh_la6jr")
+[node name="Kit" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+mesh = ExtResource("ud_kit2")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0.3, 0, 0, 0, 2, 0, -3.55271e-15, 0, 2, 0.0313079, 0.233672, 0.815058)
-material_override = SubResource("StandardMaterial3D_y1yg8")
-mesh = SubResource("BoxMesh_la6jr")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, -0.47049, 0.230587, 0.533059)
-material_override = SubResource("StandardMaterial3D_y1yg8")
-mesh = SubResource("BoxMesh_la6jr")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 1, 0.455537, 0.205497, 0.53306)
-material_override = SubResource("StandardMaterial3D_y1yg8")
-mesh = SubResource("BoxMesh_la6jr")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 2, 0.0709768, 0.417282, -0.420247)
-material_override = SubResource("StandardMaterial3D_y1yg8")
-mesh = SubResource("BoxMesh_la6jr")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.46165, 0.2263, 0.0534424)
+[node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(0, 0, 0.31275, 0, 0.3753, 0, -0.326348, 0, 0, 0.292624, 0.0956682, 0.463309)
 material_override = SubResource("StandardMaterial3D_ne8xm")
 mesh = SubResource("TextMesh_ovb63")
 
-[node name="MeshInstance3D7" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(4.37114e-08, 0, 1, 0, 1, 0, 1, 0, -4.37114e-08, -0.409127, 0.15735, 0.162485)
+[node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+transform = Transform3D(0, 0, -0.31275, 0, 0.3753, 0, 0.326348, 0, 0, -0.297116, 0.0956682, 0.463309)
 material_override = SubResource("StandardMaterial3D_ne8xm")
 mesh = SubResource("TextMesh_ovb63")
 

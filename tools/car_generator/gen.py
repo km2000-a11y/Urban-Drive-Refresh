@@ -1,18 +1,38 @@
 import json, os, math, sys, numpy as np, re
 sys.path.insert(0, os.path.dirname(__file__))
 from scan import load, nodes, subres, world, xform, mesh_aabb, CARS as SCAN_CARS
-from specs import BASE, ARCH, CARS, spec_decals
+from specs import BASE, ARCH, CARS, KITS, spec_decals
+import features
 from carbody import Car
 from wheel import build_wheel, STYLES
 
 SUV_SCENES = {"hummer_h1", "hummer_h2", "audi_q7", "lexus_lx470"}
 K_CAR, K_SUV, WIDTH_F = 0.36, 0.60, 1.08
 
-COL = {"glass": (0.09, 0.11, 0.14), "trim": (0.045, 0.045, 0.05), "under": (0.025, 0.025, 0.028),
+COL = {"chrome": (0.78, 0.80, 0.83), "skin": (0.86, 0.66, 0.52), "shirt": (0.16, 0.22, 0.38), "hair": (0.18, 0.12, 0.08),
+       "helmet": (0.92, 0.92, 0.94), "tyre": (0.05, 0.05, 0.05), "glass": (0.09, 0.11, 0.14), "trim": (0.045, 0.045, 0.05), "under": (0.025, 0.025, 0.028),
        "grille": (0.02, 0.02, 0.022), "interior": (0.08, 0.07, 0.065), "plate": (0.85, 0.85, 0.80),
        "headlight": (0.93, 0.94, 0.96), "taillight": (0.78, 0.03, 0.03)}
-GROUP = {"glass": "glossy", "headlight": "lights", "taillight": "lights",
+GROUP = {"chrome": "glossy", "helmet": "glossy", "skin": "matte", "shirt": "matte", "hair": "matte", "tyre": "matte", "glass": "glossy", "headlight": "lights", "taillight": "lights",
          "trim": "matte", "under": "matte", "grille": "matte", "interior": "matte", "plate": "matte"}
+
+def tag_color(t):
+    if ":" in t:
+        h = t.split(":")[1]
+        return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return COL.get(t, (1, 1, 1))
+
+def tag_group(t):
+    if t.startswith("lit:"): return "lights"
+    if t.startswith("col:"): return "glossy"
+    return GROUP.get(t, "paint")
+
+def detail_groups(tags):
+    out = []
+    for g in ("glossy", "matte", "lights"):
+        ts = sorted(t for t in tags if tag_group(t) == g)
+        if ts: out.append((g, ts))
+    return out
 
 def collision_box(N, SR):
     for n in N:
@@ -49,7 +69,7 @@ def export_mesh(built, groups, M):
             V2 = (R @ V.T).T + M[:3, 3]
             N2 = (R @ N.T).T; N2 /= np.linalg.norm(N2, axis=1, keepdims=True)
             Vs.append(V2); Ns.append(N2); Is.append(I + off); off += len(V)
-            Cs.append(np.tile(COL.get(t, (1, 1, 1)), (len(V), 1)))
+            Cs.append(np.tile(tag_color(t), (len(V), 1)))
         if Vs:
             out.append(surf_json(sname, np.vstack(Vs), np.vstack(Ns), np.concatenate(Is), np.vstack(Cs)))
     return out
@@ -111,12 +131,19 @@ def build_car(name, outdir):
     M_body = np.linalg.inv(Wb) @ D2R
     M_mr = np.linalg.inv(Wm) @ D2R
     shell = export_mesh(built, [("paint", ["paint"])], M_body)
-    det = export_mesh(built, [("glossy", ["glass"]), ("matte", ["trim", "under", "grille", "interior", "plate"]),
-                              ("lights", ["headlight", "taillight"])], M_mr)
+    det = export_mesh(built, detail_groups([t for t in built if t != "paint"]), M_mr)
     os.makedirs(f"{outdir}/{scene}", exist_ok=True)
     json.dump({"surfaces": shell}, open(f"{outdir}/{scene}/shell.json", "w"))
     json.dump({"surfaces": det}, open(f"{outdir}/{scene}/details.json", "w"))
     ntri = sum(len(s["i"]) // 3 for s in shell + det)
+    kits = {}
+    if name in KITS:
+        for kn, items in KITS[name].items():
+            kb = features.build_kit(car, items).build(crease_deg=40)
+            surf = export_mesh(kb, detail_groups(list(kb)), M_mr)
+            json.dump({"surfaces": surf}, open(f"{outdir}/{scene}/kit{kn}.json", "w"))
+            kits[kn] = f"kit{kn}"
+    slots = text_slots(car, p, D2R, Wm)
     # ---- wheels: keep the WheelHolder nodes, re-place only the visual child ----
     r = p["r"]; tw = p["tire_w_game"]
     track = p["W"] / 2 - tw / 2 - 0.006 * p["W"] - p.get("track_in", 0.02) * p["W"]
@@ -138,8 +165,45 @@ def build_car(name, outdir):
     allv = np.vstack([v for v, n_, i_ in built.values()])
     allv = (M_mr[:3, :3] @ allv.T).T + M_mr[:3, 3]
     kit_fit = (_mat(pl["old_min"]), _mat(pl["old_max"]), allv.min(0), allv.max(0))
-    return dict(scene=scene, p=p, wheels=wheels, kit_fit=kit_fit, kit_orig={k: _mat(v) for k, v in pl["kits"].items()},
+    return dict(scene=scene, p=p, wheels=wheels, kit_fit=kit_fit, kits=kits, slots=slots, kit_orig={k: _mat(v) for k, v in pl["kits"].items()},
                 ntri=ntri, glow=glow_pos, wheel_style=p["wheel"])
+
+def text_slots(car, p, D2R, Wm):
+    """Where kit decals (sponsor text, race numbers) go. Returns {slot: (4x4 in ModelRoot space, max_w, max_h)}.
+    TextMesh faces +Z and reads along +X, so each slot's basis maps X = reading direction, Z = outward."""
+    L, H, W = car.L, car.H, car.W
+    inv = np.linalg.inv(Wm)
+    def side_x(u, y):
+        pts = car.section(u)[3:9]
+        best = max(x for x, yy in pts)
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if (y0 - y) * (y1 - y) <= 0 and abs(y1 - y0) > 1e-9:
+                best = x0 + (y - y0) / (y1 - y0) * (x1 - x0)
+        return best
+    out = {}
+    def put(name, B, pos, mw, mh):
+        T = np.eye(4); T[:3, :3] = B; T[:3, 3] = pos
+        out[name] = ((inv @ D2R @ T).tolist(), mw, mh)
+    um = 0.5 * (car.uf + car.ur)
+    mid_lo, mid_hi = car.bottoms(um)[1], car.top(um)
+    for nm, uc, yf, mw, mh in (("num", um - 0.02 * L, 0.62, 0.22 * L, 0.20 * H),
+                               ("spon1", um, 0.30, 0.42 * L, 0.075 * H),
+                               ("spon2", car.uf + car.Ra * 0.2, None, 0.20 * L, 0.05 * H)):
+        y = (mid_lo + yf * (mid_hi - mid_lo)) if yf is not None else car.r + car.Ra + 0.07 * H
+        x = side_x(uc, y) + 0.004 * H
+        put(nm + "_R", np.array([[0, 0, 1.0], [0, 1.0, 0], [-1.0, 0, 0]]), (x, y, uc), mw, mh)
+        put(nm + "_L", np.array([[0, 0, -1.0], [0, 1.0, 0], [1.0, 0, 0]]), (-x, y, uc), mw, mh)
+    # number on top: roof for closed cars, bonnet for open cars
+    if p["kind"] in ("closed", "wagon"):
+        ut = 0.5 * (p["rf"] + p["rr"]) * L
+        yt = car._gh_roof(ut) + p.get("roof_crown", .025) * H + 0.008 * H
+    else:
+        ut = 0.5 * (p["hood_u"] + p["ws"]) * L
+        yt = car.top(ut) + p.get("crown", .01) * H + 0.008 * H
+    put("top", np.array([[-1.0, 0, 0], [0, 0, 1.0], [0, 1.0, 0]]), (0, yt, ut), 0.45 * W, 0.18 * L)
+    yr = car.bottoms(L)[1] + 0.72 * (car.top(L) - car.bottoms(L)[1])
+    put("rear", np.eye(3), (0, yr, L + 0.006 * H), 0.55 * W, 0.05 * H)
+    return out
 
 def build_wheels(outdir):
     os.makedirs(f"{outdir}/Wheels", exist_ok=True)

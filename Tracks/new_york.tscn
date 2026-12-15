@@ -9727,10 +9727,10 @@ transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.07341, 0, -264.889)
 
 [node name="WP3" type="Node3D" parent="Waypoints"]
-transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -2.80941, 0, -270.586)
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -2.29387, 0, -272.002)
 
 [node name="WP4" type="Node3D" parent="Waypoints"]
-transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, -0.641218, 0, -276.543)
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 0.164438, 0, -275.867)
 
 [node name="WP5" type="Node3D" parent="Waypoints"]
 transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 340.276, 0, -684.493)
