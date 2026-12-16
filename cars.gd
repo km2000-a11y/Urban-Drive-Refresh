@@ -31,7 +31,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		"Schroder Rally"
 	],
 
 	"muscle": [
@@ -57,13 +58,14 @@ var class_lists: Dictionary = {
 	],
 
 	"sport": [
-	"Zenith Horizon",
-	"Brutus Dragster",
-	"Kuro Serenity",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Berkshire Blunt"
-],
+		"Zenith Horizon",
+		"Brutus Dragster",
+		"Kuro Serenity",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Schroder Comet"
+	],
 
 	"sport_racing": [
 		"Brutus Venom",
@@ -90,7 +92,25 @@ var class_lists: Dictionary = {
 	"special": [
 		"Berkshire Sheriff"
 	],
+	"colossus": [
+	"Colossus Titan Max",
+	"Colossus Behemoth",
+	"Strandberg Colosso",
+	"Mir Cars Nightwolf"
+],
 
+	"street_tuners": [
+		"Straeda Volant",
+		"Eisenach Bengal",
+		"Schroder Atrix Q32",
+		"Berkshire Siamese",
+		"Schroder Rally"
+	],
+
+	"muscle_hustle": [
+		"Brutus Viper",
+		"Mir Cars Hutch"
+	],
 	"v6_engines": [
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
@@ -119,13 +139,13 @@ var class_lists: Dictionary = {
 	],
 
 	"japanese_cup": [
-	"Zenith Horizon",
-	"Mir Cars Nightwolf",
-	"Kuro Vault",
-	"Kuro Serenity",
-	"Zenith Stingray",
-	"Zenith Diplomat"
-],
+		"Zenith Horizon",
+		"Mir Cars Nightwolf",
+		"Kuro Vault",
+		"Kuro Serenity",
+		"Zenith Stingray",
+		"Zenith Diplomat"
+	],
 
 	"diesel_masters": [
 		"Berkshire Siamese",
@@ -140,14 +160,16 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
 		"Strandberg Regent",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		"Schroder Rally"
 	],
 
 	"urban_performance_cars": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Schroder Rally"
 	],
 
 	"eisenach_cup": [
@@ -188,30 +210,32 @@ var class_lists: Dictionary = {
 	],
 
 	"under_400_hp": [
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Mir Cars Nightwolf",
-	"Strandberg Colosso",
-	"Straeda Volant",
-	"Zenith Stingray",
-	"Schroder Atrix Q32",
-	"Eisenach Bengal",
-	"Berkshire Siamese",
-	"Zenith Horizon",
-	"Kuro Serenity",
-	"Strandberg Regent",
-	"Berkshire Mocha",
-	"Mir Cars Goblin",
-	"Brutus Miami",
-	"Kuro Vault",
-	"Zenith Diplomat",
-	"Schroder Prince",
-	"Brutus Mammoth",
-	"Strandberg Predator",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Berkshire Blunt"
-],
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Mir Cars Nightwolf",
+		"Strandberg Colosso",
+		"Straeda Volant",
+		"Zenith Stingray",
+		"Schroder Atrix Q32",
+		"Eisenach Bengal",
+		"Berkshire Siamese",
+		"Zenith Horizon",
+		"Kuro Serenity",
+		"Strandberg Regent",
+		"Berkshire Mocha",
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Schroder Prince",
+		"Brutus Mammoth",
+		"Strandberg Predator",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Schroder Comet",
+		"Schroder Rally"
+	],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
@@ -234,7 +258,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Schroder Comet"
 	],
 
 	"american_thunder": [
@@ -275,7 +300,9 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Schroder Comet",
+		"Schroder Rally"
 	],
 
 	"kestrel_max": [
@@ -322,7 +349,9 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Schroder Comet",
+		"Schroder Rally"
 	],
 
 	"colin_tribute": [
@@ -331,6 +360,67 @@ var class_lists: Dictionary = {
 
 	"speedster_tournament": [
 		"Kestrel Speedster"
+	],
+
+	"boost_club": [
+		"Straeda Volant",
+		"Strandberg Predator",
+		"Strandberg Regent",
+		"Berkshire Siamese",
+		"Schroder Rally"
+	],
+
+	"rally_legends": [
+		"Schroder Rally",
+		"Schroder Atrix Q32",
+		"Schroder Prince",
+		"Strandberg Regent",
+		"Berkshire Siamese"
+	],
+
+	"featherweights": [
+		"Kestrel Seabird",
+		"Straeda Volant",
+		"Kestrel Speedster",
+		"Schroder Comet"
+	],
+
+	"coupe_clash": [
+		"Zenith Horizon",
+		"Brutus Dragster",
+		"Kuro Serenity",
+		"Berkshire Blunt",
+		"Schroder Comet",
+		"Schroder Rally"
+	],
+
+	"nineties_heroes": [
+		"Schroder Comet",
+		"Schroder Rally",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Kuro Serenity",
+		"Strandberg Predator"
+	],
+
+	"sleeper_showdown": [
+		"Kronstadt Atrocity",
+		"Strandberg Predator",
+		"Berkshire Mocha",
+		"Schroder Prince",
+		"Brutus Mammoth",
+		"Schroder Rally"
+	],
+
+	"transatlantic": [
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Brutus Dragster",
+		"Brutus Venom",
+		"Berkshire Blunt",
+		"Berkshire V12-S",
+		"Bartoli Cruiser",
+		"Schroder Comet"
 	],
 
 	"stingray_competition": [

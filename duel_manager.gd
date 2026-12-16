@@ -203,6 +203,12 @@ func update_duel() -> void:
 	# ❌ REMOVE extra lap logic from waypoints
 	# _update_laps_from_progress()
 
+	# Remember each car's distance to go once the clock starts (for accurate results).
+	var lapline_rt: Node3D = main_scene.find_child("LapLine", true, false) if is_instance_valid(main_scene) else null
+	for c in [player_car, ai_car]:
+		if is_instance_valid(c) and not c.has_meta("rt_start_remaining") and c.total_race_time > 0:
+			RaceTiming.mark_start(c, lapline_rt, total_laps)
+
 	if not player_finished:
 			
 		hud.update_stopwatch(player_car.total_race_time)
@@ -350,11 +356,25 @@ func _end_duel() -> void:
 
 	RaceResults.clear()
 
+	# Unfinished car: estimate its finish from the distance left along the track and
+	# its own pace (it used to just show the clock time when the race ended).
+	var lapline: Node3D = main_scene.find_child("LapLine", true, false)
+	var times: Array = []
 	for p in participants:
+		if p["finished"]:
+			times.append(int(p["real_time"]))
+		else:
+			var c: CarController = p["car_obj"]
+			var laps_done: int = player_laps if c == player_car else ai_laps
+			times.append(RaceTiming.estimate_finish_ms(c, lapline, laps_done, total_laps))
+	times = RaceTiming.order_times(times)
+
+	for i in participants.size():
+		var p: Dictionary = participants[i]
 		RaceResults.add_result(
 			p["name"],
 			p["car_name"],
-			p["real_time"],
+			int(times[i]),
 			p["progress"],
 			p["dist"]
 		)
@@ -426,6 +446,11 @@ func _update_laps_from_progress() -> void:
 		
 		
 func _estimate_ai_finish_time() -> int:
+	var lapline_rt: Node3D = main_scene.find_child("LapLine", true, false)
+	return RaceTiming.estimate_finish_ms(ai_car, lapline_rt, ai_laps, total_laps)
+
+
+func _old_estimate_ai_finish_time() -> int:
 	var lapline: Node3D = main_scene.find_child("LapLine", true, false)
 	if lapline == null:
 		return ai_car.total_race_time

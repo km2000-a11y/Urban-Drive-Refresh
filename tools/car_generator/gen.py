@@ -10,10 +10,10 @@ SUV_SCENES = {"hummer_h1", "hummer_h2", "audi_q7", "lexus_lx470"}
 K_CAR, K_SUV, WIDTH_F = 0.36, 0.60, 1.08
 
 COL = {"chrome": (0.78, 0.80, 0.83), "skin": (0.86, 0.66, 0.52), "shirt": (0.16, 0.22, 0.38), "hair": (0.18, 0.12, 0.08),
-       "helmet": (0.92, 0.92, 0.94), "tyre": (0.05, 0.05, 0.05), "glass": (0.09, 0.11, 0.14), "trim": (0.045, 0.045, 0.05), "under": (0.025, 0.025, 0.028),
+       "helmet": (0.92, 0.92, 0.94), "bedliner": (0.055, 0.055, 0.06), "tyre": (0.05, 0.05, 0.05), "glass": (0.09, 0.11, 0.14), "trim": (0.045, 0.045, 0.05), "under": (0.025, 0.025, 0.028),
        "grille": (0.02, 0.02, 0.022), "interior": (0.08, 0.07, 0.065), "plate": (0.85, 0.85, 0.80),
        "headlight": (0.93, 0.94, 0.96), "taillight": (0.78, 0.03, 0.03)}
-GROUP = {"chrome": "glossy", "helmet": "glossy", "skin": "matte", "shirt": "matte", "hair": "matte", "tyre": "matte", "glass": "glossy", "headlight": "lights", "taillight": "lights",
+GROUP = {"bedliner": "matte", "chrome": "glossy", "helmet": "glossy", "skin": "matte", "shirt": "matte", "hair": "matte", "tyre": "matte", "glass": "glossy", "headlight": "lights", "taillight": "lights",
          "trim": "matte", "under": "matte", "grille": "matte", "interior": "matte", "plate": "matte"}
 
 def tag_color(t):

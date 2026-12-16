@@ -190,6 +190,8 @@ class Car:
         if k == 3: return "under" if (p.get("dark_rocker") or any(abs(um - uw) < self.Ra * 1.3 for uw in (self.uf, self.ur))) else "paint"
         ck = p.get("cockpit")
         if ck and ck[0] <= u <= ck[1] and k >= 8: return "interior"
+        bed = p.get("bed")
+        if bed and bed[0] <= u <= bed[1] and k >= 8: return "bedliner"
         return "paint"
 
     # ---------------- surface sampling for decals ----------------

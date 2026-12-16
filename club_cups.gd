@@ -1,48 +1,55 @@
 extends Node
 
 # ============================================================
+#  NEW CARS: set these to the exact names you use in Cars / car_select
+# ============================================================
+const COMET := "Comet"   # 993-era rear-engined coupe
+const RALLY := "Rally"   # S2-style AWD turbo coupe
+
+# ============================================================
 #  FULL CLASS LIST (LOCAL — SELF-CONTAINED)
 # ============================================================
 var completed_cups: Array = []
 var cash_rewards := {
-	"colossus": 15000,
-	"street_tuners": 17500,
-	"muscle_hustle": 20000,
-
-	"v6_engines": 22500,
-	"zenith_competition": 25000,
-
-	"businessman_racers": 27500,
-	"japanese_cup": 30000,
-	"diesel_masters": 35000,
-
-	"all_wheel_grip": 40000,
-	"urban_performance_cars": 45000,
-
-	"eisenach_cup": 50000,
-	"speedster_tournament": 55000,
-	"colin_tribute": 60000,
-
-	"drop_top_challenge": 70000,
-	"low_displacement_challenge": 80000,
-	"under_400_hp": 90000,
-
-	"german_cup": 100000,
-	"swedish_cup": 110000,
-
-	"england_vs_italy": 125000,
-	"gentleman_racers": 140000,
-
-	"american_thunder": 160000,
-	"british_invasion": 180000,
-	"v8_fury": 200000,
-
-	"kestrel_max": 225000,
-	"sport_racing": 250000,
-
-	"v12_engines": 300000,
-	"supercars": 400000,
-	"track_cars": 500000
+	# Grows steadily through the career order below.
+	"colossus": 2500,
+	"street_tuners": 3000,
+	"muscle_hustle": 3500,
+	"v6_engines": 4000,
+	"zenith_competition": 4500,
+	"businessman_racers": 5000,
+	"japanese_cup": 5500,
+	"diesel_masters": 6000,
+	"boost_club": 6500,
+	"rally_legends": 7000,
+	"all_wheel_grip": 7500,
+	"urban_performance_cars": 8500,
+	"eisenach_cup": 9500,
+	"low_displacement_challenge": 10500,
+	"colin_tribute": 12000,
+	"speedster_tournament": 13000,
+	"featherweights": 14500,
+	"stingray_competition": 16500,
+	"drop_top_challenge": 18500,
+	"coupe_clash": 20000,
+	"nineties_heroes": 23000,
+	"sleeper_showdown": 26000,
+	"japan_vs_germany": 29000,
+	"british_invasion": 32000,
+	"under_400_hp": 36000,
+	"german_cup": 40000,
+	"swedish_cup": 44000,
+	"england_vs_italy": 50000,
+	"gentleman_racers": 55000,
+	"grand_touring": 60000,
+	"transatlantic": 70000,
+	"american_thunder": 75000,
+	"v8_fury": 85000,
+	"kestrel_max": 95000,
+	"sport_racing": 110000,
+	"v12_engines": 120000,
+	"supercars": 135000,
+	"track_cars": 150000
 }
 var class_lists: Dictionary = {
 	"suv": [
@@ -63,6 +70,25 @@ var class_lists: Dictionary = {
 		"Brutus Viper",
 		"Mir Cars Hutch"
 	],
+	"colossus": [
+	"Colossus Titan Max",
+	"Colossus Behemoth",
+	"Strandberg Colosso",
+	"Mir Cars Nightwolf"
+],
+
+	"street_tuners": [
+		"Straeda Volant",
+		"Eisenach Bengal",
+		"Schroder Atrix Q32",
+		"Berkshire Siamese",
+		"Schroder Rally"
+	],
+
+	"muscle_hustle": [
+		"Brutus Viper",
+		"Mir Cars Hutch"
+	],
 
 	"sedans": [
 		"Mir Cars Goblin",
@@ -78,7 +104,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		
 	],
 
 	"sport": [
@@ -87,8 +114,9 @@ var class_lists: Dictionary = {
 	"Kuro Serenity",
 	"Kestrel Seabird",
 	"Kestrel Speedster",
-	"Berkshire Blunt"
-],
+	"Berkshire Blunt",
+	
+	],
 
 	"sport_racing": [
 		"Brutus Venom",
@@ -165,14 +193,16 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
 		"Strandberg Regent",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		RALLY
 	],
 
 	"urban_performance_cars": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		RALLY
 	],
 
 	"eisenach_cup": [
@@ -235,8 +265,10 @@ var class_lists: Dictionary = {
 	"Strandberg Predator",
 	"Kestrel Seabird",
 	"Kestrel Speedster",
-	"Berkshire Blunt"
-],
+	"Berkshire Blunt",
+		COMET,
+		RALLY
+	],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
@@ -259,7 +291,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		COMET
 	],
 
 	"american_thunder": [
@@ -300,7 +333,9 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		COMET,
+		RALLY
 	],
 
 	"kestrel_max": [
@@ -347,7 +382,9 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		COMET,
+		RALLY
 	],
 
 	"colin_tribute": [
@@ -358,116 +395,150 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster"
 	],
 
+	# ---------------- new themed championships ----------------
+	"boost_club": [            # turbocharged only
+		"Straeda Volant",
+		"Strandberg Predator",
+		"Strandberg Regent",
+		"Berkshire Siamese",
+		RALLY
+	],
+
+	"rally_legends": [         # all-wheel-drive, rally-bred road cars
+		RALLY,
+		"Schroder Atrix Q32",
+		"Schroder Prince",
+		"Strandberg Regent",
+		"Berkshire Siamese"
+	],
+
+	"featherweights": [        # the lightest cars in the game
+		"Kestrel Seabird",
+		"Straeda Volant",
+		"Kestrel Speedster",
+		COMET
+	],
+
+	"coupe_clash": [           # two-door coupes
+		"Zenith Horizon",
+		"Brutus Dragster",
+		"Kuro Serenity",
+		"Berkshire Blunt",
+		COMET,
+		RALLY
+	],
+
+	"nineties_heroes": [       # cars from the 1990s
+		COMET,
+		RALLY,
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Kuro Serenity",
+		"Strandberg Predator"
+	],
+
+	"sleeper_showdown": [      # fast cars that look ordinary
+		"Kronstadt Atrocity",
+		"Strandberg Predator",
+		"Berkshire Mocha",
+		"Schroder Prince",
+		"Brutus Mammoth",
+		RALLY
+	],
+
+	"transatlantic": [         # American muscle vs European GTs
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Brutus Dragster",
+		"Brutus Venom",
+		"Berkshire Blunt",
+		"Berkshire V12-S",
+		"Bartoli Cruiser",
+		COMET
+	],
+
 	"stingray_competition": [
 		"Zenith Stingray"
 	]
 }
 var cup_rewards: Dictionary = {
-	"colossus": "Eisenach Bengal",
-
-	"street_tuners": "Brutus Viper",
-	"muscle_hustle": "Schroder Atrix Q32",
-
-	"v6_engines": "Zenith Horizon",
-	"zenith_competition": "Mir Cars Goblin",
-
-	"businessman_racers": "Kuro Vault",
-
-	"japanese_cup": "Berkshire Siamese",
-	"diesel_masters": "Strandberg Regent",
-
-	"all_wheel_grip": "Zenith Stingray",
-
-	"urban_performance_cars": "Schroder Prince",
-
-	"eisenach_cup": "Berkshire Mocha",
-
-	"low_displacement_challenge": "Kestrel Seabird",
-
-	"speedster_tournament": "Kestrel Speedster",
-
-	"colin_tribute": "Brutus Mammoth",
-
-	"japan_vs_germany": "Kuro Serenity",
-
-	"drop_top_challenge": "Berkshire Blunt",
-
-	"british_invasion": "Strandberg Predator",
-
-	"stingray_competition": "Brutus Dragster",
-
-	"under_400_hp": "Kronstadt Atrocity",
-
-	"swedish_cup": "Berkshire V12-S",
-
-	"england_vs_italy": "Bartoli Cruiser",
-
-	"gentleman_racers": "Berkshire Tempest",
-
-	"american_thunder": "Brutus Venom",
-
-	"v8_fury": "Linetti Shepherd",
-
-	"kestrel_max": "Kestrel Battleaxe",
-
-	"sport_racing": "Linetti Firestorm",
-
-	"v12_engines": "Linetti Terror",
-
-	"supercars": "Bartoli Track Cruiser",
-
-	"track_cars": "Mir Cars Athletic C70"
+	# Each prize car is one you can enter in a championship coming up,
+	# and single-car cups get their car from the cup right before them.
+	"colossus": "Straeda Volant",             # -> Street Tuners
+	"street_tuners": "Brutus Viper",          # -> Muscle Hustle
+	"muscle_hustle": "Zenith Horizon",        # -> V6 Engines
+	"v6_engines": "Zenith Diplomat",          # -> Zenith Competition
+	"zenith_competition": "Kuro Vault",       # -> Businessman Racers
+	"businessman_racers": "Kuro Serenity",    # -> Japanese Cup
+	"japanese_cup": "Berkshire Siamese",      # -> Diesel Masters
+	"diesel_masters": "Strandberg Predator",  # -> Boost Club
+	"boost_club": "Schroder Rally",                      # -> Rally Legends
+	"rally_legends": "Schroder Prince",       # -> All Wheel Grip
+	"all_wheel_grip": "Kronstadt Atrocity",   # -> Urban Performance Cars
+	"urban_performance_cars": "Eisenach Bengal",  # -> Eisenach Cup
+	"eisenach_cup": "Kestrel Seabird",        # -> Low Displacement / Colin Tribute
+	"low_displacement_challenge": "Brutus Mammoth",  # -> Sleeper Showdown
+	"colin_tribute": "Kestrel Speedster",     # -> Speedster Tournament
+	"speedster_tournament": "Schroder Comet",            # -> Featherweights
+	"featherweights": "Zenith Stingray",      # -> Stingray Competition
+	"stingray_competition": "Berkshire Blunt",  # -> Drop Top Challenge
+	"drop_top_challenge": "Brutus Dragster",  # -> Coupe Clash
+	"coupe_clash": "Berkshire Mocha",         # -> Sleeper Showdown
+	"nineties_heroes": "Strandberg Colosso",  # -> Swedish Cup
+	"sleeper_showdown": "Schroder Atrix Q32", # -> German Cup
+	"japan_vs_germany": "Mir Cars Hutch",     # -> Transatlantic / American Thunder
+	"british_invasion": "Berkshire V12-S",    # -> Gentleman Racers / Grand Touring
+	"under_400_hp": "Brutus Venom",           # -> Transatlantic
+	"german_cup": "Berkshire Tempest",        # -> Gentleman Racers
+	"swedish_cup": "Bartoli Cruiser",         # -> England vs Italy
+	"england_vs_italy": "Kestrel Battleaxe",  # -> Kestrel Max
+	"gentleman_racers": "Linetti Shepherd",   # -> Supercars
+	"grand_touring": "Brutus Thunderbolt",    # -> Track Cars
+	"transatlantic": "Mir Cars Raptor",       # -> Supercars
+	"american_thunder": "Kestrel Guillotine", # -> Kestrel Max
+	"v8_fury": "Linetti Firestorm",           # -> V12 Engines
+	"kestrel_max": "Linetti Terror",          # -> Supercars
+	"sport_racing": "Bartoli Track Cruiser",  # -> V12 Engines
+	"track_cars": "Mir Cars Athletic C70"     # final prize
 }
 var career_order: Array = [
 	"colossus",
-
 	"street_tuners",
 	"muscle_hustle",
-
 	"v6_engines",
 	"zenith_competition",
-
 	"businessman_racers",
-
 	"japanese_cup",
 	"diesel_masters",
-
+	"boost_club",
+	"rally_legends",
 	"all_wheel_grip",
-
 	"urban_performance_cars",
-
 	"eisenach_cup",
-
 	"low_displacement_challenge",
-	
-	"speedster_tournament",
-
 	"colin_tribute",
-	"japan_vs_germany",
-	
-	"drop_top_challenge",
-	"british_invasion",
+	"speedster_tournament",
+	"featherweights",
 	"stingray_competition",
-
+	"drop_top_challenge",
+	"coupe_clash",
+	"nineties_heroes",
+	"sleeper_showdown",
+	"japan_vs_germany",
+	"british_invasion",
 	"under_400_hp",
-
 	"german_cup",
 	"swedish_cup",
 	"england_vs_italy",
 	"gentleman_racers",
-	
+	"grand_touring",
+	"transatlantic",
 	"american_thunder",
-	
 	"v8_fury",
-
 	"kestrel_max",
-
 	"sport_racing",
-
 	"v12_engines",
-
 	"supercars",
-
 	"track_cars"
 ]
 
@@ -630,7 +701,28 @@ var cups: Dictionary = {
 
 	"track_cars": {
 		"eligible_classes": ["track_cars"]
-	}
+	},
+
+	"boost_club": {"eligible_classes": ["boost_club"]},
+	"rally_legends": {"eligible_classes": ["rally_legends"]},
+	"featherweights": {"eligible_classes": ["featherweights"]},
+	"coupe_clash": {"eligible_classes": ["coupe_clash"]},
+	"nineties_heroes": {"eligible_classes": ["nineties_heroes"]},
+	"sleeper_showdown": {"eligible_classes": ["sleeper_showdown"]},
+	"transatlantic": {"eligible_classes": ["transatlantic"]},
+	"grand_touring": {"eligible_classes": ["grand_touring"]}
+}
+
+# Menu titles for the new championships (used when Localization has no entry yet).
+var cup_titles: Dictionary = {
+	"boost_club": "Boost Club",
+	"rally_legends": "Rally Legends",
+	"featherweights": "Featherweights",
+	"coupe_clash": "Coupe Clash",
+	"nineties_heroes": "90s Heroes",
+	"sleeper_showdown": "Sleeper Showdown",
+	"transatlantic": "Transatlantic",
+	"grand_touring": "Grand Touring"
 }
 
 # ============================================================

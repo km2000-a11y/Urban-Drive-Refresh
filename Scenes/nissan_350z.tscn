@@ -1,26 +1,16 @@
 [gd_scene load_steps=26 format=3 uid="uid://cl3tdjoybhwnw"]
 
 [ext_resource type="Script" uid="uid://c78vxo6ksjklv" path="res://Scripts/nissan_350z_2005.gd" id="1_ayexn"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_ayexn"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_1j0v3"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_ayexn"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_jqp17"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_cmkhj"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(1, 0.454902, 0.192157, 1)
@@ -28,19 +18,19 @@ metallic = 0.12
 metallic_specular = 0.6
 roughness = 0.32
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8j0r7"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_1f3ku"]
+text = "23"
+depth = 0.004
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7ljk"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="TextMesh" id="TextMesh_pkoa7"]
 text = "NAGAZUMI COMPUTING"
 font_size = 6
-depth = 0.004
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8j0r7"]
-albedo_color = Color(0, 0, 1, 1)
-
-[sub_resource type="TextMesh" id="TextMesh_1f3ku"]
-text = "23"
 depth = 0.004
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rx4aj"]

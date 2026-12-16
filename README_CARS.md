@@ -1,4 +1,4 @@
-# Urban Drive – race-car models (update 4)
+# Urban Drive – race-car models (update 5)
 
 ## Install
 1. Close Godot and back up your project folder.
@@ -6,7 +6,12 @@
 3. Paste into the folder that contains `project.godot` and choose "Replace the files in the destination".
 4. Delete the extracted folder if it ended up inside your project, then open the project in Godot.
 
-## What's new in update 4
+## What's new in update 5
+- Brutus Mammoth is now a 2001-style sport pickup (F-150 SVT Lightning look): regular cab, short styleside bed
+  with a dark bed liner, lowered stance, flared fenders, 18-inch wheels, wraparound headlights, tailgate lamps.
+  Body Kit 1 = splitter + side skirts, Body Kit 2 = police truck (light bar, push bar, blue doors).
+
+## Update 4
 Every sedan, grand tourer and coupe now has its own silhouette and details instead of a shared template:
 roofline and tail shape, lamp and grille style, vents, spoilers, exhausts. See previews/sedans_*.png,
 previews/grand_tourers.png and previews/coupes.png.

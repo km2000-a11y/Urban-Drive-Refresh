@@ -31,6 +31,8 @@ var car_prices := {
 	"Straeda Volant": 35000,
 	"Berkshire Siamese": 43000,
 	"Eisenach Bengal": 45000,
+	"Schroder Rally": 60000,
+
 	"Schroder Atrix Q32": 55000,
 
 	# Executive
@@ -51,10 +53,11 @@ var car_prices := {
 	# Sport Coupe
 	"Zenith Horizon": 65000,
 	"Kestrel Seabird": 125000,
+	"Schroder Comet": 190000,
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
-	"Brutus Dragster": 190000,
+	"Brutus Dragster": 140000,
 
 	# Sport Racing
 	"Berkshire V12-S": 220000,
@@ -88,6 +91,7 @@ var car_sell_prices := {
 
 	# Compact
 	"Straeda Volant": 26250,
+	"Schroder Rally": 37500,
 	"Berkshire Siamese": 32250,
 	"Eisenach Bengal": 33750,
 	"Schroder Atrix Q32": 41250,
@@ -110,10 +114,11 @@ var car_sell_prices := {
 	# Sport Coupe
 	"Zenith Horizon": 48750,
 	"Kestrel Seabird": 93750,
+	"Schroder Comet": 108750,
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
-	"Brutus Dragster": 142500,
+	"Brutus Dragster": 102500,
 
 	# Sport Racing
 	"Berkshire V12-S": 165000,
@@ -204,6 +209,15 @@ var car_colors = {
 	Color8(70,70,70),
 	Color8(255,140,0),
 	Color8(255,255,255)
+],
+"Schroder Rally":[
+	Color8(220,220,220), # Silver
+	Color8(255,255,255), # White
+	Color8(20,20,20),    # Black
+	Color8(180,0,0),     # Red
+	Color8(0,70,140),    # Audi Blue
+	Color8(90,90,90),    # Grey
+	Color8(255,215,0)    # Yellow
 ],
 
 "Straeda Volant":[
@@ -444,6 +458,16 @@ var car_colors = {
 
 	Color8(140,140,160)   # Blue Grey Metallic
 
+],
+"Schroder Comet":[
+	Color8(255,255,255), # White
+	Color8(180,180,180), # Silver
+	Color8(20,20,20),    # Black
+	Color8(140,0,0),     # Guards Red
+	Color8(25,35,80),    # Midnight Blue
+	Color8(0,66,37),     # Dark Green
+	Color8(145,145,125), # Champagne
+	Color8(120,120,140)  # Polar Silver
 ],
 
 "Eisenach Roadstar":[
@@ -741,7 +765,8 @@ var compact_list = [
 	"Straeda Volant",
 	"Eisenach Bengal",
 	"Schroder Atrix Q32",
-	"Berkshire Siamese"
+	"Berkshire Siamese",
+	"Schroder Rally"
 ]
 
 var urban_list = [
@@ -750,6 +775,7 @@ var urban_list = [
 	"Zenith Stingray",
 	"Kronstadt Atrocity",
 	"Schroder Prince",
+	"Brutus Dragster",
 ]
 
 var sedans_list = [
@@ -770,8 +796,8 @@ var sports_roadster_list = [
 var sport_list = [
 	"Kuro Serenity",
 	"Zenith Horizon",
-	"Brutus Dragster",
 	"Kestrel Seabird",
+	"Schroder Comet",
 	"Kestrel Speedster",
 	"Berkshire Blunt",
 ]
@@ -842,6 +868,12 @@ var compact = {
 		"ENGINE: L4 1.6L", "ASPIRATION: Turbo", "TORQUE: 260 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
+	"Schroder Rally":[
+	"", "Country: Germany", "HP: 230", "WEIGHT: 1430 KG",
+	"0-100 KM/H: 5.9s", "TOP SPEED: 250 KM/H",
+	"ENGINE: L5 2.2L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
+	"TRANSMISSION: FOUR-WHEEL DRIVE"
+],
 	"Eisenach Bengal":[
 		"", "Country: Germany", "HP: 265", "WEIGHT: 1430 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 246 KM/H",
@@ -940,7 +972,7 @@ var urban_racers = {
 	"Brutus Mammoth":[
 		"", "Country: USA", "HP: 400", "WEIGHT: 1785 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: Supercharged", "TORQUE: 530 NM",
+		"ENGINE: V8 5.4L", "ASPIRATION: Supercharged", "TORQUE: 610 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -971,6 +1003,12 @@ var urban_racers = {
 		"TORQUE: 700 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
+	"Brutus Dragster":[
+		"", "Country: USA", "HP: 612", "WEIGHT: 2080 KG",
+		"0-100 KM/H: 4.3s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 500 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
 
 	"Schroder Prince":[
 		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
@@ -992,12 +1030,12 @@ var sport = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
-	"Brutus Dragster":[
-		"", "Country: USA", "HP: 612", "WEIGHT: 2080 KG",
-		"0-100 KM/H: 4.3s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 500 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
+	"Schroder Comet":[
+	"", "Country: Germany", "HP: 285", "WEIGHT: 1370 KG",
+	"0-100 KM/H: 5.2s", "TOP SPEED: 275 KM/H",
+	"ENGINE: F6 3.6L", "ASPIRATION: NA", "TORQUE: 340 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
 
 	"Kestrel Seabird":[
 		"", "Country: UK", "HP: 192", "WEIGHT: 875 KG",
@@ -1309,6 +1347,7 @@ var car_scene_paths = {
 	"Brutus Dragster":"res://Scenes/pontiac_gto.tscn",
 	"Mir Cars Regent":"res://Scenes/gs300.tscn",
 	"Brutus Miami":"res://Scenes/mg_zt_260.tscn",
+	"Schroder Rally":"res://Scenes/audi_s2.tscn",
 	"Kuro Serenity":"res://Scenes/lexus_sc.tscn",
 	"Eisenach Goblin":"res://Scenes/bmw_1m.tscn",
 	"Mir Cars Goblin":"res://Scenes/ford_mondeo.tscn",
@@ -1324,6 +1363,8 @@ var car_scene_paths = {
 
 	"Linetti Terror":"res://Scenes/murcielago.tscn",
 	"Linetti Firestorm":"res://Scenes/diablo_road.tscn",
+	
+	"Schroder Comet":"res://Scenes/993_coupe.tscn",
 	"Kestrel Guillotine":"res://Scenes/tvr_tuscan.tscn",
 	"Mir Cars Raptor":"res://Scenes/saleen_s7.tscn",
 	"Kuro Zephyr":"res://Scenes/lexus_is250.tscn",
@@ -2521,7 +2562,9 @@ func car_has_bodykits() -> bool:
 		"Kestrel Speedster",
 		"Schroder Atrix Q32",
 		"Strandberg Predator",
+		"Schroder Comet",
 		"Brutus Dragster",
+		"Schroder Rally",
 		"Brutus Mammoth",
 		"Straeda Volant",
 	]

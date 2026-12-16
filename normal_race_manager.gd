@@ -187,6 +187,12 @@ func on_countdown_finished():
 	
 	race_active = true
 
+	# Remember how far each car has to go, so unfinished cars get accurate times later.
+	var lapline: Node3D = main_scene.find_child("LapLine", true, false) if is_instance_valid(main_scene) else null
+	for c in get_all_race_cars():
+		if is_instance_valid(c):
+			RaceTiming.mark_start(c, lapline, total_laps)
+
 	MusicManager.play_race_music()
 
 	player_car.controls_enabled = true
@@ -446,29 +452,25 @@ func _end_race(winner: String) -> void:
 	RaceResults.clear()
 
 
-	var winner_time: int = participants[0]["real_time"]
-
+	# Finished cars keep their real time. Unfinished cars get an estimate based on
+	# the distance they still have to drive ALONG THE TRACK and their own pace.
+	var lapline: Node3D = main_scene.find_child("LapLine", true, false)
+	var times: Array = []
+	for p: Dictionary in participants:
+		if p["finished"]:
+			times.append(int(p["real_time"]))
+		else:
+			var c: CarController = p["car_obj"]
+			times.append(RaceTiming.estimate_finish_ms(c, lapline, car_laps.get(c, 0), total_laps))
+	# A car behind can never show a faster time than the car ahead of it.
+	times = RaceTiming.order_times(times)
 
 	for i: int in participants.size():
 		var p: Dictionary = participants[i]
-		var final_time: int
-
-
-		if i == 0:
-			# Winner always keeps real time
-			final_time = p["real_time"]
-		else:
-			if p["finished"]:
-				# Finished → keep real time
-				final_time = p["real_time"]
-			else:
-				# Not finished → estimate time
-				final_time = _estimate_ai_finish_time_for(p["car_obj"])
-				
 		RaceResults.add_result(
 			p["name"],
 			p["car_name"],
-			final_time,
+			int(times[i]),
 			p["progress"],
 			p["dist"]
 		)
@@ -675,6 +677,12 @@ func _apply_random_ai_color(car: CarController) -> void:
 
 
 func _estimate_ai_finish_time_for(ai: CarController) -> int:
+	# Kept for anything else that calls it; now uses the along-the-track estimate.
+	var lapline_rt: Node3D = main_scene.find_child("LapLine", true, false)
+	return RaceTiming.estimate_finish_ms(ai, lapline_rt, car_laps.get(ai, 0), total_laps)
+
+
+func _old_estimate_ai_finish_time_for(ai: CarController) -> int:
 	var lapline: Node3D = main_scene.find_child("LapLine", true, false)
 	if lapline == null:
 		return ai.total_race_time
