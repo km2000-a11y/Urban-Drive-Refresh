@@ -1,0 +1,408 @@
+{
+ "AbuDhabi": {
+  "scene": "abu_dhabi",
+  "mood": "golden hour",
+  "sky_top": [
+   0.16,
+   0.33,
+   0.62
+  ],
+  "sky_hor": [
+   0.98,
+   0.74,
+   0.46
+  ],
+  "gnd_hor": [
+   0.8,
+   0.64,
+   0.46
+  ],
+  "gnd_bot": [
+   0.3,
+   0.25,
+   0.2
+  ],
+  "sun_elev": 17,
+  "sun_az": -35,
+  "sun_col": [
+   1.0,
+   0.8,
+   0.58
+  ],
+  "sun_e": 1.35,
+  "amb_e": 0.55,
+  "fog_col": [
+   0.95,
+   0.78,
+   0.58
+  ],
+  "fog": 0.0009,
+  "skyline": "desert_city",
+  "scenery": "dunes",
+  "lamp_glow": 1.2,
+  "night": false,
+  "exp": 0.95
+ },
+ "BogotaAirport": {
+  "scene": "bogota_airport",
+  "mood": "highland morning",
+  "sky_top": [
+   0.26,
+   0.48,
+   0.78
+  ],
+  "sky_hor": [
+   0.8,
+   0.86,
+   0.9
+  ],
+  "gnd_hor": [
+   0.55,
+   0.62,
+   0.55
+  ],
+  "gnd_bot": [
+   0.25,
+   0.3,
+   0.25
+  ],
+  "sun_elev": 42,
+  "sun_az": 25,
+  "sun_col": [
+   1.0,
+   0.97,
+   0.92
+  ],
+  "sun_e": 0.95,
+  "amb_e": 0.6,
+  "fog_col": [
+   0.78,
+   0.84,
+   0.88
+  ],
+  "fog": 0.0011,
+  "skyline": "low_city",
+  "scenery": "mountains",
+  "lamp_glow": 0.6,
+  "night": false,
+  "exp": 0.9
+ },
+ "Chernobyl": {
+  "scene": "chernobyl",
+  "mood": "overcast exclusion zone",
+  "sky_top": [
+   0.4,
+   0.44,
+   0.45
+  ],
+  "sky_hor": [
+   0.66,
+   0.68,
+   0.62
+  ],
+  "gnd_hor": [
+   0.45,
+   0.47,
+   0.4
+  ],
+  "gnd_bot": [
+   0.2,
+   0.22,
+   0.18
+  ],
+  "sun_elev": 32,
+  "sun_az": 60,
+  "sun_col": [
+   0.9,
+   0.92,
+   0.84
+  ],
+  "sun_e": 0.65,
+  "amb_e": 0.85,
+  "fog_col": [
+   0.6,
+   0.63,
+   0.56
+  ],
+  "fog": 0.0032,
+  "skyline": "soviet_blocks",
+  "scenery": "forest",
+  "lamp_glow": 0.3,
+  "night": false,
+  "exp": 1.0
+ },
+ "LasVegas": {
+  "scene": "las_vegas",
+  "mood": "neon night",
+  "sky_top": [
+   0.02,
+   0.02,
+   0.07
+  ],
+  "sky_hor": [
+   0.42,
+   0.14,
+   0.4
+  ],
+  "gnd_hor": [
+   0.16,
+   0.12,
+   0.18
+  ],
+  "gnd_bot": [
+   0.03,
+   0.02,
+   0.05
+  ],
+  "sun_elev": 38,
+  "sun_az": -20,
+  "sun_col": [
+   0.6,
+   0.62,
+   0.95
+  ],
+  "sun_e": 0.45,
+  "amb_e": 0.75,
+  "fog_col": [
+   0.35,
+   0.15,
+   0.35
+  ],
+  "fog": 0.001,
+  "skyline": "neon_city",
+  "scenery": "desert_hills",
+  "lamp_glow": 3.0,
+  "night": true,
+  "exp": 1.2,
+  "amb_col": [
+   0.56,
+   0.52,
+   0.5
+  ]
+ },
+ "NewYork": {
+  "scene": "new_york",
+  "mood": "blue hour",
+  "sky_top": [
+   0.07,
+   0.11,
+   0.3
+  ],
+  "sky_hor": [
+   0.92,
+   0.5,
+   0.32
+  ],
+  "gnd_hor": [
+   0.35,
+   0.25,
+   0.28
+  ],
+  "gnd_bot": [
+   0.06,
+   0.06,
+   0.09
+  ],
+  "sun_elev": 7,
+  "sun_az": -60,
+  "sun_col": [
+   1.0,
+   0.62,
+   0.4
+  ],
+  "sun_e": 0.9,
+  "amb_e": 0.6,
+  "fog_col": [
+   0.55,
+   0.4,
+   0.42
+  ],
+  "fog": 0.001,
+  "skyline": "skyscrapers",
+  "scenery": "none",
+  "lamp_glow": 2.0,
+  "night": true,
+  "exp": 1.1,
+  "amb_col": [
+   0.6,
+   0.54,
+   0.5
+  ]
+ },
+ "Split": {
+  "scene": "split",
+  "mood": "sunny Adriatic",
+  "sky_top": [
+   0.18,
+   0.44,
+   0.86
+  ],
+  "sky_hor": [
+   0.76,
+   0.87,
+   0.96
+  ],
+  "gnd_hor": [
+   0.4,
+   0.58,
+   0.7
+  ],
+  "gnd_bot": [
+   0.1,
+   0.25,
+   0.38
+  ],
+  "sun_elev": 52,
+  "sun_az": 40,
+  "sun_col": [
+   1.0,
+   0.96,
+   0.88
+  ],
+  "sun_e": 1.0,
+  "amb_e": 0.6,
+  "fog_col": [
+   0.78,
+   0.87,
+   0.95
+  ],
+  "fog": 0.0007,
+  "skyline": "med_town",
+  "scenery": "islands",
+  "lamp_glow": 0.6,
+  "night": false,
+  "exp": 0.88
+ },
+ "Miami": {
+  "scene": "miami",
+  "mood": "sunset neon",
+  "sky_top": [
+   0.2,
+   0.16,
+   0.42
+  ],
+  "sky_hor": [
+   1.0,
+   0.55,
+   0.45
+  ],
+  "gnd_hor": [
+   0.85,
+   0.55,
+   0.5
+  ],
+  "gnd_bot": [
+   0.2,
+   0.18,
+   0.3
+  ],
+  "sun_elev": 9,
+  "sun_az": -80,
+  "sun_col": [
+   1.0,
+   0.62,
+   0.45
+  ],
+  "sun_e": 1.1,
+  "amb_e": 0.65,
+  "fog_col": [
+   0.95,
+   0.62,
+   0.58
+  ],
+  "fog": 0.0009,
+  "skyline": "neon_city",
+  "scenery": "none",
+  "lamp_glow": 1.6,
+  "night": false,
+  "exp": 1.0
+ },
+ "Paris": {
+  "scene": "paris",
+  "mood": "golden afternoon",
+  "sky_top": [
+   0.24,
+   0.42,
+   0.72
+  ],
+  "sky_hor": [
+   0.92,
+   0.82,
+   0.66
+  ],
+  "gnd_hor": [
+   0.7,
+   0.64,
+   0.55
+  ],
+  "gnd_bot": [
+   0.28,
+   0.26,
+   0.24
+  ],
+  "sun_elev": 24,
+  "sun_az": -45,
+  "sun_col": [
+   1.0,
+   0.88,
+   0.7
+  ],
+  "sun_e": 1.15,
+  "amb_e": 0.6,
+  "fog_col": [
+   0.85,
+   0.8,
+   0.72
+  ],
+  "fog": 0.001,
+  "skyline": "low_city",
+  "scenery": "none",
+  "lamp_glow": 0.8,
+  "night": false,
+  "exp": 0.95
+ },
+ "USASpeedway": {
+  "scene": "usa_speedway",
+  "mood": "bright race day",
+  "sky_top": [
+   0.16,
+   0.4,
+   0.8
+  ],
+  "sky_hor": [
+   0.74,
+   0.85,
+   0.95
+  ],
+  "gnd_hor": [
+   0.5,
+   0.58,
+   0.42
+  ],
+  "gnd_bot": [
+   0.22,
+   0.3,
+   0.18
+  ],
+  "sun_elev": 48,
+  "sun_az": 20,
+  "sun_col": [
+   1.0,
+   0.96,
+   0.9
+  ],
+  "sun_e": 1.15,
+  "amb_e": 0.6,
+  "fog_col": [
+   0.78,
+   0.86,
+   0.94
+  ],
+  "fog": 0.0006,
+  "skyline": "low_city",
+  "scenery": "none",
+  "lamp_glow": 0.6,
+  "night": false,
+  "exp": 0.92
+ }
+}

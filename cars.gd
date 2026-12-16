@@ -470,6 +470,7 @@ var car_scene_paths = {
 	"Mir Cars Transporter":"res://Scenes/audi_a8.tscn",
 	"Berkshire Falcon":"res://Scenes/xk8.tscn",
 	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
+	"Schroder Comet":"res://Scenes/coupe_993.tscn",
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
 	"Zenith Diplomat":"res://Scenes/q45.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",

@@ -1364,7 +1364,7 @@ var car_scene_paths = {
 	"Linetti Terror":"res://Scenes/murcielago.tscn",
 	"Linetti Firestorm":"res://Scenes/diablo_road.tscn",
 	
-	"Schroder Comet":"res://Scenes/993_coupe.tscn",
+	"Schroder Comet":"res://Scenes/coupe_993.tscn",
 	"Kestrel Guillotine":"res://Scenes/tvr_tuscan.tscn",
 	"Mir Cars Raptor":"res://Scenes/saleen_s7.tscn",
 	"Kuro Zephyr":"res://Scenes/lexus_is250.tscn",

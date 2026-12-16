@@ -39,6 +39,15 @@ func _on_new_york_pressed() -> void:
 func _on_las_vegas_pressed() -> void:
 	_start_race_with_track("LasVegas")
 
+func _on_miami_pressed() -> void:
+	_start_race_with_track("Miami")
+
+func _on_paris_pressed() -> void:
+	_start_race_with_track("Paris")
+
+func _on_usa_speedway_pressed() -> void:
+	_start_race_with_track("USASpeedway")
+
 func _on_back_btn_pressed() -> void:
 	if Modes.mode == "Cop Chase":
 		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
