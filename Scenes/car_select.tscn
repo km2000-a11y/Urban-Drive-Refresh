@@ -129,32 +129,14 @@ visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 
-[node name="ColorSelector" type="VBoxContainer" parent="Control"]
+[node name="ColorSelector" type="HBoxContainer" parent="Control"]
 layout_mode = 0
-offset_left = 713.0
-offset_top = 14.0
-offset_right = 766.0
-offset_bottom = 162.0
-
-[node name="ColorBox1" type="ColorRect" parent="Control/ColorSelector"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-focus_neighbor_top = NodePath("../ColorBox4")
-
-[node name="ColorBox2" type="ColorRect" parent="Control/ColorSelector"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-focus_neighbor_top = NodePath("../ColorBox1")
-
-[node name="ColorBox3" type="ColorRect" parent="Control/ColorSelector"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-focus_neighbor_top = NodePath("../ColorBox2")
-
-[node name="ColorBox4" type="ColorRect" parent="Control/ColorSelector"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-focus_neighbor_top = NodePath("../ColorBox3")
+offset_left = 769.0
+offset_top = 58.0
+offset_right = 1274.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_constants/separation = 6
 
 [node name="Label" type="Label" parent="Control"]
 layout_mode = 0

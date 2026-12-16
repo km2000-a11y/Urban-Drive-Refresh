@@ -1879,24 +1879,35 @@ func update_color_ui():
 	if Cars.dealership_mode:
 		return
 
-	var colors = car_colors[car_name]
+	var colors: Array = car_colors.get(car_name, [])
+	var selector: Container = $Control/ColorSelector
 
-	for child in $Control/ColorSelector.get_children():
+	# remove_child first so old swatches don't sit in the row for a frame
+	for child in selector.get_children():
+		selector.remove_child(child)
 		child.queue_free()
 
+	# One horizontal row of swatches under the car name, so it never
+	# grows down into the stat bars however many colours a car has.
 	for i in range(colors.size()):
 
-		var box := ColorRect.new()
-
-		box.custom_minimum_size = Vector2(16, 32)
-		box.color = colors[i]
+		var style := StyleBoxFlat.new()
+		style.bg_color = colors[i]
+		style.set_corner_radius_all(3)
 
 		if i == color_index:
-			box.modulate = Color.WHITE
+			style.border_color = Color.WHITE
+			style.set_border_width_all(3)
 		else:
-			box.modulate = Color(0.6, 0.6, 0.6)
+			style.border_color = Color(0, 0, 0, 0.6)
+			style.set_border_width_all(1)
 
-		$Control/ColorSelector.add_child(box)
+		var swatch := Panel.new()
+		swatch.custom_minimum_size = Vector2(28, 24)
+		swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		swatch.add_theme_stylebox_override("panel", style)
+
+		selector.add_child(swatch)
 # -------------------------
 # SELECT BUTTON
 # -------------------------
@@ -2332,8 +2343,6 @@ func _build_stat_bars() -> void:
 		preview_vp.transparent_bg = true
 
 	var stats_box: VBoxContainer = $Control/CarStats
-	# Start the stat column below the colour swatches so they don't overlap.
-	stats_box.offset_top = maxf(stats_box.offset_top, 312.0)
 	var bar_fill := StyleBoxFlat.new()
 	bar_fill.bg_color = Color("#FF5A1F")
 	bar_fill.set_corner_radius_all(4)
