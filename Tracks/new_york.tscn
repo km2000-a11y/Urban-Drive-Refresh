@@ -956,3 +956,5 @@ shadow_blur = 1.5
 directional_shadow_mode = 0
 directional_shadow_max_distance = 140.0
 script = ExtResource("15_sw45q")
+
+[connection signal="body_entered" from="LapLine" to="LapLine" method="_on_body_entered"]
