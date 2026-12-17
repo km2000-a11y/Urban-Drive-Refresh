@@ -1,215 +1,353 @@
 extends CharacterBody3D
 
-@export var base_speed := 18.0
+# =========================================================
+# TRAFFIC — commuters on their way to work
+#
+# Each car keeps to a lane (left or right of the centre line, so the
+# racing line stays mostly clear), cruises at its own relaxed speed,
+# slows for corners and keeps a gap to whatever is in front.
+#
+# When a racer or cop is about to hit them they PANIC: after a short
+# human reaction delay they swerve away from the threat (towards the
+# side with room, checked with a ray) and brake, then drift back to
+# their lane. Cops coming up from behind make them pull over and slow
+# down, like yielding to an emergency vehicle. If something hits
+# them they stop, shaken, for a moment before driving on.
+# =========================================================
+
+# Kept for compatibility with existing scenes; cruise speed is now per car.
+@export var base_speed := 15.0
 @export var turn_speed := 3.0
 @export var waypoint_reach_distance := 8.0
-@export var front_ray_length := 25.0
 
 const GRAVITY := 30.0
 
-var current_speed := 18.0
+# --- Commuter behaviour ---
+const CRUISE_MIN := 11.0            # m/s (40 km/h)
+const CRUISE_MAX := 17.0            # m/s (61 km/h)
+const LANE_OFFSET := 3.0            # metres from the centre line
+const LANE_CHANGE_RATE := 1.4       # m/s sideways when changing lanes calmly
+const FOLLOW_GAP_SECONDS := 1.8     # time gap kept to the car ahead
+const MIN_GAP := 6.0
+const ACCEL := 2.5                  # m/s² — commuters pull away gently
+const BRAKE := 7.0                  # m/s²
+const PANIC_BRAKE := 14.0
 
+# --- Evasion ---
+const THREAT_SCAN_INTERVAL := 0.1
+const THREAT_RADIUS := 60.0         # only look at racers/cops this close
+const THREAT_MISS_DISTANCE := 3.5   # predicted pass closer than this = danger
+const THREAT_HORIZON := 1.6         # seconds ahead we predict
+const SWERVE_DISTANCE := 3.2        # metres sideways a panicking driver jerks the wheel
+const SWERVE_RATE := 7.0            # m/s sideways while swerving
+const MAX_LATERAL := 5.0            # never further than this from the centre line
+const SIDE_RAY_LENGTH := 3.5
+
+# --- Police ---
+const YIELD_RADIUS := 70.0
+const YIELD_LATERAL := 4.8          # pull this far over to let a cop by
+
+var cruise_speed := 15.0
+var current_speed := 15.0
 var current_wp := 0
-var waypoints : Array = []
+var waypoints: Array = []
 
-var target_steer := 0.0
-var current_steer := 0.0
+var _lane := LANE_OFFSET            # the lane this commuter wants to be in
+var _lateral := LANE_OFFSET         # where they actually are, relative to the centre line
+var _reaction_delay := 0.25
+
+var _scan_timer := 0.0
+var _panic_time := 0.0              # > 0 while swerving away from a threat
+var _panic_lateral := 0.0
+var _panic_speed_scale := 1.0
+var _pending_threat_time := -1.0    # counts down the reaction delay before panicking
+var _pending_side := 0.0
+var _pending_ahead := false
+var _yield_time := 0.0
+var _shaken_time := 0.0
+var _blocked_time := 0.0
+
+
+func _ready() -> void:
+	cruise_speed = randf_range(CRUISE_MIN, CRUISE_MAX)
+	current_speed = cruise_speed
+	_reaction_delay = randf_range(0.15, 0.4)
+	_lane = LANE_OFFSET if randf() < 0.7 else -LANE_OFFSET
+	_lateral = _lane
+
 
 func set_waypoints(root: Node) -> void:
 	waypoints.clear()
-
 	for child in root.get_children():
 		if child is Node3D:
 			waypoints.append(child)
-
-func _physics_process(delta: float) -> void:
-
-	if waypoints.is_empty():
+	# Same order the racers use (WP1, WP2, ...), not scene order.
+	waypoints.sort_custom(_sort_wp)
+	if waypoints.size() < 2:
 		return
 
-	var forward: Vector3 = -transform.basis.z
-	forward.y = 0.0
-	forward = forward.normalized()
+	# Start on the nearest stretch of road, facing along it, in our lane.
+	var best := 0
+	var best_d := INF
+	for i in range(waypoints.size()):
+		var d := global_position.distance_squared_to((waypoints[i] as Node3D).global_position)
+		if d < best_d:
+			best_d = d
+			best = i
+	current_wp = (best + 1) % waypoints.size()
 
-	current_wp = clampi(
-		current_wp,
-		0,
-		waypoints.size() - 1
-	)
+	var seg := _segment_dir(current_wp)
+	var right := seg.cross(Vector3.UP).normalized()
+	var base := (waypoints[best] as Node3D).global_position
+	base.y = global_position.y
 
-	var wp: Node3D = waypoints[current_wp] as Node3D
+	# Don't spawn on top of another commuter: try the other lane, then further on.
+	for attempt in range(3):
+		var pos := base + right * _lane + seg * (attempt * 9.0)
+		if _spot_free(pos):
+			global_position = pos
+			break
+		_lane = -_lane
+	_lateral = _lane
+	look_at(global_position + seg, Vector3.UP)
 
-	var to_wp: Vector3 = (
-		wp.global_position
-		- global_position
-	)
 
-	to_wp.y = 0.0
+func _physics_process(delta: float) -> void:
+	if waypoints.size() < 2:
+		return
 
-	var distance: float = to_wp.length()
+	var forward := _flat(-transform.basis.z)
+	var seg := _segment_dir(current_wp)
+	var right := seg.cross(Vector3.UP).normalized()
+	var wp_pos := (waypoints[current_wp] as Node3D).global_position
 
-	# Advance waypoint
-	if distance < waypoint_reach_distance:
+	# Advance once we're level with the waypoint (works in any lane).
+	if (global_position - wp_pos).dot(seg) > -waypoint_reach_distance * 0.5:
+		current_wp = (current_wp + 1) % waypoints.size()
+		seg = _segment_dir(current_wp)
+		right = seg.cross(Vector3.UP).normalized()
+		wp_pos = (waypoints[current_wp] as Node3D).global_position
 
-		current_wp = (
-			current_wp + 1
-		) % waypoints.size()
+	# --- Threats, cops, timers ---
+	_scan_timer -= delta
+	if _scan_timer <= 0.0:
+		_scan_timer = THREAT_SCAN_INTERVAL
+		_scan_for_threats(forward, right)
 
-		wp = waypoints[current_wp] as Node3D
+	if _pending_threat_time >= 0.0:
+		_pending_threat_time -= delta
+		if _pending_threat_time < 0.0:
+			_start_panic(right)
 
-		to_wp = (
-			wp.global_position
-			- global_position
-		)
+	_panic_time = maxf(_panic_time - delta, 0.0)
+	_yield_time = maxf(_yield_time - delta, 0.0)
+	_shaken_time = maxf(_shaken_time - delta, 0.0)
 
-		to_wp.y = 0.0
+	# --- Where in the road do we want to be? ---
+	var want_lateral := _lane
+	var lateral_rate := LANE_CHANGE_RATE
+	if _panic_time > 0.0:
+		want_lateral = _panic_lateral
+		lateral_rate = SWERVE_RATE
+	elif _yield_time > 0.0:
+		want_lateral = YIELD_LATERAL * signf(_lane)
+		lateral_rate = LANE_CHANGE_RATE * 2.0
+	_lateral = move_toward(_lateral, clampf(want_lateral, -MAX_LATERAL, MAX_LATERAL), lateral_rate * delta)
 
-	# Skip waypoints behind us
-	if to_wp.length() > 0.1:
+	# Aim at a point a little way down our lane.
+	var lookahead := clampf(current_speed * 0.8, 6.0, 14.0)
+	var my_offset := (global_position - wp_pos).dot(right)
+	var target := global_position + seg * lookahead + right * (_lateral - my_offset)
 
-		var desired_dir: Vector3 = (
-			to_wp.normalized()
-		)
+	# --- How fast? ---
+	var desired_speed := cruise_speed * _corner_factor()
+	desired_speed = minf(desired_speed, _follow_speed(forward))
+	if _yield_time > 0.0:
+		desired_speed = minf(desired_speed, cruise_speed * 0.4)
+	if _panic_time > 0.0:
+		desired_speed = minf(desired_speed, cruise_speed * _panic_speed_scale)
+	if _shaken_time > 0.0:
+		desired_speed = 0.0
 
-		if forward.dot(desired_dir) < -0.25:
+	var rate := ACCEL if desired_speed > current_speed else (PANIC_BRAKE if _panic_time > 0.0 else BRAKE)
+	current_speed = move_toward(current_speed, desired_speed, rate * delta)
 
-			current_wp = (
-				current_wp + 1
-			) % waypoints.size()
+	# Stuck behind something for ages (a crashed car): try the other lane.
+	if current_speed < 1.0 and _shaken_time <= 0.0:
+		_blocked_time += delta
+		if _blocked_time > 3.0:
+			_lane = -_lane
+			_blocked_time = 0.0
+	else:
+		_blocked_time = 0.0
 
-			wp = waypoints[current_wp] as Node3D
+	# --- Steering (kinematic: turn towards the target, faster when panicking) ---
+	var to_target := _flat(target - global_position)
+	if to_target != Vector3.ZERO:
+		var angle := forward.signed_angle_to(to_target, Vector3.UP)
+		var max_turn := (turn_speed * 1.8 if _panic_time > 0.0 else turn_speed * 0.8) * delta
+		rotation.y += clampf(angle, -max_turn, max_turn)
 
-			to_wp = (
-				wp.global_position
-				- global_position
-			)
-
-			to_wp.y = 0.0
-
-	var target_steer_local: float = 0.0
-
-	if to_wp.length() > 0.1:
-
-		var desired_dir: Vector3 = (
-			to_wp.normalized()
-		)
-
-		var angle: float = (
-			forward.signed_angle_to(
-				desired_dir,
-				Vector3.UP
-			)
-		)
-
-		target_steer_local = clamp(
-			angle * 1.5,
-			-0.5,
-			0.5
-		)
-
-	var desired_speed: float = base_speed
-
-	# Traffic ahead
-	for body: Node in get_tree().get_nodes_in_group("traffic"):
-
-		if body == self:
-			continue
-
-		if not body is CharacterBody3D:
-			continue
-
-		var other: CharacterBody3D = body
-
-		var offset: Vector3 = (
-			other.global_position
-			- global_position
-		)
-
-		offset.y = 0.0
-
-		var dist: float = offset.length()
-
-		if dist > 10.0:
-			continue
-
-		var dir: Vector3 = offset.normalized()
-
-		if forward.dot(dir) < 0.75:
-			continue
-
-		desired_speed = min(
-			desired_speed,
-			base_speed * 0.5
-		)
-
-	# Racer ahead
-	for body: Node in get_tree().get_nodes_in_group("cars"):
-
-		if not body is CarController:
-			continue
-
-		var car: CarController = body
-
-		var offset: Vector3 = (
-			car.global_position
-			- global_position
-		)
-
-		offset.y = 0.0
-
-		var dist: float = offset.length()
-
-		if dist > 10.0:
-			continue
-
-		var dir: Vector3 = offset.normalized()
-
-		if forward.dot(dir) < 0.75:
-			continue
-
-		desired_speed = min(
-			desired_speed,
-			base_speed * 0.5
-		)
-
-	current_speed = move_toward(
-		current_speed,
-		desired_speed,
-		delta * 3.0
-	)
-
-	current_steer = move_toward(
-		current_steer,
-		target_steer_local,
-		turn_speed * delta
-	)
-
-	rotation.y += (
-		current_steer
-		* turn_speed
-		* delta
-	)
-
-	var target_velocity: Vector3 = (
-		-transform.basis.z
-		* current_speed
-	)
-
-	velocity.x = lerpf(
-		velocity.x,
-		target_velocity.x,
-		delta * 4.0
-	)
-
-	velocity.z = lerpf(
-		velocity.z,
-		target_velocity.z,
-		delta * 4.0
-	)
-
+	var target_velocity := -transform.basis.z * current_speed
+	velocity.x = lerpf(velocity.x, target_velocity.x, delta * 4.0)
+	velocity.z = lerpf(velocity.z, target_velocity.z, delta * 4.0)
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	else:
 		velocity.y = -0.01
 
 	move_and_slide()
+	_check_hits()
+
+
+# =========================================================
+# EVASION
+# =========================================================
+
+## Looks for racers and cops on a collision course, and cops coming up behind.
+func _scan_for_threats(forward: Vector3, right: Vector3) -> void:
+	var my_vel := Vector3(velocity.x, 0.0, velocity.z)
+	var soonest := INF
+
+	for node in get_tree().get_nodes_in_group("cars"):
+		if not (node is CharacterBody3D) or node == self:
+			continue
+		var car := node as CharacterBody3D
+		var rel_pos := car.global_position - global_position
+		rel_pos.y = 0.0
+		var dist := rel_pos.length()
+		if dist > THREAT_RADIUS:
+			continue
+		var car_vel := Vector3(car.velocity.x, 0.0, car.velocity.z)
+		var rel_vel := car_vel - my_vel
+
+		# Cops behind and closing: pull over and let them pass.
+		if car is PoliceController and dist < YIELD_RADIUS and rel_pos.dot(forward) < 0.0 \
+				and car_vel.length() > 12.0:
+			_yield_time = 2.0
+
+		var speed2 := rel_vel.length_squared()
+		if speed2 < 16.0:      # closing slower than 4 m/s: not scary
+			continue
+		var t := clampf(-rel_pos.dot(rel_vel) / speed2, 0.0, THREAT_HORIZON)
+		if t <= 0.0 or t >= THREAT_HORIZON:
+			continue
+		var closest := rel_pos + rel_vel * t
+		if closest.length() > THREAT_MISS_DISTANCE or t >= soonest:
+			continue
+
+		soonest = t
+		# Swerve away from where the threat will pass; dead centre: towards more room.
+		var pass_side := closest.dot(right)
+		var side := -signf(pass_side) if absf(pass_side) > 0.5 else (-signf(_lateral) if _lateral != 0.0 else 1.0)
+		_pending_side = side
+		_pending_ahead = rel_pos.dot(forward) > 0.0
+
+	if soonest < INF and _panic_time <= 0.0 and _pending_threat_time < 0.0:
+		_pending_threat_time = _reaction_delay
+
+
+func _start_panic(right: Vector3) -> void:
+	var side := _pending_side
+	# Wall or another car that way? Swerve the other way; both blocked: just brake.
+	if _side_blocked(right * side):
+		if not _side_blocked(-right * side):
+			side = -side
+		else:
+			side = 0.0
+	_panic_lateral = clampf(_lateral + side * SWERVE_DISTANCE, -MAX_LATERAL, MAX_LATERAL)
+	# Something coming at us from the front: stamp on the brakes. From behind: lift and dodge.
+	_panic_speed_scale = 0.25 if _pending_ahead else 0.7
+	_panic_time = randf_range(1.0, 1.6)
+
+
+func _side_blocked(dir: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	var from := global_position + Vector3.UP * 0.6
+	var query := PhysicsRayQueryParameters3D.create(from, from + dir.normalized() * SIDE_RAY_LENGTH)
+	query.exclude = [get_rid()]
+	return not space.intersect_ray(query).is_empty()
+
+
+## Something hit us: stop, shaken, for a moment.
+func _check_hits() -> void:
+	for i in range(get_slide_collision_count()):
+		var other := get_slide_collision(i).get_collider()
+		if other is CharacterBody3D and (other.is_in_group("cars") or other.is_in_group("traffic")):
+			var other_speed := Vector3(other.velocity.x, 0.0, other.velocity.z).length()
+			if other_speed > 8.0 or current_speed > 8.0:
+				_shaken_time = randf_range(1.5, 2.5)
+				_panic_time = 0.0
+				return
+
+
+# =========================================================
+# CRUISING
+# =========================================================
+
+## Slow down for corners: compares this road segment with the next two.
+func _corner_factor() -> float:
+	var a := _segment_dir(current_wp)
+	var b := _segment_dir((current_wp + 1) % waypoints.size())
+	var c := _segment_dir((current_wp + 2) % waypoints.size())
+	var bend := maxf(a.angle_to(b), a.angle_to(c) * 0.8)
+	return lerpf(1.0, 0.5, clampf(bend / 1.2, 0.0, 1.0))
+
+
+## Speed allowed by whatever is in front of us in our part of the road.
+func _follow_speed(forward: Vector3) -> float:
+	var allowed := INF
+	var look := maxf(current_speed * FOLLOW_GAP_SECONDS * 2.0, 20.0)
+	var my_right := forward.cross(Vector3.UP).normalized()
+
+	for group in ["traffic", "cars"]:
+		for node in get_tree().get_nodes_in_group(group):
+			if node == self or not (node is Node3D):
+				continue
+			var rel: Vector3 = (node as Node3D).global_position - global_position
+			rel.y = 0.0
+			var ahead := rel.dot(forward)
+			if ahead <= 0.0 or ahead > look or absf(rel.dot(my_right)) > 2.2:
+				continue
+			var their_speed := 0.0
+			if node is CharacterBody3D:
+				their_speed = maxf((node as CharacterBody3D).velocity.dot(forward), 0.0)
+			var gap := ahead - MIN_GAP
+			if gap <= 0.0:
+				allowed = 0.0
+			else:
+				# Ease down to their speed as the gap closes to ~1.8 s.
+				var safe := their_speed + gap / FOLLOW_GAP_SECONDS
+				allowed = minf(allowed, safe)
+	return allowed
+
+
+func _spot_free(pos: Vector3) -> bool:
+	for node in get_tree().get_nodes_in_group("traffic"):
+		if node != self and node is Node3D and (node as Node3D).global_position.distance_to(pos) < 7.0:
+			return false
+	return true
+
+
+# =========================================================
+# HELPERS
+# =========================================================
+
+## Direction of the road segment that ends at waypoint `i`.
+func _segment_dir(i: int) -> Vector3:
+	var n := waypoints.size()
+	var a := (waypoints[posmod(i - 1, n)] as Node3D).global_position
+	var b := (waypoints[i] as Node3D).global_position
+	var d := _flat(b - a)
+	return d if d != Vector3.ZERO else _flat(-transform.basis.z)
+
+
+func _flat(v: Vector3) -> Vector3:
+	v.y = 0.0
+	return v.normalized() if v.length_squared() > 0.0001 else Vector3.ZERO
+
+
+static func _sort_wp(a: Node, b: Node) -> bool:
+	var na := str(a.name).strip_edges().to_upper().trim_prefix("WP")
+	var nb := str(b.name).strip_edges().to_upper().trim_prefix("WP")
+	return (int(na) if na.is_valid_int() else 99999) < (int(nb) if nb.is_valid_int() else 99999)
