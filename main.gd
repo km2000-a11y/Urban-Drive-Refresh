@@ -246,10 +246,21 @@ func _setup_duel():
 	var root := get_node(TrackName.track_name)
 
 	var psp := safe_get(root, "SpawnPoint")
-	var asp := safe_get(root, "AISpawnPoint")
+	# The tracks name their AI grid slots AISpawnPoint1..7 (as normal race uses);
+	# looking for a plain "AISpawnPoint" found nothing, so the opponent was
+	# spawned on top of the player.
+	var asp := safe_get(root, "AISpawnPoint1")
+	if asp == null:
+		asp = safe_get(root, "AISpawnPoint")
 
 	DuelManager.player_spawn = psp.global_position if psp else Vector3.ZERO
-	DuelManager.ai_spawn = asp.global_position if asp else DuelManager.player_spawn
+	if asp:
+		DuelManager.ai_spawn = asp.global_position
+	elif psp:
+		# No AI slot on this track: put the opponent in the next lane over.
+		DuelManager.ai_spawn = psp.global_position + psp.global_transform.basis.x.normalized() * 6.4
+	else:
+		DuelManager.ai_spawn = Vector3(6.4, 0.0, 0.0)
 
 	DuelManager.player_car_path = Cars.selected_car
 
