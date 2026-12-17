@@ -8,7 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_b42kc"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/4200_gt/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/4200_gt/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0.615686, 0.752941, 1)

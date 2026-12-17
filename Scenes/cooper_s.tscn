@@ -10,7 +10,7 @@
 [ext_resource type="ArrayMesh" path="res://Models/Cars/cooper_s/kit1.res" id="ud_kit1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/cooper_s/kit2.res" id="ud_kit2"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/cooper_s/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.517647, 0.517647, 0.517647, 1)

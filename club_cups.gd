@@ -1,12 +1,6 @@
 extends Node
 
 # ============================================================
-#  NEW CARS: set these to the exact names you use in Cars / car_select
-# ============================================================
-const COMET := "Comet"   # 993-era rear-engined coupe
-const RALLY := "Rally"   # S2-style AWD turbo coupe
-
-# ============================================================
 #  FULL CLASS LIST (LOCAL — SELF-CONTAINED)
 # ============================================================
 var completed_cups: Array = []
@@ -153,6 +147,7 @@ var class_lists: Dictionary = {
 	"zenith_competition": [
 		"Zenith Horizon",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Zenith Stingray"
 	],
 
@@ -162,6 +157,7 @@ var class_lists: Dictionary = {
 		"Strandberg Regent",
 		"Strandberg Predator",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Mir Cars Goblin",
 		"Zenith Stingray",
 		"Berkshire Mocha",
@@ -177,7 +173,8 @@ var class_lists: Dictionary = {
 	"Kuro Vault",
 	"Kuro Serenity",
 	"Zenith Stingray",
-	"Zenith Diplomat"
+	"Zenith Diplomat",
+	"Zenith Centerback"
 ],
 
 	"diesel_masters": [
@@ -194,7 +191,7 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Strandberg Regent",
 		"Berkshire Siamese",
-		RALLY
+		"Schroder Rally"
 	],
 
 	"urban_performance_cars": [
@@ -202,7 +199,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
-		RALLY
+		"Schroder Rally",
+		"Zenith Centerback"
 	],
 
 	"eisenach_cup": [
@@ -215,6 +213,7 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Bartoli Cruiser",
 		"Kuro Serenity",
 		"Brutus Mammoth",
@@ -260,14 +259,15 @@ var class_lists: Dictionary = {
 	"Brutus Miami",
 	"Kuro Vault",
 	"Zenith Diplomat",
+	"Zenith Centerback",
 	"Schroder Prince",
 	"Brutus Mammoth",
 	"Strandberg Predator",
 	"Kestrel Seabird",
 	"Kestrel Speedster",
 	"Berkshire Blunt",
-		COMET,
-		RALLY
+		"Schroder Comet",
+		"Schroder Rally"
 	],
 
 	"low_displacement_challenge": [
@@ -292,7 +292,7 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
 		"Berkshire Tempest",
-		COMET
+		"Schroder Comet"
 	],
 
 	"american_thunder": [
@@ -334,8 +334,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
-		COMET,
-		RALLY
+		"Schroder Comet",
+		"Schroder Rally"
 	],
 
 	"kestrel_max": [
@@ -375,6 +375,7 @@ var class_lists: Dictionary = {
 	"japan_vs_germany": [
 		"Zenith Horizon",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Kuro Vault",
 		"Mir Cars Nightwolf",
 		"Zenith Stingray",
@@ -383,8 +384,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
-		COMET,
-		RALLY
+		"Schroder Comet",
+		"Schroder Rally"
 	],
 
 	"colin_tribute": [
@@ -401,11 +402,11 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Strandberg Regent",
 		"Berkshire Siamese",
-		RALLY
+		"Schroder Rally"
 	],
 
 	"rally_legends": [         # all-wheel-drive, rally-bred road cars
-		RALLY,
+		"Schroder Rally",
 		"Schroder Atrix Q32",
 		"Schroder Prince",
 		"Strandberg Regent",
@@ -416,7 +417,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Straeda Volant",
 		"Kestrel Speedster",
-		COMET
+		"Schroder Comet"
 	],
 
 	"coupe_clash": [           # two-door coupes
@@ -424,13 +425,13 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kuro Serenity",
 		"Berkshire Blunt",
-		COMET,
-		RALLY
+		"Schroder Comet",
+		"Schroder Rally"
 	],
 
 	"nineties_heroes": [       # cars from the 1990s
-		COMET,
-		RALLY,
+		"Schroder Comet",
+		"Schroder Rally",
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
@@ -443,7 +444,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Schroder Prince",
 		"Brutus Mammoth",
-		RALLY
+		"Schroder Rally",
+		"Zenith Centerback"
 	],
 
 	"transatlantic": [         # American muscle vs European GTs
@@ -454,7 +456,7 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
-		COMET
+		"Schroder Comet"
 	],
 
 	"stingray_competition": [
@@ -483,7 +485,7 @@ var cup_rewards: Dictionary = {
 	"featherweights": "Zenith Stingray",      # -> Stingray Competition
 	"stingray_competition": "Berkshire Blunt",  # -> Drop Top Challenge
 	"drop_top_challenge": "Brutus Dragster",  # -> Coupe Clash
-	"coupe_clash": "Berkshire Mocha",         # -> Sleeper Showdown
+	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
 	"nineties_heroes": "Strandberg Colosso",  # -> Swedish Cup
 	"sleeper_showdown": "Schroder Atrix Q32", # -> German Cup
 	"japan_vs_germany": "Mir Cars Hutch",     # -> Transatlantic / American Thunder

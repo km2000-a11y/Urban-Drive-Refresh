@@ -10,7 +10,7 @@
 [ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/kit1.res" id="ud_kit1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/kit2.res" id="ud_kit2"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/morgan_aero_8/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://bgtu5n3iu57p1" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.752941, 0.752941, 0.752941, 1)

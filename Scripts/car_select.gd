@@ -42,6 +42,7 @@ var car_prices := {
 	"Berkshire Mocha": 80000,
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
+	"Zenith Centerback": 104000,
 
 	# Urban Performance
 	"Schroder Prince": 95000,
@@ -103,6 +104,7 @@ var car_sell_prices := {
 	"Berkshire Mocha": 60000,
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
+	"Zenith Centerback": 78000,
 
 	# Urban Performance
 	"Schroder Prince": 71250,
@@ -409,6 +411,15 @@ var car_colors = {
 	Color8(0,70,120),
 	Color8(180,180,180),
 	Color8(20,40,60)
+],
+
+"Zenith Centerback":[
+	Color8(15,15,18),     # Black Obsidian (default)
+	Color8(235,232,220),  # Ivory Pearl
+	Color8(165,168,172),  # Liquid Platinum
+	Color8(70,72,78),     # Diamond Graphite
+	Color8(30,40,70),     # Midnight Blue
+	Color8(90,25,30)      # Garnet
 ],
 
 "Zenith Diplomat":[
@@ -772,7 +783,7 @@ var compact_list = [
 var urban_list = [
 	"Brutus Mammoth",
 	"Strandberg Predator",
-	"Zenith Stingray",
+	"Zenith Centerback",
 	"Kronstadt Atrocity",
 	"Schroder Prince",
 	"Brutus Dragster",
@@ -782,6 +793,7 @@ var sedans_list = [
 	"Mir Cars Goblin",
 	"Brutus Miami",
 	"Zenith Diplomat",
+	"Zenith Stingray",
 	"Kuro Vault",
 	"Strandberg Regent",
 	"Berkshire Mocha",
@@ -960,6 +972,12 @@ var sedans = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 	
+	"Zenith Stingray": [
+	"", "Country: Japan", "HP: 255", "WEIGHT: 1475 KG",
+	"0-100 KM/H: 6.3s", "TOP SPEED: 252 KM/H",
+	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
+],
 	"Zenith Diplomat":[
 	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
 	"0-100 KM/H: 6.7s", "TOP SPEED: 259 KM/H",
@@ -984,11 +1002,11 @@ var urban_racers = {
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
-	"Zenith Stingray": [
-	"", "Country: Japan", "HP: 255", "WEIGHT: 1475 KG",
-	"0-100 KM/H: 6.3s", "TOP SPEED: 252 KM/H",
-	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
+	"Zenith Centerback":[
+	"", "Country: Japan", "HP: 340", "WEIGHT: 1800 KG",
+	"0-100 KM/H: 6.0s", "TOP SPEED: 262 KM/H",
+	"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 452 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
 ],
 
 	"Kronstadt Atrocity":[
@@ -1340,6 +1358,7 @@ var car_scene_paths = {
 	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
 	"Zenith Diplomat":"res://Scenes/q45.tscn",
+	"Zenith Centerback":"res://Scenes/q45_f50.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
 	"Brutus Mammoth":"res://Scenes/crown_vic.tscn",
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
@@ -2576,4 +2595,5 @@ func car_has_bodykits() -> bool:
 		"Schroder Rally",
 		"Brutus Mammoth",
 		"Straeda Volant",
+		"Zenith Centerback",
 	]

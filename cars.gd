@@ -120,6 +120,7 @@ var class_lists: Dictionary = {
 	"zenith_competition": [
 		"Zenith Horizon",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Zenith Stingray"
 	],
 
@@ -129,6 +130,7 @@ var class_lists: Dictionary = {
 		"Strandberg Regent",
 		"Strandberg Predator",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Mir Cars Goblin",
 		"Zenith Stingray",
 		"Berkshire Mocha",
@@ -144,7 +146,8 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Kuro Serenity",
 		"Zenith Stingray",
-		"Zenith Diplomat"
+		"Zenith Diplomat",
+		"Zenith Centerback"
 	],
 
 	"diesel_masters": [
@@ -169,7 +172,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Zenith Centerback"
 	],
 
 	"eisenach_cup": [
@@ -182,6 +186,7 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Bartoli Cruiser",
 		"Kuro Serenity",
 		"Brutus Mammoth",
@@ -227,6 +232,7 @@ var class_lists: Dictionary = {
 		"Brutus Miami",
 		"Kuro Vault",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Schroder Prince",
 		"Brutus Mammoth",
 		"Strandberg Predator",
@@ -342,6 +348,7 @@ var class_lists: Dictionary = {
 	"japan_vs_germany": [
 		"Zenith Horizon",
 		"Zenith Diplomat",
+		"Zenith Centerback",
 		"Kuro Vault",
 		"Mir Cars Nightwolf",
 		"Zenith Stingray",
@@ -409,7 +416,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Schroder Prince",
 		"Brutus Mammoth",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Zenith Centerback"
 	],
 
 	"transatlantic": [
@@ -471,8 +479,10 @@ var car_scene_paths = {
 	"Berkshire Falcon":"res://Scenes/xk8.tscn",
 	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
 	"Schroder Comet":"res://Scenes/coupe_993.tscn",
+	"Schroder Rally":"res://Scenes/audi_s2.tscn",
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
 	"Zenith Diplomat":"res://Scenes/q45.tscn",
+	"Zenith Centerback":"res://Scenes/q45_f50.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
@@ -776,6 +786,15 @@ var car_colors = {
 	Color8(0,70,120),
 	Color8(180,180,180),
 	Color8(20,40,60)
+],
+
+"Zenith Centerback":[
+	Color8(15,15,18),     # Black Obsidian (default)
+	Color8(235,232,220),  # Ivory Pearl
+	Color8(165,168,172),  # Liquid Platinum
+	Color8(70,72,78),     # Diamond Graphite
+	Color8(30,40,70),     # Midnight Blue
+	Color8(90,25,30)      # Garnet
 ],
 
 "Zenith Diplomat":[
