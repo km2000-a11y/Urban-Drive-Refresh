@@ -15,7 +15,6 @@ func _ready():
 	horsepower = 340
 	max_rpm = 6600.0
 	idle_rpm = 650.0
-
 	zero_to_hundred = 6.2
 	top_speed_kmh = 262
 

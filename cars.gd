@@ -53,6 +53,7 @@ var class_lists: Dictionary = {
 	"urban": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
+		"Zenith Centerback",
 		"Kronstadt Atrocity",
 		"Schroder Prince"
 	],

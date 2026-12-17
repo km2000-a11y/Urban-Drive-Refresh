@@ -57,29 +57,11 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
-		"Berkshire Siamese"
-	],
-
-	"muscle": [
-		"Brutus Viper",
-		"Mir Cars Hutch"
-	],
-	"colossus": [
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Strandberg Colosso",
-	"Mir Cars Nightwolf"
-],
-
-	"street_tuners": [
-		"Straeda Volant",
-		"Eisenach Bengal",
-		"Schroder Atrix Q32",
 		"Berkshire Siamese",
 		"Schroder Rally"
 	],
 
-	"muscle_hustle": [
+	"muscle": [
 		"Brutus Viper",
 		"Mir Cars Hutch"
 	],
@@ -97,19 +79,19 @@ var class_lists: Dictionary = {
 	"urban": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
+		"Zenith Centerback",
 		"Kronstadt Atrocity",
-		"Schroder Prince",
-		
+		"Schroder Prince"
 	],
 
 	"sport": [
-	"Zenith Horizon",
-	"Brutus Dragster",
-	"Kuro Serenity",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Berkshire Blunt",
-	
+		"Zenith Horizon",
+		"Brutus Dragster",
+		"Kuro Serenity",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Schroder Comet"
 	],
 
 	"sport_racing": [
@@ -137,7 +119,25 @@ var class_lists: Dictionary = {
 	"special": [
 		"Berkshire Sheriff"
 	],
+	"colossus": [
+	"Colossus Titan Max",
+	"Colossus Behemoth",
+	"Strandberg Colosso",
+	"Mir Cars Nightwolf"
+],
 
+	"street_tuners": [
+		"Straeda Volant",
+		"Eisenach Bengal",
+		"Schroder Atrix Q32",
+		"Berkshire Siamese",
+		"Schroder Rally"
+	],
+
+	"muscle_hustle": [
+		"Brutus Viper",
+		"Mir Cars Hutch"
+	],
 	"v6_engines": [
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
@@ -168,14 +168,14 @@ var class_lists: Dictionary = {
 	],
 
 	"japanese_cup": [
-	"Zenith Horizon",
-	"Mir Cars Nightwolf",
-	"Kuro Vault",
-	"Kuro Serenity",
-	"Zenith Stingray",
-	"Zenith Diplomat",
-	"Zenith Centerback"
-],
+		"Zenith Horizon",
+		"Mir Cars Nightwolf",
+		"Kuro Vault",
+		"Kuro Serenity",
+		"Zenith Stingray",
+		"Zenith Diplomat",
+		"Zenith Centerback"
+	],
 
 	"diesel_masters": [
 		"Berkshire Siamese",
@@ -242,30 +242,30 @@ var class_lists: Dictionary = {
 	],
 
 	"under_400_hp": [
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Mir Cars Nightwolf",
-	"Strandberg Colosso",
-	"Straeda Volant",
-	"Zenith Stingray",
-	"Schroder Atrix Q32",
-	"Eisenach Bengal",
-	"Berkshire Siamese",
-	"Zenith Horizon",
-	"Kuro Serenity",
-	"Strandberg Regent",
-	"Berkshire Mocha",
-	"Mir Cars Goblin",
-	"Brutus Miami",
-	"Kuro Vault",
-	"Zenith Diplomat",
-	"Zenith Centerback",
-	"Schroder Prince",
-	"Brutus Mammoth",
-	"Strandberg Predator",
-	"Kestrel Seabird",
-	"Kestrel Speedster",
-	"Berkshire Blunt",
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Mir Cars Nightwolf",
+		"Strandberg Colosso",
+		"Straeda Volant",
+		"Zenith Stingray",
+		"Schroder Atrix Q32",
+		"Eisenach Bengal",
+		"Berkshire Siamese",
+		"Zenith Horizon",
+		"Kuro Serenity",
+		"Strandberg Regent",
+		"Berkshire Mocha",
+		"Mir Cars Goblin",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Zenith Centerback",
+		"Schroder Prince",
+		"Brutus Mammoth",
+		"Strandberg Predator",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
 		"Schroder Comet",
 		"Schroder Rally"
 	],
@@ -396,8 +396,7 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster"
 	],
 
-	# ---------------- new themed championships ----------------
-	"boost_club": [            # turbocharged only
+	"boost_club": [
 		"Straeda Volant",
 		"Strandberg Predator",
 		"Strandberg Regent",
@@ -405,7 +404,7 @@ var class_lists: Dictionary = {
 		"Schroder Rally"
 	],
 
-	"rally_legends": [         # all-wheel-drive, rally-bred road cars
+	"rally_legends": [
 		"Schroder Rally",
 		"Schroder Atrix Q32",
 		"Schroder Prince",
@@ -413,14 +412,14 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese"
 	],
 
-	"featherweights": [        # the lightest cars in the game
+	"featherweights": [
 		"Kestrel Seabird",
 		"Straeda Volant",
 		"Kestrel Speedster",
 		"Schroder Comet"
 	],
 
-	"coupe_clash": [           # two-door coupes
+	"coupe_clash": [
 		"Zenith Horizon",
 		"Brutus Dragster",
 		"Kuro Serenity",
@@ -429,7 +428,7 @@ var class_lists: Dictionary = {
 		"Schroder Rally"
 	],
 
-	"nineties_heroes": [       # cars from the 1990s
+	"nineties_heroes": [
 		"Schroder Comet",
 		"Schroder Rally",
 		"Kuro Vault",
@@ -438,7 +437,7 @@ var class_lists: Dictionary = {
 		"Strandberg Predator"
 	],
 
-	"sleeper_showdown": [      # fast cars that look ordinary
+	"sleeper_showdown": [
 		"Kronstadt Atrocity",
 		"Strandberg Predator",
 		"Berkshire Mocha",
@@ -448,7 +447,7 @@ var class_lists: Dictionary = {
 		"Zenith Centerback"
 	],
 
-	"transatlantic": [         # American muscle vs European GTs
+	"transatlantic": [
 		"Brutus Viper",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
