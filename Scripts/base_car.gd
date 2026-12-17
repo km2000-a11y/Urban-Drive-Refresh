@@ -4,6 +4,7 @@ var wall_recovery_timer := 0.0
 var engine_type: EngineType = EngineType.V8_LUXURY
 var wall_hit := false
 var was_wall_blocked := false
+var was_wall_touching := false
 var wall_blocked: bool = false
 var launch_boost := 1.0
 enum TorqueCharacter {
@@ -270,7 +271,10 @@ const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
 const DRIFT_MIN_SPEED_KMH := 35.0
 const REAR_END_SPEED_KEPT := 0.85  # hitter keeps 85% of speed (was 65%)
 const WALL_HIT_SPEED_KEPT := 0.55  # head-on wall hit keeps 55% of speed
-const WALL_SCRAPE_SPEED_KEPT := 0.985 # per physics tick while scraping
+const WALL_SCRAPE_SPEED_KEPT := 0.8   # share of speed kept per SECOND of scraping
+const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-on hit
+const WALL_PUSH_OUT_SPEED := 0.6      # gentle push away from a wall while touching it
+const WALL_ALIGN_RATE := 2.2          # rad/s the nose turns along a wall you're against
 const NITRO_BURN_TIME := 4.0      # 1 bottle lasts 4 sec
 var position_label: Label3D = null
 var engine_pitch_smoothed := 1.0
@@ -1152,6 +1156,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		)
 	var wall_block := false
 	var wall_scrape := false
+	var wall_normal := Vector3.ZERO   # sum of the wall normals we're touching
 
 	# --- UNIFIED COLLISION HANDLING ---
 	# --- UNIFIED COLLISION HANDLING ---
@@ -1274,6 +1279,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			continue
 
 		# --- REAL WALL DETECTED ---
+		wall_normal += n
 		if front_dot < -0.85:
 			wall_block = true
 
@@ -1534,7 +1540,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	if accel > 0.0:
 
 		# (Wall speed loss is applied once, after move_and_slide, below.)
-		if wall_block or wall_scrape:
+		# Only on first contact: refreshing this every frame while touching the wall
+		# kept acceleration at 45% for as long as you were on it, so you couldn't
+		# build speed to get away.
+		if (wall_block or wall_scrape) and not was_wall_touching:
 
 				var recovery_time := 0.75
 
@@ -1799,10 +1808,12 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		if not BrakePlayer.playing:
 			BrakePlayer.play()
 
-	# Scraping a wall costs a little speed every tick (it used to push the car forward).
+	# Scraping a wall costs some speed. Per second, not per tick: 0.985 per tick
+	# was ~60% of your speed every second, which sucked the car to a stop.
 	if wall_scrape:
-		velocity.x *= WALL_SCRAPE_SPEED_KEPT
-		velocity.z *= WALL_SCRAPE_SPEED_KEPT
+		var keep := pow(WALL_SCRAPE_SPEED_KEPT, delta)
+		velocity.x *= keep
+		velocity.z *= keep
 
 
 	var flat2 := Vector3(velocity.x, 0, velocity.z)
@@ -1847,16 +1858,60 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	
 
 	move_and_slide()
+
+	var touching_wall := wall_normal.length_squared() > 0.0001
+	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
+
 	if wall_block and not was_wall_blocked:
-		# A head-on wall hit now costs speed. It used to reset the car to at least
-		# half its top speed, which made walls faster than braking.
-		var speed_after := speed_kmh * WALL_HIT_SPEED_KEPT
-		velocity = forward * (speed_after / 3.6)
+		# A head-on wall hit costs speed and bounces you off. It used to point
+		# the remaining speed straight forward, i.e. back into the wall.
+		var hit_v := Vector3(velocity.x, 0.0, velocity.z)
+		var along_wall := hit_v - wall_n * hit_v.dot(wall_n)
+		var after_hit := along_wall * WALL_HIT_SPEED_KEPT + wall_n * WALL_BOUNCE_SPEED
+		velocity.x = after_hit.x
+		velocity.z = after_hit.z
 		if CrashPlayer and not CrashPlayer.playing:
 			CrashPlayer.play()
 		if not is_ai:
 			camera_shake(0.35)
+
+	if touching_wall:
+		_slide_off_wall(wall_n, delta)
+
 	was_wall_blocked = wall_block
+	was_wall_touching = touching_wall
+## Keeps a car that's touching a wall from pinning itself to it:
+## takes away any speed still pushing into the wall, nudges the car off
+## it, and turns the nose along the wall so driving on slides you free
+## instead of grinding you to a stop.
+func _slide_off_wall(n: Vector3, delta: float) -> void:
+	var flat_v := Vector3(velocity.x, 0.0, velocity.z)
+	var into := flat_v.dot(n)
+	if into < 0.0:
+		flat_v -= n * into                     # no more speed into the wall
+	flat_v += n * WALL_PUSH_OUT_SPEED * delta * 10.0
+	velocity.x = flat_v.x
+	velocity.z = flat_v.z
+
+	# Turn the nose along the wall, towards whichever way along it we're heading.
+	if reversing:
+		return
+	var fwd := -global_transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	var facing_in := -fwd.dot(n)              # 1 = nose straight into the wall
+	if facing_in < 0.05:
+		return                                 # already parallel or pointing away
+	var tangent := fwd - n * fwd.dot(n)
+	if tangent.length_squared() < 0.0001:
+		tangent = n.cross(Vector3.UP)          # dead head-on: pick a side
+	tangent = tangent.normalized()
+	var angle := fwd.signed_angle_to(tangent, Vector3.UP)
+	# Don't fight a player steering away from the wall harder than we would.
+	var max_turn := WALL_ALIGN_RATE * delta * clampf(facing_in * 2.0, 0.3, 1.0)
+	rotate_y(clampf(angle, -max_turn, max_turn))
+
+
 var auto_reverse := false
 var reverse_hold := 0.0
 const REVERSE_HOLD_TIME := 0.35
