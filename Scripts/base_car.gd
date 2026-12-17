@@ -838,7 +838,13 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		velocity.y = -0.01
 		return
-	# --- UPDATE WAYPOINT FIRST ---
+	# Spin from being hit (police PIT manoeuvres, see apply_impact()).
+	if absf(impact_spin) > 0.01:
+		rotate_y(impact_spin * delta)
+		impact_spin = move_toward(impact_spin, 0.0, IMPACT_SPIN_DECAY * delta)
+	else:
+		impact_spin = 0.0
+
 	# --- UPDATE WAYPOINT FIRST ---
 	update_waypoint()
 	# Smooth the distance to prevent jitter
@@ -1158,6 +1164,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		# Check purely by node type
 		if other is CarController:
 			var other_car := other as CarController
+			_on_car_contact(other_car)
 
 			var my_forward := -transform.basis.z
 			my_forward.y = 0.0
@@ -1882,6 +1889,35 @@ func camera_shake(amount: float) -> void:
 	var cam := get_node_or_null("Camera3D")
 	if cam and cam.has_method("add_impact_shake"):
 		cam.add_impact_shake(amount)
+
+
+# =========================================================
+# IMPACTS
+# Car-on-car hits normally only scrub speed: the grip code erases
+# sideways shoves within a few frames. apply_impact() adds a yaw
+# spin instead, so a hit on the rear quarter really turns the car
+# (a PIT manoeuvre) and the driver has to catch it.
+# =========================================================
+
+const IMPACT_SPIN_DECAY := 6.0       # rad/s² — how fast a spin dies out
+const IMPACT_SPIN_MAX := 4.5         # rad/s cap so hits can't stack into a helicopter
+
+var impact_spin := 0.0
+
+## spin: rad/s added to the car's yaw (sign = direction).
+## speed_kept: share of horizontal speed left after the hit.
+func apply_impact(spin: float, speed_kept: float) -> void:
+	impact_spin = clampf(impact_spin + spin, -IMPACT_SPIN_MAX, IMPACT_SPIN_MAX)
+	velocity.x *= speed_kept
+	velocity.z *= speed_kept
+	camera_shake(clampf(absf(spin) * 0.25 + (1.0 - speed_kept), 0.15, 1.0))
+
+
+## Called for every car this car collides with. Police override it.
+func _on_car_contact(other_car: CarController) -> void:
+	# The player ramming a police car damages it (police_controller.gd).
+	if not is_ai and other_car.has_method("take_player_hit"):
+		other_car.take_player_hit(self)
 
 
 func set_waypoints(root: Node3D) -> void:
