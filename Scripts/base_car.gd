@@ -277,7 +277,8 @@ const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-
 const WALL_PUSH_OUT_SPEED := 1.5      # m/s a car touching a wall always moves away from it
 const WALL_ALIGN_RATE := 2.2          # rad/s the nose turns along a wall you're against
 const WALL_OVERLAP_SLOP := 0.01       # m of wall overlap ignored (resting contact)
-const SEAM_LIFTS: Array[float] = [0.03, 0.07, 0.12]  # m a wedged car may be lifted
+const RIDE_LIFT := 0.15               # m the body box is raised above the road
+const RIDE_RADIUS := 0.3              # m radius of the capsule the car rides on
 const NITRO_BURN_TIME := 4.0      # 1 bottle lasts 4 sec
 var position_label: Label3D = null
 var engine_pitch_smoothed := 1.0
@@ -685,6 +686,7 @@ func _ready() -> void:
 
 	nitro.hide()
 	floor_stop_on_slope = false
+	_round_collision_bottom()
 
 	if is_ai:
 		if used_ai_names.is_empty():
@@ -1878,7 +1880,6 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	# you can drive off.
 	var real := get_real_velocity()
 	if get_slide_collision_count() > 0 and Vector2(real.x, real.z).length() < intended_flat.length() * 0.5:
-		_unjam_from_seam(intended_flat, real, delta)
 		velocity.x = real.x
 		velocity.z = real.z
 
@@ -1924,22 +1925,40 @@ func _keep_out_of_walls() -> void:
 	global_position += push
 
 
-## The road meshes have seams where two pieces meet at slightly different
-## heights (often right by the walls). The flat bottom edge of the car's box
-## can wedge into one, and Godot then blocks it in every direction while
-## reporting only "floor". If we're wedged like that, lift the car just
-## enough to clear the seam; gravity settles it back next frame.
-func _unjam_from_seam(intended: Vector3, real: Vector3, delta: float) -> void:
-	if intended.length() < 1.0 or Vector2(real.x, real.z).length() > 0.1:
+## The car scenes use one flat-bottomed box for collision. Its bottom edges
+## wedge into the seams between road triangles, and Godot then blocks the car
+## in every direction. Split it into: the same box raised a little (it still
+## takes wall and car hits) plus a capsule along the car underneath (it rides
+## on the road, and being round it rolls over seams instead of catching).
+## The car sits at exactly the same height as before.
+func _round_collision_bottom() -> void:
+	for child in get_children():
+		var cs := child as CollisionShape3D
+		if cs == null or cs.name == "RideCapsule":
+			continue
+		var box := cs.shape as BoxShape3D
+		if box == null or not cs.transform.basis.is_equal_approx(Basis.IDENTITY):
+			continue
+		var size := box.size
+		var centre := cs.position
+		var lift := minf(RIDE_LIFT, size.y * 0.3)
+		var body_box := BoxShape3D.new()        # new resource: scenes share theirs
+		body_box.size = Vector3(size.x, size.y - lift, size.z)
+		cs.shape = body_box
+		cs.position = centre + Vector3.UP * lift * 0.5
+
+		var radius := minf(RIDE_RADIUS, size.x * 0.5)
+		var capsule := CapsuleShape3D.new()
+		capsule.radius = radius
+		capsule.height = maxf(size.z, radius * 2.0)
+		var ride := CollisionShape3D.new()
+		ride.name = "RideCapsule"
+		ride.shape = capsule
+		ride.transform = Transform3D(
+			Basis(Vector3.RIGHT, PI * 0.5),     # lie it along the car
+			Vector3(centre.x, centre.y - size.y * 0.5 + radius, centre.z))
+		add_child(ride)
 		return
-	for i in get_slide_collision_count():
-		if get_slide_collision(i).get_normal().y < 0.7:
-			return                      # a wall or car is what's stopping us
-	var motion := intended * delta
-	for lift: float in SEAM_LIFTS:
-		if not test_move(global_transform.translated(Vector3.UP * lift), motion):
-			global_position.y += lift
-			return
 
 
 ## How far, and which way, to move the car to get it out of a wall it is

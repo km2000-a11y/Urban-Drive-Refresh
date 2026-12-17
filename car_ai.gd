@@ -770,7 +770,7 @@ func _threat_check(forward: Vector3, right: Vector3) -> void:
 			continue
 		var p: Vector3 = (other as Node3D).global_position - car.global_position
 		p.y = 0.0
-		if p.dot(forward) < -1.0:
+		if p.dot(forward) < -1.0 or not _gives_way_to(other):
 			continue                       # behind us: their job to avoid us
 		var v: Vector3 = (_neigh_vel[i] as Vector3) - my_v
 		var vv := v.length_squared()
@@ -795,6 +795,25 @@ func _threat_check(forward: Vector3, right: Vector3) -> void:
 	_dodge = clampf(dodge, -0.6, 0.6)
 
 
+## Right of way between racers: we give way only to a car that is ahead of us
+## on the track. Before this, two cars in a tight bend (e.g. the last hairpin
+## in Paris) could each see the other "ahead" and both stop to follow it,
+## forever. Now exactly one of any pair waits. Traffic, props and cars with no
+## track progress are always treated as obstacles.
+func _gives_way_to(other) -> bool:
+	if not (other is CarController):
+		return true
+	var o := other as CarController
+	var n := car.waypoints.size()
+	if n < 2 or o.waypoints.size() != n or o.progress_idx < 0 or car.progress_idx < 0:
+		return true
+	# Physical order along the lap, so a lapped car in front still counts as in front.
+	var d := fposmod(o.get_race_progress() - car.get_race_progress() + n * 0.5, float(n)) - n * 0.5
+	if absf(d) > 0.05:
+		return d > 0.0
+	return o.get_instance_id() < car.get_instance_id()   # dead level: fixed tie-break
+
+
 func _room(side: float) -> float:
 	return _room_left if side < 0.0 else _room_right
 
@@ -809,7 +828,7 @@ func _find_blocker(forward: Vector3, right: Vector3) -> Dictionary:
 		var rel: Vector3 = (other as Node3D).global_position - car.global_position
 		rel.y = 0.0
 		var ahead := rel.dot(forward)
-		if ahead < 1.0 or ahead > BLOCK_RANGE:
+		if ahead < 1.0 or ahead > BLOCK_RANGE or not _gives_way_to(other):
 			continue
 		var lat := rel.dot(right)
 		if absf(lat) > BLOCK_WIDTH:

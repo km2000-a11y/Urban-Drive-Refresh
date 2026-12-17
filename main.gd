@@ -2,6 +2,7 @@ extends Node
 
 const LAN_LAPS_TO_WIN := 2
 const TrafficDirectorScript := preload("res://Scripts/traffic_director.gd")
+const SolidWalls := preload("res://Scripts/solid_walls.gd")
 
 var lan_laps := 0
 var lan_finished := false
@@ -109,6 +110,7 @@ func _ready():
 	if track_scene:
 		var track_instance = track_scene.instantiate()
 		track_instance.name = track_name
+		SolidWalls.solidify(track_instance)   # hollow wall mesh -> solid blocks
 		add_child(track_instance)
 
 		await get_tree().process_frame
