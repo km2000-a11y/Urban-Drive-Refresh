@@ -25,7 +25,7 @@ extends CarController
 @export var parked := false               # stationary roadblock until the player arrives
 
 @export var police_health: float = 100.0
-@export var wreck_speed_threshold: float = 14.0   # relative m/s before a ram hurts a cop
+@export var wreck_speed_threshold: float = 11.0   # relative m/s before a ram hurts a cop
 var wrecked: bool = false
 
 @export var spawn_yaw_degrees := 0.0
@@ -35,10 +35,16 @@ var wrecked: bool = false
 # --- Tuning ---
 const ROAD_FOLLOW_DISTANCE := 55.0   # further than this: follow the road, not a straight line
 const ENGAGE_DISTANCE := 22.0        # closer than this: go for contact
-const PIT_SPIN := 2.6                # rad/s given to the player by a clean rear-quarter hit
-const SIDE_SLAM_SPIN := 0.9
-const CONTACT_COOLDOWN := 0.9        # seconds between two hits from the same cop
-const REGROUP_TIME := 0.7            # seconds a cop backs off after landing a hit
+const PIT_SPIN := 1.9                # rad/s given to a mid-weight car by a clean rear-quarter hit
+const SIDE_SLAM_SPIN := 0.6
+const BRAKE_CHECK_SPEED_KEPT := 0.8  # speed a mid-weight car keeps running into a cop's rear
+const CONTACT_COOLDOWN := 1.3        # seconds between two hits from the same cop
+const REGROUP_TIME := 1.1            # seconds a cop backs off after landing a hit
+# How much heavier cars shrug hits off: effect = (cop mass / car mass) * this, clamped.
+# Cop is 2050 kg: a 1,400 kg car takes full hits, a 2,900 kg SUV about half,
+# the 3,500 kg Titan Max about 45%.
+const WEIGHT_RESIST_SCALE := 0.75
+const MIN_HIT_EFFECT := 0.35
 const PARKED_WAKE_DISTANCE := 18.0
 
 var _flank_side := 1.0
@@ -116,7 +122,7 @@ func _update_ai_inputs(delta: float) -> void:
 	var my_speed := Vector3(velocity.x, 0.0, velocity.z).length()
 
 	# Where the player will be by the time we get there.
-	var lead_time := clampf(distance / maxf(my_speed, 12.0), 0.0, 1.2 + aggression * 0.6)
+	var lead_time := clampf(distance / maxf(my_speed, 12.0), 0.0, 0.9 + aggression * 0.5)
 	var predicted := target_car.global_position + p_vel * lead_time
 
 	# Am I behind or in front of the player?
@@ -222,7 +228,7 @@ func _set_inputs(throttle: float, brake: float, steer: float) -> void:
 
 ## Extra throttle when far away, so a good driver has to earn the gap.
 func _catch_up_boost(distance: float) -> float:
-	return clampf((distance - 30.0) / 200.0, 0.0, 0.5) * (0.6 + aggression)
+	return clampf((distance - 40.0) / 250.0, 0.0, 0.35) * (0.6 + aggression)
 
 
 ## A point two waypoints ahead of us on the track, for road-following.
@@ -259,19 +265,26 @@ func _on_car_contact(other_car: CarController) -> void:
 	var along := offset.dot(p_fwd)        # <0: we're behind their centre
 	var side := offset.dot(p_right)       # which side we hit from
 	var closing := (velocity - other_car.velocity).length()
-	var strength := clampf(closing / 12.0, 0.4, 1.3) * (0.8 + aggression * 0.4)
+	var strength := clampf(closing / 12.0, 0.4, 1.2) * (0.8 + aggression * 0.3)
+	# Heavier cars get pushed around less.
+	var effect := clampf(mass / maxf(other_car.mass, 1.0) * WEIGHT_RESIST_SCALE, MIN_HIT_EFFECT, 1.0)
 
 	if along < -0.5 and absf(side) > 0.4:
 		# Rear quarter: classic PIT, spins the rear away from us.
-		other_car.apply_impact(signf(side) * PIT_SPIN * strength, 0.9)
+		other_car.apply_impact(signf(side) * PIT_SPIN * strength * effect, _kept(0.92, effect))
 		_regroup_time = REGROUP_TIME
 	elif absf(side) > absf(along):
 		# Door-to-door slam.
-		other_car.apply_impact(signf(side) * SIDE_SLAM_SPIN * strength, 0.92)
+		other_car.apply_impact(signf(side) * SIDE_SLAM_SPIN * strength * effect, _kept(0.94, effect))
 		_regroup_time = REGROUP_TIME * 0.6
 	elif along > 0.0:
-		# They ran into the back of us (brake check / block): big speed loss.
-		other_car.apply_impact(0.0, 0.7)
+		# They ran into the back of us (brake check / block).
+		other_car.apply_impact(0.0, _kept(BRAKE_CHECK_SPEED_KEPT, effect))
+
+
+## Speed kept after a hit: `base` at full effect, closer to 1.0 for heavy cars.
+func _kept(base: float, effect: float) -> float:
+	return 1.0 - (1.0 - base) * effect
 
 
 func take_player_hit(player_car: CarController) -> void:
@@ -283,8 +296,9 @@ func take_player_hit(player_car: CarController) -> void:
 		return
 	_damage_cooldown = 0.4
 
-	var weight_factor: float = player_car.mass / maxf(mass, 1.0)
-	var damage: float = (relative_speed - wreck_speed_threshold) * weight_factor * 6.0
+	# Heavy cars hit much harder: a 3,500 kg truck does ~2.5x what a 1,400 kg car does.
+	var weight_factor: float = pow(player_car.mass / maxf(mass, 1.0), 1.3)
+	var damage: float = (relative_speed - wreck_speed_threshold) * weight_factor * 7.0
 	if police_role == 2:
 		damage *= 1.5          # blockers are side-on, easier to smash
 	police_health -= damage

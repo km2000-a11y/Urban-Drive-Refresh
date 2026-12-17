@@ -28,37 +28,39 @@ signal busted()
 const COP_SCENE := preload("res://Scenes/police_caprice.tscn")
 
 # --- Heat ---
-const HEAT_CAPS := [3, 4, 5, 7, 8]      # max cops chasing at heat 1..5
-const HEAT_SECONDS_PER_LEVEL := 25.0
-const HEAT_PER_WRECK := 15.0            # wrecking a cop = 15 s of heat
+const HEAT_CAPS := [2, 3, 4, 5, 6]      # max cops chasing at heat 1..5
+const HEAT_SECONDS_PER_LEVEL := 35.0
+const HEAT_PER_WRECK := 10.0            # wrecking a cop = 10 s of heat
 
 # --- Pressure ---
-const SPAWN_INTERVAL := 2.0             # min seconds between two new cops
-const PRESSURE_RADIUS := 50.0           # a cop this close counts as "on your tail"
-const PRESSURE_GRACE := 1.5             # seconds without one before help is sent in
-const RECYCLE_DISTANCE := 140.0         # cops further back than this get moved to your tail
-const RECYCLE_INTERVAL := 1.2
+const SPAWN_INTERVAL := 3.0             # min seconds between two new cops
+const PRESSURE_RADIUS := 60.0           # a cop this close counts as "on your tail"
+const PRESSURE_GRACE := 2.5             # seconds of breathing room before help is sent in
+const RECYCLE_DISTANCE := 170.0         # cops further back than this get moved to your tail
+const RECYCLE_INTERVAL := 2.0
 
 # --- Spawn placement ---
 const SPAWN_BEHIND_MIN := 40.0          # metres behind the player, along the road
 const SPAWN_BEHIND_MAX := 110.0
 const SPAWN_AHEAD_MIN := 120.0
-const AHEAD_SPAWN_CHANCE := 0.35        # from heat 2
+const AHEAD_SPAWN_CHANCE := 0.25        # from heat 2
 const NO_SPAWN_FINAL_WPS := 3           # leave the finish stretch alone
 const MIN_GAP_TO_OTHER_CARS := 7.0
 const DIRECTOR_TICK := 0.25
 
 # --- Roadblocks (parked, from heat 3) ---
-const ROADBLOCK_FROM_HEAT := 3
-const ROADBLOCK_INTERVAL := 18.0
+const ROADBLOCK_FROM_HEAT := 4
+const ROADBLOCK_INTERVAL := 25.0
 const ROADBLOCK_AHEAD_MIN := 260.0      # far enough to be out of sight when placed
-const ROADBLOCK_HALF_GAP := 4.0         # cars at ±4 m: about a 3 m gap in the middle
+const ROADBLOCK_HALF_GAP := 4.5         # cars at ±4.5 m: about a 4 m gap in the middle
 
 # --- Busted ---
-const BUST_SPEED_KMH := 25.0            # slower than this with a cop on you...
-const BUST_RADIUS := 9.0
-const BUST_TIME := 2.5                  # ...for this long = busted
-const BUST_RECOVER_RATE := 1.5          # meter drains 1.5x faster than it fills
+const BUST_SPEED_KMH := 18.0            # slower than this with a cop on you...
+const BUST_RADIUS := 8.0
+const BUST_TIME := 3.5                  # ...for this long = busted (longer for heavy cars)
+const BUST_RECOVER_RATE := 2.0          # meter drains 2x faster than it fills
+const BUST_HEAVY_MASS := 1500.0         # above this, the bust timer stretches with weight...
+const BUST_HEAVY_MAX := 1.6             # ...up to 1.6x (5.6 s) for the heaviest trucks
 
 var player_car_path: String = ""
 var player_car: CarController = null
@@ -293,7 +295,7 @@ func _max_cops() -> int:
 
 
 func _aggression() -> float:
-	return 0.35 + 0.15 * (heat_level - 1)      # 0.35 at heat 1 → 0.95 at heat 5
+	return 0.3 + 0.125 * (heat_level - 1)      # 0.3 at heat 1 → 0.8 at heat 5
 
 
 func _near_finish() -> bool:
@@ -324,12 +326,15 @@ func _update_bust(delta: float) -> void:
 	else:
 		bust_time = maxf(bust_time - delta * BUST_RECOVER_RATE, 0.0)
 
+	# Heavy cars can shove their way out, so they get longer before it's over.
+	var bust_limit := BUST_TIME * clampf(player_car.mass / BUST_HEAVY_MASS, 1.0, BUST_HEAVY_MAX)
+
 	if _bust_bar:
-		_bust_bar.value = bust_time / BUST_TIME
+		_bust_bar.value = bust_time / bust_limit
 		_bust_bar.visible = bust_time > 0.0
 		_bust_label.visible = _bust_bar.visible
 
-	if bust_time >= BUST_TIME:
+	if bust_time >= bust_limit:
 		busted.emit()
 		_end_chase_failed()
 
@@ -441,8 +446,8 @@ func _make_cop(role: int, pos: Vector3, facing: Vector3) -> PoliceController:
 	cop.look_at(pos + facing, Vector3.UP)
 
 	# Quicker as heat rises (they also catch up harder when far away).
-	cop.top_speed_kmh *= 1.12 + 0.05 * (heat_level - 1)
-	cop.zero_to_hundred *= 0.72 - 0.04 * (heat_level - 1)
+	cop.top_speed_kmh *= 1.08 + 0.04 * (heat_level - 1)      # +8% → +24%
+	cop.zero_to_hundred *= 0.8 - 0.03 * (heat_level - 1)     # 0.80x → 0.68x
 	cop.apply_stats()
 
 	if player_car.waypoint_root:
