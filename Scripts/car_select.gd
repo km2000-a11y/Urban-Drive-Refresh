@@ -783,10 +783,10 @@ var compact_list = [
 var urban_list = [
 	"Brutus Mammoth",
 	"Strandberg Predator",
-	"Zenith Centerback",
 	"Kronstadt Atrocity",
 	"Schroder Prince",
 	"Brutus Dragster",
+	"Zenith Centerback",
 ]
 
 var sedans_list = [
