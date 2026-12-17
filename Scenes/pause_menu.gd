@@ -97,10 +97,7 @@ func _on_retry_btn_pressed() -> void:
 	# COP CHASE
 	if Modes.mode == "Cop Chase":
 		if CopChaseManager:
-			CopChaseManager.chase_active = false
-			CopChaseManager.player_car = null
-			await get_tree().process_frame
-			CopChaseManager.ai_cars.clear()
+			CopChaseManager.reset()
 		get_tree().reload_current_scene()
 		return
 
