@@ -5,6 +5,7 @@ var engine_type: EngineType = EngineType.V8_LUXURY
 var wall_hit := false
 var was_wall_blocked := false
 var was_wall_touching := false
+var _yaw_start := 0.0
 var wall_blocked: bool = false
 var launch_boost := 1.0
 enum TorqueCharacter {
@@ -275,8 +276,8 @@ const WALL_SCRAPE_SPEED_KEPT := 0.8   # share of speed kept per SECOND of scrapi
 const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-on hit
 const WALL_PUSH_OUT_SPEED := 1.5      # m/s a car touching a wall always moves away from it
 const WALL_ALIGN_RATE := 2.2          # rad/s the nose turns along a wall you're against
-const SEAM_MIN_SPEED := 1.0           # m/s: below this, being stopped isn't a snag
-const SEAM_STEP_HEIGHTS: Array[float] = [0.05, 0.12, 0.2]  # m the car may hop over a seam
+const WALL_OVERLAP_SLOP := 0.01       # m of wall overlap ignored (resting contact)
+const SEAM_LIFTS: Array[float] = [0.03, 0.07, 0.12]  # m a wedged car may be lifted
 const NITRO_BURN_TIME := 4.0      # 1 bottle lasts 4 sec
 var position_label: Label3D = null
 var engine_pitch_smoothed := 1.0
@@ -844,6 +845,9 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		velocity.y = -0.01
 		return
+	# Heading before this frame's steering/spin; _keep_out_of_walls() reverts
+	# to it if turning would swing the car's body into a wall.
+	_yaw_start = rotation.y
 	# Spin from being hit (police PIT manoeuvres, see apply_impact()).
 	if absf(impact_spin) > 0.01:
 		rotate_y(impact_spin * delta)
@@ -1865,9 +1869,18 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	velocity.y = clamp(velocity.y, -HARD_LIMIT, HARD_LIMIT)
 
 
+	_keep_out_of_walls()
 	var intended_flat := Vector3(velocity.x, 0.0, velocity.z)
 	move_and_slide()
-	_step_over_seam(intended_flat, delta)
+	# If something stopped us, our speed is what we actually moved, not what
+	# we wanted. Otherwise a car held by a wall or a road seam keeps "doing"
+	# 50 km/h, and the gearbox has to brake that phantom speed away before
+	# you can drive off.
+	var real := get_real_velocity()
+	if get_slide_collision_count() > 0 and Vector2(real.x, real.z).length() < intended_flat.length() * 0.5:
+		_unjam_from_seam(intended_flat, real, delta)
+		velocity.x = real.x
+		velocity.z = real.z
 
 	var touching_wall := wall_normal.length_squared() > 0.0001
 	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
@@ -1890,28 +1903,63 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	was_wall_blocked = wall_block
 	was_wall_touching = touching_wall
-## The track meshes have small steps and seams between road pieces (often
-## right next to the walls). The flat bottom edge of the car's collision box
-## catches on them and Godot reports the hit as FLOOR, so the car just stops
-## dead with the throttle down. That was the "stuck to the wall" bug.
-## If we barely moved this frame and nothing but floor is in the way,
-## lift the car a few cm over the seam and finish the move.
-func _step_over_seam(intended: Vector3, delta: float) -> void:
-	var want := intended.length()
-	if want < SEAM_MIN_SPEED:
+## Turning (steering, spins, drift kicks) rotates the car directly, with no
+## collision check. Next to a wall that swings the car's corner INTO the
+## wall's thin collision mesh, and Godot can't push it back out: the car is
+## stuck in every direction. That was the "stuck to the wall" bug, worst
+## tail-first because steering away swings the tail in.
+## So: if this frame's turn put us in a wall, keep last frame's heading;
+## if we were already in one, push straight back out.
+func _keep_out_of_walls() -> void:
+	var push := _wall_overlap()
+	if push == Vector3.ZERO:
 		return
-	var real := get_real_velocity()
-	if Vector2(real.x, real.z).length() > want * 0.3:
+	if not is_equal_approx(rotation.y, _yaw_start):
+		var turned := rotation.y
+		rotation.y = _yaw_start
+		if _wall_overlap() == Vector3.ZERO:
+			impact_spin = 0.0
+			return
+		rotation.y = turned
+	global_position += push
+
+
+## The road meshes have seams where two pieces meet at slightly different
+## heights (often right by the walls). The flat bottom edge of the car's box
+## can wedge into one, and Godot then blocks it in every direction while
+## reporting only "floor". If we're wedged like that, lift the car just
+## enough to clear the seam; gravity settles it back next frame.
+func _unjam_from_seam(intended: Vector3, real: Vector3, delta: float) -> void:
+	if intended.length() < 1.0 or Vector2(real.x, real.z).length() > 0.1:
 		return
 	for i in get_slide_collision_count():
 		if get_slide_collision(i).get_normal().y < 0.7:
-			return                     # a real wall or car: let the wall code handle it
+			return                      # a wall or car is what's stopping us
 	var motion := intended * delta
-	for lift: float in SEAM_STEP_HEIGHTS:
-		var lifted := global_transform.translated(Vector3.UP * lift)
-		if not test_move(lifted, motion):
-			global_position += Vector3.UP * lift + motion
+	for lift: float in SEAM_LIFTS:
+		if not test_move(global_transform.translated(Vector3.UP * lift), motion):
+			global_position.y += lift
 			return
+
+
+## How far, and which way, to move the car to get it out of a wall it is
+## overlapping (ignores floors, ceilings and other cars). ZERO if it isn't.
+func _wall_overlap() -> Vector3:
+	var kc := move_and_collide(Vector3.ZERO, true, safe_margin, true, 6)
+	if kc == null or kc.get_depth() < WALL_OVERLAP_SLOP:
+		return Vector3.ZERO
+	var dir := Vector3.ZERO
+	for i in kc.get_collision_count():
+		if kc.get_collider(i) is CharacterBody3D:
+			continue
+		var n := kc.get_normal(i)
+		if absf(n.y) > 0.7:
+			continue
+		n.y = 0.0
+		dir += n.normalized()
+	if dir.length_squared() < 0.0001:
+		return Vector3.ZERO
+	return dir.normalized() * (kc.get_depth() + 0.01)
 
 
 ## Keeps a car that's touching a wall from pinning itself to it:
@@ -1944,7 +1992,10 @@ func _slide_off_wall(n: Vector3, delta: float) -> void:
 	tangent = tangent.normalized()
 	var angle := end_dir.signed_angle_to(tangent, Vector3.UP)
 	var max_turn := WALL_ALIGN_RATE * delta * clampf(facing_in * 2.0, 0.3, 1.0)
-	rotate_y(clampf(angle, -max_turn, max_turn))
+	var turn := clampf(angle, -max_turn, max_turn)
+	rotate_y(turn)
+	if _wall_overlap() != Vector3.ZERO:
+		rotate_y(-turn)                        # would swing a corner into the wall
 
 
 var auto_reverse := false
