@@ -140,6 +140,16 @@ var _threat_cap_ms := INF
 var _dodge := 0.0
 var _aim := Vector3.ZERO
 
+# Sliding off a wall we're nosed into (see _wall_contact())
+const WALL_SLIDE_HOLD := 0.6         # s to keep steering along the wall after contact
+const WALL_SLIDE_KMH := 20.0         # speed while doing it
+const LOS_HEIGHT := 0.3              # m above the car origin for the line-of-sight ray
+const NO_PROGRESS_RESET := 8.0       # s without race progress before a car is put back on the line
+var _best_progress := -INF
+var _no_progress_time := 0.0
+var _wall_slide_dir := Vector3.ZERO
+var _wall_slide_left := 0.0
+
 # Stuck recovery
 var _stuck_time := 0.0
 var _unstuck_left := 0.0
@@ -227,6 +237,13 @@ func update(delta: float) -> void:
 	# 3. Steering (pure pursuit with room-clamped lateral line)
 	var look := clampf(speed_ms * LOOKAHEAD_TIME + LOOKAHEAD_MIN, LOOKAHEAD_MIN, LOOKAHEAD_MAX)
 	var target := _lookahead_point(look)
+	# Only aim at a point we can actually drive to in a straight line: in a
+	# hairpin the lookahead point can sit behind the inside wall (Paris's last
+	# turn), and aiming at it drove cars into the wall's corner.
+	for shrink: float in [0.6, 0.35, 0.15]:
+		if not _wall_between(car.global_position, target):
+			break
+		target = _lookahead_point(maxf(look * shrink, 2.0))
 	var seg_idx := (_look_idx - 1 + _pos.size()) % _pos.size()
 	var seg_dir := _dir[seg_idx]
 	var seg_right := Vector3(-seg_dir.z, 0.0, seg_dir.x).normalized()
@@ -258,6 +275,20 @@ func update(delta: float) -> void:
 	# side with more free space (no reversing unless that doesn't work).
 	if _nose_blocked(speed_kmh):
 		steer_target = _free_side()
+	# Nose pressed against a wall the rays missed (they start above the 1.1 m
+	# walls; e.g. the inside wall corner of Paris's last hairpin, which the
+	# racing line clips). Steer along the wall toward where we're going
+	# instead of pushing into it at full throttle and jamming everyone behind.
+	var wall_n := _wall_contact()
+	if wall_n != Vector3.ZERO and forward.dot(wall_n) < -0.25 and speed_kmh < 40.0:
+		var along := wall_n.cross(Vector3.UP)
+		if along.dot(to_t) < 0.0:
+			along = -along
+		_wall_slide_dir = along
+		_wall_slide_left = WALL_SLIDE_HOLD
+	if _wall_slide_left > 0.0:
+		_wall_slide_left -= delta
+		steer_target = clampf(forward.signed_angle_to(_wall_slide_dir, Vector3.UP) * 2.5, -1.0, 1.0)
 	_aim = to_t / dist_t
 
 	var rate := lerpf(14.0, 7.0, clampf(speed_kmh / 250.0, 0.0, 1.0))
@@ -276,6 +307,8 @@ func update(delta: float) -> void:
 	if absf(err) > 1.7:
 		# Only happens after a real spin: turn round calmly at walking pace.
 		target_kmh = minf(target_kmh, 25.0)
+	if _wall_slide_left > 0.0:
+		target_kmh = minf(target_kmh, WALL_SLIDE_KMH)
 
 	# 5. Throttle / brake with hysteresis
 	var e := target_kmh - speed_kmh
@@ -340,6 +373,7 @@ func update(delta: float) -> void:
 	car.ai_overtake_side = _side
 
 	_check_stuck(delta, thr)
+	_check_progress(delta)
 
 
 # ----------------------------------------------------------------------------
@@ -698,6 +732,35 @@ func _probe_room() -> void:
 			_wall_ahead = d * reach
 
 
+## True if a track wall blocks the straight line between two points, checked
+## at bumper height (the wall rays in _probe_room() start above the walls).
+func _wall_between(from: Vector3, to: Vector3) -> bool:
+	var world := car.get_world_3d()
+	if world == null or world.direct_space_state == null:
+		return false
+	var a := Vector3(from.x, car.global_position.y + LOS_HEIGHT, from.z)
+	var b := Vector3(to.x, a.y, to.z)
+	var q := PhysicsRayQueryParameters3D.create(a, b, wall_mask, [car.get_rid()])
+	var hit := world.direct_space_state.intersect_ray(q)
+	if hit.is_empty() or _is_vehicle(hit.get("collider")):
+		return false
+	return absf((hit.get("normal", Vector3.UP) as Vector3).y) < 0.6   # kerbs/ramps aren't walls
+
+
+## Average flat normal of the walls the car is touching right now (ZERO if none).
+## Cars, traffic and floors don't count.
+func _wall_contact() -> Vector3:
+	var sum := Vector3.ZERO
+	for i in car.get_slide_collision_count():
+		var col := car.get_slide_collision(i)
+		var nrm := col.get_normal()
+		if absf(nrm.y) > 0.7 or _is_vehicle(col.get_collider()):
+			continue
+		nrm.y = 0.0
+		sum += nrm.normalized()
+	return sum.normalized() if sum.length_squared() > 0.0001 else Vector3.ZERO
+
+
 func _nose_blocked(speed_kmh: float) -> bool:
 	return _wall_ahead < WALL_STOP_MARGIN + 2.0 and speed_kmh < 15.0
 
@@ -982,6 +1045,58 @@ func _check_stuck(delta: float, thr: float) -> void:
 
 	if _stuck_time > STUCK_TIME:
 		_begin_unstuck()
+
+
+## Last-resort safety net: a car that makes no race progress for
+## NO_PROGRESS_RESET seconds (wedged in a wall pocket, jammed in a pile-up)
+## is put back on the racing line at the last waypoint it passed.
+func _check_progress(delta: float) -> void:
+	if car.race_finished or car.progress_idx < 0:
+		_no_progress_time = 0.0
+		return
+	var p := car.get_race_progress()
+	if p > _best_progress + 0.5 or p < _best_progress - 5.0:
+		_best_progress = p                    # moved on (or the race was reset)
+		_no_progress_time = 0.0
+		return
+	_no_progress_time += delta
+	if _no_progress_time > NO_PROGRESS_RESET:
+		_no_progress_time = 0.0
+		_reset_to_track()
+
+
+func _reset_to_track() -> void:
+	var n := _pos.size()
+	if n < 2:
+		return
+	var idx := (car.current_wp - 1 + n) % n
+	# Step back along the line until the spot is clear of other cars.
+	for _i in 4:
+		if not _car_near(_pos[idx], 5.0):
+			break
+		idx = (idx - 1 + n) % n
+	var spot := _pos[idx]
+	spot.y = maxf(car.global_position.y, spot.y + 0.6)
+	car.global_position = spot
+	car.look_at(spot + _dir[idx], Vector3.UP)
+	car.velocity = Vector3.ZERO
+	car.impact_spin = 0.0
+	car.reversing = false
+	car.current_gear = 1
+	car.current_wp = (idx + 1) % n
+	_stuck_time = 0.0
+	_unstuck_left = 0.0
+	_wall_slide_left = 0.0
+	_offset = 0.0
+	_side = 0.0
+	_braking = false
+
+
+func _car_near(p: Vector3, radius: float) -> bool:
+	for other in car.get_tree().get_nodes_in_group("cars"):
+		if other != car and other is Node3D and (other as Node3D).global_position.distance_to(p) < radius:
+			return true
+	return false
 
 
 func _begin_unstuck() -> void:
