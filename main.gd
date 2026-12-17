@@ -1,6 +1,7 @@
 extends Node
 
 const LAN_LAPS_TO_WIN := 2
+const TrafficDirectorScript := preload("res://Scripts/traffic_director.gd")
 
 var lan_laps := 0
 var lan_finished := false
@@ -115,8 +116,7 @@ func _ready():
 
 		# Трафик только в одиночной игре: в LAN он не синхронизируется
 		if not is_lan and Modes.mode != "Radar Race":
-			for i: int in range(20):
-				spawn_traffic()
+			_spawn_traffic(track_instance)
 	else:
 		push_error("Track file missing: " + track_file)
 		return
@@ -703,55 +703,18 @@ func _on_countdown_finished():
 # TRAFFIC (только одиночная игра)
 # =========================================================
 
-func spawn_traffic() -> void:
-	var root: Node = get_node(TrackName.track_name)
-	var wp_root: Node = safe_get(root, "Waypoints")
-
+# Density and keeping traffic around the player live in Scripts/traffic_director.gd.
+func _spawn_traffic(track: Node) -> void:
+	var wp_root := safe_get(track, "Waypoints") as Node3D
 	if wp_root == null:
 		return
+	var spawn_point := safe_get(track, "SpawnPoint") as Node3D
+	var start_pos := spawn_point.global_position if spawn_point else wp_root.global_position
 
-	var waypoints: Array = wp_root.get_children()
-	if waypoints.is_empty():
-		return
-
-	var random_wp: Node3D = waypoints.pick_random()
-	var chosen_path: String = get_random_traffic_path()
-	var car_scene: PackedScene = load(chosen_path)
-
-	if car_scene == null:
-		push_error("Traffic scene missing: " + chosen_path)
-		return
-
-	var traffic_car: CharacterBody3D = car_scene.instantiate()
-
-	if not traffic_car.is_in_group("traffic"):
-		traffic_car.add_to_group("traffic")
-
-	add_child(traffic_car)
-
-	var spawn_pos: Vector3 = random_wp.global_position
-	var space = random_wp.get_world_3d().direct_space_state
-
-	var ray_start = spawn_pos + Vector3.UP * 2.0
-	var ray_end = spawn_pos + Vector3.DOWN * 3.0
-
-	var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
-	query.exclude = [traffic_car]
-
-	var result := space.intersect_ray(query)
-
-	if not result.is_empty():
-		var normal: Vector3 = result["normal"]
-		if normal.dot(Vector3.UP) > 0.5:
-			spawn_pos = result["position"] + Vector3.UP * 1.05
-		else:
-			spawn_pos.y += 1.05
-	else:
-		spawn_pos.y += 1.05
-
-	traffic_car.global_position = spawn_pos
-	traffic_car.global_transform.basis = random_wp.global_transform.basis
-	traffic_car.set_waypoints(wp_root)
+	var director := TrafficDirectorScript.new()
+	director.name = "TrafficDirector"
+	add_child(director)
+	director.setup(self, wp_root, start_pos)
 
 func get_random_traffic_path() -> String:
 	var track_name := TrackName.track_name

@@ -85,31 +85,62 @@ func set_waypoints(root: Node) -> void:
 	waypoints.sort_custom(_sort_wp)
 	if waypoints.size() < 2:
 		return
+	place_at(global_position)
 
-	# Start on the nearest stretch of road, facing along it, in our lane.
+
+## Puts the car on the road at `pos` (projected onto the nearest stretch
+## of road), in its lane, facing along the road and already cruising.
+## Used at spawn and by traffic_director.gd to move cars ahead of the player.
+func place_at(pos: Vector3) -> void:
+	var n := waypoints.size()
+	if n < 2:
+		return
+
+	# Nearest waypoint, then whichever of its two road segments `pos` lies on.
 	var best := 0
 	var best_d := INF
-	for i in range(waypoints.size()):
-		var d := global_position.distance_squared_to((waypoints[i] as Node3D).global_position)
+	for i in range(n):
+		var d := pos.distance_squared_to((waypoints[i] as Node3D).global_position)
 		if d < best_d:
 			best_d = d
 			best = i
-	current_wp = (best + 1) % waypoints.size()
+	var centre := pos
+	var best_seg_d := INF
+	for end_idx: int in [best, (best + 1) % n]:
+		var a := (waypoints[posmod(end_idx - 1, n)] as Node3D).global_position
+		var b := (waypoints[end_idx] as Node3D).global_position
+		var ab := b - a
+		var t := clampf((pos - a).dot(ab) / maxf(ab.length_squared(), 0.01), 0.0, 1.0)
+		var on_line := a + ab * t
+		var d := Vector2(pos.x - on_line.x, pos.z - on_line.z).length()
+		if d < best_seg_d:
+			best_seg_d = d
+			centre = Vector3(on_line.x, pos.y, on_line.z)
+			current_wp = end_idx
 
 	var seg := _segment_dir(current_wp)
 	var right := seg.cross(Vector3.UP).normalized()
-	var base := (waypoints[best] as Node3D).global_position
-	base.y = global_position.y
 
-	# Don't spawn on top of another commuter: try the other lane, then further on.
-	for attempt in range(3):
-		var pos := base + right * _lane + seg * (attempt * 9.0)
-		if _spot_free(pos):
-			global_position = pos
+	# Don't land on top of another commuter: try the other lane, then further on.
+	var spot := centre + right * _lane
+	for attempt in range(4):
+		var candidate := centre + right * _lane + seg * (attempt * 9.0)
+		if _spot_free(candidate):
+			spot = candidate
 			break
 		_lane = -_lane
+	global_position = spot
 	_lateral = _lane
 	look_at(global_position + seg, Vector3.UP)
+
+	# Fresh start: cruising, calm.
+	current_speed = cruise_speed
+	velocity = seg * cruise_speed
+	_panic_time = 0.0
+	_pending_threat_time = -1.0
+	_yield_time = 0.0
+	_shaken_time = 0.0
+	_blocked_time = 0.0
 
 
 func _physics_process(delta: float) -> void:
