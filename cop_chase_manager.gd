@@ -40,7 +40,7 @@ const RECYCLE_DISTANCE := 170.0         # cops further back than this get moved 
 const RECYCLE_INTERVAL := 2.0
 
 # --- Spawn placement ---
-const SPAWN_BEHIND_MIN := 40.0          # metres behind the player, along the road
+const SPAWN_BEHIND_MIN := 60.0          # metres behind the player, along the road
 const SPAWN_BEHIND_MAX := 110.0
 const SPAWN_AHEAD_MIN := 120.0
 const AHEAD_SPAWN_CHANCE := 0.25        # from heat 2
@@ -49,26 +49,26 @@ const MIN_GAP_TO_OTHER_CARS := 7.0
 const DIRECTOR_TICK := 0.25
 
 # --- Roadblocks (parked, from heat 3) ---
-const ROADBLOCK_FROM_HEAT := 4
+const ROADBLOCK_FROM_HEAT := 3
 const ROADBLOCK_INTERVAL := 25.0
 const ROADBLOCK_AHEAD_MIN := 260.0      # far enough to be out of sight when placed
 const ROADBLOCK_HALF_GAP := 4.5         # cars at ±4.5 m: about a 4 m gap in the middle
 
 # --- Busted ---
-const BUST_SPEED_KMH := 18.0            # slower than this with a cop on you...
-const BUST_RADIUS := 8.0
-const BUST_TIME := 3.5                  # ...for this long = busted (longer for heavy cars)
-const BUST_RECOVER_RATE := 2.0          # meter drains 2x faster than it fills
-const BUST_HEAVY_MASS := 1500.0         # above this, the bust timer stretches with weight...
-const BUST_HEAVY_MAX := 1.6             # ...up to 1.6x (5.6 s) for the heaviest trucks
-
+# --- Busted ---
+const BUST_SPEED_KMH := 10.0
+const BUST_RADIUS := 4.0
+const BUST_TIME := 9.0
+const BUST_RECOVER_RATE := 3.0
+const BUST_HEAVY_MASS := 1500.0
+const BUST_HEAVY_MAX := 1.6
 var player_car_path: String = ""
 var player_car: CarController = null
 var cop_cars: Array[CarController] = []
 
 var chase_active := false
-var total_time := 180.0
-var time_left := 180.0
+var total_time := 240.0
+var time_left := 240.0
 
 var hud: Node = null
 var main_scene: Node = null
@@ -313,31 +313,71 @@ func _is_parked(cop: CarController) -> bool:
 # =========================================================
 
 func _update_bust(delta: float) -> void:
-	var speed_kmh := Vector3(player_car.velocity.x, 0.0, player_car.velocity.z).length() * 3.6
-	var cop_on_you := false
+	if not is_instance_valid(player_car):
+		return
+
+	var speed_kmh: float = Vector3(
+		player_car.velocity.x,
+		0.0,
+		player_car.velocity.z
+	).length() * 3.6
+
+	var cop_on_you: bool = false
+
 	for cop in cop_cars:
-		if is_instance_valid(cop) and not _is_parked(cop) \
-				and cop.global_position.distance_to(player_car.global_position) < BUST_RADIUS:
+		if not is_instance_valid(cop):
+			continue
+
+		if cop.get("wrecked"):
+			continue
+
+		if _is_parked(cop):
+			continue
+
+		var distance: float = cop.global_position.distance_to(
+			player_car.global_position
+		)
+
+		if distance < BUST_RADIUS:
 			cop_on_you = true
 			break
 
+	# Only accumulate bust when nearly stationary
+	# AND an active police car is extremely close.
 	if cop_on_you and speed_kmh < BUST_SPEED_KMH:
-		bust_time += delta
+		bust_time += delta * 0.65
 	else:
-		bust_time = maxf(bust_time - delta * BUST_RECOVER_RATE, 0.0)
+		bust_time = maxf(
+			bust_time - delta * BUST_RECOVER_RATE,
+			0.0
+		)
 
-	# Heavy cars can shove their way out, so they get longer before it's over.
-	var bust_limit := BUST_TIME * clampf(player_car.mass / BUST_HEAVY_MASS, 1.0, BUST_HEAVY_MAX)
+	# Heavy cars take longer to bust.
+	var mass_factor: float = clampf(
+		player_car.mass / BUST_HEAVY_MASS,
+		1.0,
+		BUST_HEAVY_MAX
+	)
 
-	if _bust_bar:
-		_bust_bar.value = bust_time / bust_limit
+	var bust_limit: float = BUST_TIME * mass_factor
+
+	# Update HUD.
+	if is_instance_valid(_bust_bar):
+		_bust_bar.value = clampf(
+			bust_time / bust_limit,
+			0.0,
+			1.0
+		)
+
 		_bust_bar.visible = bust_time > 0.0
-		_bust_label.visible = _bust_bar.visible
 
+		if is_instance_valid(_bust_label):
+			_bust_label.visible = _bust_bar.visible
+
+	# Player busted.
 	if bust_time >= bust_limit:
 		busted.emit()
 		_end_chase_failed()
-
 
 func _end_chase_failed() -> void:
 	chase_active = false

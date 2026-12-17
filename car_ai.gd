@@ -71,7 +71,7 @@ const STUCK_SPEED_KMH := 4.0
 const STUCK_TIME := 1.2
 
 ## +-4% pace nudge toward the player. Set to 0.0 to disable rubber-banding.
-const RUBBER_BAND := 0.04
+const RUBBER_BAND := 0.25
 
 ## Physics mask for the wall probes. Set to your track/wall layers if you want it tighter.
 var wall_mask: int = 0xFFFFFFFF

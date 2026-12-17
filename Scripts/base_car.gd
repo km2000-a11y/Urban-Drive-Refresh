@@ -273,8 +273,10 @@ const REAR_END_SPEED_KEPT := 0.85  # hitter keeps 85% of speed (was 65%)
 const WALL_HIT_SPEED_KEPT := 0.55  # head-on wall hit keeps 55% of speed
 const WALL_SCRAPE_SPEED_KEPT := 0.8   # share of speed kept per SECOND of scraping
 const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-on hit
-const WALL_PUSH_OUT_SPEED := 0.6      # gentle push away from a wall while touching it
+const WALL_PUSH_OUT_SPEED := 1.5      # m/s a car touching a wall always moves away from it
 const WALL_ALIGN_RATE := 2.2          # rad/s the nose turns along a wall you're against
+const SEAM_MIN_SPEED := 1.0           # m/s: below this, being stopped isn't a snag
+const SEAM_STEP_HEIGHTS: Array[float] = [0.05, 0.12, 0.2]  # m the car may hop over a seam
 const NITRO_BURN_TIME := 4.0      # 1 bottle lasts 4 sec
 var position_label: Label3D = null
 var engine_pitch_smoothed := 1.0
@@ -1258,19 +1260,26 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 			continue
 
-		# --- SEAM FILTER (IGNORE MICRO NORMALS) ---
-		if n.length() < 0.45:
+		# Floors, ramps and seams: judge by the RAW normal. (These checks used to
+		# run on the flattened, re-normalised one, so a sloped road could count
+		# as a wall.)
+		var raw_n := col.get_normal()
+		if raw_n.y > 0.55 or Vector2(raw_n.x, raw_n.z).length() < 0.45:
 			continue
 
-		# Ignore normals pointing upward (floor seams)
-		if n.dot(Vector3.UP) > 0.55:
+		# Other cars and traffic are handled in the loop above, not as walls.
+		if other is CharacterBody3D:
 			continue
+
+		# Any wall we're touching, whichever end or side hit it. Used by
+		# _slide_off_wall() so a car can't pin itself, including tail-first.
+		wall_normal += n
 
 		# Use the forward/right already computed earlier in _drive()
 		var front_dot := forward.dot(n)
 		var side_dot := right.dot(n)
 
-		# Ignore normals not facing the car
+		# Speed loss and crash effects only for walls in front of the car.
 		if front_dot > -0.45:
 			continue
 
@@ -1279,7 +1288,6 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			continue
 
 		# --- REAL WALL DETECTED ---
-		wall_normal += n
 		if front_dot < -0.85:
 			wall_block = true
 
@@ -1855,9 +1863,11 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		velocity.z = flat_safe.z
 
 	velocity.y = clamp(velocity.y, -HARD_LIMIT, HARD_LIMIT)
-	
 
+
+	var intended_flat := Vector3(velocity.x, 0.0, velocity.z)
 	move_and_slide()
+	_step_over_seam(intended_flat, delta)
 
 	var touching_wall := wall_normal.length_squared() > 0.0001
 	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
@@ -1880,34 +1890,59 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	was_wall_blocked = wall_block
 	was_wall_touching = touching_wall
+## The track meshes have small steps and seams between road pieces (often
+## right next to the walls). The flat bottom edge of the car's collision box
+## catches on them and Godot reports the hit as FLOOR, so the car just stops
+## dead with the throttle down. That was the "stuck to the wall" bug.
+## If we barely moved this frame and nothing but floor is in the way,
+## lift the car a few cm over the seam and finish the move.
+func _step_over_seam(intended: Vector3, delta: float) -> void:
+	var want := intended.length()
+	if want < SEAM_MIN_SPEED:
+		return
+	var real := get_real_velocity()
+	if Vector2(real.x, real.z).length() > want * 0.3:
+		return
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_normal().y < 0.7:
+			return                     # a real wall or car: let the wall code handle it
+	var motion := intended * delta
+	for lift: float in SEAM_STEP_HEIGHTS:
+		var lifted := global_transform.translated(Vector3.UP * lift)
+		if not test_move(lifted, motion):
+			global_position += Vector3.UP * lift + motion
+			return
+
+
 ## Keeps a car that's touching a wall from pinning itself to it:
 ## takes away any speed still pushing into the wall, nudges the car off
 ## it, and turns the nose along the wall so driving on slides you free
 ## instead of grinding you to a stop.
 func _slide_off_wall(n: Vector3, delta: float) -> void:
+	# No speed into the wall, and always at least a little moving away from it,
+	# so a car wedged against it (nose, side or tail) separates on its own.
 	var flat_v := Vector3(velocity.x, 0.0, velocity.z)
-	var into := flat_v.dot(n)
-	if into < 0.0:
-		flat_v -= n * into                     # no more speed into the wall
-	flat_v += n * WALL_PUSH_OUT_SPEED * delta * 10.0
+	var away := flat_v.dot(n)
+	if away < WALL_PUSH_OUT_SPEED:
+		flat_v += n * (WALL_PUSH_OUT_SPEED - away)
 	velocity.x = flat_v.x
 	velocity.z = flat_v.z
 
-	# Turn the nose along the wall, towards whichever way along it we're heading.
-	if reversing:
-		return
+	# Turn whichever end is pointing into the wall (nose or tail) along it.
 	var fwd := -global_transform.basis.z
 	fwd.y = 0.0
+	if fwd.length_squared() < 0.0001:
+		return
 	fwd = fwd.normalized()
-	var facing_in := -fwd.dot(n)              # 1 = nose straight into the wall
+	var end_dir := fwd if fwd.dot(n) < 0.0 else -fwd
+	var facing_in := -end_dir.dot(n)          # 1 = that end straight into the wall
 	if facing_in < 0.05:
-		return                                 # already parallel or pointing away
-	var tangent := fwd - n * fwd.dot(n)
+		return                                 # already parallel to the wall
+	var tangent := end_dir - n * end_dir.dot(n)
 	if tangent.length_squared() < 0.0001:
-		tangent = n.cross(Vector3.UP)          # dead head-on: pick a side
+		tangent = n.cross(Vector3.UP)          # dead square-on: pick a side
 	tangent = tangent.normalized()
-	var angle := fwd.signed_angle_to(tangent, Vector3.UP)
-	# Don't fight a player steering away from the wall harder than we would.
+	var angle := end_dir.signed_angle_to(tangent, Vector3.UP)
 	var max_turn := WALL_ALIGN_RATE * delta * clampf(facing_in * 2.0, 0.3, 1.0)
 	rotate_y(clampf(angle, -max_turn, max_turn))
 

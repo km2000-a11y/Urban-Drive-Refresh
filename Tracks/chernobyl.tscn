@@ -705,7 +705,7 @@ transform = Transform3D(0.938037, 0, -0.346535, 0, 1, 0, 0.346535, 0, 0.938037, 
 transform = Transform3D(0.938035, 0, -0.346542, 0, 1, 0, 0.346542, 0, 0.938035, 488.049, 0, 410.222)
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(0.938039, 0, -0.34653, 0, 1, 0, 0.34653, 0, 0.938039, 471.823, 0.6, 447.775)
+transform = Transform3D(0.938039, 0, -0.34653, 0, 1, 0, 0.34653, 0, 0.938039, 469.326, 0.6, 462.383)
 
 [node name="AISpawnPoint1" type="Node3D" parent="."]
 transform = Transform3D(0.938039, 0, -0.34653, 0, 1, 0, 0.34653, 0, 0.938039, 487.583, 0.6, 420.717)
