@@ -1847,7 +1847,7 @@ func _build_car_arrows() -> void:
 	# Over the left and right edges of the 3D preview (x 785..1285, y 86..436 at 1280x720).
 	for d in [-1, 1]:
 		var b := Button.new()
-		b.text = "◀" if d < 0 else "▶"
+		b.text = "‹" if d < 0 else "›"   # the game font has no ◀ ▶
 		b.add_theme_font_size_override("font_size", 34)
 		b.focus_mode = Control.FOCUS_NONE
 		b.size = Vector2(64, 90)

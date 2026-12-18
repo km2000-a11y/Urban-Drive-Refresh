@@ -231,6 +231,15 @@ func _draw_overlay() -> void:
 			fill = Color(0.3, 0.6, 1.0, a)
 		_overlay.draw_circle(b.pos, b.r, fill)
 		_overlay.draw_arc(b.pos, b.r, 0, TAU, 48, Color(1, 1, 1, a + 0.2), 3.0, true)
+		if id == "left" or id == "right":
+			# Drawn, not a glyph: the game's fonts have no ◀ ▶ (they showed as boxes).
+			var s: float = b.r * 0.38
+			var dir := -1.0 if id == "left" else 1.0
+			_overlay.draw_colored_polygon(PackedVector2Array([
+				b.pos + Vector2(dir * s, 0),
+				b.pos + Vector2(-dir * s * 0.7, -s),
+				b.pos + Vector2(-dir * s * 0.7, s)]), Color(1, 1, 1, 0.9))
+			continue
 		var size := int(clamp(b.r * 0.42, 14, 30))
 		var w := font.get_string_size(b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 		_overlay.draw_string(font, b.pos + Vector2(-w * 0.5, size * 0.35), b.label,
