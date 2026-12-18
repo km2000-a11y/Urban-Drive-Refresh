@@ -55,6 +55,7 @@ Changes on top of the original commit (`3rtr`).
 - Music and engine on their own audio buses; volume and language no longer overwrite each other's saved settings.
 
 ## Repo
+- Project folder cleaned (roadmap item 1): builds and web exports moved to `../builds/` and untracked, export paths point there, the three unused `godot_3d_racing-master` copies and 71 unused Noto Sans fonts removed, stray web exports ignored by git.
 - UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
 - Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
 

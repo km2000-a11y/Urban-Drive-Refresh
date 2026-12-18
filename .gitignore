@@ -8,6 +8,13 @@
 *.zip
 export/
 build/
+builds/
+
+# Web exports land as index.* or "<name>.html/.js/.wasm" next to the export path;
+# exports go to ../builds now, but never let a stray one into git
+*.wasm
+/index.*
+/Urban Drive*
 
 # Media exports and temp files
 *.mp4

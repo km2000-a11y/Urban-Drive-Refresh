@@ -43,6 +43,7 @@ var car_prices := {
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
 	"Zenith Centerback": 104000,
+	"Brutus Matador": 82000,
 
 	# Urban Performance
 	"Schroder Prince": 95000,
@@ -105,6 +106,7 @@ var car_sell_prices := {
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
 	"Zenith Centerback": 78000,
+	"Brutus Matador": 61500,
 
 	# Urban Performance
 	"Schroder Prince": 71250,
@@ -420,6 +422,15 @@ var car_colors = {
 	Color8(70,72,78),     # Diamond Graphite
 	Color8(30,40,70),     # Midnight Blue
 	Color8(90,25,30)      # Garnet
+],
+
+"Brutus Matador":[
+	Color8(150,20,25),    # Toreador Red (default)
+	Color8(15,15,18),     # Black
+	Color8(185,188,192),  # Silver Frost
+	Color8(235,235,232),  # Oxford White
+	Color8(25,60,45),     # Pacific Green
+	Color8(55,80,125)     # Wedgewood Blue
 ],
 
 "Zenith Diplomat":[
@@ -787,6 +798,7 @@ var urban_list = [
 	"Schroder Prince",
 	"Brutus Dragster",
 	"Zenith Centerback",
+	"Brutus Matador",
 ]
 
 var sedans_list = [
@@ -1007,6 +1019,13 @@ var urban_racers = {
 	"0-100 KM/H: 6.0s", "TOP SPEED: 262 KM/H",
 	"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 452 NM",
 	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
+
+	"Brutus Matador":[
+	"", "Country: USA", "HP: 235", "WEIGHT: 1590 KG",
+	"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
+	"ENGINE: V8 3.4L", "ASPIRATION: NA", "TORQUE: 312 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
 ],
 
 	"Kronstadt Atrocity":[
@@ -1360,6 +1379,7 @@ var car_scene_paths = {
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
 	"Zenith Diplomat":"res://Scenes/q45.tscn",
 	"Zenith Centerback":"res://Scenes/q45_f50.tscn",
+	"Brutus Matador":"res://Scenes/taurus_sho.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
 	"Brutus Mammoth":"res://Scenes/crown_vic.tscn",
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
@@ -2624,4 +2644,5 @@ func car_has_bodykits() -> bool:
 		"Brutus Mammoth",
 		"Straeda Volant",
 		"Zenith Centerback",
+		"Brutus Matador",
 	]

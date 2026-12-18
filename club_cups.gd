@@ -81,7 +81,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Zenith Centerback",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Brutus Matador"
 	],
 
 	"sport": [
@@ -200,7 +201,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Schroder Rally",
-		"Zenith Centerback"
+		"Zenith Centerback",
+		"Brutus Matador"
 	],
 
 	"eisenach_cup": [
@@ -222,7 +224,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Berkshire Mocha",
 		"Berkshire Blunt",
-		"Kestrel Speedster"
+		"Kestrel Speedster",
+		"Brutus Matador"
 	],
 
 	"berkshire_cup": [
@@ -267,7 +270,8 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Berkshire Blunt",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Brutus Matador"
 	],
 
 	"low_displacement_challenge": [
@@ -305,7 +309,8 @@ var class_lists: Dictionary = {
 		"Brutus Miami",
 		"Brutus Mammoth",
 		"Brutus Venom",
-		"Brutus Thunderbolt"
+		"Brutus Thunderbolt",
+		"Brutus Matador"
 	],
 
 	"british_invasion": [
@@ -434,7 +439,8 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
-		"Strandberg Predator"
+		"Strandberg Predator",
+		"Brutus Matador"
 	],
 
 	"sleeper_showdown": [
@@ -444,7 +450,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Brutus Mammoth",
 		"Schroder Rally",
-		"Zenith Centerback"
+		"Zenith Centerback",
+		"Brutus Matador"
 	],
 
 	"transatlantic": [
