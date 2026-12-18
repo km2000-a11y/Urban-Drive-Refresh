@@ -10,7 +10,8 @@ The cleanup plan is `docs/ROADMAP.md`; work it top to bottom unless told otherwi
 2. Branch: `git switch -c <type>/<short-name>`, e.g. `chore/clean-project-folder`,
    `refactor/car-data`, `fix/lan-validation`. Types: `feat`, `fix`, `refactor`, `chore`, `docs`, `perf`.
 3. Make the change. Keep it to that one item; note anything else in the roadmap instead.
-4. Check: run the project health check (roadmap item 2) once it exists, and read `git diff`.
+4. Check: run `powershell -ExecutionPolicy Bypass -File tools\check_project.ps1` (exit 0 = passed;
+   it lists each problem as a `FAIL` line), and read `git diff`.
 5. The user playtests in Godot (Reload when Godot asks) and confirms it works.
    Say exactly what to test.
 6. Commit with a Conventional Commit message: `<type>: <what changed>` (imperative, ≤ 72 chars),

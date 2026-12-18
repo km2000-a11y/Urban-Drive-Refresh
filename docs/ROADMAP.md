@@ -18,10 +18,13 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     Godot's headless mode. Keep the 3 + the OFL licence.
   - `Urban Drive v0.1.sh` is tracked; it's a build artefact.
 
-- [ ] **2. One-command project health check** (S)
-  - A `tools/check_project.gd` run headless with Godot 4.4.1 that loads every script and scene and
-    reports parse errors and missing files. Run it before every commit. (A rough version already
-    found item 3's bug; it still needs to finish reliably — it timed out on some scene.)
+- [x] **2. One-command project health check** (S)
+  - `powershell -ExecutionPolicy Bypass -File tools\check_project.ps1` (runs `tools/check_project.tscn`
+    headless): compiles every script, loads every scene/resource, checks every ext_resource (path or
+    uid) and every `res://` path typed in code, plus the main scene and autoloads. ~3 s; exit code 1
+    on any problem. Run it before every commit.
+  - Still fails until item 3 is done (16 problems: the 10 + 3 below, each counted per file).
+  - Follow-up: `tools/` ships in every build (all_resources); add `tools/*` to the export filters.
 
 - [ ] **3. Fix broken and dead content** (S)
   - 10 car scenes point at an engine sound that doesn't exist
@@ -29,6 +32,9 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     `bmw_330d`, `bmw_x5`, `gs300`, `lexus_is350`, `peugeot_406`, `volvo_xc90`, `vw_touareg_v10`.
     They're cut cars (in `car_scene_paths`, in no class list), so either repoint the sound or remove
     them and their entries.
+  - Found by the health check: 3 cut cars point at scenes that don't exist — "Straeda G25"
+    (`golf_v_gti.tscn`), "Mir Cars Transporter" (`audi_a8.tscn`), "Kuro Persian" (`lexus_gs430.tscn`),
+    in `car_scene_paths` of both `cars.gd` and `car_select.gd`. Remove those entries.
   - Nothing references: `Scenes/bmw_m5_e39.tscn`, `police_s_type.tscn`, `taurus_police.tscn`,
     `win_screen_duel.tscn`, `bus.tscn`, `Scenes/e_430.gd`, `Scripts/lexus_gs430.gd`, `Scripts/barrier_1.gd`,
     `Tracks/barrier_2.gd`, `Tracks/barrier_3.gd`, `Tracks/crates.gd`, `lap_line.gd`. Confirm in the
