@@ -80,6 +80,7 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Strandberg Predator",
 		"Zenith Centerback",
+		"Brutus Dragster",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Brutus Matador"
@@ -87,7 +88,6 @@ var class_lists: Dictionary = {
 
 	"sport": [
 		"Zenith Horizon",
-		"Brutus Dragster",
 		"Kuro Serenity",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
@@ -200,7 +200,7 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
-		"Schroder Rally",
+		"Brutus Dragster",
 		"Zenith Centerback",
 		"Brutus Matador"
 	],
