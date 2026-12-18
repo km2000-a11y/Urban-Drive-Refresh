@@ -65,7 +65,8 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Seabird",
 		"Berkshire Blunt",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Brutus Stormbird"
 	],
 
 	"sport_racing": [
@@ -199,7 +200,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Stormbird"
 	],
 
 	"berkshire_cup": [
@@ -215,7 +217,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Brutus Stormbird"
 	],
 
 	"under_400_hp": [
@@ -245,7 +248,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Stormbird"
 	],
 
 	"low_displacement_challenge": [
@@ -284,7 +288,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Brutus Venom",
 		"Brutus Thunderbolt",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Stormbird"
 	],
 
 	"british_invasion": [
@@ -305,7 +310,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Brutus Stormbird"
 	],
 
 	"german_cup": [
@@ -507,7 +513,8 @@ var car_scene_paths = {
 	"Kuro Zephyr":"res://Scenes/lexus_is250.tscn",
 	"Schroder Suppressor":"res://Scenes/audi_a4.tscn",
 	"Mir Cars Blazer":"res://Scenes/sl500.tscn",
-	"Kestrel Touring":"res://Scenes/tvr_cerbera.tscn"
+	"Kestrel Touring":"res://Scenes/tvr_cerbera.tscn",
+	"Brutus Stormbird":"res://Scenes/ford_thunderbird.tscn"
 
 }
 var radar_target_speeds := {
@@ -1103,7 +1110,17 @@ var car_colors = {
 	Color8(70,70,120),     # Medium Blue
 	Color8(160,160,170),   # Titanium Silver
 	Color8(220,210,180)    # Grandpa Gold
-]
+],
+	"Brutus Stormbird":[
+		Color8(200,20,25),    # Torch Red (default)
+		Color8(80,140,190),   # Thunderbird Blue
+		Color8(240,238,230),  # Whisper White
+		Color8(15,15,18),     # Evening Black
+		Color8(200,200,205),  # Platinum Silver
+		Color8(240,200,40),   # Inspiration Yellow
+		Color8(100,30,25),    # Mahogany
+		Color8(210,195,160)   # Light Sand
+	]
 }
 
 func _ready() -> void:

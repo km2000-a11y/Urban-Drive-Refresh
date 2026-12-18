@@ -79,6 +79,7 @@ var car_prices := {
 	"Brutus Thunderbolt": 500000,
 	"Bartoli Track Cruiser": 600000,
 	"Mir Cars Athletic C70": 700000,
+	"Brutus Stormbird": 90000
 }
 var car_sell_prices := {
 	# 4x4 SUV
@@ -142,6 +143,7 @@ var car_sell_prices := {
 	"Brutus Thunderbolt": 375000,
 	"Bartoli Track Cruiser": 450000,
 	"Mir Cars Athletic C70": 525000,
+	"Brutus Stormbird": 67500
 }
 
 
@@ -756,6 +758,16 @@ var car_colors = {
 	Color8(90,70,50),     # Mocha Brown
 	Color8(135,155,170)   # Ice Blue Metallic
 ],
+	"Brutus Stormbird":[
+		Color8(200,20,25),    # Torch Red (default)
+		Color8(80,140,190),   # Thunderbird Blue
+		Color8(240,238,230),  # Whisper White
+		Color8(15,15,18),     # Evening Black
+		Color8(200,200,205),  # Platinum Silver
+		Color8(240,200,40),   # Inspiration Yellow
+		Color8(100,30,25),    # Mahogany
+		Color8(210,195,160)   # Light Sand
+	]
 
 }
 
@@ -815,7 +827,8 @@ var sport_list = [
 	"Zenith Horizon",
 	"Kestrel Seabird",
 	"Schroder Comet",
-	"Berkshire Blunt"
+	"Berkshire Blunt",
+	"Brutus Stormbird"
 ]
 
 var sport_racing_list = [
@@ -1085,6 +1098,12 @@ var sport = {
 		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
 		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Brutus Stormbird":[
+		"", "Country: USA", "HP: 280", "WEIGHT: 1717 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 230 KM/H",
+		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 388 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1393,7 +1412,8 @@ var car_scene_paths = {
 	"Kuro Zephyr":"res://Scenes/lexus_is250.tscn",
 	"Schroder Suppressor":"res://Scenes/audi_a4.tscn",
 	"Mir Cars Blazer":"res://Scenes/sl500.tscn",
-	"Kestrel Touring":"res://Scenes/tvr_cerbera.tscn"
+	"Kestrel Touring":"res://Scenes/tvr_cerbera.tscn",
+	"Brutus Stormbird":"res://Scenes/ford_thunderbird.tscn"
 
 }
 
@@ -2627,4 +2647,5 @@ func car_has_bodykits() -> bool:
 		"Straeda Volant",
 		"Zenith Centerback",
 		"Brutus Matador",
+		"Brutus Stormbird"
 	]
