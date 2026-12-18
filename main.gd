@@ -112,6 +112,7 @@ func _ready():
 		track_instance.name = track_name
 		SolidWalls.solidify(track_instance)   # hollow wall mesh -> solid blocks
 		add_child(track_instance)
+		_spread_ai_grid(track_instance)
 
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -205,6 +206,36 @@ func _input(event):
 # =========================================================
 # SINGLE PLAYER MODES
 # =========================================================
+
+# The tracks' AI grid has rows 8 m apart (only ~3 m nose to tail) with the two
+# cars of a row side by side, so the pack piled into each other at the start.
+# Keep the front of the grid where it is, stretch the rows back towards the
+# player (who starts ~36 m behind them), and stagger the second column half a
+# row forward: each car is then 8 m behind the one before, in the other lane.
+const AI_GRID_STRETCH := 2.0
+const AI_GRID_ROW := 8.0   # the tracks' row spacing, before stretching
+
+func _spread_ai_grid(track: Node) -> void:
+	var player := track.get_node_or_null("SpawnPoint") as Node3D
+	if player == null:
+		return
+	var fwd := -player.transform.basis.z.normalized()
+	var points: Array[Node3D] = []
+	var front := -INF
+	for i in range(1, 8):
+		var p := track.get_node_or_null("AISpawnPoint%d" % i) as Node3D
+		if p:
+			points.append(p)
+			front = maxf(front, (p.position - player.position).dot(fwd))
+	if points.is_empty():
+		return
+	var side := player.transform.basis.x.normalized()
+	var lead_side := (points[0].position - player.position).dot(side)
+	for p in points:
+		var ahead := (p.position - player.position).dot(fwd)
+		p.position += fwd * (ahead - front) * (AI_GRID_STRETCH - 1.0)
+		if absf((p.position - player.position).dot(side) - lead_side) > 1.0:
+			p.position += fwd * AI_GRID_ROW * AI_GRID_STRETCH * 0.5
 
 func _spawn_player_free_drive():
 	var path := Cars.selected_car

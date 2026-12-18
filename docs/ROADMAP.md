@@ -43,7 +43,9 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     removed, plus the two scripts only they used (`granturismo_s_2009_police.gd`, `bmw_m_5_e_39.gd`).
     Root `lap_line.gd` was a stray copy; `Tracks/lap_line.gd` is the one the tracks use.
 
-- [ ] **4. Folder structure** (M, do in the Godot editor's FileSystem dock so references update)
+- [x] **4. Folder structure** — dropped: the project keeps its existing layout (`Scenes/`, `Scripts/`,
+  root autoloads). A move to new folders was tried and reverted on 2026-12-18.
+  - Original note:
   - ~40 scripts and 15 car scenes are loose in the project root, and some scripts live in `Scenes/`.
     Target: `autoload/`, `modes/` (race managers), `cars/` (scenes + per-car scripts), `ui/`,
     `tracks/`, `audio/`, `fonts/`.

@@ -64,7 +64,6 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kuro Serenity",
 		"Kestrel Seabird",
-		"Kestrel Speedster",
 		"Berkshire Blunt",
 		"Schroder Comet"
 	],
@@ -74,7 +73,8 @@ var class_lists: Dictionary = {
 		"Kestrel Battleaxe",
 		"Berkshire Tempest",
 		"Berkshire V12-S",
-		"Bartoli Cruiser"
+		"Bartoli Cruiser",
+		"Kestrel Speedster"
 	],
 
 	"supercars": [

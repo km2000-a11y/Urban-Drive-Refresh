@@ -815,8 +815,7 @@ var sport_list = [
 	"Zenith Horizon",
 	"Kestrel Seabird",
 	"Schroder Comet",
-	"Kestrel Speedster",
-	"Berkshire Blunt",
+	"Berkshire Blunt"
 ]
 
 var sport_racing_list = [
@@ -825,7 +824,7 @@ var sport_racing_list = [
 	"Kestrel Battleaxe",
 	"Berkshire Tempest",
 	"Berkshire V12-S",
-	"Bartoli Cruiser",
+	"Bartoli Cruiser"
 ]
 
 var supercars_list = [
