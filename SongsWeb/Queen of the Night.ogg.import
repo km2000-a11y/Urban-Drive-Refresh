@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c0fkkmcpyac8d"
+path="res://.godot/imported/Queen of the Night.ogg-bdbc87f73e74c3e988702ff44ecff978.oggvorbisstr"
+
+[deps]
+
+source_file="res://SongsWeb/Queen of the Night.ogg"
+dest_files=["res://.godot/imported/Queen of the Night.ogg-bdbc87f73e74c3e988702ff44ecff978.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

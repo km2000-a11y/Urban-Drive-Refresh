@@ -53,6 +53,8 @@ func setup(main_scene: Node, waypoint_root: Node3D, start_pos: Vector3) -> void:
 		loop_length += waypoints[i].global_position.distance_to(waypoints[(i + 1) % n].global_position)
 
 	var count := clampi(int(loop_length / METRES_PER_CAR), MIN_CARS, MAX_CARS)
+	if OS.has_feature("web"):
+		count /= 2   # each traffic car is physics + a raycast every tick; the browser has one thread
 	var spacing := loop_length / count
 
 	# Walk the loop and drop a car every `spacing` metres (with a little jitter).

@@ -47,6 +47,7 @@ LanguageRefresher="*res://language_refresher.gd"
 SpeedSettings="*res://speed_settings.gd"
 HuntedManager="*res://hunted_manager.gd"
 TouchControls="*res://Scripts/touch_controls.gd"
+WebPerformance="*res://Scripts/web_performance.gd"
 
 [display]
 
@@ -54,6 +55,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/dpi/allow_hidpi.web=false
 
 [global_group]
 
@@ -195,9 +197,14 @@ next_song={
 [physics]
 
 common/physics_ticks_per_second=70
+common/max_physics_steps_per_frame.web=4
 
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=8192
 textures/default_filters/anisotropic_filtering_level=4
+textures/default_filters/anisotropic_filtering_level.web=1
+lights_and_shadows/directional_shadow/size.web=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.web=0
+scaling_3d/scale.web=0.8

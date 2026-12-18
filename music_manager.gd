@@ -20,8 +20,30 @@ var race_tracks := [
 	"res://Songs/They Found Us.mp3"
 ]
 
+## Web builds ship 128 kbps OGG copies of the music (SongsWeb/) instead of the
+## 320 kbps MP3s, to cut the download. Paths elsewhere stay the MP3 ones.
+const WEB_MUSIC_DIR := "res://SongsWeb/"
+
+func _song_path(path: String) -> String:
+	if OS.has_feature("web"):
+		return WEB_MUSIC_DIR + path.get_file().get_basename() + ".ogg"
+	return path
+
+func _load_song(path: String) -> AudioStream:
+	var stream: AudioStream = load(_song_path(path))
+	if stream is AudioStreamOggVorbis:
+		stream.loop = true   # the MP3 imports loop; keep the web copies the same
+	return stream
+
+func _is_playing(path: String) -> bool:
+	return player.stream != null and player.stream.resource_path == _song_path(path) and player.playing
+
 func _ready() -> void:
 	player = AudioStreamPlayer.new()
+	# Stream the music instead of playing it as a Web Audio sample: in web builds a sample
+	# is decoded in full before it starts, which froze the game for about a second every
+	# time a song began (race start, next track, menu).
+	player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	if AudioServer.get_bus_index("Music") != -1:
 		player.bus = "Music"   # own volume slider (see Global.ensure_audio_buses)
 	add_child(player)
@@ -32,15 +54,20 @@ func _ready() -> void:
 func play_menu_music() -> void:
 	var path := "res://Songs/menu_track.mp3"
 
-	if player.stream and player.stream.resource_path == path and player.playing:
+	if _is_playing(path):
 		return
 
-	player.stream = load(path)
+	player.stream = _load_song(path)
 	player.play()
 
 func play_race_music() -> void:
 
 	if not user_selected_track:
+		# main.gd and the race managers both call this at the start; the countdown
+		# stops the music first, so a race track already playing means this race's
+		# song was just picked: don't swap it for another one.
+		if current_race_path != "" and _is_playing(current_race_path):
+			return
 
 		var new_index := randi() % race_tracks.size()
 
@@ -50,21 +77,21 @@ func play_race_music() -> void:
 		current_track_index = new_index
 		current_race_path = race_tracks[current_track_index]
 
-		player.stream = load(current_race_path)
+		player.stream = _load_song(current_race_path)
 		player.play()
 		return
 
-	if player.stream and player.stream.resource_path == current_race_path and player.playing:
+	if _is_playing(current_race_path):
 		return
 
-	player.stream = load(current_race_path)
+	player.stream = _load_song(current_race_path)
 	player.play()
 
 func play_jukebox_track(path: String) -> void:
 	user_selected_track = true
 	current_race_path = path
 
-	player.stream = load(path)
+	player.stream = _load_song(path)
 	player.play()
 
 func enable_random_music() -> void:
@@ -87,7 +114,7 @@ func next_track() -> void:
 
 	current_race_path = race_tracks[current_track_index]
 
-	player.stream = load(current_race_path)
+	player.stream = _load_song(current_race_path)
 	player.play()
 func previous_track() -> void:
 
@@ -100,5 +127,5 @@ func previous_track() -> void:
 
 	current_race_path = race_tracks[current_track_index]
 
-	player.stream = load(current_race_path)
+	player.stream = _load_song(current_race_path)
 	player.play()

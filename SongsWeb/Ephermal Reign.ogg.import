@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://i6yxwhu32gid"
+path="res://.godot/imported/Ephermal Reign.ogg-b58053f98312e4d068f2ab89a87c415a.oggvorbisstr"
+
+[deps]
+
+source_file="res://SongsWeb/Ephermal Reign.ogg"
+dest_files=["res://.godot/imported/Ephermal Reign.ogg-b58053f98312e4d068f2ab89a87c415a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
