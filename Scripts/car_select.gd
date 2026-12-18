@@ -820,6 +820,7 @@ var sport_list = [
 ]
 
 var sport_racing_list = [
+	"Kestrel Speedster",
 	"Brutus Venom",
 	"Kestrel Battleaxe",
 	"Berkshire Tempest",
@@ -1074,12 +1075,7 @@ var sport = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
-	"Kestrel Speedster":[
-		"", "Country: UK", "HP: 362", "WEIGHT: 1165 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
-		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
+	
 	"Kuro Serenity":[
 		"", "Country: Japan", "HP: 362", "WEIGHT: 1165 KG",
 		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
@@ -1099,6 +1095,12 @@ var sport_racing = {
 		"", "Country: USA", "HP: 415", "WEIGHT: 1560 KG",
 		"0-100 KM/H: 4.1s", "TOP SPEED: 300 KM/H",
 		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 565 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Kestrel Speedster":[
+		"", "Country: UK", "HP: 362", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
+		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
