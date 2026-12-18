@@ -23,10 +23,10 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     headless): compiles every script, loads every scene/resource, checks every ext_resource (path or
     uid) and every `res://` path typed in code, plus the main scene and autoloads. ~3 s; exit code 1
     on any problem. Run it before every commit.
-  - Still fails until item 3 is done (16 problems: the 10 + 3 below, each counted per file).
+  - Passes since item 3.
   - Follow-up: `tools/` ships in every build (all_resources); add `tools/*` to the export filters.
 
-- [ ] **3. Fix broken and dead content** (S)
+- [x] **3. Fix broken and dead content** (S)
   - 10 car scenes point at an engine sound that doesn't exist
     (`SFX/freesound_community-audi-v8-acceleration-sound-6067.wav`): `audi_a3`, `audi_a5_tdi`, `bmw_1m`,
     `bmw_330d`, `bmw_x5`, `gs300`, `lexus_is350`, `peugeot_406`, `volvo_xc90`, `vw_touareg_v10`.
@@ -39,6 +39,9 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     `win_screen_duel.tscn`, `bus.tscn`, `Scenes/e_430.gd`, `Scripts/lexus_gs430.gd`, `Scripts/barrier_1.gd`,
     `Tracks/barrier_2.gd`, `Tracks/barrier_3.gd`, `Tracks/crates.gd`, `lap_line.gd`. Confirm in the
     editor, then delete.
+  - Done: the 13 cut cars removed (scenes, their own scripts, table entries); the unused files above
+    removed, plus the two scripts only they used (`granturismo_s_2009_police.gd`, `bmw_m_5_e_39.gd`).
+    Root `lap_line.gd` was a stray copy; `Tracks/lap_line.gd` is the one the tracks use.
 
 - [ ] **4. Folder structure** (M, do in the Godot editor's FileSystem dock so references update)
   - ~40 scripts and 15 car scenes are loose in the project root, and some scripts live in `Scenes/`.
