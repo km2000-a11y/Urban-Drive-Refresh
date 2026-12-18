@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_mmf8n"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="3_ati5w"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_mmf8n"]
-[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_tf7do"]
+[ext_resource type="Script" path="res://Cars/glow.gd" id="3_tf7do"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="4_q8w4g"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s2/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s2/kit1.res" id="ud_kit1"]

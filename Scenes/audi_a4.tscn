@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cdpvli3lhwi1u" path="res://Scenes/bmw_530d.gd" id="1_6m3j0"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_ef7ny"]
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://SFX/diesel.mp3" id="3_6m3j0"]
-[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="3_ef7ny"]
+[ext_resource type="Script" path="res://Cars/glow.gd" id="3_ef7ny"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_pvi7o"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_rui6u"]
 
