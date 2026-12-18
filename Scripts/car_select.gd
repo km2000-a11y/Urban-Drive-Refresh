@@ -824,8 +824,7 @@ var sport_racing_list = [
 	"Kestrel Battleaxe",
 	"Berkshire Tempest",
 	"Berkshire V12-S",
-	"Bartoli Cruiser",
-	"Kestrel Speedster"
+	"Bartoli Cruiser"
 ]
 
 var supercars_list = [
