@@ -335,28 +335,28 @@ transform = Transform3D(0.996088, 0, -0.0883713, 0, 1, 0, 0.0883713, 0, 0.996088
 transform = Transform3D(0.999884, 0, -0.0152151, 0, 1, 0, 0.0152151, 0, 0.999884, 164.97, 0, 4)
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 35.3228)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 45)
 
 [node name="AISpawnPoint1" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, -15)
 
 [node name="AISpawnPoint2" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, -7)
 
 [node name="AISpawnPoint3" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, -7)
 
 [node name="AISpawnPoint4" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, 16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, 1)
 
 [node name="AISpawnPoint5" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 1)
 
 [node name="AISpawnPoint6" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, 24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.2, 0.6, 9)
 
 [node name="AISpawnPoint7" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.8, 0.6, 9)
 
 [node name="LapLine" type="Area3D" parent="."]
 transform = Transform3D(0.986326, 0, -0.164807, 0, 1, 0, 0.164807, 0, 0.986326, 160.535, 1, 50)

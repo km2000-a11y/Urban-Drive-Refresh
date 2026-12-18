@@ -1192,6 +1192,7 @@ func _ready():
 	)
 
 	_build_stat_bars()
+	_build_car_arrows()
 
 	RoadChallengeSave.load_progress()
 
@@ -1674,6 +1675,8 @@ func _process(delta):
 		if not $MoneyLabel.visible:
 			_apply_dealership_ui()
 
+	if _car_arrows:
+		_car_arrows.visible = car_class != "" and not upgrade_mode
 
 	if preview_car == null:
 		return
@@ -1832,6 +1835,27 @@ func _input(event):
 
 
 # -------------------------
+## Tappable ◀ ▶ over the car preview, so cars can be browsed without arrow keys.
+var _car_arrows: Control = null
+
+func _build_car_arrows() -> void:
+	_car_arrows = Control.new()
+	_car_arrows.name = "CarArrows"
+	_car_arrows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_car_arrows.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_car_arrows)
+	# Over the left and right edges of the 3D preview (x 785..1285, y 86..436 at 1280x720).
+	for d in [-1, 1]:
+		var b := Button.new()
+		b.text = "◀" if d < 0 else "▶"
+		b.add_theme_font_size_override("font_size", 34)
+		b.focus_mode = Control.FOCUS_NONE
+		b.size = Vector2(64, 90)
+		b.position = Vector2(795 if d < 0 else 1205, 215)
+		b.pressed.connect(switch_car.bind(d))
+		_car_arrows.add_child(b)
+	_car_arrows.visible = false
+
 func switch_car(direction: int):
 	if upgrade_mode:
 		return

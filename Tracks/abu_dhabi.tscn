@@ -497,28 +497,28 @@ transform = Transform3D(-0.963181, 0, 0.268855, 0, 1, 0, -0.268855, 0, -0.963181
 transform = Transform3D(-0.963185, 0, 0.268839, 0, 1, 0, -0.268839, 0, -0.963185, 554.603, 0, 7.94522)
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 569.001, 0.6, -43.5717)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 570.521, 0.6, -49.0185)
 
 [node name="AISpawnPoint1" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 555.293, 0.6, -6.43043)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 551.26, 0.6, 8.0173)
 
 [node name="AISpawnPoint2" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 557.444, 0.6, -14.1359)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 553.411, 0.6, 0.3119)
 
 [node name="AISpawnPoint3" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 563.608, 0.6, -12.4153)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 559.575, 0.6, 2.0325)
 
 [node name="AISpawnPoint4" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 559.594, 0.6, -21.8414)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 555.561, 0.6, -7.3936)
 
 [node name="AISpawnPoint5" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 565.759, 0.6, -20.1208)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 561.726, 0.6, -5.673)
 
 [node name="AISpawnPoint6" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 561.745, 0.6, -29.5468)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 557.712, 0.6, -15.099)
 
 [node name="AISpawnPoint7" type="Node3D" parent="."]
-transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 567.909, 0.6, -27.8263)
+transform = Transform3D(-0.9632, 0, 0.2688, 0, 1, 0, -0.2688, 0, -0.9632, 563.876, 0.6, -13.3785)
 
 [node name="LapLine" type="Area3D" parent="."]
 transform = Transform3D(-0.963184, 0, 0.268843, 0, 1, 0, -0.268843, 0, -0.963184, 571.848, 1, -53.8393)

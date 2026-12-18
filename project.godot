@@ -46,6 +46,7 @@ UiTheme="*res://ui_theme.gd"
 LanguageRefresher="*res://language_refresher.gd"
 SpeedSettings="*res://speed_settings.gd"
 HuntedManager="*res://hunted_manager.gd"
+TouchControls="*res://Scripts/touch_controls.gd"
 
 [display]
 

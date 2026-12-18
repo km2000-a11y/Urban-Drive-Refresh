@@ -1,36 +1,16 @@
 [gd_scene load_steps=23 format=3 uid="uid://dyogt6lb5eqx"]
 
 [ext_resource type="Script" uid="uid://c3pyr47qwkgbe" path="res://Scripts/audi_a8_42_2004.gd" id="1_ojkus"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Scripts/camera.gd" id="2_gf76w"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://SFX/petrol.mp3" id="3_eptqn"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://SFX/brake.mp3" id="4_f6137"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://SFX/skid.mp3" id="5_0xqwp"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://glow.gd" id="6_gf76w"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/passat/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/passat/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/passat/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/passat/kit2.res" id="ud_kit2"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
-albedo_color = Color(0, 0, 0.196078, 1)
-metallic = 0.12
-metallic_specular = 0.6
-roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uddecal"]
-albedo_color = Color(0.04, 0.05, 0.12, 1)
-roughness = 0.4
+[ext_resource type="ArrayMesh" path="res://Models/Cars/passat/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -57,6 +37,21 @@ color_ramp = SubResource("GradientTexture1D_nfu50")
 [sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
 size = Vector2(0.5, 0.5)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
+albedo_color = Color(0, 0, 0.196078, 1)
+metallic = 0.12
+metallic_specular = 0.6
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uddecal"]
+albedo_color = Color(0.04, 0.05, 0.12, 1)
+roughness = 0.4
+
+[sub_resource type="TextMesh" id="TextMesh_0fcjf"]
+text = "15"
+font_size = 32
+depth = 0.004
+
 [sub_resource type="TextMesh" id="TextMesh_eptqn"]
 text = "NORDMANN"
 depth = 0.004
@@ -64,11 +59,6 @@ depth = 0.004
 [sub_resource type="TextMesh" id="TextMesh_k3j48"]
 text = "SCHRODER MOTORSPORT"
 font_size = 10
-depth = 0.004
-
-[sub_resource type="TextMesh" id="TextMesh_0fcjf"]
-text = "15"
-font_size = 32
 depth = 0.004
 
 [node name="PASSAT" type="CharacterBody3D"]
