@@ -7,7 +7,7 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
 
 ## P0 — Clean build and repo (do first, everything else gets easier)
 
-- [ ] **1. Clean the project folder** (S)
+- [x] **1. Clean the project folder** (S)
   - ~1.1 GB of exported builds sit inside the project (`Urban Drive v0.1.exe`, `.x86_64`, five `.zip`s).
     Git ignores them, but they slow the editor's file scan and backups. Move them to a `builds/` folder
     *outside* the project and publish them as GitHub Releases.
