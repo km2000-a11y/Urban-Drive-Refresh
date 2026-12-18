@@ -55,7 +55,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Zenith Centerback",
 		"Kronstadt Atrocity",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Brutus Matador"
 	],
 
 	"sport": [
@@ -174,7 +175,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Schroder Rally",
-		"Zenith Centerback"
+		"Zenith Centerback",
+		"Brutus Matador"
 	],
 
 	"eisenach_cup": [
@@ -196,7 +198,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Berkshire Mocha",
 		"Berkshire Blunt",
-		"Kestrel Speedster"
+		"Kestrel Speedster",
+		"Brutus Matador"
 	],
 
 	"berkshire_cup": [
@@ -241,7 +244,8 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Berkshire Blunt",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Brutus Matador"
 	],
 
 	"low_displacement_challenge": [
@@ -279,7 +283,8 @@ var class_lists: Dictionary = {
 		"Brutus Miami",
 		"Brutus Mammoth",
 		"Brutus Venom",
-		"Brutus Thunderbolt"
+		"Brutus Thunderbolt",
+		"Brutus Matador"
 	],
 
 	"british_invasion": [
@@ -408,7 +413,8 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
-		"Strandberg Predator"
+		"Strandberg Predator",
+		"Brutus Matador"
 	],
 
 	"sleeper_showdown": [
@@ -418,7 +424,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Brutus Mammoth",
 		"Schroder Rally",
-		"Zenith Centerback"
+		"Zenith Centerback",
+		"Brutus Matador"
 	],
 
 	"transatlantic": [
@@ -484,6 +491,7 @@ var car_scene_paths = {
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
 	"Zenith Diplomat":"res://Scenes/q45.tscn",
 	"Zenith Centerback":"res://Scenes/q45_f50.tscn",
+	"Brutus Matador":"res://Scenes/taurus_sho.tscn",
 	"Strandberg Pilot":"res://Scenes/saab_95.tscn",
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
@@ -796,6 +804,15 @@ var car_colors = {
 	Color8(70,72,78),     # Diamond Graphite
 	Color8(30,40,70),     # Midnight Blue
 	Color8(90,25,30)      # Garnet
+],
+
+"Brutus Matador":[
+	Color8(150,20,25),    # Toreador Red (default)
+	Color8(15,15,18),     # Black
+	Color8(185,188,192),  # Silver Frost
+	Color8(235,235,232),  # Oxford White
+	Color8(25,60,45),     # Pacific Green
+	Color8(55,80,125)     # Wedgewood Blue
 ],
 
 "Zenith Diplomat":[

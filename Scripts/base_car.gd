@@ -45,6 +45,7 @@ var torque_character_values := {
 	"Kuro Vault": TorqueCharacter.NORMAL,
 	"Zenith Diplomat": TorqueCharacter.NORMAL,
 	"Zenith Centerback": TorqueCharacter.NORMAL,
+	"Brutus Matador": TorqueCharacter.HIGH_REV,
 	"Strandberg Regent": TorqueCharacter.DIESEL,
 	"Berkshire Mocha": TorqueCharacter.NORMAL,
 
@@ -118,6 +119,7 @@ var stability_values := {
 	"Brutus Miami": 4.50,
 	"Zenith Diplomat": 4.50,
 	"Zenith Centerback": 4.20,
+	"Brutus Matador": 3.80,
 	"Berkshire Mocha": 4.80,
 	"Kuro Vault": 5.00,
 	"Strandberg Regent": 5.20,
@@ -152,6 +154,7 @@ var oversteer_values := {
 	"Mir Cars Goblin": 0.05,
 	"Zenith Diplomat": 0.10,
 	"Zenith Centerback": 0.12,
+	"Brutus Matador": 0.10,
 	"Berkshire Mocha": 0.15,
 	"Brutus Miami": 0.25,
 
@@ -344,6 +347,7 @@ var engine_type_values = {
 	"Kuro Vault": EngineType.V8_LUXURY,
 	"Zenith Diplomat": EngineType.V8_LUXURY,
 	"Zenith Centerback": EngineType.V8_LUXURY,
+	"Brutus Matador": EngineType.V8_LUXURY,
 	"Strandberg Regent": EngineType.DIESEL_I6,
 	"Berkshire Mocha": EngineType.V8_LUXURY,
 
@@ -460,6 +464,7 @@ var layout_values := {
 	"Kuro Vault": Layout.FFL,
 	"Zenith Diplomat": Layout.FFL,
 	"Zenith Centerback": Layout.FFL,
+	"Brutus Matador": Layout.FFT,
 	"Strandberg Regent": Layout.FR,
 	"Berkshire Mocha": Layout.FR,
 

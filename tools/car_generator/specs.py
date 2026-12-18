@@ -98,6 +98,15 @@ CARS = {
                 F("trim", rrect(0, .24, 1.05, .12, .4)), F("headlight", ellipse(.80, .25, .07, .12, 10), 2),
                 R("taillight", rrect(.74, .68, .44, .25, .45)), R("headlight", rrect(.60, .655, .09, .08, .3), 2), R("chrome", rrect(0, .70, .58, .05, .3), 1),
                 P("taillight", .968, 1.0, (.40, .50), (.40, .52))])),
+ # 1997 Ford Taurus SHO: rounded "oval" body, sloping nose with a small oval grille, oval swept
+ # headlamps, a big oval lower intake, rounded boot with oval tail lamps, dual exhaust.
+ "Brutus Matador":       ("taurus_sho", "sedan", 5.02, 1.85, 1.41, 2.76, 1.02, 0.64, dict(rho=1.0, nose_round=.16, tail_round=.12, nose_top=.43, hood_f=.55, ws=.35, rf=.48, rr=.70, bw=.86,
+        rear_curve=.45, ws_curve=.5, roof_drop=.06, deck=.66, tail_top=.60, tail_pinch=.10, wheel="spoke5", extras=[("exhaust", 2, .30, .06)],
+        decals=[F("chrome", ellipse(.68, .76, .50, .25, 16), 1), F("headlight", ellipse(.68, .76, .44, .20, 16), 2), F("lit:e0861c", ellipse(.94, .74, .08, .12, 10), 2),
+                F("chrome", ellipse(0, .66, .36, .20, 14), 1), F("grille", ellipse(0, .66, .30, .14, 14), 2),
+                F("grille", ellipse(0, .27, 1.10, .18, 18)), F("trim", rrect(0, .18, 1.2, .08, .5)),
+                P("taillight", .962, 1.0, (.24, .46), (.24, .48)),
+                R("taillight", ellipse(.70, .64, .46, .26, 16)), R("lit:5c0606", rrect(0, .66, .50, .14, .5), 1), R("chrome", rrect(0, .74, .52, .03, .3), 2)])),
  "Strandberg Regent":    ("e320", "sedan", 4.82, 1.83, 1.45, 2.79, 0.95, 0.66, dict(rho=.85, shoulder=.80, flare=.012, flare_r=1.6, cowl=.64, belt_r=.71, deck=.70, tail_top=.64, ws=.35, rf=.50, rr=.65, bw=.89, rear_curve=.4, roof_drop=.04, side_glass_end=.3, wheel="spoke5",
         decals=[F("headlight", rrect(.72, .69, .42, .24, .7), 2), F("chrome", rrect(0, .60, .40, .32, .3), 1), F("grille", rrect(0, .60, .34, .26, .3), 2),
                 F("trim", rrect(0, .20, 1.2, .14, .5)), P("taillight", .925, 1.0, (.34, .93), (.36, .95)), R("taillight", rrect(.90, .70, .12, .50, .3))])),
@@ -255,6 +264,8 @@ KITS = {
                          2: [("pushbar",), ("lightbar",), ("side_band", C("1a3fa0"))]},
  "Zenith Centerback":   {1: [("splitter", "trim", .012), ("skirts",), ("ducktail",)],
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("8a1018"), .05, .03)]},
+ "Brutus Matador":      {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("0d2a73"), .05, .03)]},
  "Straeda Volant":      {1:[("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("stripes", C("151515"), .045, .035, 0.0, 0.5)]},
 }
