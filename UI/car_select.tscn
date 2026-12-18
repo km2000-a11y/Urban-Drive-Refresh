@@ -1,0 +1,369 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3nevfhxlkrec"]
+
+[ext_resource type="Script" uid="uid://bqdrqyuuwy61y" path="res://UI/car_select.gd" id="1_74av0"]
+[ext_resource type="Script" uid="uid://h13g0sj0tkdf" path="res://UI/AutoRotate.gd" id="2_2dip6"]
+
+[node name="CarSelect" type="CanvasLayer"]
+script = ExtResource("1_74av0")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ClassList" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_right = 241.0
+offset_bottom = 374.0
+
+[node name="SUV" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "4x4 SUV"
+
+[node name="MuscleCars" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Muscle Cars"
+
+[node name="CompactCars" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Compact Cars"
+
+[node name="TorqueMonsters" type="Button" parent="Control/ClassList"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Torque Monsters
+"
+
+[node name="Sedans" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Executive Cars"
+
+[node name="UrbanRacers" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Urban Performance Cars"
+
+[node name="SportsRoadsters" type="Button" parent="Control/ClassList"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sports Roadsters"
+
+[node name="SportCoupe" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sport Coupe"
+
+[node name="SportRacing" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sport Racing"
+
+[node name="Supercars" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Supercars"
+
+[node name="TrackCars" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Track Cars"
+
+[node name="Cars" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 769.0
+offset_top = 8.0
+offset_right = 1274.0
+offset_bottom = 76.0
+
+[node name="CarName" type="Label" parent="Control/Cars"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.313726, 0.588235, 0.196078, 1)
+theme_override_font_sizes/font_size = 35
+
+[node name="CarStats" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 266.0
+offset_right = 782.0
+offset_bottom = 532.0
+
+[node name="PPLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="CountryLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="WeightLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="ZeroToHundredLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="EngineLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="TransmissionLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="TopSpeedLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="AspirationLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="TorqueLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
+[node name="PriceLabel" type="Label" parent="Control/CarStats"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="ColorSelector" type="HBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 769.0
+offset_top = 58.0
+offset_right = 1274.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_top = 667.0
+offset_right = 302.0
+offset_bottom = 716.0
+theme_override_font_sizes/font_size = 20
+
+[node name="UpgradesButton" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 996.0
+offset_top = 507.0
+offset_right = 1161.0
+offset_bottom = 559.0
+theme_override_font_sizes/font_size = 30
+text = "UPGRADES"
+
+[node name="BodyKit1Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 992.0
+offset_top = 549.0
+offset_right = 1161.0
+offset_bottom = 599.0
+theme_override_font_sizes/font_size = 30
+text = "BODY KIT 1
+"
+
+[node name="BodyKit2Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = 992.0
+offset_top = 591.0
+offset_right = 1161.0
+offset_bottom = 641.0
+theme_override_font_sizes/font_size = 30
+text = "BODY KIT 2"
+
+[node name="GarageInfo" type="Label" parent="Control"]
+visible = false
+layout_mode = 0
+offset_left = 429.0
+offset_top = 581.0
+offset_right = 1175.0
+offset_bottom = 638.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.55
+anchor_top = 0.12
+anchor_right = 0.98
+anchor_bottom = 0.5
+offset_left = 81.0
+offset_top = -0.400002
+offset_right = 30.6
+offset_bottom = 76.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(500, 350)
+render_target_update_mode = 4
+
+[node name="CarPreview" type="Node3D" parent="SubViewportContainer/SubViewport"]
+
+[node name="PreviewCamera" type="Camera3D" parent="SubViewportContainer/SubViewport/CarPreview"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485364, 0)
+current = true
+fov = 45.0
+
+[node name="CarHolder" type="Node3D" parent="SubViewportContainer/SubViewport/CarPreview"]
+script = ExtResource("2_2dip6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
+
+[node name="Select" type="Button" parent="."]
+offset_left = 965.0
+offset_top = 675.0
+offset_right = 1270.0
+offset_bottom = 725.0
+theme_override_font_sizes/font_size = 30
+text = "SELECT CAR
+"
+
+[node name="BackBtn" type="Button" parent="."]
+offset_top = 601.0
+offset_right = 253.0
+offset_bottom = 664.0
+theme_override_font_sizes/font_size = 40
+text = "BACK"
+
+[node name="StockBtn" type="Button" parent="."]
+offset_top = 658.0
+offset_right = 253.0
+offset_bottom = 721.0
+theme_override_font_sizes/font_size = 40
+text = "STOCK"
+
+[node name="UpgradeMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UpgradeMenu"]
+layout_mode = 0
+offset_right = 575.0
+offset_bottom = 212.0
+
+[node name="WeightReduction" type="HBoxContainer" parent="UpgradeMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UpgradeMenu/VBoxContainer/WeightReduction"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "WEIGHT REDUCTION"
+
+[node name="Stage" type="Label" parent="UpgradeMenu/VBoxContainer/WeightReduction"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Stage: 1"
+
+[node name="Price" type="Label" parent="UpgradeMenu/VBoxContainer/WeightReduction"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "$4000"
+
+[node name="BuyBtn3" type="Button" parent="UpgradeMenu/VBoxContainer/WeightReduction"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BUY"
+
+[node name="EngineTune" type="HBoxContainer" parent="UpgradeMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UpgradeMenu/VBoxContainer/EngineTune"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "ENGINE TUNE"
+
+[node name="Stage" type="Label" parent="UpgradeMenu/VBoxContainer/EngineTune"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Stage: 1"
+
+[node name="Price" type="Label" parent="UpgradeMenu/VBoxContainer/EngineTune"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "$4000"
+
+[node name="BuyBtn2" type="Button" parent="UpgradeMenu/VBoxContainer/EngineTune"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BUY"
+
+[node name="Steering" type="HBoxContainer" parent="UpgradeMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UpgradeMenu/VBoxContainer/Steering"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "STEERING"
+
+[node name="Stage" type="Label" parent="UpgradeMenu/VBoxContainer/Steering"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Stage: 1"
+
+[node name="Price" type="Label" parent="UpgradeMenu/VBoxContainer/Steering"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "$4000"
+
+[node name="BuyBtn" type="Button" parent="UpgradeMenu/VBoxContainer/Steering"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BUY"
+
+[node name="Brakes" type="HBoxContainer" parent="UpgradeMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UpgradeMenu/VBoxContainer/Brakes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BRAKE"
+
+[node name="Stage" type="Label" parent="UpgradeMenu/VBoxContainer/Brakes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Stage: 1"
+
+[node name="Price" type="Label" parent="UpgradeMenu/VBoxContainer/Brakes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "$4000"
+
+[node name="BuyBtn4" type="Button" parent="UpgradeMenu/VBoxContainer/Brakes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BUY"
+
+[node name="CarLabel" type="Label" parent="UpgradeMenu/VBoxContainer"]
+layout_mode = 2
+
+[node name="MoneyLabel" type="Label" parent="."]
+visible = false
+offset_left = 900.0
+offset_top = 553.0
+offset_right = 1252.0
+offset_bottom = 614.0
+
+[connection signal="pressed" from="Control/ClassList/SUV" to="." method="_on_4x4suv_pressed"]
+[connection signal="pressed" from="Control/ClassList/MuscleCars" to="." method="_on_muscle_cars_pressed"]
+[connection signal="pressed" from="Control/ClassList/CompactCars" to="." method="_on_compact_cars_pressed"]
+[connection signal="pressed" from="Control/ClassList/TorqueMonsters" to="." method="_on_torque_monsters_pressed"]
+[connection signal="pressed" from="Control/ClassList/Sedans" to="." method="_on_sedans_pressed"]
+[connection signal="pressed" from="Control/ClassList/UrbanRacers" to="." method="_on_urban_racers_pressed"]
+[connection signal="pressed" from="Control/ClassList/SportsRoadsters" to="." method="_on_sports_roadsters_pressed"]
+[connection signal="pressed" from="Control/ClassList/SportCoupe" to="." method="_on_sport_coupe_pressed"]
+[connection signal="pressed" from="Control/ClassList/SportRacing" to="." method="_on_sport_racing_pressed"]
+[connection signal="pressed" from="Control/ClassList/Supercars" to="." method="_on_supercars_pressed"]
+[connection signal="pressed" from="Control/ClassList/TrackCars" to="." method="_on_track_cars_pressed"]
+[connection signal="pressed" from="Control/UpgradesButton" to="." method="_on_upgrades_pressed"]
+[connection signal="pressed" from="Control/BodyKit1Button" to="." method="_on_body_kit_1_button_pressed"]
+[connection signal="pressed" from="Control/BodyKit2Button" to="." method="_on_body_kit_2_button_pressed"]
+[connection signal="pressed" from="Select" to="." method="_on_select_pressed"]
+[connection signal="pressed" from="BackBtn" to="." method="_on_back_btn_pressed"]
+[connection signal="pressed" from="StockBtn" to="." method="_on_stock_btn_pressed"]
+[connection signal="pressed" from="UpgradeMenu/VBoxContainer/WeightReduction/BuyBtn3" to="." method="_on_buy_btn_3_pressed"]
+[connection signal="pressed" from="UpgradeMenu/VBoxContainer/EngineTune/BuyBtn2" to="." method="_on_buy_btn_2_pressed"]
+[connection signal="pressed" from="UpgradeMenu/VBoxContainer/Steering/BuyBtn" to="." method="_on_buy_btn_pressed"]
+[connection signal="pressed" from="UpgradeMenu/VBoxContainer/Brakes/BuyBtn4" to="." method="_on_buy_btn_4_pressed"]

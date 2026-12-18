@@ -42,7 +42,7 @@ previews/grand_tourers.png and previews/coupes.png.
 ## Files
 - `Models/Cars/<car>/` – shell.res (paint), details.res (glass, lights, trim, driver), kit1.res / kit2.res
 - `Models/Cars/Wheels/` – shared wheels
-- `Scenes/` – the 40 race-car scenes
+- `Cars/` – the race-car scenes and their scripts
 - `tools/car_generator/` – the generator (edit `specs.py`, then run `rebuild.py`)
 - `previews/` – renders
 

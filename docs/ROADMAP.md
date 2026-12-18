@@ -43,18 +43,20 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     removed, plus the two scripts only they used (`granturismo_s_2009_police.gd`, `bmw_m_5_e_39.gd`).
     Root `lap_line.gd` was a stray copy; `Tracks/lap_line.gd` is the one the tracks use.
 
-- [x] **4. Folder structure** — dropped: the project keeps its existing layout (`Scenes/`, `Scripts/`,
-  root autoloads). A move to new folders was tried and reverted on 2026-12-18.
-  - Original note:
+- [x] **4. Folder structure** (M)
   - ~40 scripts and 15 car scenes are loose in the project root, and some scripts live in `Scenes/`.
     Target: `autoload/`, `modes/` (race managers), `cars/` (scenes + per-car scripts), `ui/`,
     `tracks/`, `audio/`, `fonts/`.
+  - Done (moved by script, every `res://` path, autoload and export filter rewritten): `Autoload/`,
+    `Modes/`, `Race/` (race scene, traffic, walls), `Cars/` (+ `Cars/Traffic/`), `UI/`,
+    `Audio/{SFX,Music,MusicWeb}`, `Fonts/`. Kept the capitalised style; `Tracks/`, `Models/` unchanged;
+    `default_bus_layout.tres` stays at the root (Godot looks for it there).
 
 ## P1 — Code structure (biggest win for adding features later)
 
 - [ ] **5. One source of truth for car data** (L)
   - Car names, prices, colours, class lists, spec text and scene paths are copied across `cars.gd`,
-    `Scripts/car_select.gd`, `Scripts/base_car.gd`, `club_cups.gd` and 59 per-car scripts, and the
+    `UI/car_select.gd`, `Cars/base_car.gd`, `club_cups.gd` and 59 per-car scripts, and the
     copies have already drifted: Zenith Stingray is "sedans" in `cars.gd` but "urban" in car select;
     Brutus Dragster is "sport" vs "urban"; sell prices are mostly 75% of price but not always
     (Schroder Comet, Brutus Dragster); car select's spec sheet is hand-typed separately from the
@@ -73,7 +75,7 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
     progress). One `SaveManager`, versioned JSON, write to a temp file then rename.
 
 - [ ] **8. Split the giant scripts** (L)
-  - `Scripts/base_car.gd` (2,635 lines: physics, AI hooks, race progress, laps), `main.gd` (1,024),
+  - `Cars/base_car.gd` (2,635 lines: physics, AI hooks, race progress, laps), `main.gd` (1,024),
     `cars.gd` (1,434). Split by responsibility so each change touches one small file.
 
 ## P2 — Robustness and polish

@@ -1,0 +1,2846 @@
+class_name CarController
+extends CharacterBody3D
+var wall_recovery_timer := 0.0
+var engine_type: EngineType = EngineType.V8_LUXURY
+var wall_hit := false
+var was_wall_blocked := false
+var was_wall_touching := false
+var _yaw_start := 0.0
+var wall_blocked: bool = false
+var launch_boost := 1.0
+enum TorqueCharacter {
+	HIGH_REV,
+	SPORTS,
+	NORMAL,
+	TORQUEY,
+	SUPERCHARGED,
+	DIESEL
+}
+var body_kit := 0
+var shift_timer := 0.0
+var shift_delay := 0.25
+var shifting := false
+
+var torque_character_values := {
+	# 4x4 SUVs
+	"Colossus Titan Max": TorqueCharacter.TORQUEY,
+	"Colossus Behemoth": TorqueCharacter.TORQUEY,
+	"Strandberg Colosso": TorqueCharacter.NORMAL,
+	"Mir Cars Nightwolf": TorqueCharacter.NORMAL,
+
+	# Muscle
+	"Brutus Viper": TorqueCharacter.TORQUEY,
+	"Mir Cars Hutch": TorqueCharacter.TORQUEY,
+
+	# Compact
+	"Straeda Volant": TorqueCharacter.TORQUEY,
+	"Eisenach Bengal": TorqueCharacter.HIGH_REV,
+	"Schroder Atrix Q32": TorqueCharacter.TORQUEY,
+	"Berkshire Siamese": TorqueCharacter.DIESEL,
+	"Schroder Rally": TorqueCharacter.SPORTS,
+
+	# Executive
+	"Mir Cars Goblin": TorqueCharacter.NORMAL,
+	"Brutus Miami": TorqueCharacter.TORQUEY,
+	"Kuro Vault": TorqueCharacter.NORMAL,
+	"Zenith Diplomat": TorqueCharacter.NORMAL,
+	"Zenith Centerback": TorqueCharacter.NORMAL,
+	"Brutus Matador": TorqueCharacter.HIGH_REV,
+	"Strandberg Regent": TorqueCharacter.DIESEL,
+	"Berkshire Mocha": TorqueCharacter.NORMAL,
+
+	# Urban Performance
+	"Brutus Mammoth": TorqueCharacter.SUPERCHARGED,
+	"Strandberg Predator": TorqueCharacter.TORQUEY,
+	"Zenith Stingray": TorqueCharacter.NORMAL,
+	"Kronstadt Atrocity": TorqueCharacter.SUPERCHARGED,
+	"Schroder Prince": TorqueCharacter.HIGH_REV,
+	"Brutus Dragster": TorqueCharacter.TORQUEY,
+
+	# Sport Coupe
+	"Zenith Horizon": TorqueCharacter.HIGH_REV,
+	"Kestrel Seabird": TorqueCharacter.HIGH_REV,
+	"Kuro Serenity": TorqueCharacter.TORQUEY,
+	"Schroder Comet": TorqueCharacter.HIGH_REV,
+	"Kestrel Speedster": TorqueCharacter.SPORTS,
+	"Berkshire Blunt": TorqueCharacter.SUPERCHARGED,
+
+	# Sport Racing
+	"Berkshire V12-S": TorqueCharacter.HIGH_REV,
+	"Bartoli Cruiser": TorqueCharacter.SPORTS,
+	"Berkshire Tempest": TorqueCharacter.HIGH_REV,
+	"Brutus Venom": TorqueCharacter.SPORTS,
+	"Kestrel Battleaxe": TorqueCharacter.HIGH_REV,
+
+	# Supercars
+	"Linetti Shepherd": TorqueCharacter.HIGH_REV,
+	"Linetti Firestorm": TorqueCharacter.HIGH_REV,
+	"Linetti Terror": TorqueCharacter.HIGH_REV,
+	"Mir Cars Raptor": TorqueCharacter.SPORTS,
+
+	# Track Cars
+	"Kestrel Guillotine": TorqueCharacter.HIGH_REV,
+	"Brutus Thunderbolt": TorqueCharacter.TORQUEY,
+	"Mir Cars Athletic C70": TorqueCharacter.HIGH_REV,
+	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV,
+	"Brutus Stormbird": TorqueCharacter.SPORTS
+}
+
+var stability_values := {
+	# Absolute lunatics
+	"Kestrel Battleaxe": 0.02,
+	"Kestrel Guillotine": 0.05,
+	"Kestrel Speedster": 0.08,
+
+	# Track-focused
+	"Kestrel Seabird": 0.15,
+	"Brutus Venom": 0.30,
+	"Mir Cars Raptor": 0.40,
+	"Brutus Thunderbolt": 0.50,
+
+	# Sports cars
+	"Schroder Comet": 0.80,
+	"Zenith Horizon": 0.85,
+	"Bartoli Cruiser": 1.00,
+	"Berkshire V12-S": 1.40,
+	"Berkshire Tempest": 1.60,
+	"Berkshire Blunt": 1.80,
+	"Kuro Serenity": 2.20,
+
+	# Urban Performance
+	"Brutus Mammoth": 2.50,
+	"Strandberg Predator": 2.80,
+	"Kronstadt Atrocity": 3.00,
+	"Zenith Stingray": 3.50,
+	"Schroder Prince": 3.50,
+	"Brutus Dragster": 3.20,
+
+	# Executive
+	"Mir Cars Goblin": 4.00,
+	"Brutus Miami": 4.50,
+	"Zenith Diplomat": 4.50,
+	"Zenith Centerback": 4.20,
+	"Brutus Matador": 3.80,
+	"Berkshire Mocha": 4.80,
+	"Kuro Vault": 5.00,
+	"Strandberg Regent": 5.20,
+
+	# Compact
+	"Straeda Volant": 4.00,
+	"Eisenach Bengal": 1.20,
+	"Schroder Atrix Q32": 2.00,
+	"Schroder Rally": 2.40,
+	"Berkshire Siamese": 4.50,
+
+	# Muscle
+	"Brutus Viper": 3.20,
+	"Mir Cars Hutch": 3.50,
+
+	# SUVs
+	"Strandberg Colosso": 5.50,
+	"Mir Cars Nightwolf": 6.00,
+	"Colossus Behemoth": 8.00,
+	"Colossus Titan Max": 12.00,
+	"Brutus Stormbird": 3.00
+}
+var oversteer_values := {
+	# AWD SUVs
+	"Strandberg Colosso": 0.00,
+	"Mir Cars Nightwolf": 0.00,
+	"Colossus Behemoth": 0.00,
+	"Colossus Titan Max": 0.00,
+
+	# Executive
+	"Kuro Vault": 0.01,
+	"Strandberg Regent": 0.02,
+	"Mir Cars Goblin": 0.05,
+	"Zenith Diplomat": 0.10,
+	"Zenith Centerback": 0.12,
+	"Brutus Matador": 0.10,
+	"Berkshire Mocha": 0.15,
+	"Brutus Miami": 0.25,
+
+	# Compact
+	"Straeda Volant": 0.30,
+	"Berkshire Siamese": 0.35,
+	"Schroder Atrix Q32": 0.40,
+	"Schroder Rally": 0.70,
+	"Eisenach Bengal": 1.00,
+
+	# Urban Performance
+	"Strandberg Predator": 2.20,
+	"Schroder Prince": 2.50,
+	"Zenith Stingray": 3.00,
+	"Kronstadt Atrocity": 4.50,
+	"Brutus Dragster": 5.00,
+	"Brutus Mammoth": 6.00,
+
+	# Muscle
+	"Mir Cars Hutch": 5.50,
+	"Brutus Viper": 7.00,
+
+	# Sport Coupe
+	"Kuro Serenity": 0.50,
+	"Schroder Comet": 1.50,
+	"Zenith Horizon": 2.00,
+	"Berkshire Blunt": 3.50,
+	"Kestrel Seabird": 10.00,
+	"Kestrel Speedster": 18.00,
+
+	# Sport Racing
+	"Bartoli Cruiser": 1.00,
+	"Berkshire V12-S": 2.00,
+	"Berkshire Tempest": 3.00,
+	"Brutus Venom": 10.00,
+	"Kestrel Battleaxe": 30.00,
+
+	# Supercars
+	"Linetti Terror": 3.00,
+	"Linetti Shepherd": 4.00,
+	"Mir Cars Raptor": 5.00,
+	"Linetti Firestorm": 6.00,
+
+	# Track Cars
+	"Bartoli Track Cruiser": 2.00,
+	"Mir Cars Athletic C70": 3.00,
+	"Brutus Thunderbolt": 7.00,
+	"Kestrel Guillotine": 24.00,
+	"Brutus Stormbird": 4.00
+}
+enum Layout {
+	FFT, # Front engine, front wheel drive, transverse
+	FFL, # Front engine, front wheel drive, longitudinal
+
+	FR,   # Front engine, rear wheel drive
+
+	FAT, # Front engine, AWD, transverse
+	FAL, # Front engine, AWD, longitudinal
+
+	MR,   # Mid engine, rear wheel drive
+	MA,   # Mid engine, AWD
+
+	RR    # Rear engine, rear wheel drive
+}
+var stability_factor:=1.0
+var grip_multiplier := 1.0   # from the Steering upgrade (see apply_stats)
+const GRAVITY := 30.0
+const ENGINE_BRAKE := 0.5
+const DRAG := 0.035
+const HARD_LIMIT_KMH := 400.0
+const HARD_LIMIT := HARD_LIMIT_KMH / 3.6
+var display_hp := 0.0
+var display_weight := 0.0
+var accel_rate :float = (
+			100.0
+			/ max(zero_to_hundred, 0.1)
+		)
+var ai_dodge_timer:=0.0
+var ai_dodge_dir:=0.0
+var stuck_time := 0.0
+var race_finished := false
+var clean_drive_timer := 0.0
+var oversteer_factor := 1.0
+const CLEAN_DRIVE_TIME := 15.0
+var unstuck_time := 0.0
+var unstucking := false
+var nitro_bottles := 4
+var max_nitro_bottles := 5
+
+
+var drift_charge_timer := 0.0
+var nitro_burn_timer := 0.0
+enum EngineType {
+	I4_NA,
+	I4_TURBO,
+
+	I5_TURBO,
+
+	I6_NA,
+	I6_TURBO,
+
+	V6_NA,
+	V6_SUPERCHARGED,
+
+	V8_LUXURY,
+	V8_MUSCLE,
+	V8_EXOTIC,
+	V8_SUPERCHARGED,
+
+	V10_EXOTIC,
+	V10_MUSCLE,
+
+	V12_GT,
+	V12_EXOTIC,
+
+	DIESEL_I6,
+	DIESEL_V6,
+	DIESEL_V8
+}
+const NITRO_CHARGE_TIME := 5.0    # 5 sec drift = 1 bottle
+const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
+const DRIFT_MIN_SPEED_KMH := 35.0
+const REAR_END_SPEED_KEPT := 0.85  # hitter keeps 85% of speed (was 65%)
+const WALL_HIT_SPEED_KEPT := 0.55  # head-on wall hit keeps 55% of speed
+const WALL_SCRAPE_SPEED_KEPT := 0.8   # share of speed kept per SECOND of scraping
+const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-on hit
+const WALL_PUSH_OUT_SPEED := 1.5      # m/s a car touching a wall always moves away from it
+const WALL_ALIGN_RATE := 2.2          # rad/s the nose turns along a wall you're against
+const WALL_OVERLAP_SLOP := 0.01       # m of wall overlap ignored (resting contact)
+const RIDE_LIFT := 0.15               # m the body box is raised above the road
+const RIDE_RADIUS := 0.3              # m radius of the capsule the car rides on
+const NITRO_BURN_TIME := 4.0      # 1 bottle lasts 4 sec
+var position_label: Label3D = null
+var engine_pitch_smoothed := 1.0
+var engine_volume_smoothed := -24.0
+var engine_time := 0.0
+var race_position: int = 1
+# --- ROLE FLAGS ---
+var is_ai: bool = false
+var waypoint_root: Node3D = null
+var waypoints: Array[Node] = []
+var current_wp: int = 0
+var hard_frozen := false
+static var used_ai_names: Array[String] = []
+
+func get_unique_ai_name() -> String:
+	if used_ai_names.is_empty():
+		used_ai_names.assign(ai_names)   # assign(): ai_names is an untyped Array
+
+	var idx := randi() % used_ai_names.size()
+	var name := used_ai_names[idx]
+	used_ai_names.remove_at(idx)
+
+	return name
+var speed_samples := []
+var avg_speed := 0.0
+var distance_travelled:=0.0
+var finished_time: int = -1
+var reversing: bool = false
+var reverse_speed_limit := 40.0 / 3.6  # 40 km/h in m/s
+var has_turbo := false
+# --- ENGINE AUDIO PROFILE VARIABLES ---
+@export_category("Engine Audio Profile")
+@export var audio_base_pitch: float = 1.0       # Starting pitch scale for the engine
+@export var audio_pitch_range: float = 1.8      # How much the pitch climbs across RPM range
+@export var audio_volume_offset: float = 0.0    # Fine-tunes individual car loudness (in dB)
+	  # 0 = Normal/Standard, 1 = Deep V8/Diesel Growl, 2 = High-Rev VTEC/Exotic
+@onready var front_left := $ModelRoot/WheelHolder
+@onready var rear_left := $ModelRoot/WheelHolder3
+var engine_type_values = {
+	# 4x4 SUVs
+	"Colossus Titan Max": EngineType.V8_MUSCLE,
+	"Colossus Behemoth": EngineType.V8_MUSCLE,
+	"Strandberg Colosso": EngineType.V8_EXOTIC,
+	"Mir Cars Nightwolf": EngineType.V8_LUXURY,
+
+	# Muscle
+	"Brutus Viper": EngineType.V8_MUSCLE,
+	"Mir Cars Hutch": EngineType.V8_MUSCLE,
+
+	# Compact
+	"Straeda Volant": EngineType.I4_TURBO,
+	"Eisenach Bengal": EngineType.I6_NA,
+	"Schroder Atrix Q32": EngineType.V6_NA,
+	"Berkshire Siamese": EngineType.DIESEL_V6,
+	"Schroder Rally": EngineType.I5_TURBO,
+
+	# Executive
+	"Mir Cars Goblin": EngineType.V8_LUXURY,
+	"Brutus Miami": EngineType.V8_LUXURY,
+	"Kuro Vault": EngineType.V8_LUXURY,
+	"Zenith Diplomat": EngineType.V8_LUXURY,
+	"Zenith Centerback": EngineType.V8_LUXURY,
+	"Brutus Matador": EngineType.V8_LUXURY,
+	"Strandberg Regent": EngineType.DIESEL_I6,
+	"Berkshire Mocha": EngineType.V8_LUXURY,
+
+	# Urban Performance
+	"Brutus Mammoth": EngineType.V8_SUPERCHARGED,
+	"Strandberg Predator": EngineType.I5_TURBO,
+	"Zenith Stingray": EngineType.V6_NA,
+	"Kronstadt Atrocity": EngineType.V8_SUPERCHARGED,
+	"Schroder Prince": EngineType.V8_EXOTIC,
+	"Brutus Dragster": EngineType.V8_MUSCLE,
+
+	# Sport Coupe
+	"Zenith Horizon": EngineType.V6_NA,
+	"Kestrel Seabird": EngineType.I4_TURBO,
+	"Kuro Serenity": EngineType.V8_LUXURY,
+	"Schroder Comet": EngineType.I6_NA,
+	"Kestrel Speedster": EngineType.V8_MUSCLE,
+	"Berkshire Blunt": EngineType.V8_SUPERCHARGED,
+
+	# Sport Racing
+	"Berkshire V12-S": EngineType.V12_GT,
+	"Bartoli Cruiser": EngineType.V8_EXOTIC,
+	"Berkshire Tempest": EngineType.V12_GT,
+	"Brutus Venom": EngineType.V8_MUSCLE,
+	"Kestrel Battleaxe": EngineType.I6_NA,
+
+	# Supercars
+	"Linetti Shepherd": EngineType.V10_EXOTIC,
+	"Linetti Firestorm": EngineType.V12_EXOTIC,
+	"Linetti Terror": EngineType.V12_EXOTIC,
+	"Mir Cars Raptor": EngineType.V8_SUPERCHARGED,
+
+	# Track Cars
+	"Kestrel Guillotine": EngineType.I6_NA,
+	"Brutus Thunderbolt": EngineType.V10_MUSCLE,
+	"Mir Cars Athletic C70": EngineType.V12_EXOTIC,
+	"Bartoli Track Cruiser": EngineType.V12_EXOTIC,
+	"Brutus Stormbird": EngineType.V8_LUXURY
+}
+
+var wheelbase := 2.5
+@export var sync_velocity: Vector3
+@export var sync_transform: Transform3D
+# --- AUDIO NODES ---
+@onready var RevPlayer = $RevPlayer
+@onready var BrakePlayer = $BrakePlayer
+@onready var CrashPlayer = $CrashPlayer
+@onready var SkidPlayer = $SkidPlayer
+var TurboPlayer: AudioStreamPlayer
+
+
+# --- SFX PRELOADS ---
+const PETROL_AUDIO = preload("res://Audio/SFX/petrol.mp3")
+const DIESEL_AUDIO = preload("res://Audio/SFX/diesel.mp3")
+const TURBO_AUDIO = preload("res://Audio/SFX/turbo.mp3")
+const CRASH_AUDIO = preload("res://Audio/SFX/crash.mp3")
+
+# Assign preloads to streams automatically
+var petrol_stream: AudioStream = PETROL_AUDIO
+var diesel_stream: AudioStream = DIESEL_AUDIO
+var turbo_stream: AudioStream = TURBO_AUDIO
+var crash_stream: AudioStream = CRASH_AUDIO
+
+
+# --- AI INPUT ---
+var ai_throttle: float = 0.0
+var ai: CarAI = null   # driver AI component (see car_ai.gd)
+var ai_brake: float = 0.0
+var ai_steer: float = 0.0
+static var ai_names := [
+	"David", "Takashi", "Ricco", "Chris", "Petar", "Nina",
+	"Steve", "Linus", "Jesse", "Dimitri", "Mirko","Jared","Kyle","Victor","Vincent",
+	"Abdullah", "Will", "Jimmy M.", "Gandi", "Tiffany", "Hoff", "Jake", "Britney","Laura","Francesca","Looping","Alex","Math","Sam","Gordon"
+]
+
+# --- PLAYER INPUT ---
+var throttle_input: float = 0.0
+var brake_input: float = 0.0
+var steer_input: float = 0.0
+# --- CAR STATS ---
+var mass := 1200.0
+var zero_to_hundred := 7.0
+var top_speed_kmh := 200.0
+var top_speed := 60.0
+var turn_speed := 2.5
+var brake_strength := 20.0
+var lateral_friction := 1.8
+var driver_name: String = "Unknown"
+var car_name: String = ""
+var has_supercharger :=false
+
+
+
+var layout_values := {
+	# 4x4 SUVs
+	"Colossus Titan Max": Layout.FAL,
+	"Colossus Behemoth": Layout.FAL,
+	"Strandberg Colosso": Layout.FAT,
+	"Mir Cars Nightwolf": Layout.FAL,
+
+	# Muscle
+	"Brutus Viper": Layout.FR,
+	"Mir Cars Hutch": Layout.FR,
+
+	# Compact
+	"Straeda Volant": Layout.FFT,
+	"Eisenach Bengal": Layout.FR,
+	"Schroder Atrix Q32": Layout.FAT,
+	"Berkshire Siamese": Layout.FAT,
+	"Schroder Rally": Layout.FAT,
+
+	# Executive
+	"Mir Cars Goblin": Layout.FFL,
+	"Brutus Miami": Layout.FFL,
+	"Kuro Vault": Layout.FFL,
+	"Zenith Diplomat": Layout.FFL,
+	"Zenith Centerback": Layout.FFL,
+	"Brutus Matador": Layout.FFT,
+	"Strandberg Regent": Layout.FR,
+	"Berkshire Mocha": Layout.FR,
+
+	# Urban Performance
+	"Brutus Mammoth": Layout.FR,
+	"Strandberg Predator": Layout.FAL,
+	"Zenith Stingray": Layout.FFL,
+	"Kronstadt Atrocity": Layout.FR,
+	"Schroder Prince": Layout.FAL,
+	"Brutus Dragster": Layout.FR,
+
+	# Sport Coupe
+	"Zenith Horizon": Layout.FR,
+	"Kestrel Seabird": Layout.RR,
+	"Kuro Serenity": Layout.FR,
+	"Schroder Comet": Layout.RR,
+	"Kestrel Speedster": Layout.FR,
+	"Berkshire Blunt": Layout.FR,
+
+	# Sport Racing
+	"Berkshire V12-S": Layout.FR,
+	"Bartoli Cruiser": Layout.FR,
+	"Berkshire Tempest": Layout.FR,
+	"Brutus Venom": Layout.FR,
+	"Kestrel Battleaxe": Layout.FR,
+
+	# Supercars
+	"Linetti Shepherd": Layout.MR,
+	"Linetti Firestorm": Layout.MR,
+	"Linetti Terror": Layout.MA,
+	"Mir Cars Raptor": Layout.MR,
+
+	# Track Cars
+	"Kestrel Guillotine": Layout.FR,
+	"Brutus Thunderbolt": Layout.FR,
+	"Mir Cars Athletic C70": Layout.MR,
+	"Bartoli Track Cruiser": Layout.MR,
+	"Brutus Stormbird": Layout.FR
+}
+
+var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"
+var is_diesel := false
+var nitro_time: float = 0.0
+var nitro_cooldown: float = 0.0
+var nitro_active: bool = false
+var ai_dodge_bias: float = 1.0
+
+var horsepower := 150.0
+var max_rpm := 6500.0
+var idle_rpm := 900.0
+var rpm := 900.0
+var torque := 0.0
+
+var gear_count := 6
+var gear_ratios := [3.5, 2.1, 1.5, 1.2, 1.0, 0.82]
+var current_speed: float = 0.0
+var current_gear := 1
+var shift_up_rpm := 6200
+var shift_down_rpm := 2000
+var total_race_time: int = 0
+var race_time_sec: float = 0.0
+var traffic_dodge := 0.0
+var traffic_detect_distance := 30.0
+
+
+var acceleration_calc := 0.0
+var steering := 0.0
+
+var drifting := false
+var drift_factor := 0.0
+var boost := false
+var nitro_top_speed_multiplier := 1.07
+
+var performance_points := 0
+var debug_enabled := true
+var handling_type := "balanced"
+
+var controls_enabled: bool = true
+
+@export var spawn_yaw_deg: float = 0.0
+
+@onready var car_model := $ModelRoot
+@onready var forward_ref := $ForwardRef
+@onready var nitro := $Exhaust/GPUParticles3D
+
+# --- OVERTAKING ---
+var ai_overtake_offset: float = 0.0
+var ai_overtake_side: float = 0.0 # -1 left, +1 right
+
+func apply_stats() -> void:
+	var lateral_friction_stock := lateral_friction
+	# --- RESET TO RAW STOCK DEFAULTS FIRST ---
+	# (Ensure you store or reference raw base values if needed, or rely on inspector values)
+	
+	# --- CHECK IF WE SHOULD APPLY UPGRADES ---
+	# If we are in the Dealership, DO NOT apply upgrades. Use pristine stock values.
+	if Cars.dealership_mode:
+		# Keep original stock inspector values
+		pass
+	elif GameMode.game_mode == "Club Cups" and Cars.upgrades.has(car_name):
+		Cars.load_upgrades()
+		var u = Cars.upgrades[car_name]
+
+		# Weight Reduction → improves acceleration + top speed slightly
+		if u["weight"] > 0:
+			var w = u["weight"]
+			mass *= (1.0 - 0.05 * w)              # lighter car
+			zero_to_hundred *= (1.0 - 0.04 * w)     # faster 0–100
+			
+		# Engine Tune → improves HP + top speed
+		if u["engine"] > 0:
+			var e = u["engine"]
+			horsepower *= (1.0 + 0.06 * e)          # more HP
+			top_speed_kmh *= (1.0 + 0.03 * e)       # bigger top speed gain
+
+		# Steering Upgrade → improves handling only
+		if u["steering"] > 0:
+			var s = u["steering"]
+			turn_speed *= (1.0 + 0.08 * s)
+			lateral_friction *= (1.0 + 0.05 * s)
+
+		# Brake Upgrade → improves braking only
+		if u["brakes"] > 0:
+			var b = u["brakes"]
+			brake_strength *= (1.0 + 0.10 * b)
+
+	# Grip from upgrades, kept as a multiplier because _drive() resets
+	# lateral_friction to its base value every frame.
+	grip_multiplier = lateral_friction / maxf(lateral_friction_stock, 0.01)
+
+	# --- ORIGINAL STATS CALC ---
+	acceleration_calc = pow(27.78 / zero_to_hundred, 0.875) * 2.8
+	torque = (horsepower * 5252.0) / max_rpm
+
+
+
+	top_speed = top_speed_kmh / 3.6
+
+	performance_points = round(
+		(top_speed_kmh * 1.5)
+		+ (100.0 / zero_to_hundred)
+		+ ((horsepower / mass) * 700.0)
+	)
+func apply_handling_profile() -> void:
+	match handling_type:
+		"light_sport":
+			turn_speed *= 1.25
+			lateral_friction *= 1.15
+			brake_strength *= 1.1
+			mass *= 0.95
+		"heavy_muscle":
+			turn_speed *= 0.75
+			lateral_friction *= 0.85
+			brake_strength *= 0.9
+			mass *= 1.15
+		"luxury_boat":
+			turn_speed *= 0.65
+			lateral_friction *= 0.8
+			brake_strength *= 0.85
+			mass *= 1.2
+		"awd_grip":
+			turn_speed *= 1.05
+			lateral_friction *= 1.2
+			brake_strength *= 1.1
+		"fwd_hot_hatch":
+			turn_speed *= 1.15
+			lateral_friction *= 1.05
+		"supercar":
+			turn_speed *= 1.2
+			lateral_friction *= 1.3
+			brake_strength *= 1.25
+			mass *= 0.9
+		"balanced":
+			pass
+var generator_playback: AudioStreamGeneratorPlayback = null
+var procedural_generator: AudioStreamGenerator = null
+var phase: float = 0.0
+# Change this at the top if your old RevPlayer was a node variable, 
+# we will now override it safely as a standard AudioStreamPlayer object:
+
+func _ready() -> void:
+	var bus_index := AudioServer.get_bus_index("Engine")
+
+	if bus_index != -1:
+		RevPlayer.bus = "Engine"
+	# Add this so cars don't block each other via Godot's rigid physics walls
+	# --- CAR-TO-CAR COLLISION EXCEPTION ---
+	# Automatically tell Godot's physics engine to ignore default solid-wall blocking 
+	# between all CarControllers so our custom script can handle the speed math instead
+	apply_material_recursive($ModelRoot/Body)
+	if Modes.mode != "Cop Chase":
+
+		var root := get_tree().current_scene
+
+		if root:
+			_find_and_add_car_exceptions(root)
+	wheelbase = front_left.global_position.distance_to(
+	rear_left.global_position
+)
+	oversteer_factor = oversteer_values.get(
+		car_name,
+		1.0
+	)
+	# SUVs
+	
+	# --- REV PLAYER SETUP ---
+	# --- REV PLAYER SETUP ---
+	if RevPlayer:
+		# Choose the correct bus for this car's engine type.
+		# Set the engine recording.
+		RevPlayer.stream = diesel_stream if is_diesel else petrol_stream
+
+		# Start the engine.
+		RevPlayer.play()
+
+	# --- TURBO PLAYER SETUP ---
+	if turbo_stream:
+		TurboPlayer = AudioStreamPlayer.new()
+		TurboPlayer.name = "TurboPlayer"
+		TurboPlayer.stream = turbo_stream
+		TurboPlayer.bus = "Master"
+		add_child(TurboPlayer)
+
+	# --- CRASH SETUP ---
+	if crash_stream and CrashPlayer: 
+		CrashPlayer.stream = crash_stream
+
+	apply_stats()
+	apply_handling_profile()
+
+	nitro.hide()
+	floor_stop_on_slope = false
+	_round_collision_bottom()
+
+	if is_ai:
+		if used_ai_names.is_empty():
+			used_ai_names = ai_names.duplicate()
+		var idx := randi() % used_ai_names.size()
+		driver_name = used_ai_names[idx]
+		used_ai_names.remove_at(idx)
+	else:
+		driver_name = "Player"
+		# The player doesn't get a floating position label (AI cars create
+		# theirs lazily in ensure_position_label()).
+				
+# --- BULLETPROOF RESTART HANDLER ---
+func _on_rev_finished() -> void:
+	if RevPlayer and RevPlayer.stream:
+		RevPlayer.play()	
+func update_gears(speed_kmh: float) -> void:
+
+	if shifting:
+		return
+
+	if rpm > shift_up_rpm and current_gear < gear_count:
+
+		shifting = true
+		shift_timer = shift_delay
+
+		current_gear += 1
+		rpm *= 0.60
+
+	elif rpm < shift_down_rpm and current_gear > 1:
+
+		shifting = true
+		shift_timer = shift_delay
+
+		current_gear -= 1
+		rpm *= 1.30
+
+	current_gear = clamp(current_gear, 1, gear_count)
+var _spawn_init_done := false
+
+func _physics_process(delta: float) -> void:
+	# Car scripts override _ready() without calling super._ready(), so the base
+	# _ready() never runs. Do the one bit of setup the race needs here.
+	if not _spawn_init_done:
+		_spawn_init_done = true
+		if nitro:
+			nitro.hide()
+		# Race cars were never added to the "cars" group (only police were), so the
+		# AI's car-ahead check, the finish freeze and the mini-map couldn't see them.
+		if not is_in_group("cars"):
+			add_to_group("cars")
+		# Engine sound on its own bus so it has its own volume slider.
+		if RevPlayer and AudioServer.get_bus_index("Engine") != -1:
+			RevPlayer.bus = "Engine"
+	if shift_timer > 0.0:
+		shift_timer -= delta
+
+	if shift_timer <= 0.0:
+		shifting = false
+	if not waypoints.is_empty():
+		_update_race_progress()
+	if is_ai:
+		update_position_label()
+	if race_finished:
+
+	# Disable throttle but allow natural rolling
+		throttle_input = 0.0
+		brake_input = 0.0
+
+		var flat := Vector3(
+			velocity.x,
+			0.0,
+			velocity.z
+		)
+
+		var speed_kmh := flat.length() * 3.6
+
+		var finish_drag := 0.15
+
+		if speed_kmh < 120.0:
+			finish_drag = 0.35
+
+		if speed_kmh < 60.0:
+			finish_drag = 0.75
+
+		flat = flat.move_toward(
+			Vector3.ZERO,
+			finish_drag * delta * speed_kmh
+		)
+
+		velocity.x = flat.x
+		velocity.z = flat.z
+
+		move_and_slide()
+
+		if flat.length() < 1.0:
+			velocity = Vector3.ZERO
+
+		return
+	if is_multiplayer_authority():
+		sync_velocity = velocity
+		sync_transform = global_transform
+	if not is_multiplayer_authority():
+		velocity = sync_velocity
+		global_transform = sync_transform
+		return
+	speed_samples.append(current_speed)
+	if speed_samples.size() > 60: # last 1 second
+		speed_samples.pop_front()
+
+	var sum := 0.0
+	for s in speed_samples:
+		sum += s
+	avg_speed = sum / speed_samples.size()
+
+	if not controls_enabled:
+		throttle_input = 0.0
+		brake_input = 0.0
+
+		var fake_throttle := 0.0
+
+		if not is_ai:
+			fake_throttle = Input.get_action_strength("accelerate")
+
+		if fake_throttle > 0.05:
+			rpm = lerp(
+				rpm,
+				idle_rpm + 5000.0 * fake_throttle,
+				delta * 8.0
+			)
+
+			if rpm > 5000.0:
+				launch_boost = 1.25
+			elif rpm > 3500.0:
+				launch_boost = 1.10
+			else:
+				launch_boost = 1.0
+		else:
+			rpm = lerp(
+				rpm,
+				idle_rpm,
+				delta * 6.0
+			)
+
+			launch_boost = 1.0
+
+		if not is_ai:
+			Global.speed = 0
+			Global.gear = 1
+			Global.speed_unit = SpeedSettings.get_unit_label()
+			Global.tachometer = rpm
+			Global.nitro_bottles = nitro_bottles
+			Global.nitro_active = false
+
+		if not is_on_floor():
+			velocity.y -= GRAVITY * delta
+
+		move_and_slide()
+		velocity.y = -0.01
+		return
+	# Heading before this frame's steering/spin; _keep_out_of_walls() reverts
+	# to it if turning would swing the car's body into a wall.
+	_yaw_start = rotation.y
+	# Spin from being hit (police PIT manoeuvres, see apply_impact()).
+	if absf(impact_spin) > 0.01:
+		rotate_y(impact_spin * delta)
+		impact_spin = move_toward(impact_spin, 0.0, IMPACT_SPIN_DECAY * delta)
+	else:
+		impact_spin = 0.0
+
+	# --- UPDATE WAYPOINT FIRST ---
+	update_waypoint()
+	# Smooth the distance to prevent jitter
+
+
+	if is_ai:
+		_update_ai_inputs(delta)
+		throttle_input = ai_throttle
+		brake_input = ai_brake
+		steer_input = ai_steer
+	else:
+		throttle_input = Input.get_action_strength("accelerate")
+		brake_input = Input.get_action_strength("brake")
+		steer_input = Input.get_action_strength("turn_left") - Input.get_action_strength("turn_right")
+	# --- REVERSE TOGGLE ---
+		if not is_ai:
+			if Input.is_action_just_pressed("reverse"):
+				reversing = not reversing
+				if reversing:
+					current_gear = -1
+				else:
+					current_gear = 1
+			# Holding brake at a standstill also reverses (R still works).
+			_handle_brake_to_reverse(delta)
+			if auto_reverse:
+				var held_throttle := throttle_input
+				throttle_input = brake_input
+				brake_input = held_throttle
+
+	_drive(delta, throttle_input, brake_input, steer_input)
+	# Accumulate in float seconds: int(delta * 1000) dropped ~0.29 ms per tick (about 2%).
+	race_time_sec += delta
+	total_race_time = int(race_time_sec * 1000.0)
+	
+	if hard_frozen:
+		velocity = Vector3.ZERO
+		return
+	# Track distance travelled
+	distance_travelled += velocity.length() * delta
+
+
+
+
+
+
+
+func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
+	
+	var drift_input := false
+	var nitrous := false
+
+	if not is_ai:
+		if Input.is_action_pressed("drift"):
+			drift_input = true
+
+	# BOTTLE-BASED NITRO
+
+	if not is_ai:
+
+		if Input.is_action_just_pressed("nos"):
+
+			# Turn OFF nitro and keep remaining bottle time
+			if nitro_active:
+
+				nitro_active = false
+
+			# Turn ON nitro if we have bottles
+			elif nitro_bottles > 0:
+
+				nitro_active = true
+
+				# Only start a fresh bottle if not already partially used
+				if nitro_burn_timer <= 0.0:
+					nitro_burn_timer = NITRO_BURN_TIME
+
+		if nitro_active:
+
+			nitro_burn_timer -= delta
+
+			if nitro_burn_timer <= 0.0:
+				nitro_active = false
+				nitro_bottles -= 1
+
+	else:
+		# AI nitro: same bottles and burn time as the player, used on straights.
+		if ai_wants_nitro and not nitro_active and nitro_bottles > 0:
+			nitro_active = true
+			if nitro_burn_timer <= 0.0:
+				nitro_burn_timer = NITRO_BURN_TIME
+		elif not ai_wants_nitro and nitro_active:
+			nitro_active = false
+
+		if nitro_active:
+			nitro_burn_timer -= delta
+			if nitro_burn_timer <= 0.0:
+				nitro_active = false
+				nitro_bottles -= 1
+				_ai_nitro_roll = randf()
+
+	var target_drift := 0.0
+	# A drift needs some speed and some steering; otherwise the button does nothing.
+	if drift_input and current_speed > DRIFT_MIN_SPEED_KMH and (abs(steer) > 0.2 or drifting):
+		target_drift = 1.0
+	if not nitro_active and not drifting and accel > 0.1:
+		clean_drive_timer += delta
+
+		if clean_drive_timer >= CLEAN_DRIVE_TIME:
+			clean_drive_timer = 0.0
+
+			if nitro_bottles < max_nitro_bottles:
+				nitro_bottles += 1
+	else:
+			clean_drive_timer = 0.0
+	drift_factor = lerp(drift_factor, target_drift, delta * 6.0)
+	drifting = drift_factor > 0.1
+	# DRIFT TO CHARGE NITRO
+	if drifting and current_speed > 40.0:
+		drift_charge_timer += delta
+
+		if drift_charge_timer >= NITRO_CHARGE_TIME:
+			drift_charge_timer = 0.0
+
+			if nitro_bottles < max_nitro_bottles:
+				nitro_bottles += 1
+	else:
+		# Optional: keep progress between drifts
+		pass
+	# Skid sound: play while drifting, stop when the drift ends.
+	# (The old else was attached to the inner if, so it stuttered and never stopped.)
+	if drifting:
+		if not SkidPlayer.playing:
+			SkidPlayer.play()
+	elif SkidPlayer.playing:
+		SkidPlayer.stop()
+
+	# Faster steering response for the player (was delta * 2.5, ~0.4 s to full lock).
+	# AI keeps its own smoothing in _update_ai_inputs().
+	var steer_response := 4.0 if is_ai else 7.0
+	steering = lerp(
+		steering,
+		steer,
+		clampf(delta * steer_response, 0.0, 1.0)
+	)
+
+	var forward := -transform.basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
+
+	var right := transform.basis.x.normalized()
+
+	var sideways_speed := velocity.dot(right)
+	sideways_speed = lerp(sideways_speed, 0.0, delta * 8.0)
+
+	var speed := velocity.length()
+	var speed_kmh := speed * 3.6
+	
+	var throttle_steer := 0.0
+	var wheelbase_stability :float= clamp(
+	wheelbase / 2.7,
+	0.80,
+	1.35
+)
+
+	var wheelbase_agility :float= clamp(
+		2.7 / wheelbase,
+		0.75,
+		1.40
+	)
+	# --- CAR ORIENTATION ---
+	if not drifting:
+
+		var steering_factor := wheelbase_agility
+		if nitro_active:
+			steering_factor *= 0.45
+
+		steering_factor *= lerp(
+			1.0,
+			0.45,
+			clamp(
+				speed_kmh / 250.0,
+				0.0,
+				1.0
+			)
+		)
+
+		if car_name == "Kestrel Battleaxe":
+			if speed_kmh > 180.0:
+				rotation.y += randf_range(
+					-0.0015,
+					0.0015
+				)
+
+		elif car_name == "Kestrel Guillotine":
+			if speed_kmh > 200.0:
+				rotation.y += randf_range(
+					-0.0010,
+					0.0010
+				)
+
+		# (Kestrel Speedster's grip loss is applied below, after the base grip is set.)
+
+		if car_name == "Kestrel Seabird":
+			steering_factor *= 1.4
+
+		rotate_y(
+			steering
+			* turn_speed
+			* steering_factor
+			* delta
+		)
+
+		# Base grip, scaled by the Steering upgrade (this used to erase it).
+		lateral_friction = 1.2 * grip_multiplier
+		if car_name == "Kestrel Speedster" and abs(steering) > 0.6:
+			lateral_friction *= 0.75
+
+	else:
+
+		# Arcade drift mode
+		var drift_power :float= clamp(
+			oversteer_factor / 10.0,
+			0.25,
+			3.0
+		)
+
+		# Car rotates aggressively
+		rotation.y += (
+			steering
+			* turn_speed
+			* drift_power
+			* 1.4
+			* delta
+		)
+
+		# Preserve sideways momentum
+		var drift_sideways := velocity.dot(right)
+
+		drift_sideways = lerp(
+			drift_sideways,
+			drift_sideways * 1.15,
+			delta * 3.0
+		)
+
+		var drift_forward := velocity.dot(forward)
+
+		velocity = (
+			forward * drift_forward
+			+ right * drift_sideways
+		)
+
+		# Keep speed during drift
+		if accel > 0.3:
+			velocity += (
+				forward
+				* acceleration_calc
+				* 0.65
+				* delta
+			)
+
+		# Allow dramatic slip angles
+		lateral_friction = lerp(
+			1.2,
+			0.35,
+			drift_factor
+		)
+
+		# Push rear outward
+		velocity = velocity.rotated(
+			Vector3.UP,
+			steering
+			* drift_power
+			* 0.015
+			* delta
+	)
+		lateral_friction = lerp(1.2 * grip_multiplier, 0.12, drift_factor)
+
+	car_model.rotation_degrees.z = lerp(
+	car_model.rotation_degrees.z,
+	-steering * 12.0,
+	delta * 8.0
+)
+
+	forward = -transform.basis.z
+	forward.y = 0.0
+	forward = forward.normalized()
+	right = transform.basis.x.normalized()
+	var forward_speed := velocity.dot(forward)
+	if is_on_floor():
+
+		if drifting:
+
+			sideways_speed *= 0.995
+
+		else:
+
+			sideways_speed = lerp(
+				sideways_speed,
+				0.0,
+				delta * lateral_friction * 8.0
+			)
+
+		velocity = (
+			forward * forward_speed
+			+ right * sideways_speed
+		)
+	var wall_block := false
+	var wall_scrape := false
+	var wall_normal := Vector3.ZERO   # sum of the wall normals we're touching
+
+	# --- UNIFIED COLLISION HANDLING ---
+	# --- UNIFIED COLLISION HANDLING ---
+	# --- UNIFIED COLLISION HANDLING ---
+	# --- UNIFIED COLLISION HANDLING ---
+	for i in range(get_slide_collision_count()):
+		var col := get_slide_collision(i)
+		var other := col.get_collider()
+		
+		# Check purely by node type
+		if other is CarController:
+			var other_car := other as CarController
+			_on_car_contact(other_car)
+
+			var my_forward := -transform.basis.z
+			my_forward.y = 0.0
+			my_forward = my_forward.normalized()
+
+			var other_forward := -other_car.transform.basis.z
+			other_forward.y = 0.0
+			other_forward = other_forward.normalized()
+
+			var to_other := (other_car.global_position - global_position).normalized()
+
+			var behind_them := other_forward.dot(-to_other) > 0.5
+			var same_direction := my_forward.dot(other_forward) > 0.7
+			var rear_end := behind_them and same_direction
+
+			if rear_end:
+				# 1. Hitter keeps REAR_END_SPEED_KEPT of its speed (was 65%, very harsh in a pack)
+				var flat := Vector3(velocity.x, 0.0, velocity.z)
+				if flat.length() > 0.0:
+					flat *= REAR_END_SPEED_KEPT
+					velocity.x = flat.x
+					velocity.z = flat.z
+					sync_velocity = velocity
+
+				# 2. Dynamically ignore the blocking collision for a split second 
+				#    so Godot doesn't dead-stop your 65% velocity, then reset it.
+				add_collision_exception_with(other_car)
+				other_car.add_collision_exception_with(self)
+				
+				get_tree().create_timer(0.2).timeout.connect(func():
+					if is_instance_valid(self) and is_instance_valid(other_car):
+						remove_collision_exception_with(other_car)
+						other_car.remove_collision_exception_with(self)
+				)
+
+				# Car being rear-ended gets a small push forward instead of nothing.
+				other_car.velocity += other_forward * minf(velocity.length() * 0.05, 1.5)
+				continue
+			else:
+				# Side-swipes / head-ons (normal collision physics & bouncing)
+				var hit_dir := (other_car.global_position - global_position).normalized()
+				hit_dir.y = 0.0
+				var mass_ratio :float= mass / max(other_car.mass, 1.0)
+
+				if mass_ratio < 0.8:
+					var bounce_dir := (global_position - other_car.global_position).normalized()
+					bounce_dir.y = 0.0
+					velocity = bounce_dir * (velocity.length() * 0.5)
+				else:
+					var speed_retention :float = clamp(
+	0.85 + (mass_ratio - 1.0) * 0.08,
+	0.75,
+	0.98
+)
+					velocity *= speed_retention
+					var shove_force := velocity.length() * mass_ratio * 0.2
+					other_car.velocity += hit_dir * shove_force
+				
+				continue
+	for i in range(get_slide_collision_count()):
+		var col := get_slide_collision(i)
+		var other := col.get_collider()
+		
+		# Raw normal
+		var n := col.get_normal()
+		n.y = 0.0
+		n = n.normalized()
+
+		# --- PROP PUSH (RigidBody3D) ---
+		if other is RigidBody3D:
+			var flat_n := Vector3(n.x, 0.0, n.z).normalized()
+			var mass_factor :float= clamp(1200.0 / mass, 0.4, 1.0)
+			var push_force :float= clamp(velocity.length() * 0.10, 1.0, 5.0) * mass_factor
+
+			var impulse_pos := global_position
+			impulse_pos.y -= 0.45
+
+			# Ignore upward normals (ramps)
+			if col.get_normal().y <= 0.25:
+				other.apply_impulse(-flat_n * push_force, impulse_pos)
+
+			# Stabilize car
+			velocity.y = min(velocity.y, 0.0)
+			rotation_degrees.x = lerp(rotation_degrees.x, 0.0, delta * 8.0)
+			rotation_degrees.z = lerp(rotation_degrees.z, 0.0, delta * 8.0)
+
+			continue
+
+		# Floors, ramps and seams: judge by the RAW normal. (These checks used to
+		# run on the flattened, re-normalised one, so a sloped road could count
+		# as a wall.)
+		var raw_n := col.get_normal()
+		if raw_n.y > 0.55 or Vector2(raw_n.x, raw_n.z).length() < 0.45:
+			continue
+
+		# Other cars and traffic are handled in the loop above, not as walls.
+		if other is CharacterBody3D:
+			continue
+
+		# Any wall we're touching, whichever end or side hit it. Used by
+		# _slide_off_wall() so a car can't pin itself, including tail-first.
+		wall_normal += n
+
+		# Use the forward/right already computed earlier in _drive()
+		var front_dot := forward.dot(n)
+		var side_dot := right.dot(n)
+
+		# Speed loss and crash effects only for walls in front of the car.
+		if front_dot > -0.45:
+			continue
+
+		# Ignore normals not strongly sideways
+		if abs(side_dot) < 0.35:
+			continue
+
+		# --- REAL WALL DETECTED ---
+		if front_dot < -0.85:
+			wall_block = true
+
+		if abs(side_dot) > 0.55:
+			wall_scrape = true
+
+	# --- RPM & GEARS ---
+	# (This used to run twice per frame, which could trigger double shifts.)
+	if reversing:
+
+		rpm = lerp(
+			rpm,
+			idle_rpm + (speed_kmh * 60.0),
+			delta * 4.0
+		)
+
+		rpm = clamp(rpm, idle_rpm, 3500.0)
+
+	elif speed_kmh < 2.0:
+
+		if accel > 0.1:
+			rpm = lerp(rpm, idle_rpm + 2500.0, delta * 2.5)
+		else:
+			rpm = lerp(rpm, idle_rpm, delta * 3.0)
+
+	else:
+
+		var gear_index: int = clamp(current_gear - 1, 0, gear_ratios.size() - 1)
+		var wheel_rpm: float = speed_kmh * gear_ratios[gear_index] * 35.0
+		rpm = lerp(rpm, wheel_rpm, delta * 4.0)
+	rpm = clamp(rpm, idle_rpm, max_rpm)
+	update_gears(speed_kmh)
+	var rpm_ratio := rpm / max_rpm
+
+	# UPDATE ENGINE AUDIO HERE
+	update_engine_audio(delta, accel, speed_kmh)
+
+	# --- CODE REV PLAYER UPDATE ---
+	# --- CODE REV PLAYER UPDATE ---
+	# --- REV PLAYER UPDATE ---
+	# --- REV PLAYER & TURBO BLEND UPDATE ---
+	# --- DYNAMIC VOLUME SCALING (RPM, Gearing, Nitro) ---
+	# --- REVPLAYER AUDIO UPDATE (RPM, Gearing, Nitro, Turbo, Supercharger) ---
+	# --- REVPLAYER AUDIO UPDATE (Music-Friendly Balance) ---
+	# --- REVPLAYER AUDIO UPDATE (Realistic Cruise & Hum) ---
+	# --- REVPLAYER AUDIO UPDATE (With Idle Rumble) ---
+	# --- REVPLAYER AUDIO UPDATE (Crackling Fixed & True Highway Cruise) ---
+	# --- REVPLAYER AUDIO UPDATE (For Idle-to-Rev Audio Files) ---
+	# --- REVPLAYER AUDIO UPDATE (Handling Full Throttle at Top Speed) ---
+	var torque_factor := (
+		0.5
+		+ sin(rpm_ratio * PI * 0.5) * 0.5
+	)
+
+	# --- DRIVETRAIN ---
+	# --- DRIVETRAIN ---
+
+	# --- DRIVETRAIN ---
+
+	var traction_factor := 1.0
+	var launch_grip := 1.0
+
+	var twitch_factor := 1.0 / (
+	stability_factor * stability_factor
+)
+	if transmission == "Front wheel drive":
+
+		lateral_friction = lerp(
+			lateral_friction,
+			1.35,
+			delta * 4.0
+		)
+
+		# Strong launch grip
+		if speed_kmh < 60.0:
+			pass  # (removed: accel_rate was never used and grew every frame)
+
+		# Mild torque steer
+		if accel > 0.90 and speed_kmh < 100.0:
+
+			var steer_strength: float = clamp(
+				horsepower / 500.0,
+				0.0,
+				1.0
+			)
+
+			rotation.y += sin(
+				Time.get_ticks_msec() * 0.0015
+			) * steer_strength * 0.004
+
+		# Gentle understeer
+		if accel > 0.70 and speed_kmh > 40.0:
+
+			var understeer: float = lerp(
+				0.0,
+				0.12,
+				accel
+			)
+
+			velocity = velocity.lerp(
+				forward * velocity.dot(forward),
+				understeer * delta
+			)
+
+			lateral_friction *= 0.97
+
+		# FWD stability bonus
+		if speed_kmh > 100.0:
+
+			velocity = velocity.lerp(
+				forward * velocity.dot(forward),
+				0.20 * delta
+			)
+	if transmission == "Rear wheel drive":
+
+		lateral_friction = lerp(
+			lateral_friction,
+			0.90,
+			delta * 3.0
+		)
+
+		# LS400 special case
+		if car_name == "Kuro Vault":
+
+			lateral_friction *= 1.30
+
+			velocity = velocity.lerp(
+				forward * velocity.dot(forward),
+				0.80 * delta
+			)
+
+		# Launch wheelspin
+		if accel > 0.75 and speed_kmh < 50.0:
+
+			var launch_ratio := 1.0 - (speed_kmh / 50.0)
+
+			lateral_friction *= lerp(
+				1.0,
+				0.45,
+				launch_ratio
+			)
+
+			pass  # (removed: accel_rate was never used and grew every frame)
+
+		# Power oversteer
+		if accel > 0.55 and speed_kmh > 20.0:
+
+			var slide_strength :float = (
+				accel
+				* oversteer_factor
+				/ max(stability_factor, 0.5)
+			)
+
+			velocity = velocity.rotated(
+				Vector3.UP,
+				steering
+				* slide_strength
+				* 0.060
+				* delta
+			)
+
+			lateral_friction *= lerp(
+				1.0,
+				0.55,
+				accel
+			)
+
+		# High-speed stability from stability_factor
+		if speed_kmh > 120.0:
+
+			var stability_assist :float= clamp(
+				stability_factor * 0.04,
+				0.0,
+				0.35
+			)
+
+			velocity = velocity.lerp(
+				forward * velocity.dot(forward),
+				stability_assist * delta
+			)
+		if accel > 0.75 and speed_kmh < 50.0:
+			
+			var launch_ratio := 1.0 - (speed_kmh / 50.0)
+			rotation.y += (
+				steering
+				* launch_ratio
+				* 0.12
+				* delta
+			)
+
+			var wheelspin_factor :float= clamp(
+				horsepower / 500.0,
+				0.0,
+				1.0
+			)
+
+			lateral_friction *= lerp(
+				1.0,
+				1.0 - (0.60 * wheelspin_factor),
+				launch_ratio
+			)
+
+			pass  # (removed: accel_rate was never used and grew every frame)
+	if transmission == "Four wheel drive":
+
+		lateral_friction = lerp(
+			lateral_friction,
+			1.50,
+			delta * 5.0
+		)
+
+		# AWD launch bite
+		if speed_kmh < 60.0:
+			pass  # (removed: accel_rate was never used and grew every frame)
+
+		# Pull vehicle straight under power
+		if accel > 0.30:
+
+			var forward_velocity := (
+				forward
+				* velocity.dot(forward)
+			)
+
+			velocity = velocity.lerp(
+				forward_velocity,
+				0.80 * delta
+			)
+
+		# High-speed stability
+		if speed_kmh > 100.0:
+
+			velocity = velocity.lerp(
+				forward * velocity.dot(forward),
+				0.40 * delta
+			)
+
+		# Extra corner exit grip
+		if accel > 0.60:
+			lateral_friction *= 1.20
+
+
+	if speed_kmh > 140.0:
+
+		var stability_strength :float= clamp(
+			(wheelbase - 2.4) * 0.15,
+			0.0,
+			0.25
+		)
+
+		velocity = velocity.lerp(
+			forward * velocity.dot(forward),
+			stability_strength * delta
+		)
+	wall_recovery_timer = max(
+	0.0,
+	wall_recovery_timer - delta
+)
+	if accel > 0.0:
+
+		# (Wall speed loss is applied once, after move_and_slide, below.)
+		# Only on first contact: refreshing this every frame while touching the wall
+		# kept acceleration at 45% for as long as you were on it, so you couldn't
+		# build speed to get away.
+		if (wall_block or wall_scrape) and not was_wall_touching:
+
+				var recovery_time := 0.75
+
+				if wall_block:
+					recovery_time = 1.50
+
+				if speed_kmh > 120.0:
+					recovery_time += 0.50
+
+				wall_recovery_timer = max(
+					wall_recovery_timer,
+					recovery_time
+				)
+
+		if nitro_active:
+
+			nitro.show()
+			nitro_top_speed_multiplier = 1.10
+
+		else:
+
+			nitro.hide()
+			nitro_top_speed_multiplier = 1.0
+
+		var target_speed := top_speed_kmh
+
+		if nitro_active:
+			target_speed *= nitro_top_speed_multiplier
+
+		# Base acceleration from 0-100
+
+		
+
+		# Turbo
+
+		
+
+		# Drivetrain
+
+		if transmission == "Four wheel drive":
+			pass  # (removed: accel_rate was never used and grew every frame)
+
+		elif transmission == "Rear wheel drive":
+			pass  # (removed: accel_rate was never used and grew every frame)
+
+		# Diesel
+
+		# =========================
+# ENGINE PERSONALITY
+# =========================
+
+		var engine_multiplier := 1.0
+
+	# DIESEL
+		# =========================
+# ENGINE PERSONALITY
+# =========================
+
+
+# -------------------------
+# DIESEL
+# -------------------------
+		
+				
+
+
+
+		# Desired acceleration from 0-100 stat
+
+		
+		var accel_kmh_per_sec : float = (
+	100.0 / max(zero_to_hundred, 0.1)
+) * torque_factor * 1.6
+
+		var torque_character = torque_character_values.get(
+	car_name,
+	TorqueCharacter.NORMAL
+)
+
+	
+		match torque_character:
+
+			TorqueCharacter.HIGH_REV:
+
+				if rpm_ratio < 0.40:
+					accel_kmh_per_sec *= 0.80
+				elif rpm_ratio < 0.75:
+					accel_kmh_per_sec *= 1.00
+				else:
+					accel_kmh_per_sec *= 1.15
+
+				shift_delay = 0.08
+				shift_up_rpm = int(max_rpm * 0.95)
+
+			TorqueCharacter.SPORTS:
+
+				if rpm_ratio < 0.35:
+					accel_kmh_per_sec *= 0.90
+				elif rpm_ratio < 0.80:
+					accel_kmh_per_sec *= 1.05
+				else:
+					accel_kmh_per_sec *= 1.05
+
+				shift_delay = 0.12
+				shift_up_rpm = int(max_rpm * 0.90)
+
+			TorqueCharacter.NORMAL:
+
+				accel_kmh_per_sec *= 1.00
+
+				shift_delay = 0.18
+				shift_up_rpm = int(max_rpm * 0.88)
+
+			TorqueCharacter.TORQUEY:
+
+				if rpm_ratio < 0.30:
+					accel_kmh_per_sec *= 1.15
+				elif rpm_ratio < 0.65:
+					accel_kmh_per_sec *= 1.05
+				else:
+					accel_kmh_per_sec *= 0.85
+
+				shift_delay = 0.25
+				shift_up_rpm = int(max_rpm * 0.80)
+
+			TorqueCharacter.SUPERCHARGED:
+
+				if rpm_ratio < 0.80:
+					accel_kmh_per_sec *= 1.02
+				else:
+					accel_kmh_per_sec *= 0.93
+
+				shift_delay = 0.15
+				shift_up_rpm = int(max_rpm * 0.87)
+
+			TorqueCharacter.DIESEL:
+
+				if speed_kmh < 30.0:
+					accel_kmh_per_sec *= 1.10
+
+				elif speed_kmh < 70.0:
+					accel_kmh_per_sec *= 1.25
+
+				elif speed_kmh < 130.0:
+					accel_kmh_per_sec *= 1.85
+
+				elif speed_kmh < 180.0:
+					accel_kmh_per_sec *= 1.55
+
+				elif speed_kmh < 220.0:
+					accel_kmh_per_sec *= 0.95
+
+				else:
+					accel_kmh_per_sec *= 0.70
+
+				shift_delay = 0.35
+				shift_up_rpm = int(max_rpm * 0.65)
+		# Engine personality modifies WHERE power happens
+		accel_kmh_per_sec *= engine_multiplier
+		if reversing:
+			forward_speed = -current_speed
+		else:
+			forward_speed = current_speed
+		# Near top speed power falls away
+		var speed_ratio :float= clamp(
+	speed_kmh / target_speed,
+	0.0,
+	1.0
+)
+
+		if speed_ratio > 0.85:
+
+			accel_kmh_per_sec *= lerp(
+				1.0,
+				0.20,
+				(speed_ratio - 0.85) / 0.15
+			)
+
+
+		# Convert kmh acceleration to m/s acceleration
+		var accel_ms := accel_kmh_per_sec / 3.6
+		# Throttle is analog now (it used to be all-or-nothing above 0).
+		accel_ms *= clampf(accel, 0.0, 1.0)
+		# Nitro gives a real push, not just a higher speed cap.
+		if nitro_active and not reversing:
+			accel_ms *= NITRO_ACCEL_BOOST
+		if shifting:
+			accel_ms *= 0.15
+
+		# Apply acceleration directly
+		const REVERSE_LIMIT := 48.0 # 30 mph ≈ 48 km/h
+
+		if reversing:
+
+			var reverse_velocity := velocity.dot(forward)
+
+			if reverse_velocity > -REVERSE_LIMIT / 3.6:
+				velocity -= forward * accel_ms * delta
+
+		else:
+
+			velocity += forward * accel_ms  * launch_boost * delta
+
+			if speed_kmh > 30.0:
+				launch_boost = 1.0
+		if nitro_active and not reversing:
+			forward_speed += 4.0 * delta
+
+		var desired_speed := forward_speed / 3.6
+
+		var current_forward_speed := velocity.dot(forward)
+
+		var speed_difference := (
+			desired_speed
+			- current_forward_speed
+		)
+
+		var recovery_factor := 0.08
+
+		if wall_recovery_timer > 0.0:
+
+			recovery_factor *= 0.45
+
+		velocity += forward * speed_difference * recovery_factor
+
+	else:
+
+		var flat := Vector3(
+			velocity.x,
+			0.0,
+			velocity.z
+		)
+
+		var brake_power := ENGINE_BRAKE
+
+		if drifting:
+			brake_power *= 0.05
+
+		flat = flat.move_toward(
+			Vector3.ZERO,
+			brake_power * delta
+		)
+
+		velocity.x = flat.x
+		velocity.z = flat.z
+	if brake > 0.1:
+		# --- WALL COLLISION RESPONSE ---
+
+		if wall_block:
+
+			velocity.x *= 0.95
+			velocity.z *= 0.95
+
+		if wall_scrape:
+
+			velocity.x *= 0.99
+			velocity.z *= 0.99
+		# Braking no longer scales up with mass (heavier cars used to brake harder,
+		# so Weight Reduction made braking worse). 1.4 keeps the old feel for a 1200 kg car.
+		var brake_force := brake_strength * 1.4
+		velocity = velocity.move_toward(Vector3.ZERO, brake_force * delta)
+		if not BrakePlayer.playing:
+			BrakePlayer.play()
+
+	# Scraping a wall costs some speed. Per second, not per tick: 0.985 per tick
+	# was ~60% of your speed every second, which sucked the car to a stop.
+	if wall_scrape:
+		var keep := pow(WALL_SCRAPE_SPEED_KEPT, delta)
+		velocity.x *= keep
+		velocity.z *= keep
+
+
+	var flat2 := Vector3(velocity.x, 0, velocity.z)
+	var current_top_speed := top_speed
+	if nitro_active:
+		current_top_speed = top_speed * nitro_top_speed_multiplier
+
+	if flat2.length() > current_top_speed:
+		flat2 = flat2.normalized() * current_top_speed
+
+	velocity.x = flat2.x
+	velocity.z = flat2.z
+
+	if not is_ai and controls_enabled:
+			Global.speed = SpeedSettings.convert_speed(speed_kmh)
+			Global.gear = current_gear
+			Global.speed_unit = SpeedSettings.get_unit_label()
+			Global.tachometer = rpm # Added digital tachometer tracking
+			Global.nitro_bottles = nitro_bottles
+			Global.nitro_active = nitro_active
+			Global.nitro_timer = nitro_burn_timer
+
+			if reversing:
+				Global.gear = -1
+			else:
+				Global.gear = current_gear
+
+	current_speed = speed_kmh
+
+	if not is_on_floor():
+		velocity.y -= GRAVITY * delta
+	else:
+		velocity.y = -0.01
+
+	var flat_safe := Vector3(velocity.x, 0, velocity.z)
+	if flat_safe.length() > HARD_LIMIT:
+		flat_safe = flat_safe.normalized() * HARD_LIMIT
+		velocity.x = flat_safe.x
+		velocity.z = flat_safe.z
+
+	velocity.y = clamp(velocity.y, -HARD_LIMIT, HARD_LIMIT)
+
+
+	_keep_out_of_walls()
+	var intended_flat := Vector3(velocity.x, 0.0, velocity.z)
+	move_and_slide()
+	# If something stopped us, our speed is what we actually moved, not what
+	# we wanted. Otherwise a car held by a wall or a road seam keeps "doing"
+	# 50 km/h, and the gearbox has to brake that phantom speed away before
+	# you can drive off.
+	var real := get_real_velocity()
+	if get_slide_collision_count() > 0 and Vector2(real.x, real.z).length() < intended_flat.length() * 0.5:
+		velocity.x = real.x
+		velocity.z = real.z
+
+	var touching_wall := wall_normal.length_squared() > 0.0001
+	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
+
+	if wall_block and not was_wall_blocked:
+		# A head-on wall hit costs speed and bounces you off. It used to point
+		# the remaining speed straight forward, i.e. back into the wall.
+		var hit_v := Vector3(velocity.x, 0.0, velocity.z)
+		var along_wall := hit_v - wall_n * hit_v.dot(wall_n)
+		var after_hit := along_wall * WALL_HIT_SPEED_KEPT + wall_n * WALL_BOUNCE_SPEED
+		velocity.x = after_hit.x
+		velocity.z = after_hit.z
+		if CrashPlayer and not CrashPlayer.playing:
+			CrashPlayer.play()
+		if not is_ai:
+			camera_shake(0.35)
+
+	if touching_wall:
+		_slide_off_wall(wall_n, delta)
+
+	was_wall_blocked = wall_block
+	was_wall_touching = touching_wall
+## Turning (steering, spins, drift kicks) rotates the car directly, with no
+## collision check. Next to a wall that swings the car's corner INTO the
+## wall's thin collision mesh, and Godot can't push it back out: the car is
+## stuck in every direction. That was the "stuck to the wall" bug, worst
+## tail-first because steering away swings the tail in.
+## So: if this frame's turn put us in a wall, keep last frame's heading;
+## if we were already in one, push straight back out.
+func _keep_out_of_walls() -> void:
+	var push := _wall_overlap()
+	if push == Vector3.ZERO:
+		return
+	if not is_equal_approx(rotation.y, _yaw_start):
+		var turned := rotation.y
+		rotation.y = _yaw_start
+		if _wall_overlap() == Vector3.ZERO:
+			impact_spin = 0.0
+			return
+		rotation.y = turned
+	global_position += push
+
+
+## The car scenes use one flat-bottomed box for collision. Its bottom edges
+## wedge into the seams between road triangles, and Godot then blocks the car
+## in every direction. Split it into: the same box raised a little (it still
+## takes wall and car hits) plus a capsule along the car underneath (it rides
+## on the road, and being round it rolls over seams instead of catching).
+## The car sits at exactly the same height as before.
+func _round_collision_bottom() -> void:
+	for child in get_children():
+		var cs := child as CollisionShape3D
+		if cs == null or cs.name == "RideCapsule":
+			continue
+		var box := cs.shape as BoxShape3D
+		if box == null or not cs.transform.basis.is_equal_approx(Basis.IDENTITY):
+			continue
+		var size := box.size
+		var centre := cs.position
+		var lift := minf(RIDE_LIFT, size.y * 0.3)
+		var body_box := BoxShape3D.new()        # new resource: scenes share theirs
+		body_box.size = Vector3(size.x, size.y - lift, size.z)
+		cs.shape = body_box
+		cs.position = centre + Vector3.UP * lift * 0.5
+
+		var radius := minf(RIDE_RADIUS, size.x * 0.5)
+		var capsule := CapsuleShape3D.new()
+		capsule.radius = radius
+		capsule.height = maxf(size.z, radius * 2.0)
+		var ride := CollisionShape3D.new()
+		ride.name = "RideCapsule"
+		ride.shape = capsule
+		ride.transform = Transform3D(
+			Basis(Vector3.RIGHT, PI * 0.5),     # lie it along the car
+			Vector3(centre.x, centre.y - size.y * 0.5 + radius, centre.z))
+		add_child(ride)
+		return
+
+
+## How far, and which way, to move the car to get it out of a wall it is
+## overlapping (ignores floors, ceilings and other cars). ZERO if it isn't.
+func _wall_overlap() -> Vector3:
+	var kc := move_and_collide(Vector3.ZERO, true, safe_margin, true, 6)
+	if kc == null or kc.get_depth() < WALL_OVERLAP_SLOP:
+		return Vector3.ZERO
+	var dir := Vector3.ZERO
+	for i in kc.get_collision_count():
+		if kc.get_collider(i) is CharacterBody3D:
+			continue
+		var n := kc.get_normal(i)
+		if absf(n.y) > 0.7:
+			continue
+		n.y = 0.0
+		dir += n.normalized()
+	if dir.length_squared() < 0.0001:
+		return Vector3.ZERO
+	return dir.normalized() * (kc.get_depth() + 0.01)
+
+
+## Keeps a car that's touching a wall from pinning itself to it:
+## takes away any speed still pushing into the wall, nudges the car off
+## it, and turns the nose along the wall so driving on slides you free
+## instead of grinding you to a stop.
+func _slide_off_wall(n: Vector3, delta: float) -> void:
+	# No speed into the wall, and always at least a little moving away from it,
+	# so a car wedged against it (nose, side or tail) separates on its own.
+	var flat_v := Vector3(velocity.x, 0.0, velocity.z)
+	var away := flat_v.dot(n)
+	if away < WALL_PUSH_OUT_SPEED:
+		flat_v += n * (WALL_PUSH_OUT_SPEED - away)
+	velocity.x = flat_v.x
+	velocity.z = flat_v.z
+
+	# Turn whichever end is pointing into the wall (nose or tail) along it.
+	var fwd := -global_transform.basis.z
+	fwd.y = 0.0
+	if fwd.length_squared() < 0.0001:
+		return
+	fwd = fwd.normalized()
+	var end_dir := fwd if fwd.dot(n) < 0.0 else -fwd
+	var facing_in := -end_dir.dot(n)          # 1 = that end straight into the wall
+	if facing_in < 0.05:
+		return                                 # already parallel to the wall
+	var tangent := end_dir - n * end_dir.dot(n)
+	if tangent.length_squared() < 0.0001:
+		tangent = n.cross(Vector3.UP)          # dead square-on: pick a side
+	tangent = tangent.normalized()
+	var angle := end_dir.signed_angle_to(tangent, Vector3.UP)
+	var max_turn := WALL_ALIGN_RATE * delta * clampf(facing_in * 2.0, 0.3, 1.0)
+	var turn := clampf(angle, -max_turn, max_turn)
+	rotate_y(turn)
+	if _wall_overlap() != Vector3.ZERO:
+		rotate_y(-turn)                        # would swing a corner into the wall
+
+
+var auto_reverse := false
+var reverse_hold := 0.0
+const REVERSE_HOLD_TIME := 0.35
+
+func _handle_brake_to_reverse(delta: float) -> void:
+	var raw_throttle := Input.get_action_strength("accelerate")
+	var raw_brake := Input.get_action_strength("brake")
+
+	if not auto_reverse:
+		if not reversing and current_speed < 3.0 and raw_brake > 0.5 and raw_throttle < 0.1:
+			reverse_hold += delta
+			if reverse_hold >= REVERSE_HOLD_TIME:
+				auto_reverse = true
+				reversing = true
+				current_gear = -1
+				reverse_hold = 0.0
+		else:
+			reverse_hold = 0.0
+	else:
+		if not reversing:
+			# Reverse was switched off with R.
+			auto_reverse = false
+		elif raw_throttle > 0.1 and current_speed < 3.0:
+			auto_reverse = false
+			reversing = false
+			current_gear = 1
+
+
+func camera_shake(amount: float) -> void:
+	var cam := get_node_or_null("Camera3D")
+	if cam and cam.has_method("add_impact_shake"):
+		cam.add_impact_shake(amount)
+
+
+# =========================================================
+# IMPACTS
+# Car-on-car hits normally only scrub speed: the grip code erases
+# sideways shoves within a few frames. apply_impact() adds a yaw
+# spin instead, so a hit on the rear quarter really turns the car
+# (a PIT manoeuvre) and the driver has to catch it.
+# =========================================================
+
+const IMPACT_SPIN_DECAY := 6.0       # rad/s² — how fast a spin dies out
+const IMPACT_SPIN_MAX := 4.5         # rad/s cap so hits can't stack into a helicopter
+
+var impact_spin := 0.0
+
+## spin: rad/s added to the car's yaw (sign = direction).
+## speed_kept: share of horizontal speed left after the hit.
+func apply_impact(spin: float, speed_kept: float) -> void:
+	impact_spin = clampf(impact_spin + spin, -IMPACT_SPIN_MAX, IMPACT_SPIN_MAX)
+	velocity.x *= speed_kept
+	velocity.z *= speed_kept
+	camera_shake(clampf(absf(spin) * 0.25 + (1.0 - speed_kept), 0.15, 1.0))
+
+
+## Called for every car this car collides with. Police override it.
+func _on_car_contact(other_car: CarController) -> void:
+	# The player ramming a police car damages it (police_controller.gd).
+	if not is_ai and other_car.has_method("take_player_hit"):
+		other_car.take_player_hit(self)
+
+
+func set_waypoints(root: Node3D) -> void:
+	waypoint_root = root
+	waypoints = root.get_children()
+	waypoints.sort_custom(_ai_sort_wp)
+	current_wp = 0
+	current_wp = _find_closest_waypoint()
+	# Reset race progress tracking for the new race.
+	progress_idx = -1
+	progress_steps = 0
+	progress_at_last_lap = 0.0
+	lap_crossings = 0
+
+
+# =========================================================
+# RACE PROGRESS
+# Tracks how far along the waypoint loop a car really is.
+# Used for (1) validating laps, so crossing the line back and
+# forth doesn't count, and (2) race positions.
+# =========================================================
+
+var progress_idx := -1               # waypoint the car is currently nearest to
+var progress_steps := 0              # signed waypoint steps since the race started
+var progress_at_last_lap := 0.0      # progress when the last valid lap was counted
+var lap_crossings := 0               # valid lap-line crossings so far
+
+const LAP_MIN_FRACTION := 0.6        # share of the loop needed between two crossings
+const PROGRESS_SEARCH_WINDOW := 3    # waypoints checked either side of the last one
+
+func _update_race_progress() -> void:
+	var n := waypoints.size()
+	if n < 2:
+		return
+
+	if progress_idx < 0:
+		progress_idx = _find_closest_waypoint()
+		# Cars that start behind the line sit near the last waypoints:
+		# count them as slightly negative progress, not almost a full lap.
+		progress_steps = progress_idx if progress_idx <= (n >> 1) else progress_idx - n
+		progress_at_last_lap = get_race_progress()
+		return
+
+	# Only look at nearby waypoints so a track that loops close to
+	# itself can't make the car "jump" to another part of the lap.
+	var best := progress_idx
+	var best_d := INF
+	for k in range(-PROGRESS_SEARCH_WINDOW, PROGRESS_SEARCH_WINDOW + 1):
+		var i := posmod(progress_idx + k, n)
+		var wp_node := waypoints[i] as Node3D
+		if wp_node == null:
+			continue
+		var d := global_position.distance_squared_to(wp_node.global_position)
+		if d < best_d:
+			best_d = d
+			best = i
+
+	# Signed step in the range [-n/2, n/2), so going backwards subtracts.
+	var step := posmod(best - progress_idx + (n >> 1), n) - (n >> 1)
+	progress_steps += step
+	progress_idx = best
+
+
+func get_race_progress() -> float:
+	var n := waypoints.size()
+	if n < 2 or progress_idx < 0:
+		return 0.0
+
+	var a := (waypoints[progress_idx] as Node3D).global_position
+	var b := (waypoints[(progress_idx + 1) % n] as Node3D).global_position
+	var prev := (waypoints[(progress_idx - 1 + n) % n] as Node3D).global_position
+
+	var ap := global_position - a
+	ap.y = 0.0
+	var ab := b - a
+	ab.y = 0.0
+
+	var t := 0.0
+	if ab.length_squared() > 0.01:
+		t = ap.dot(ab) / ab.length_squared()
+
+	# Still before the nearest waypoint: measure along the previous segment.
+	if t < 0.0:
+		var pa := a - prev
+		pa.y = 0.0
+		if pa.length_squared() > 0.01:
+			t = clampf(ap.dot(pa) / pa.length_squared(), -1.0, 0.0)
+		else:
+			t = 0.0
+
+	return float(progress_steps) + clampf(t, -1.0, 1.0)
+
+
+# Call when this car crosses the lap line. Returns true if the lap counts.
+# first_crossing_free keeps the existing rule that the first crossing after
+# the start always counts (cars spawn just behind the line).
+func try_register_lap(first_crossing_free: bool = true) -> bool:
+	var n := waypoints.size()
+	var prog := get_race_progress()
+
+	if n < 2:
+		lap_crossings += 1
+		return true
+
+	if lap_crossings == 0 and first_crossing_free:
+		lap_crossings += 1
+		progress_at_last_lap = prog
+		return true
+
+	if prog - progress_at_last_lap >= float(n) * LAP_MIN_FRACTION:
+		lap_crossings += 1
+		progress_at_last_lap = prog
+		return true
+
+	return false
+
+	
+
+func _ai_sort_wp(a: Node, b: Node) -> bool:
+	var na_str := a.name.strip_edges().to_upper()
+	var nb_str := b.name.strip_edges().to_upper()
+
+	if na_str.begins_with("WP"):
+		na_str = na_str.substr(2)
+	if nb_str.begins_with("WP"):
+		nb_str = nb_str.substr(2)
+
+	var na := int(na_str) if na_str.is_valid_int() else 99999
+	var nb := int(nb_str) if nb_str.is_valid_int() else 99999
+
+	return na < nb
+var _ai_smooth_steer := 0.0
+var ai_wants_nitro := false
+var _ai_nitro_roll := randf()
+var _ai_overtake_hold_timer := 0.0
+
+
+func _update_ai_inputs(delta: float) -> void:
+	if ai == null:
+		ai = CarAI.new(self)
+	ai.update(delta)
+
+func update_waypoint():
+	if is_ai:
+		_update_ai_waypoint()
+	else:
+		_update_player_waypoint()
+
+func _find_nearest_car() -> CarController:
+	var nearest: CarController = null
+	var best_dist := 99999.0
+
+	for body in get_tree().get_nodes_in_group("cars"):
+		if body == self:
+			continue
+		if not (body is CarController):
+			continue
+
+		var cc := body as CarController
+		var d := cc.global_position.distance_to(global_position)
+		if d < best_dist:
+			best_dist = d
+			nearest = cc
+
+	return nearest
+
+
+func _find_closest_waypoint() -> int:
+	var best := 0
+	var best_dist := 999999.0
+	for i in range(waypoints.size()):
+		var d :int= waypoints[i].global_position.distance_to(global_position)
+		if d < best_dist:
+			best_dist = d
+			best = i
+	return best
+
+func _update_player_waypoint():
+	if waypoints.is_empty():
+		return
+
+	var wp := waypoints[current_wp] as Node3D
+
+	var to_wp := wp.global_position - global_position
+	to_wp.y = 0.0
+
+	var dist := to_wp.length()
+
+	# Slightly larger than before
+	if dist < 25.0:
+		current_wp = (current_wp + 1) % waypoints.size()
+		return
+		
+func _update_ai_waypoint():
+	# Waypoint advancing for AI cars is handled inside CarAI.update().
+	pass
+
+func distance_to_finish_line(lapline: Node3D) -> float:
+	return global_position.distance_to(lapline.global_position)
+	
+func distance_to_next_wp() -> float:
+	if waypoints.is_empty():
+		return 0.0
+
+	var wp := waypoints[current_wp] as Node3D
+	return global_position.distance_to(wp.global_position)
+func distance_travelled_in_current_lap() -> float:
+	if waypoints.is_empty():
+		return 0.0
+
+	# Compute full lap length
+	var lap_dist: float = 0.0
+	for i in range(waypoints.size()):
+		var a: Vector3 = waypoints[i].global_position
+		var b: Vector3 = waypoints[(i + 1) % waypoints.size()].global_position
+		lap_dist += a.distance_to(b)
+
+	# Distance covered so far in this lap
+	var dist: float = 0.0
+	for i in range(current_wp):
+		var a: Vector3 = waypoints[i].global_position
+		var b: Vector3 = waypoints[(i + 1) % waypoints.size()].global_position
+		dist += a.distance_to(b)
+
+	# The loop above measured up to the next waypoint; the part the car
+	# hasn't driven yet comes off (it used to be added on).
+	var next_wp := waypoints[current_wp] as Node3D
+	dist -= global_position.distance_to(next_wp.global_position)
+
+	# Clamp to lap length
+	return clamp(dist, 0.0, lap_dist)
+
+func update_position_label() -> void:
+	if not is_ai:
+		return
+	ensure_position_label()
+	if position_label == null:
+		return
+
+	var show_label :bool= (
+		Modes.mode == "Normal Race"
+		or Modes.mode == "Duel"
+		or Modes.mode == "Elimination"
+	)
+
+	position_label.visible = show_label
+
+	if not show_label:
+		return
+
+	position_label.text = get_position_text()
+func get_position_text() -> String:
+	match race_position:
+		1:
+			return "1st"
+		2:
+			return "2nd"
+		3:
+			return "3rd"
+		_:
+			return str(race_position) + "th"
+func ensure_position_label():
+	if position_label != null:
+		return
+
+	position_label = Label3D.new()
+	position_label.name = "PositionLabel"
+	position_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	position_label.position = Vector3(0, 4.0, 0)
+	position_label.pixel_size = 0.02
+	position_label.modulate = Color.YELLOW
+	position_label.text = "1st"
+
+	add_child(position_label)
+
+
+func update_engine_audio(delta: float, accel: float, speed_kmh: float) -> void:
+
+	if not is_instance_valid(RevPlayer):
+		return
+
+	if not RevPlayer.playing:
+		RevPlayer.play()
+
+	engine_time += delta
+
+	var p := get_engine_profile()
+
+	var rpm_ratio: float = clamp((rpm - idle_rpm) / max(max_rpm - idle_rpm, 1.0), 0.0, 1.0)
+	var load: float = clamp(accel, 0.0, 1.0)
+
+	var target_pitch: float = audio_base_pitch * (0.55 + pow(rpm_ratio, p["curve"]) * p["pitch_range"])
+	var target_db: float = lerp(p["idle_db"], p["load_db"], load)
+
+	var idle_note: float = 0.0
+	var combustion_note: float = 0.0
+	var intake_note: float = 0.0
+	var turbo_note: float = 0.0
+	var blower_note: float = 0.0
+	var flutter_note: float = 0.0
+
+	var firing_rate: float = (rpm / 60.0) * (p["cylinders"] / 2.0)
+
+	var fire: float = sin(engine_time * TAU * firing_rate)
+
+	fire = sign(fire) * pow(abs(fire), 0.25)
+
+	fire *= p["pulse_strength"]
+	fire *= (1.0 - p["smoothness"] * 0.5)
+
+	combustion_note += fire * 0.15
+
+	match engine_type:
+
+		EngineType.I4_NA:
+
+			idle_note += sin(engine_time * 10.0) * 0.03
+			intake_note += sin(engine_time * 35.0) * 0.04
+
+		EngineType.I4_TURBO:
+
+			idle_note += sin(engine_time * 12.0) * 0.04
+
+			intake_note += sin(engine_time * 40.0) * 0.06
+			intake_note += sin(engine_time * 20.0) * 0.04
+
+		EngineType.I5_TURBO:
+
+			idle_note += sin(engine_time * 11.0) * 0.08
+
+			combustion_note += sin(engine_time * 43.0) * 0.18
+			combustion_note += sin(engine_time * 23.0) * 0.15
+			combustion_note += sin(engine_time * 11.0) * 0.12
+
+		EngineType.I6_NA:
+
+			idle_note += sin(engine_time * 18.0) * 0.01
+
+			intake_note += sin(engine_time * 55.0) * 0.08
+			intake_note += sin(engine_time * 90.0) * 0.04
+
+		EngineType.I6_TURBO:
+
+			intake_note += sin(engine_time * 60.0) * 0.10
+			intake_note += sin(engine_time * 30.0) * 0.04
+
+		EngineType.V6_NA:
+
+			idle_note += sin(engine_time * 7.0) * 0.04
+
+		EngineType.V6_SUPERCHARGED:
+
+			idle_note += sin(engine_time * 8.0) * 0.05
+			blower_note += rpm_ratio * 0.12
+
+		EngineType.V8_LUXURY:
+
+			idle_note += sin(engine_time * 4.0) * 0.01
+
+		EngineType.V8_MUSCLE:
+
+			idle_note += sin(engine_time * 4.0) * 0.15
+
+			combustion_note += sin(engine_time * 6.0) * 0.25
+			combustion_note += sin(engine_time * 3.0) * 0.20
+
+		EngineType.V8_EXOTIC:
+
+			combustion_note += sin(engine_time * 35.0) * 0.10
+			combustion_note += sin(engine_time * 70.0) * 0.08
+
+			intake_note += sin(engine_time * 120.0) * 0.05
+
+		EngineType.V8_SUPERCHARGED:
+
+			combustion_note += sin(engine_time * 14.0) * 0.10
+			blower_note += rpm_ratio * 0.25
+
+		EngineType.V10_EXOTIC:
+
+			intake_note += sin(engine_time * 100.0) * 0.12
+			intake_note += sin(engine_time * 180.0) * 0.08
+
+		EngineType.V10_MUSCLE:
+
+			idle_note += sin(engine_time * 3.5) * 0.20
+
+			combustion_note += sin(engine_time * 5.0) * 0.22
+			combustion_note += sin(engine_time * 2.5) * 0.18
+
+		EngineType.V12_GT:
+
+			intake_note += sin(engine_time * 120.0) * 0.02
+
+		EngineType.V12_EXOTIC:
+
+			intake_note += sin(engine_time * 150.0) * 0.06
+			intake_note += sin(engine_time * 240.0) * 0.03
+
+		EngineType.DIESEL_I6:
+
+			idle_note += sin(engine_time * 2.8) * 0.12
+
+			combustion_note += sin(engine_time * 2.8) * 0.18
+
+		EngineType.DIESEL_V6:
+
+			idle_note += sin(engine_time * 2.2) * 0.15
+
+			combustion_note += sin(engine_time * 2.2) * 0.22
+
+		EngineType.DIESEL_V8:
+
+			idle_note += sin(engine_time * 1.7) * 0.20
+
+			combustion_note += sin(engine_time * 1.7) * 0.30
+
+	if has_turbo:
+
+		var turbo_factor: float = pow(rpm_ratio, 2.0) * load
+
+		turbo_note += turbo_factor * 0.45
+
+		target_db += turbo_factor * 6.0
+
+		if load < 0.05 and rpm_ratio > 0.60:
+			flutter_note += sin(engine_time * 110.0) * 0.10
+			flutter_note += sin(engine_time * 170.0) * 0.06
+
+	if has_supercharger:
+
+		var blower_factor: float = rpm_ratio
+
+		blower_note += blower_factor * 0.60
+		blower_note += sin(engine_time * 180.0) * blower_factor * 0.08
+
+		target_db += blower_factor * 5.0
+
+	target_pitch += load * p["throttle_response"] * (0.35 + rpm_ratio)
+
+	target_pitch += combustion_note
+	target_pitch += idle_note
+	target_pitch += intake_note
+	target_pitch += turbo_note
+	target_pitch += blower_note
+	target_pitch += flutter_note
+
+	target_db += abs(combustion_note) * 4.0
+	target_db += abs(idle_note) * 2.0
+	target_db += abs(intake_note) * 2.0
+	target_db += abs(turbo_note) * 2.0
+	target_db += abs(blower_note) * 2.0
+
+	if load > 0.90:
+		target_pitch += pow(rpm_ratio, 1.5) * 0.20
+
+	if load < 0.05:
+		target_pitch -= rpm_ratio * 0.10
+
+	if shifting:
+		target_pitch *= 0.85
+
+	if nitro_active:
+		target_pitch += 0.35
+		target_db += 4.0
+
+	target_pitch = clamp(target_pitch, 0.50, 3.50)
+
+	engine_pitch_smoothed = lerp(engine_pitch_smoothed, target_pitch, 1.0 - exp(-delta * 5.0))
+	engine_volume_smoothed = lerp(engine_volume_smoothed, target_db, 1.0 - exp(-delta * 7.0))
+
+	RevPlayer.pitch_scale = engine_pitch_smoothed
+
+	if engine_type == EngineType.DIESEL_I6 or engine_type == EngineType.DIESEL_V6 or engine_type == EngineType.DIESEL_V8:
+		RevPlayer.volume_db = clamp(engine_volume_smoothed, -40.0, 8.0)
+	else:
+		RevPlayer.volume_db = clamp(engine_volume_smoothed, -40.0, 6.0)
+func _find_and_add_car_exceptions(node: Node) -> void:
+
+	if Modes.mode == "Cop Chase":
+		return
+
+	for child in node.get_children():
+
+		if child is CarController and child != self:
+			add_collision_exception_with(child)
+
+		if child.get_child_count() > 0:
+			_find_and_add_car_exceptions(child)
+func set_body_kit(kit: int) -> void:
+	body_kit = kit
+
+	var kit1 := get_node_or_null("ModelRoot/BodyKit1")
+	var kit2 := get_node_or_null("ModelRoot/BodyKit2")
+
+	if kit1:
+		kit1.visible = false
+
+	if kit2:
+		kit2.visible = false
+
+	if kit == 1 and kit1:
+		kit1.visible = true
+
+	elif kit == 2 and kit2:
+		kit2.visible = true
+func apply_material_recursive(node: Node) -> void:
+
+	for child in node.get_children():
+
+		if child is MeshInstance3D:
+
+			if child.mesh == null:
+				continue
+
+			for i in range(child.mesh.get_surface_count()):
+
+				var mat :BaseMaterial3D= child.mesh.surface_get_material(i)
+
+				if mat is BaseMaterial3D:
+
+					var new_mat := mat.duplicate()
+
+					new_mat.metallic = 1.0
+					new_mat.roughness = 0.05
+					new_mat.specular = 1.0
+
+					child.set_surface_override_material(i, new_mat)
+
+		apply_material_recursive(child)
+func get_engine_profile() -> Dictionary:
+
+	match engine_type:
+
+		EngineType.I4_NA:
+			return {
+				"curve": 1.2,
+				"pitch_range": 1.2,
+				"idle_db": -22.0,
+				"load_db": -5.0,
+				"throttle_response": 0.45,
+				"cylinders": 4,
+				"pulse_strength": 0.25,
+				"smoothness": 0.70
+			}
+
+		EngineType.I4_TURBO:
+			return {
+				"curve": 1.0,
+				"pitch_range": 1.6,
+				"idle_db": -20.0,
+				"load_db": -2.0,
+				"throttle_response": 0.75,
+				"cylinders": 4,
+				"pulse_strength": 0.40,
+				"smoothness": 0.55
+			}
+
+		EngineType.I5_TURBO:
+			return {
+				"curve": 0.9,
+				"pitch_range": 1.8,
+				"idle_db": -18.0,
+				"load_db": 0.0,
+				"throttle_response": 0.90,
+				"cylinders": 5,
+				"pulse_strength": 0.80,
+				"smoothness": 0.30
+			}
+
+		EngineType.I6_NA:
+			return {
+				"curve": 1.5,
+				"pitch_range": 1.9,
+				"idle_db": -22.0,
+				"load_db": -3.0,
+				"throttle_response": 0.55,
+				"cylinders": 6,
+				"pulse_strength": 0.05,
+				"smoothness": 1.00
+			}
+
+		EngineType.I6_TURBO:
+			return {
+				"curve": 1.3,
+				"pitch_range": 2.0,
+				"idle_db": -20.0,
+				"load_db": -1.0,
+				"throttle_response": 0.75,
+				"cylinders": 6,
+				"pulse_strength": 0.15,
+				"smoothness": 0.90
+			}
+
+		EngineType.V6_NA:
+			return {
+				"curve": 1.1,
+				"pitch_range": 1.5,
+				"idle_db": -20.0,
+				"load_db": -2.0,
+				"throttle_response": 0.55,
+				"cylinders": 6,
+				"pulse_strength": 0.25,
+				"smoothness": 0.80
+			}
+
+		EngineType.V6_SUPERCHARGED:
+			return {
+				"curve": 1.0,
+				"pitch_range": 1.6,
+				"idle_db": -18.0,
+				"load_db": 1.0,
+				"throttle_response": 0.90,
+				"cylinders": 6,
+				"pulse_strength": 0.25,
+				"smoothness": 0.75
+			}
+
+		EngineType.V8_LUXURY:
+			return {
+				"curve": 2.0,
+				"pitch_range": 0.40,
+				"idle_db": -28.0,
+				"load_db": -10.0,
+				"throttle_response": 0.10,
+				"cylinders": 8,
+				"pulse_strength": 0.01,
+				"smoothness": 1.00
+			}
+
+		EngineType.V8_MUSCLE:
+			return {
+				"curve": 0.8,
+				"pitch_range": 0.9,
+				"idle_db": -14.0,
+				"load_db": 2.0,
+				"throttle_response": 0.35,
+				"cylinders": 8,
+				"pulse_strength": 1.00,
+				"smoothness": 0.15
+			}
+
+		EngineType.V8_EXOTIC:
+			return {
+				"curve": 1.5,
+				"pitch_range": 2.4,
+				"idle_db": -18.0,
+				"load_db": 3.0,
+				"throttle_response": 0.80,
+				"cylinders": 8,
+				"pulse_strength": 0.08,
+				"smoothness": 0.95
+			}
+
+		EngineType.V8_SUPERCHARGED:
+			return {
+				"curve": 1.2,
+				"pitch_range": 1.8,
+				"idle_db": -16.0,
+				"load_db": 4.0,
+				"throttle_response": 0.90,
+				"cylinders": 8,
+				"pulse_strength": 0.20,
+				"smoothness": 0.70
+			}
+
+		EngineType.V10_EXOTIC:
+			return {
+				"curve": 2.0,
+				"pitch_range": 3.0,
+				"idle_db": -16.0,
+				"load_db": 6.0,
+				"throttle_response": 1.00,
+				"cylinders": 10,
+				"pulse_strength": 0.03,
+				"smoothness": 1.00
+			}
+
+		EngineType.V10_MUSCLE:
+			return {
+				"curve": 0.8,
+				"pitch_range": 1.1,
+				"idle_db": -10.0,
+				"load_db": 5.0,
+				"throttle_response": 0.40,
+				"cylinders": 10,
+				"pulse_strength": 1.20,
+				"smoothness": 0.15
+			}
+
+		EngineType.V12_GT:
+			return {
+				"curve": 1.8,
+				"pitch_range": 1.8,
+				"idle_db": -22.0,
+				"load_db": -1.0,
+				"throttle_response": 0.30,
+				"cylinders": 12,
+				"pulse_strength": 0.01,
+				"smoothness": 1.00
+			}
+
+		EngineType.V12_EXOTIC:
+			return {
+				"curve": 2.2,
+				"pitch_range": 3.2,
+				"idle_db": -15.0,
+				"load_db": 7.0,
+				"throttle_response": 0.95,
+				"cylinders": 12,
+				"pulse_strength": 0.02,
+				"smoothness": 1.00
+			}
+
+		EngineType.DIESEL_I6:
+			return {
+				"curve": 0.6,
+				"pitch_range": 0.50,
+				"idle_db": -10.0,
+				"load_db": 2.0,
+				"throttle_response": 0.10,
+				"cylinders": 6,
+				"pulse_strength": 0.80,
+				"smoothness": 0.25
+			}
+
+		EngineType.DIESEL_V6:
+			return {
+				"curve": 0.5,
+				"pitch_range": 0.45,
+				"idle_db": -9.0,
+				"load_db": 3.0,
+				"throttle_response": 0.10,
+				"cylinders": 6,
+				"pulse_strength": 1.00,
+				"smoothness": 0.15
+			}
+
+		EngineType.DIESEL_V8:
+			return {
+				"curve": 0.4,
+				"pitch_range": 0.25,
+				"idle_db": -7.0,
+				"load_db": 4.0,
+				"throttle_response": 0.08,
+				"cylinders": 8,
+				"pulse_strength": 1.50,
+				"smoothness": 0.05
+			}
+
+	return {}

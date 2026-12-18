@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dst6egp0w5yqk"
+path="res://.godot/imported/Summer Shade.ogg-5d3c69b8c944f2339a9f33e1c5e4c448.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/MusicWeb/Summer Shade.ogg"
+dest_files=["res://.godot/imported/Summer Shade.ogg-5d3c69b8c944f2339a9f33e1c5e4c448.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

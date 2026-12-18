@@ -1,0 +1,112 @@
+extends Node
+
+var speed: float = 0.0
+var gear: int = 1
+var speed_unit: String = "km/h"
+var tachometer: int = 0
+
+var nitro_bottles: int = 0
+var nitro_active := false
+var nitro_timer := 0.0
+
+
+# =========================================================
+# AI DIFFICULTY (0 = Easy, 1 = Normal, 2 = Hard), saved in user://gameplay_settings.cfg
+# =========================================================
+const SETTINGS_PATH := "user://gameplay_settings.cfg"  # own file: Localization rewrites settings.cfg
+var ai_difficulty: int = 1
+
+# Multipliers per difficulty: [easy, normal, hard]
+const AI_THROTTLE := [0.9, 1.0, 1.0]
+const AI_CORNER_SPEED := [0.85, 1.0, 1.12]
+const AI_NITRO_CHANCE := [0.0, 0.6, 1.0]
+
+func _ready() -> void:
+	load_settings()
+	ensure_audio_buses()
+
+func set_ai_difficulty(level: int) -> void:
+	ai_difficulty = clampi(level, 0, 2)
+	save_settings()
+
+func ai_throttle_mult() -> float:
+	return AI_THROTTLE[ai_difficulty]
+
+func ai_corner_mult() -> float:
+	return AI_CORNER_SPEED[ai_difficulty]
+
+func ai_nitro_chance() -> float:
+	return AI_NITRO_CHANCE[ai_difficulty]
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("gameplay", "ai_difficulty", ai_difficulty)
+	cfg.save(SETTINGS_PATH)
+
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		ai_difficulty = clampi(int(cfg.get_value("gameplay", "ai_difficulty", 1)), 0, 2)
+		controls_hint_races = int(cfg.get_value("gameplay", "controls_hint_races", 0))
+		music_volume = int(cfg.get_value("audio", "music", 80))
+		engine_volume = int(cfg.get_value("audio", "engine", 80))
+
+
+# =========================================================
+# CONTROLS HINT: the controls card shows during the countdown
+# of a player's first few races (see UI/race_overlay.gd).
+# =========================================================
+var controls_hint_races: int = 0
+
+func count_race_for_controls_hint() -> void:
+	controls_hint_races += 1
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("gameplay", "controls_hint_races", controls_hint_races)
+	cfg.save(SETTINGS_PATH)
+
+
+# =========================================================
+# AUDIO: separate Music and Engine volume (Master stays in volume.cfg,
+# owned by the main menu). A "Music" bus is created at start-up;
+# MusicManager plays on it, car engines play on the "Engine" bus.
+# =========================================================
+var music_volume: int = 80
+var engine_volume: int = 80
+
+func ensure_audio_buses() -> void:
+	if AudioServer.get_bus_index("Music") == -1:
+		AudioServer.add_bus()
+		var i := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(i, "Music")
+		AudioServer.set_bus_send(i, "Master")
+	apply_bus_volumes()
+
+func set_music_volume(pct: int) -> void:
+	music_volume = clampi(pct, 0, 100)
+	apply_bus_volumes()
+	_save_audio()
+
+func set_engine_volume(pct: int) -> void:
+	engine_volume = clampi(pct, 0, 100)
+	apply_bus_volumes()
+	_save_audio()
+
+func apply_bus_volumes() -> void:
+	_set_bus_percent("Music", music_volume)
+	_set_bus_percent("Engine", engine_volume)
+
+func _set_bus_percent(bus_name: String, pct: int) -> void:
+	var idx := AudioServer.get_bus_index(bus_name)
+	if idx == -1:
+		return
+	AudioServer.set_bus_mute(idx, pct <= 0)
+	AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(pct / 100.0, 0.0001)))
+
+func _save_audio() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("audio", "music", music_volume)
+	cfg.set_value("audio", "engine", engine_volume)
+	cfg.save(SETTINGS_PATH)

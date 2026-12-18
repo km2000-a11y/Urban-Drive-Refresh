@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kluwhb27jof2"
+path="res://.godot/imported/Infected Euphoria.mp3-97e2e261633e94da32789fd19ca8b639.mp3str"
+
+[deps]
+
+source_file="res://Audio/Music/Infected Euphoria.mp3"
+dest_files=["res://.godot/imported/Infected Euphoria.mp3-97e2e261633e94da32789fd19ca8b639.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

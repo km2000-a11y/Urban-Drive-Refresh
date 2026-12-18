@@ -59,6 +59,8 @@ Changes on top of the original commit (`3rtr`).
 - Project health check (roadmap item 2): `tools\check_project.ps1` compiles every script, loads every scene and checks every file reference in about 3 seconds; exit code 1 when something is broken.
 - Dead content removed (roadmap item 3): 13 cut cars that pointed at a missing engine sound or a missing scene, and 14 unused scenes/scripts (34 files in all). The health check now passes.
 - AI starting grid spread out: rows 16 m apart and staggered, so the pack no longer starts nose to tail. Kestrel Speedster moved from Sport Coupe to Sport Racing. Removed an empty font resource, an unused wheel mesh and a stray WhatsApp audio clip.
+- New car: Brutus Stormbird (2003 Ford Thunderbird, 3.9 L V8, 280 hp, 0-60 mph 6.6 s, 230 km/h) in Sport Coupe and the American Thunder, V8 Fury, Drop Top Challenge, Under 400 HP and Grand Touring cups.
+- Folder structure (roadmap item 4): scripts and scenes moved out of the root, `Scenes/` and `Scripts/` into `Autoload/`, `Modes/`, `Race/`, `Cars/`, `UI/`, `Audio/` and `Fonts/`; every path updated.
 - UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
 - Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
 

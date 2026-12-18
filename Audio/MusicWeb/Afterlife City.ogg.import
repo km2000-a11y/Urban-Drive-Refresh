@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c3e4uhjp7hth8"
+path="res://.godot/imported/Afterlife City.ogg-641f7b1553527042ade2467dc5e0602a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/MusicWeb/Afterlife City.ogg"
+dest_files=["res://.godot/imported/Afterlife City.ogg-641f7b1553527042ade2467dc5e0602a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
