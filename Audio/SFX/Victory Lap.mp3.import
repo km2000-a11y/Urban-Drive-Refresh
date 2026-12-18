@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcx6v0l83s1ri"
+path="res://.godot/imported/Victory Lap.mp3-5827b1abec16a1501fc8e6d996cd5149.mp3str"
+
+[deps]
+
+source_file="res://Audio/SFX/Victory Lap.mp3"
+dest_files=["res://.godot/imported/Victory Lap.mp3-5827b1abec16a1501fc8e6d996cd5149.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

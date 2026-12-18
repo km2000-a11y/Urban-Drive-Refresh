@@ -34,7 +34,7 @@ print("building .res files with Godot ...")
 subprocess.run([a.godot, "--headless", "--path", ROOT, "-s", "res://tools/car_generator/build_meshes.gd", "--", tmp, "res://Models/Cars"], check=True)
 uids = json.load(open(os.path.join(tmp, "uids.json")))
 for n in names:
-    scene = os.path.join(ROOT, "Scenes", infos[n]["scene"] + ".tscn")
+    scene = os.path.join(ROOT, "Cars", infos[n]["scene"] + ".tscn")
     rewrite(scene, infos[n], uids)
     print("updated", scene)
 print("done - reopen the project in the Godot editor.")

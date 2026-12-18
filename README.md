@@ -32,12 +32,12 @@ Download the latest build from the [Releases](../../releases) page (Windows and 
 
 | Folder / file | What's in it |
 | --- | --- |
-| `Scripts/base_car.gd` | Car physics, AI driving, race progress and lap validation |
-| `Scripts/*.gd` (car names) | Per-car stats |
+| `Cars/base_car.gd` | Car physics, AI driving, race progress and lap validation |
+| `Cars/*.gd` (car names) | Per-car stats |
 | `*_manager.gd` (root) | One manager per race mode |
 | `main.gd` | Race scene: spawns the track, cars and HUD |
-| `Scripts/hud_style.gd`, `ui_theme.gd` | Shared fonts, colours and HUD placement |
-| `Scripts/race_overlay.gd`, `Scripts/minimap.gd` | Mini-map, wrong-way warning, controls card |
+| `UI/hud_style.gd`, `ui_theme.gd` | Shared fonts, colours and HUD placement |
+| `UI/race_overlay.gd`, `UI/minimap.gd` | Mini-map, wrong-way warning, controls card |
 | `localization.gd` | All UI text in 9 languages |
 | `Tracks/` | Track scenes |
 
@@ -51,4 +51,4 @@ These only work in debug builds (running from the editor), never in exported gam
 
 ## Fonts
 
-Noto Sans and Noto Sans Arabic, both under the SIL Open Font License (see `Noto_Sans/OFL.txt` and `Noto_Sans_Arabic/OFL.txt`).
+Noto Sans and Noto Sans Arabic, both under the SIL Open Font License (see `Fonts/Noto_Sans/OFL.txt` and `Fonts/Noto_Sans_Arabic/OFL.txt`).

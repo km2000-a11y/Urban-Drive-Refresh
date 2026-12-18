@@ -51,7 +51,7 @@ def xform(v):
     M[:3,3]=n[9:12]; return M
 # Godot Transform3D(xx, xy, xz, yx, yy, yz, zx, zy, zz, ox, oy, oz): basis rows? In Godot 4 text: Basis(x_axis..)?? handled by check below
 def load(name):
-    t=open(f'{REPO}/Scenes/{name}.tscn').read()
+    t=open(f'{REPO}/Cars/{name}.tscn').read()
     return t, tscn.parse(t)
 def nodes(secs):
     out=[]
