@@ -58,6 +58,7 @@ Changes on top of the original commit (`3rtr`).
 - Project folder cleaned (roadmap item 1): builds and web exports moved to `../builds/` and untracked, export paths point there, the three unused `godot_3d_racing-master` copies and 71 unused Noto Sans fonts removed, stray web exports ignored by git.
 - Project health check (roadmap item 2): `tools\check_project.ps1` compiles every script, loads every scene and checks every file reference in about 3 seconds; exit code 1 when something is broken.
 - Dead content removed (roadmap item 3): 13 cut cars that pointed at a missing engine sound or a missing scene, and 14 unused scenes/scripts (34 files in all). The health check now passes.
+- AI starting grid spread out: rows 16 m apart and staggered, so the pack no longer starts nose to tail. Kestrel Speedster moved from Sport Coupe to Sport Racing. Removed an empty font resource, an unused wheel mesh and a stray WhatsApp audio clip.
 - UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
 - Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
 
