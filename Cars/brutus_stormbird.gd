@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 280
 	max_rpm = 6500.0
 	idle_rpm = 650.0
-	zero_to_hundred = 7.4   # in-game launch is a bit quicker than this number
-	top_speed_kmh = 230
+	zero_to_hundred = 6.5   # in-game launch is a bit quicker than this number
+	top_speed_kmh = 250
 
 	transmission = "Rear wheel drive"
 

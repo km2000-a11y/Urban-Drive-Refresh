@@ -13,8 +13,8 @@ func _ready():
 	horsepower = 290             # 1UZ-FE output (Urban Racers spec)
 	max_rpm = 6200.0                  # Smooth Lexus V8 rev band
 	idle_rpm = 700.0
-	zero_to_hundred = 6.1
-	top_speed_kmh = 250               # Gentle GT top speed
+	zero_to_hundred = 6.2
+	top_speed_kmh = 253               # Gentle GT top speed
 	transmission = "Rear wheel drive"
 
 	# HANDLING — Calm GT, but not soggy
