@@ -399,13 +399,6 @@ var car_colors = {
 	Color8(90,100,80)     # Sage Green
 ],
 
-"Mir Cars Regent":[
-	Color8(20,40,60),
-	Color8(225,225,220),
-	Color8(110,120,140),
-	Color8(90,70,50)
-],
-
 "Kuro Vault":[
 	Color8(123,3,35),
 	Color8(255,255,255),
@@ -1339,28 +1332,21 @@ var car_scene_paths = {
 	"Colossus Behemoth":"res://Scenes/hummer_h2.tscn",
 	"Berkshire Mocha":"res://Scenes/jaguar_s_type.tscn",
 	"Mir Cars Nightwolf":"res://Scenes/lexus_lx470.tscn",
-	"Straeda Pitbull":"res://Scenes/vw_touareg_v10.tscn",
 
 	"Schroder Atrix Q32":"res://Scenes/audi_tt.tscn",
 	"Straeda B32":"res://Scenes/cooper_s.tscn",
 	"Zenith Horizon":"res://Scenes/nissan_350z.tscn",
-	"Straeda G25":"res://Scenes/golf_v_gti.tscn",
-	"Schroder D-20":"res://Scenes/audi_a3.tscn",
-	"Mir Cars Crawler":"res://Scenes/volvo_xc90.tscn",
-	"Eisenach Escorter":"res://Scenes/bmw_x5.tscn",
 	"Strandberg Regent":"res://Scenes/e320.tscn",
 
 
 	"Kestrel Seabird":"res://Scenes/lotus_exige_s.tscn",
 	"Eisenach Roadstar":"res://Scenes/bmw_z8.tscn",
 	"Zenith Stingray":"res://Scenes/infiniti_m56.tscn",
-	"Kuro Zephyr V6":"res://Scenes/lexus_is350.tscn",
 	"Kestrel Speedster":"res://Scenes/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Scenes/jaguar_xkr.tscn",
 	"Brutus Viper":"res://Scenes/gt500.tscn",
 	"Mir Cars Hutch":"res://Scenes/chevelle_ss.tscn",
 	"Strandberg Colosso":"res://Scenes/audi_q7.tscn",
-	"Eisenach Black Panda":"res://Scenes/bmw_330d.tscn",
 	"Eisenach Bengal":"res://Scenes/bmw_135.tscn",
 	"Schroder Prince":"res://Scenes/passat.tscn",
 	"Mir Cars Athletic C70":"res://Scenes/zonda.tscn",
@@ -1373,7 +1359,6 @@ var car_scene_paths = {
 	"Bartoli Cruiser":"res://Scenes/4200_gt.tscn",
 	"Kronstadt Atrocity":"res://Scenes/sl_65.tscn",
 
-	"Mir Cars Transporter":"res://Scenes/audi_a8.tscn",
 	"Berkshire Falcon":"res://Scenes/xk8.tscn",
 	"Kuro Vault":"res://Scenes/lexus_ls430.tscn",
 	"Kronstadt Crest":"res://Scenes/slk.tscn",
@@ -1385,11 +1370,9 @@ var car_scene_paths = {
 	"Berkshire V12-S":"res://Scenes/aston_db9.tscn",
 	"Berkshire Tempest":"res://Scenes/vanquish.tscn",
 	"Brutus Dragster":"res://Scenes/pontiac_gto.tscn",
-	"Mir Cars Regent":"res://Scenes/gs300.tscn",
 	"Brutus Miami":"res://Scenes/mg_zt_260.tscn",
 	"Schroder Rally":"res://Scenes/audi_s2.tscn",
 	"Kuro Serenity":"res://Scenes/lexus_sc.tscn",
-	"Eisenach Goblin":"res://Scenes/bmw_1m.tscn",
 	"Mir Cars Goblin":"res://Scenes/ford_mondeo.tscn",
 
 
@@ -1397,7 +1380,6 @@ var car_scene_paths = {
 	"Kestrel Battleaxe":"res://Scenes/sagaris.tscn",
 	"Linetti Shepherd":"res://Scenes/gallardo.tscn",
 	"Brutus Venom":"res://Scenes/corvette_z06.tscn",
-	"Kuro Persian":"res://Scenes/lexus_gs430.tscn",
 	"Kronstadt Fortress":"res://Scenes/s600.tscn",
 	"Zenith Touring":"res://Scenes/infiniti_g35.tscn",
 
@@ -1409,7 +1391,6 @@ var car_scene_paths = {
 	"Mir Cars Raptor":"res://Scenes/saleen_s7.tscn",
 	"Kuro Zephyr":"res://Scenes/lexus_is250.tscn",
 	"Schroder Suppressor":"res://Scenes/audi_a4.tscn",
-	"Schroder Fastback":"res://Scenes/audi_a5_tdi.tscn",
 	"Mir Cars Blazer":"res://Scenes/sl500.tscn",
 	"Kestrel Touring":"res://Scenes/tvr_cerbera.tscn"
 
