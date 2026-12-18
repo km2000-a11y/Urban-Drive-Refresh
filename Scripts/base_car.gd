@@ -82,7 +82,8 @@ var torque_character_values := {
 	"Kestrel Guillotine": TorqueCharacter.HIGH_REV,
 	"Brutus Thunderbolt": TorqueCharacter.TORQUEY,
 	"Mir Cars Athletic C70": TorqueCharacter.HIGH_REV,
-	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV
+	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV,
+	"Brutus Stormbird": TorqueCharacter.SPORTS
 }
 
 var stability_values := {
@@ -139,7 +140,8 @@ var stability_values := {
 	"Strandberg Colosso": 5.50,
 	"Mir Cars Nightwolf": 6.00,
 	"Colossus Behemoth": 8.00,
-	"Colossus Titan Max": 12.00
+	"Colossus Titan Max": 12.00,
+	"Brutus Stormbird": 3.00
 }
 var oversteer_values := {
 	# AWD SUVs
@@ -202,7 +204,8 @@ var oversteer_values := {
 	"Bartoli Track Cruiser": 2.00,
 	"Mir Cars Athletic C70": 3.00,
 	"Brutus Thunderbolt": 7.00,
-	"Kestrel Guillotine": 24.00
+	"Kestrel Guillotine": 24.00,
+	"Brutus Stormbird": 4.00
 }
 enum Layout {
 	FFT, # Front engine, front wheel drive, transverse
@@ -384,7 +387,8 @@ var engine_type_values = {
 	"Kestrel Guillotine": EngineType.I6_NA,
 	"Brutus Thunderbolt": EngineType.V10_MUSCLE,
 	"Mir Cars Athletic C70": EngineType.V12_EXOTIC,
-	"Bartoli Track Cruiser": EngineType.V12_EXOTIC
+	"Bartoli Track Cruiser": EngineType.V12_EXOTIC,
+	"Brutus Stormbird": EngineType.V8_LUXURY
 }
 
 var wheelbase := 2.5
@@ -501,7 +505,8 @@ var layout_values := {
 	"Kestrel Guillotine": Layout.FR,
 	"Brutus Thunderbolt": Layout.FR,
 	"Mir Cars Athletic C70": Layout.MR,
-	"Bartoli Track Cruiser": Layout.MR
+	"Bartoli Track Cruiser": Layout.MR,
+	"Brutus Stormbird": Layout.FR
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"

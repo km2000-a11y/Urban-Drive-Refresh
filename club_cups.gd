@@ -91,7 +91,8 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Seabird",
 		"Berkshire Blunt",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Brutus Stormbird"
 	],
 
 	"sport_racing": [
@@ -225,7 +226,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Stormbird"
 	],
 
 	"berkshire_cup": [
@@ -241,7 +243,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Brutus Stormbird"
 	],
 
 	"under_400_hp": [
@@ -271,7 +274,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Stormbird"
 	],
 
 	"low_displacement_challenge": [
@@ -310,7 +314,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Brutus Venom",
 		"Brutus Thunderbolt",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Stormbird"
 	],
 
 	"british_invasion": [
@@ -331,7 +336,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
-		"Berkshire Tempest"
+		"Berkshire Tempest",
+		"Brutus Stormbird"
 	],
 
 	"german_cup": [
