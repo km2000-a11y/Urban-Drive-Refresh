@@ -1945,10 +1945,14 @@ func update_color_ui():
 			style.border_color = Color(0, 0, 0, 0.6)
 			style.set_border_width_all(1)
 
-		var swatch := Panel.new()
-		swatch.custom_minimum_size = Vector2(28, 24)
-		swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		swatch.add_theme_stylebox_override("panel", style)
+		# Tappable / clickable: picking a swatch works without the arrow keys (phones).
+		var swatch := Button.new()
+		swatch.custom_minimum_size = Vector2(32, 28)
+		swatch.focus_mode = Control.FOCUS_NONE
+		swatch.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for state in ["normal", "hover", "pressed", "focus"]:
+			swatch.add_theme_stylebox_override(state, style)
+		swatch.pressed.connect(func(): change_color(i - color_index))
 
 		selector.add_child(swatch)
 # -------------------------
