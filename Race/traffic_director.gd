@@ -14,9 +14,9 @@ extends Node
 # main.gd creates one of these per race (not in LAN or Radar Race).
 # =========================================================
 
-const METRES_PER_CAR := 35.0
-const MIN_CARS := 30
-const MAX_CARS := 80
+const METRES_PER_CAR := 60.0
+const MIN_CARS := 20
+const MAX_CARS := 40      # recycling keeps the road ahead busy; more cars only cost CPU
 const START_CLEAR_RADIUS := 45.0     # keep the starting grid free
 
 const RECYCLE_INTERVAL := 0.5

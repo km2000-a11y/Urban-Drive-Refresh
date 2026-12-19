@@ -63,6 +63,7 @@ Changes on top of the original commit (`3rtr`).
 - Brutus Mammoth reworked from an F-150-style pickup into a 2006 Trailblazer SS-style sport SUV (6.0 L V8, 395 hp, 0-60 mph 5.7 s, 245 km/h); its files are now `Cars/trailblazer_ss.tscn`/`.gd` and `Models/Cars/trailblazer_ss/`.
 - Kronstadt Atrocity reworked from an E55-style sedan into a boxy 2001 ML55 AMG-style SUV (5.4 L V8, 347 hp, AWD, 0-100 6.3 s, 254 km/h); its files are now `Cars/ml_55.tscn`/`.gd` and `Models/Cars/ml_55/`.
 - Club Cups race wins pay $7,000 instead of $4,000, set once in `ClubCups.RACE_WIN_REWARD` for the race, elimination and radar win screens.
+- Lighter traffic: up to 40 cars (was 80), one shared car list per tick instead of every car searching the scene, and cars over 160 m from the camera only think every 3rd tick. New York went from 29 to 60 fps on Intel Iris Xe.
 - Folder structure (roadmap item 4): scripts and scenes moved out of the root, `Scenes/` and `Scripts/` into `Autoload/`, `Modes/`, `Race/`, `Cars/`, `UI/`, `Audio/` and `Fonts/`; every path updated.
 - UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
 - Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
