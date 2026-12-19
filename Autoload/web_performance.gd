@@ -1,16 +1,16 @@
 extends Node
-## Web-only lighter graphics (autoload "WebPerformance").
-## The browser runs the game on one thread through WebGL, so effects that are cheap
-## on desktop cost real frame time there. Engine-level web settings live in
-## project.godot as ".web" overrides; this handles what is set per scene.
+## Lighter graphics (autoload "WebPerformance"), so the game runs on weak laptops.
+## Engine-level settings live in project.godot; this handles what is set per scene.
+##   Everywhere: the sun's shadows stop at SHADOW_DISTANCE. The shadow map then covers
+##     less ground, so the shadows near the car are sharper as well as cheaper.
+##   Web only: glow off and hard shadow edges. The browser runs everything on one
+##     thread through WebGL; on desktop these cost under half a millisecond and are
+##     kept for the look (neon glow in New York and Las Vegas).
 
-const WEB_SHADOW_DISTANCE := 90.0
+const SHADOW_DISTANCE := 90.0
 
 
 func _ready() -> void:
-	if not OS.has_feature("web"):
-		set_process(false)
-		return
 	get_tree().node_added.connect(_on_node_added)
 
 
@@ -23,7 +23,7 @@ func _on_node_added(node: Node) -> void:
 
 
 func _lighten_environment(we: WorldEnvironment) -> void:
-	if not is_instance_valid(we) or we.environment == null:
+	if not OS.has_feature("web") or not is_instance_valid(we) or we.environment == null:
 		return
 	# Glow is several full-screen blur passes per frame.
 	we.environment.glow_enabled = false
@@ -32,5 +32,6 @@ func _lighten_environment(we: WorldEnvironment) -> void:
 func _lighten_sun(sun: DirectionalLight3D) -> void:
 	if not is_instance_valid(sun):
 		return
-	sun.directional_shadow_max_distance = minf(sun.directional_shadow_max_distance, WEB_SHADOW_DISTANCE)
-	sun.shadow_blur = 0.0
+	sun.directional_shadow_max_distance = minf(sun.directional_shadow_max_distance, SHADOW_DISTANCE)
+	if OS.has_feature("web"):
+		sun.shadow_blur = 0.0

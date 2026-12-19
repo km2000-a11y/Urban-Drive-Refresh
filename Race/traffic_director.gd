@@ -14,9 +14,9 @@ extends Node
 # main.gd creates one of these per race (not in LAN or Radar Race).
 # =========================================================
 
-const METRES_PER_CAR := 60.0
-const MIN_CARS := 20
-const MAX_CARS := 40      # recycling keeps the road ahead busy; more cars only cost CPU
+const METRES_PER_CAR := 120.0
+const MIN_CARS := 10
+const MAX_CARS := 20      # recycling keeps the road ahead busy; more cars only cost CPU
 const START_CLEAR_RADIUS := 45.0     # keep the starting grid free
 
 const RECYCLE_INTERVAL := 0.5
@@ -53,8 +53,6 @@ func setup(main_scene: Node, waypoint_root: Node3D, start_pos: Vector3) -> void:
 		loop_length += waypoints[i].global_position.distance_to(waypoints[(i + 1) % n].global_position)
 
 	var count := clampi(int(loop_length / METRES_PER_CAR), MIN_CARS, MAX_CARS)
-	if OS.has_feature("web"):
-		count /= 2   # each traffic car is physics + a raycast every tick; the browser has one thread
 	var spacing := loop_length / count
 
 	# Walk the loop and drop a car every `spacing` metres (with a little jitter).
