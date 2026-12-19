@@ -21,7 +21,7 @@ CARS = {
 "Brutus Mammoth":("trailblazer_ss","2006 Chevrolet Trailblazer SS"),
 "Strandberg Predator":("s60r","1996 Volvo 850R"),
 "Zenith Stingray":("infiniti_m56","2003 Infiniti I35"),
-"Kronstadt Atrocity":("sl_65","2004 Mercedes E55"),
+"Kronstadt Atrocity":("ml_55","2001 Mercedes-Benz ML55 AMG"),
 "Schroder Prince":("passat","2001 VW Passat W8"),
 "Zenith Horizon":("nissan_350z","2003 Nissan 350Z"),
 "Brutus Dragster":("pontiac_gto","2004 Pontiac GTO"),

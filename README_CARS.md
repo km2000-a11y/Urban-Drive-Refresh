@@ -20,7 +20,7 @@ previews/grand_tourers.png and previews/coupes.png.
 - Colossus Titan Max: body-coloured nose with five grille slots and round lamps (bull bar removed).
 - Colossus Behemoth: chrome grille panel with five slots.
 - Eisenach Bengal: single wide grille with a chrome surround instead of twin kidneys.
-- Kronstadt Atrocity: twin-oval "peanut" headlights.
+- Kronstadt Atrocity: boxy 2001 ML55 AMG SUV with square headlights and roof rails.
 
 ## Earlier changes (update 2)
 - Open-top cars (Straeda Volant, Schroder Atrix Q32, Kestrel Speedster, Brutus Thunderbolt, Linetti Firestorm)

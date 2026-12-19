@@ -480,7 +480,7 @@ var car_scene_paths = {
 	"Straeda Volant":"res://Cars/cooper_s.tscn",
 	"Strandberg Predator":"res://Cars/s60r.tscn",
 	"Bartoli Cruiser":"res://Cars/4200_gt.tscn",
-	"Kronstadt Atrocity":"res://Cars/sl_65.tscn",
+	"Kronstadt Atrocity":"res://Cars/ml_55.tscn",
 
 	"Berkshire Falcon":"res://Cars/xk8.tscn",
 	"Kuro Vault":"res://Cars/lexus_ls430.tscn",
@@ -1092,10 +1092,13 @@ var car_colors = {
 	Color8(40, 80, 40)      # Dark Green
 ],
 "Kronstadt Atrocity": [
-	Color8(192,192,192),  # Brilliant Silver (default)
-	Color8(15,15,15),     # Obsidian Black
-	Color8(255,255,255),  # Polar White
-	Color8(160,20,20)     # AMG Crimson Red
+	Color8(190,192,195),  # Brilliant Silver (default)
+	Color8(15,15,17),     # Obsidian Black
+	Color8(240,240,236),  # Alabaster White
+	Color8(28,40,72),     # Ocean Blue
+	Color8(98,100,102),   # Tectite Grey
+	Color8(120,14,22),    # Magma Red
+	Color8(35,52,44)      # Jade Green
 ],
 "Brutus Mammoth": [
 	Color8(18,18,20),      # Black (default)
