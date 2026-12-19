@@ -53,7 +53,7 @@ var torque_character_values := {
 	"Brutus Mammoth": TorqueCharacter.TORQUEY,
 	"Strandberg Predator": TorqueCharacter.TORQUEY,
 	"Zenith Stingray": TorqueCharacter.NORMAL,
-	"Kronstadt Atrocity": TorqueCharacter.SUPERCHARGED,
+	"Kronstadt Atrocity": TorqueCharacter.TORQUEY,
 	"Schroder Prince": TorqueCharacter.HIGH_REV,
 	"Brutus Dragster": TorqueCharacter.TORQUEY,
 
@@ -171,7 +171,7 @@ var oversteer_values := {
 	"Strandberg Predator": 2.20,
 	"Schroder Prince": 2.50,
 	"Zenith Stingray": 3.00,
-	"Kronstadt Atrocity": 4.50,
+	"Kronstadt Atrocity": 3.00,
 	"Brutus Dragster": 5.00,
 	"Brutus Mammoth": 6.00,
 
@@ -358,7 +358,7 @@ var engine_type_values = {
 	"Brutus Mammoth": EngineType.V8_MUSCLE,
 	"Strandberg Predator": EngineType.I5_TURBO,
 	"Zenith Stingray": EngineType.V6_NA,
-	"Kronstadt Atrocity": EngineType.V8_SUPERCHARGED,
+	"Kronstadt Atrocity": EngineType.V8_MUSCLE,
 	"Schroder Prince": EngineType.V8_EXOTIC,
 	"Brutus Dragster": EngineType.V8_MUSCLE,
 
@@ -476,7 +476,7 @@ var layout_values := {
 	"Brutus Mammoth": Layout.FR,
 	"Strandberg Predator": Layout.FAL,
 	"Zenith Stingray": Layout.FFL,
-	"Kronstadt Atrocity": Layout.FR,
+	"Kronstadt Atrocity": Layout.FAL,
 	"Schroder Prince": Layout.FAL,
 	"Brutus Dragster": Layout.FR,
 
