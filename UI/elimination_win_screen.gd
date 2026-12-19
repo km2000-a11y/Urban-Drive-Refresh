@@ -42,7 +42,7 @@ func show_results(player_won: bool) -> void:
 
 	# ⭐ CLUB CUPS REWARD BLOCK
 	if player_won and GameMode.game_mode == "Club Cups":
-		Cars.add_money(4000)
+		Cars.add_money(ClubCups.RACE_WIN_REWARD)
 
 		if has_node("Control/Panel/MoneyLabel"):
 			var money_label := $Control/Panel/MoneyLabel
@@ -50,8 +50,9 @@ func show_results(player_won: bool) -> void:
 			var reward := Localization.translate("reward")
 			var balance := Localization.translate("balance")
 
-			money_label.text = "%s: $4000\n%s: $%d" % [
+			money_label.text = "%s: $%d\n%s: $%d" % [
 				reward,
+				ClubCups.RACE_WIN_REWARD,
 				balance,
 				Cars.player_money
 			]

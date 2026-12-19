@@ -4,6 +4,8 @@ extends Node
 #  FULL CLASS LIST (LOCAL — SELF-CONTAINED)
 # ============================================================
 var completed_cups: Array = []
+# Cash for winning a single Club Cups race (all race win screens pay this).
+const RACE_WIN_REWARD := 7000
 var cash_rewards := {
 	# Grows steadily through the career order below.
 	"colossus": 2500,
