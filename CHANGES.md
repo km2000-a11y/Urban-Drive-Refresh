@@ -62,6 +62,7 @@ Changes on top of the original commit (`3rtr`).
 - New car: Brutus Stormbird (2003 Ford Thunderbird, 3.9 L V8, 280 hp, 0-60 mph 6.6 s, 230 km/h) in Sport Coupe and the American Thunder, V8 Fury, Drop Top Challenge, Under 400 HP and Grand Touring cups.
 - Brutus Mammoth reworked from an F-150-style pickup into a 2006 Trailblazer SS-style sport SUV (6.0 L V8, 395 hp, 0-60 mph 5.7 s, 245 km/h); its files are now `Cars/trailblazer_ss.tscn`/`.gd` and `Models/Cars/trailblazer_ss/`.
 - Kronstadt Atrocity reworked from an E55-style sedan into a boxy 2001 ML55 AMG-style SUV (5.4 L V8, 347 hp, AWD, 0-100 6.3 s, 254 km/h); its files are now `Cars/ml_55.tscn`/`.gd` and `Models/Cars/ml_55/`.
+- Club Cups race wins pay $7,000 instead of $4,000, set once in `ClubCups.RACE_WIN_REWARD` for the race, elimination and radar win screens.
 - Folder structure (roadmap item 4): scripts and scenes moved out of the root, `Scenes/` and `Scripts/` into `Autoload/`, `Modes/`, `Race/`, `Cars/`, `UI/`, `Audio/` and `Fonts/`; every path updated.
 - UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
 - Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
