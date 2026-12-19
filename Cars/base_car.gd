@@ -50,7 +50,7 @@ var torque_character_values := {
 	"Berkshire Mocha": TorqueCharacter.NORMAL,
 
 	# Urban Performance
-	"Brutus Mammoth": TorqueCharacter.SUPERCHARGED,
+	"Brutus Mammoth": TorqueCharacter.TORQUEY,
 	"Strandberg Predator": TorqueCharacter.TORQUEY,
 	"Zenith Stingray": TorqueCharacter.NORMAL,
 	"Kronstadt Atrocity": TorqueCharacter.SUPERCHARGED,
@@ -355,7 +355,7 @@ var engine_type_values = {
 	"Berkshire Mocha": EngineType.V8_LUXURY,
 
 	# Urban Performance
-	"Brutus Mammoth": EngineType.V8_SUPERCHARGED,
+	"Brutus Mammoth": EngineType.V8_MUSCLE,
 	"Strandberg Predator": EngineType.I5_TURBO,
 	"Zenith Stingray": EngineType.V6_NA,
 	"Kronstadt Atrocity": EngineType.V8_SUPERCHARGED,

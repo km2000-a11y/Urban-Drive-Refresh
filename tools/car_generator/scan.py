@@ -18,7 +18,7 @@ CARS = {
 "Zenith Diplomat":("q45","1999 Infiniti Q45t"),
 "Strandberg Regent":("e320","2006 Volvo S80 D5"),
 "Berkshire Mocha":("jaguar_s_type","2003 Jaguar S-Type"),
-"Brutus Mammoth":("crown_vic","2006 Crown Victoria"),
+"Brutus Mammoth":("crown_vic","2006 Chevrolet Trailblazer SS"),
 "Strandberg Predator":("s60r","1996 Volvo 850R"),
 "Zenith Stingray":("infiniti_m56","2003 Infiniti I35"),
 "Kronstadt Atrocity":("sl_65","2004 Mercedes E55"),

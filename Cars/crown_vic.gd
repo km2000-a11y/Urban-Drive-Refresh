@@ -1,36 +1,38 @@
 extends CarController
 
+# 2006 Chevrolet Trailblazer SS: 6.0 L LS2 V8, 4-speed automatic, rear-wheel drive.
+
 # COSMETIC INFO (UI only)
-var def_car_name := "Berkshire Thunder SVT"
+var def_car_name := "Brutus Mammoth"
 var country := "USA"
-var engine := "V8 5.4L Supercharged"
-var weight_kg := 2130
-var zero_to_hundred_display := 5.6
+var engine := "V8 6.0L"
+var weight_kg := 2040
+var zero_to_hundred_display := 6.0   # 0-60 mph in about 5.7 s
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 2130.0
-	horsepower = 380
-	max_rpm = 5500.0
-	zero_to_hundred = 5.0
-	top_speed_kmh = 243
-	turn_speed = 1.9
-	brake_strength = 10.5
+	mass = 2040.0
+	horsepower = 395
+	max_rpm = 6000.0
+	zero_to_hundred = 6.5   # in-game launch is a bit quicker than this number
+	top_speed_kmh = 245
+	turn_speed = 1.95
+	brake_strength = 10.8
 	lateral_friction = 0.98
 	transmission = "Rear wheel drive"
 
-	# DRIVETRAIN & GEARS
+	# Tall, heavy sport SUV
+	handling_type = "balanced"
+
+	# 4L70E 4-speed automatic
 	gear_count = 4
-
 	gear_ratios = [
-		2.71,  # 1st
-		1.54,  # 2nd
+		3.06,  # 1st
+		1.63,  # 2nd
 		1.00,  # 3rd
-		0.70   # 4th
+		0.70   # 4th - overdrive
 	]
-
-	shift_up_rpm = 5200
-	shift_down_rpm = 1700
+	shift_up_rpm = 5800
+	shift_down_rpm = 2000
 
 	apply_stats()
-	print("Child READY loaded:", def_car_name)
