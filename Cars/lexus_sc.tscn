@@ -1,20 +1,13 @@
 [gd_scene load_steps=16 format=3 uid="uid://dyc4getn8fxo8"]
 
 [ext_resource type="Script" uid="uid://xk5rmy267nqi" path="res://Cars/lexus_sc.gd" id="1_7ny7l"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_g5vhw"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_7ny7l"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_o7eu7"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_1llxr"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/lexus_sc/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/lexus_sc/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/lexus_sc/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.0784314, 0.156863, 0.235294, 1)

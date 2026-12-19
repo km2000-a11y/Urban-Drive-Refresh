@@ -1,28 +1,14 @@
 [gd_scene load_steps=18 format=3 uid="uid://cmx43qgwsje1p"]
 
-[ext_resource type="Script" path="res://Cars/ml_55.gd" id="1_oicug"]
-
+[ext_resource type="Script" uid="uid://brunfgcdla4sv" path="res://Cars/ml_55.gd" id="1_oicug"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_sk45h"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_b56p5"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_kg30p"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_o7g3j"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="6_sk45h"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/ml_55/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/ml_55/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
-albedo_color = Color(0.294118, 0.305882, 0.278431, 1)
-metallic = 0.12
-metallic_specular = 0.6
-roughness = 0.32
+[ext_resource type="ArrayMesh" path="res://Models/Cars/ml_55/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -109,6 +95,12 @@ func _physics_process(delta: float) -> void:
 		var target_zoom: float = clamp(zoom_min + speed * zoom_speed_factor, zoom_min, zoom_max)
 		spring_length = lerp(spring_length, target_zoom, delta * 4.0)
 "
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
+albedo_color = Color(0.294118, 0.305882, 0.278431, 1)
+metallic = 0.12
+metallic_specular = 0.6
+roughness = 0.32
 
 [node name="ML55" type="CharacterBody3D"]
 axis_lock_angular_x = true
