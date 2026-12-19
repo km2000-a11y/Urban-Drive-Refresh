@@ -47,6 +47,19 @@ const SIDE_RAY_LENGTH := 3.5
 const YIELD_RADIUS := 70.0
 const YIELD_LATERAL := 4.8          # pull this far over to let a cop by
 
+# --- Performance ---
+# Cars this far from the camera only think every FAR_THINK_EVERY ticks and
+# glide along in between; nobody is close enough to notice.
+const FAR_DISTANCE := 160.0
+const FAR_THINK_EVERY := 3
+
+# One list of cars per physics tick, shared by every commuter, instead of
+# each of them searching the scene tree several times a tick.
+static var _shared_frame := -1
+static var _shared_traffic: Array = []
+static var _shared_racers: Array = []
+static var _shared_focus := Vector3.INF
+
 var cruise_speed := 15.0
 var current_speed := 15.0
 var current_wp := 0
@@ -66,6 +79,8 @@ var _pending_ahead := false
 var _yield_time := 0.0
 var _shaken_time := 0.0
 var _blocked_time := 0.0
+var _think_phase := 0
+var _skipped_delta := 0.0
 
 
 func _ready() -> void:
@@ -74,6 +89,18 @@ func _ready() -> void:
 	_reaction_delay = randf_range(0.15, 0.4)
 	_lane = LANE_OFFSET if randf() < 0.7 else -LANE_OFFSET
 	_lateral = _lane
+	_think_phase = randi() % FAR_THINK_EVERY
+
+
+static func _refresh_shared(tree: SceneTree, vp: Viewport) -> void:
+	var frame := Engine.get_physics_frames()
+	if frame == _shared_frame:
+		return
+	_shared_frame = frame
+	_shared_traffic = tree.get_nodes_in_group("traffic")
+	_shared_racers = tree.get_nodes_in_group("cars")
+	var cam := vp.get_camera_3d()
+	_shared_focus = cam.global_position if cam else Vector3.INF
 
 
 func set_waypoints(root: Node) -> void:
@@ -146,6 +173,17 @@ func place_at(pos: Vector3) -> void:
 func _physics_process(delta: float) -> void:
 	if waypoints.size() < 2:
 		return
+	_refresh_shared(get_tree(), get_viewport())
+
+	# Far away: glide on, and only do the full think every few ticks.
+	if _shared_focus != Vector3.INF \
+			and global_position.distance_squared_to(_shared_focus) > FAR_DISTANCE * FAR_DISTANCE:
+		_skipped_delta += delta
+		if (Engine.get_physics_frames() + _think_phase) % FAR_THINK_EVERY != 0:
+			global_position += Vector3(velocity.x, 0.0, velocity.z) * delta
+			return
+		delta = _skipped_delta
+	_skipped_delta = 0.0
 
 	var forward := _flat(-transform.basis.z)
 	var seg := _segment_dir(current_wp)
@@ -240,8 +278,8 @@ func _scan_for_threats(forward: Vector3, right: Vector3) -> void:
 	var my_vel := Vector3(velocity.x, 0.0, velocity.z)
 	var soonest := INF
 
-	for node in get_tree().get_nodes_in_group("cars"):
-		if not (node is CharacterBody3D) or node == self:
+	for node in _shared_racers:
+		if not is_instance_valid(node) or not (node is CharacterBody3D) or node == self:
 			continue
 		var car := node as CharacterBody3D
 		var rel_pos := car.global_position - global_position
@@ -331,9 +369,9 @@ func _follow_speed(forward: Vector3) -> float:
 	var look := maxf(current_speed * FOLLOW_GAP_SECONDS * 2.0, 20.0)
 	var my_right := forward.cross(Vector3.UP).normalized()
 
-	for group in ["traffic", "cars"]:
-		for node in get_tree().get_nodes_in_group(group):
-			if node == self or not (node is Node3D):
+	for list: Array in [_shared_traffic, _shared_racers]:
+		for node in list:
+			if node == self or not is_instance_valid(node) or not (node is Node3D):
 				continue
 			var rel: Vector3 = (node as Node3D).global_position - global_position
 			rel.y = 0.0
