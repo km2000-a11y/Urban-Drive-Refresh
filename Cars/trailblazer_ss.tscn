@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://bw5wjjr3g274l"]
 
-[ext_resource type="Script" uid="uid://cg28j1s8cmwrw" path="res://Cars/crown_vic.gd" id="1_remb6"]
+[ext_resource type="Script" uid="uid://cg28j1s8cmwrw" path="res://Cars/trailblazer_ss.gd" id="1_remb6"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_ut3kc"]
 
@@ -12,15 +12,15 @@
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_da8e6"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/crown_vic/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/trailblazer_ss/shell.res" id="ud_shell"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/crown_vic/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/trailblazer_ss/details.res" id="ud_details"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/crown_vic/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/trailblazer_ss/kit1.res" id="ud_kit1"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/crown_vic/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/trailblazer_ss/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.176471, 0.176471, 0.176471, 1)
@@ -53,7 +53,7 @@ color_ramp = SubResource("GradientTexture1D_nfu50")
 [sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
 size = Vector2(0.5, 0.5)
 
-[node name="LINCOLN LS" type="CharacterBody3D"]
+[node name="TRAILBLAZER SS" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_remb6")

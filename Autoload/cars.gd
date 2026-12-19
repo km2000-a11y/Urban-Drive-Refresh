@@ -455,7 +455,7 @@ var car_scene_paths = {
 	"Berkshire Mocha":"res://Cars/jaguar_s_type.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
 	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
-	"Brutus Mammoth":"res://Cars/crown_vic.tscn",
+	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
 
 	"Schroder Atrix Q32":"res://Cars/audi_tt.tscn",
 

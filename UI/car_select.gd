@@ -1382,7 +1382,7 @@ var car_scene_paths = {
 	"Zenith Centerback":"res://Cars/q45_f50.tscn",
 	"Brutus Matador":"res://Cars/taurus_sho.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
-	"Brutus Mammoth":"res://Cars/crown_vic.tscn",
+	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
 	"Berkshire V12-S":"res://Cars/aston_db9.tscn",
 	"Berkshire Tempest":"res://Cars/vanquish.tscn",
 	"Brutus Dragster":"res://Cars/pontiac_gto.tscn",

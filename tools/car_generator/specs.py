@@ -121,7 +121,7 @@ CARS = {
         decals=[F("headlight", ellipse(.58, .64, .15, .30, 14), 2), F("headlight", ellipse(.80, .64, .17, .33, 14), 2), F("chrome", ellipse(.58, .64, .19, .36, 14), 1), F("chrome", ellipse(.80, .64, .21, .39, 14), 1),
                 F("grille", ellipse(0, .46, .46, .44, 16)), F("chrome", ellipse(0, .46, .52, .50, 16), .5), F("trim", rrect(.62, .20, .26, .12, .8)),
                 R("taillight", rrect(.76, .60, .30, .24, .9)), R("chrome", rrect(0, .66, .9, .04, .2), 2)])),
- "Brutus Mammoth":       ("crown_vic", "suv", 4.87, 1.90, 1.70, 2.87, 0.92, 0.76, dict(wheel="spoke5", tire_w=.29, rho=.32, rr=.88, bw=.97, rear_end=.84, rear_curve=.08, tumble=.14,
+ "Brutus Mammoth":       ("trailblazer_ss", "suv", 4.87, 1.90, 1.70, 2.87, 0.92, 0.76, dict(wheel="spoke5", tire_w=.29, rho=.32, rr=.88, bw=.97, rear_end=.84, rear_curve=.08, tumble=.14,
         roof_drop=.015, ws=.34, rf=.45, side_glass_end=.72, nose_top=.62, hood_f=.60, hood_u=.04, nose_pinch=.04, sill=.22, dark_rocker=True,
         extras=["roof_rails", ("grille_bars", 1, .60, .68, .50), ("exhaust", 1, .34, .06, .035)],
         decals=[F("chrome", rrect(.76, .66, .40, .32, .25), 1), F("headlight", rrect(.76, .66, .35, .27, .25), 2), F("chrome", rrect(0, .62, 1.0, .46, .2), 1), F("grille", rrect(0, .62, .92, .40, .2), 2),
