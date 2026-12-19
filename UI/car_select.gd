@@ -733,18 +733,14 @@ var car_colors = {
 	Color8(160,20,20)     # AMG Crimson Red
 ],
 "Brutus Mammoth": [
-	Color8(45,45,45),      # Fleet Black (default)
-	Color8(255,255,255),   # Police White
-	Color8(20,40,80),      # Dark Navy Blue
-	Color8(110,110,110),   # Steel Grey
-	Color8(190,190,180),   # Silver Frost
-	Color8(205,185,140),   # Champagne Beige
-	Color8(90,50,25),      # Tobacco Brown
-	Color8(120,0,0),       # Dark Red Metallic
-	Color8(0,90,0),        # Dark Forest Green
-	Color8(70,70,120),     # Medium Blue
-	Color8(160,160,170),   # Titanium Silver
-	Color8(220,210,180)    # Grandpa Gold
+	Color8(18,18,20),      # Black (default)
+	Color8(185,188,192),   # Silverstone Metallic
+	Color8(130,10,20),     # Red Jewel Tintcoat
+	Color8(25,55,120),     # Superior Blue Metallic
+	Color8(90,92,96),      # Graystone Metallic
+	Color8(240,240,236),   # Summit White
+	Color8(30,45,35),      # Dark Green Metallic
+	Color8(60,40,30)       # Bordeaux Brown
 ],
 "Berkshire Siamese":[
 	Color8(0,0,0),        # Black (default)
@@ -1006,9 +1002,9 @@ var sedans = {
 
 var urban_racers = {
 	"Brutus Mammoth":[
-		"", "Country: USA", "HP: 400", "WEIGHT: 1785 KG",
-		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
-		"ENGINE: V8 5.4L", "ASPIRATION: Supercharged", "TORQUE: 610 NM",
+		"", "Country: USA", "HP: 395", "WEIGHT: 2040 KG",
+		"0-100 KM/H: 6.0s", "TOP SPEED: 245 KM/H",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 542 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1386,7 +1382,7 @@ var car_scene_paths = {
 	"Zenith Centerback":"res://Cars/q45_f50.tscn",
 	"Brutus Matador":"res://Cars/taurus_sho.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
-	"Brutus Mammoth":"res://Cars/crown_vic.tscn",
+	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
 	"Berkshire V12-S":"res://Cars/aston_db9.tscn",
 	"Berkshire Tempest":"res://Cars/vanquish.tscn",
 	"Brutus Dragster":"res://Cars/pontiac_gto.tscn",

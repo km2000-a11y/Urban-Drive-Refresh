@@ -455,7 +455,7 @@ var car_scene_paths = {
 	"Berkshire Mocha":"res://Cars/jaguar_s_type.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
 	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
-	"Brutus Mammoth":"res://Cars/crown_vic.tscn",
+	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
 
 	"Schroder Atrix Q32":"res://Cars/audi_tt.tscn",
 
@@ -1098,18 +1098,14 @@ var car_colors = {
 	Color8(160,20,20)     # AMG Crimson Red
 ],
 "Brutus Mammoth": [
-	Color8(45,45,45),      # Fleet Black (default)
-	Color8(255,255,255),   # Police White
-	Color8(20,40,80),      # Dark Navy Blue
-	Color8(110,110,110),   # Steel Grey
-	Color8(190,190,180),   # Silver Frost
-	Color8(205,185,140),   # Champagne Beige
-	Color8(90,50,25),      # Tobacco Brown
-	Color8(120,0,0),       # Dark Red Metallic
-	Color8(0,90,0),        # Dark Forest Green
-	Color8(70,70,120),     # Medium Blue
-	Color8(160,160,170),   # Titanium Silver
-	Color8(220,210,180)    # Grandpa Gold
+	Color8(18,18,20),      # Black (default)
+	Color8(185,188,192),   # Silverstone Metallic
+	Color8(130,10,20),     # Red Jewel Tintcoat
+	Color8(25,55,120),     # Superior Blue Metallic
+	Color8(90,92,96),      # Graystone Metallic
+	Color8(240,240,236),   # Summit White
+	Color8(30,45,35),      # Dark Green Metallic
+	Color8(60,40,30)       # Bordeaux Brown
 ],
 	"Brutus Stormbird":[
 		Color8(200,20,25),    # Torch Red (default)
