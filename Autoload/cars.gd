@@ -66,7 +66,8 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Berkshire Blunt",
 		"Schroder Comet",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Matador II"
 	],
 
 	"sport_racing": [
@@ -117,7 +118,8 @@ var class_lists: Dictionary = {
 	"v6_engines": [
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
-		"Zenith Stingray"
+		"Zenith Stingray",
+		"Brutus Matador II"
 	],
 
 	"zenith_competition": [
@@ -140,7 +142,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Brutus Matador II"
 	],
 
 	"japanese_cup": [
@@ -167,7 +170,8 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Strandberg Regent",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Brutus Matador II"
 	],
 
 	"urban_performance_cars": [
@@ -249,7 +253,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Brutus Matador",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Matador II"
 	],
 
 	"low_displacement_challenge": [
@@ -289,7 +294,8 @@ var class_lists: Dictionary = {
 		"Brutus Venom",
 		"Brutus Thunderbolt",
 		"Brutus Matador",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Matador II"
 	],
 
 	"british_invasion": [
@@ -386,7 +392,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Strandberg Regent",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Brutus Matador II"
 	],
 
 	"rally_legends": [
@@ -431,7 +438,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Schroder Rally",
 		"Zenith Centerback",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Matador II"
 	],
 
 	"transatlantic": [
@@ -514,7 +522,8 @@ var car_scene_paths = {
 	"Schroder Suppressor":"res://Cars/audi_a4.tscn",
 	"Mir Cars Blazer":"res://Cars/sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
-	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn"
+	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
+	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn"
 
 }
 var radar_target_speeds := {
@@ -1119,6 +1128,16 @@ var car_colors = {
 		Color8(240,200,40),   # Inspiration Yellow
 		Color8(100,30,25),    # Mahogany
 		Color8(210,195,160)   # Light Sand
+	],
+	"Brutus Matador II":[
+		Color8(20,20,22),     # Tuxedo Black (default)
+		Color8(170,172,175),  # Ingot Silver
+		Color8(95,98,102),    # Sterling Grey
+		Color8(140,15,20),    # Red Candy
+		Color8(25,40,80),     # Kona Blue
+		Color8(235,235,228),  # White Platinum
+		Color8(150,125,95),   # Ginger Ale
+		Color8(30,60,55)      # Atlantis Green
 	]
 }
 

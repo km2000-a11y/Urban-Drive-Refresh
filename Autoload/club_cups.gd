@@ -94,7 +94,8 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Berkshire Blunt",
 		"Schroder Comet",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Matador II"
 	],
 
 	"sport_racing": [
@@ -145,7 +146,8 @@ var class_lists: Dictionary = {
 	"v6_engines": [
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
-		"Zenith Stingray"
+		"Zenith Stingray",
+		"Brutus Matador II"
 	],
 
 	"zenith_competition": [
@@ -168,7 +170,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Brutus Mammoth",
 		"Strandberg Colosso",
-		"Schroder Prince"
+		"Schroder Prince",
+		"Brutus Matador II"
 	],
 
 	"japanese_cup": [
@@ -195,7 +198,8 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Strandberg Regent",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Brutus Matador II"
 	],
 
 	"urban_performance_cars": [
@@ -277,7 +281,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Brutus Matador",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Matador II"
 	],
 
 	"low_displacement_challenge": [
@@ -317,7 +322,8 @@ var class_lists: Dictionary = {
 		"Brutus Venom",
 		"Brutus Thunderbolt",
 		"Brutus Matador",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Matador II"
 	],
 
 	"british_invasion": [
@@ -414,7 +420,8 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Strandberg Regent",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Brutus Matador II"
 	],
 
 	"rally_legends": [
@@ -459,7 +466,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Schroder Rally",
 		"Zenith Centerback",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Matador II"
 	],
 
 	"transatlantic": [
