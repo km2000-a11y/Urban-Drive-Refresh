@@ -2,7 +2,7 @@
 
 An arcade street racer made in Godot 4.4: city tracks from Bogotá to Chernobyl, around 40 fictional-brand cars across 11 classes, and six ways to race — Normal Race, Duel, Elimination, Radar Race, Cop Chase and LAN.
 
-![Urban Drive](cover.jpeg)
+![Urban Drive](cover_2560x1920.png)
 
 ## Play
 

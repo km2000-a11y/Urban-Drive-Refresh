@@ -1,6 +1,6 @@
 [gd_scene load_steps=17 format=3 uid="uid://doatmi0cbsnfj"]
 
-[ext_resource type="Script" path="res://Cars/jaguar_s_type.gd" id="1_lfqqe"]
+[ext_resource type="Script" uid="uid://bydqo5h6vrlob" path="res://Cars/jaguar_xj8_2006.gd" id="1_bjs4c"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_wa4gj"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_7eu8g"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="4_7eu8g"]
@@ -44,7 +44,7 @@ size = Vector2(0.5, 0.5)
 [node name="JAGUAR XJ8" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
-script = ExtResource("1_lfqqe")
+script = ExtResource("1_bjs4c")
 
 [node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179, 2, 8)
