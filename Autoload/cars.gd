@@ -221,7 +221,6 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
 		"Brutus Stormbird"
 	],
 
@@ -415,7 +414,6 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Brutus Dragster",
 		"Kuro Serenity",
-		"Berkshire Blunt",
 		"Schroder Comet",
 		"Schroder Rally"
 	],
@@ -439,7 +437,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Zenith Centerback",
 		"Brutus Matador",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Berkshire Blunt"
 	],
 
 	"transatlantic": [
@@ -460,7 +459,7 @@ var class_lists: Dictionary = {
 var car_scene_paths = {
 	"Colossus Titan Max":"res://Cars/hummer_h1.tscn",
 	"Colossus Behemoth":"res://Cars/hummer_h2.tscn",
-	"Berkshire Mocha":"res://Cars/jaguar_s_type.tscn",
+	"Berkshire Mocha":"res://Cars/jaguar_xj8_2006.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
 	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
 	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
@@ -475,7 +474,7 @@ var car_scene_paths = {
 	"Eisenach Roadstar":"res://Cars/bmw_z8.tscn",
 	"Zenith Stingray":"res://Cars/infiniti_m56.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
-	"Berkshire Blunt":"res://Cars/jaguar_xkr.tscn",
+	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
 	"Brutus Viper":"res://Cars/gt500.tscn",
 	"Mir Cars Hutch":"res://Cars/chevelle_ss.tscn",
 	"Strandberg Colosso":"res://Cars/audi_q7.tscn",

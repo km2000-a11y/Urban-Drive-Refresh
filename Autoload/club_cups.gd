@@ -249,7 +249,6 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
 		"Brutus Stormbird"
 	],
 
@@ -443,7 +442,6 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Brutus Dragster",
 		"Kuro Serenity",
-		"Berkshire Blunt",
 		"Schroder Comet",
 		"Schroder Rally"
 	],
@@ -467,7 +465,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Zenith Centerback",
 		"Brutus Matador",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Berkshire Blunt"
 	],
 
 	"transatlantic": [
@@ -505,7 +504,7 @@ var cup_rewards: Dictionary = {
 	"colin_tribute": "Kestrel Speedster",     # -> Speedster Tournament
 	"speedster_tournament": "Schroder Comet",            # -> Featherweights
 	"featherweights": "Zenith Stingray",      # -> Stingray Competition
-	"stingray_competition": "Berkshire Blunt",  # -> Drop Top Challenge
+	"stingray_competition": "Brutus Stormbird", # -> Drop Top Challenge
 	"drop_top_challenge": "Brutus Dragster",  # -> Coupe Clash
 	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
 	"nineties_heroes": "Strandberg Colosso",  # -> Swedish Cup

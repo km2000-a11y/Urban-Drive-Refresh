@@ -1368,7 +1368,7 @@ func _apply_dealership_ui():
 var car_scene_paths = {
 	"Colossus Titan Max":"res://Cars/hummer_h1.tscn",
 	"Colossus Behemoth":"res://Cars/hummer_h2.tscn",
-	"Berkshire Mocha":"res://Cars/jaguar_s_type.tscn",
+	"Berkshire Mocha":"res://Cars/jaguar_xj8_2006.tscn",
 	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
 
 	"Schroder Atrix Q32":"res://Cars/audi_tt.tscn",
@@ -1381,7 +1381,7 @@ var car_scene_paths = {
 	"Eisenach Roadstar":"res://Cars/bmw_z8.tscn",
 	"Zenith Stingray":"res://Cars/infiniti_m56.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
-	"Berkshire Blunt":"res://Cars/jaguar_xkr.tscn",
+	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
 	"Brutus Viper":"res://Cars/gt500.tscn",
 	"Mir Cars Hutch":"res://Cars/chevelle_ss.tscn",
 	"Strandberg Colosso":"res://Cars/audi_q7.tscn",
