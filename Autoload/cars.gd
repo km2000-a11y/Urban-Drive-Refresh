@@ -32,7 +32,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kaze Typhoon"
 	],
 
 	"muscle": [
@@ -108,7 +109,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kaze Typhoon"
 	],
 
 	"muscle_hustle": [
@@ -153,7 +155,8 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Zenith Stingray",
 		"Zenith Diplomat",
-		"Zenith Centerback"
+		"Zenith Centerback",
+		"Kaze Typhoon"
 	],
 
 	"diesel_masters": [
@@ -171,7 +174,8 @@ var class_lists: Dictionary = {
 		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	],
 
 	"urban_performance_cars": [
@@ -253,7 +257,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	],
 
 	"low_displacement_challenge": [
@@ -392,7 +397,8 @@ var class_lists: Dictionary = {
 		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	],
 
 	"rally_legends": [
@@ -438,7 +444,8 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Matador",
 		"Brutus Matador II",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Kaze Typhoon"
 	],
 
 	"transatlantic": [
@@ -522,7 +529,8 @@ var car_scene_paths = {
 	"Mir Cars Blazer":"res://Cars/sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
-	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn"
+	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
+	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn"
 
 }
 var radar_target_speeds := {
@@ -1137,6 +1145,14 @@ var car_colors = {
 		Color8(235,235,228),  # White Platinum
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
+	],
+	"Kaze Typhoon":[
+		Color8(30,60,140),     # Winning Blue (default)
+		Color8(150,20,25),     # Velocity Red
+		Color8(95,98,105),     # Titanium Grey
+		Color8(15,15,18),      # Onyx Black
+		Color8(235,235,232),   # Pearl White
+		Color8(170,172,176)    # Sunlight Silver
 	]
 }
 

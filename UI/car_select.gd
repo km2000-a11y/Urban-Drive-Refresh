@@ -80,7 +80,8 @@ var car_prices := {
 	"Bartoli Track Cruiser": 600000,
 	"Mir Cars Athletic C70": 700000,
 	"Brutus Stormbird": 90000,
-	"Brutus Matador II": 120000
+	"Brutus Matador II": 120000,
+	"Kaze Typhoon": 65000
 }
 var car_sell_prices := {
 	# 4x4 SUV
@@ -145,7 +146,8 @@ var car_sell_prices := {
 	"Bartoli Track Cruiser": 450000,
 	"Mir Cars Athletic C70": 525000,
 	"Brutus Stormbird": 67500,
-	"Brutus Matador II": 73500
+	"Brutus Matador II": 73500,
+	"Kaze Typhoon": 48750
 }
 
 
@@ -778,6 +780,14 @@ var car_colors = {
 		Color8(235,235,228),  # White Platinum
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
+	],
+	"Kaze Typhoon":[
+		Color8(30,60,140),     # Winning Blue (default)
+		Color8(150,20,25),     # Velocity Red
+		Color8(95,98,105),     # Titanium Grey
+		Color8(15,15,18),      # Onyx Black
+		Color8(235,235,232),   # Pearl White
+		Color8(170,172,176)    # Sunlight Silver
 	]
 
 }
@@ -804,7 +814,8 @@ var compact_list = [
 	"Eisenach Bengal",
 	"Schroder Atrix Q32",
 	"Berkshire Siamese",
-	"Schroder Rally"
+	"Schroder Rally",
+	"Kaze Typhoon"
 ]
 
 var urban_list = [
@@ -934,7 +945,12 @@ var compact = {
 		"ENGINE: L4 2.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 360 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-	
+	"Kaze Typhoon":[
+		"", "Country: Japan", "HP: 274", "WEIGHT: 1590 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 240 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 380 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	]
 }
 
 var muscle = {
@@ -1432,7 +1448,8 @@ var car_scene_paths = {
 	"Mir Cars Blazer":"res://Cars/sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
-	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn"
+	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
+	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn"
 
 }
 
@@ -2667,5 +2684,6 @@ func car_has_bodykits() -> bool:
 		"Zenith Centerback",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	]

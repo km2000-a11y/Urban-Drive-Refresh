@@ -297,6 +297,7 @@ class Car:
             elif name == "ducktail": features.ducktail(self, mb, "paint")
             elif name == "exhaust": features.exhausts(self, mb, *args)
             elif name == "side_exhaust": features.side_exhaust(self, mb)
+            elif name == "scoop": features.hood_scoop(self, mb, "paint", *args)
         full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
         self._plate(full)
         for ex in p.get("extras", []):
