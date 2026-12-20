@@ -173,7 +173,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Schroder Prince",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Brutus Dragster"
 	],
 
 	"japanese_cup": [
@@ -237,7 +238,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Kestrel Speedster",
 		"Brutus Matador",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Dragster"
 	],
 
 	"berkshire_cup": [
@@ -345,7 +347,6 @@ var class_lists: Dictionary = {
 
 	"grand_touring": [
 		"Bartoli Cruiser",
-		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
@@ -446,7 +447,6 @@ var class_lists: Dictionary = {
 
 	"coupe_clash": [
 		"Zenith Horizon",
-		"Brutus Dragster",
 		"Kuro Serenity",
 		"Schroder Comet",
 		"Schroder Rally"
@@ -473,7 +473,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Matador II",
 		"Berkshire Blunt",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Brutus Dragster"
 	],
 
 	"transatlantic": [
@@ -512,7 +513,7 @@ var cup_rewards: Dictionary = {
 	"speedster_tournament": "Schroder Comet",            # -> Featherweights
 	"featherweights": "Zenith Stingray",      # -> Stingray Competition
 	"stingray_competition": "Brutus Stormbird", # -> Drop Top Challenge
-	"drop_top_challenge": "Brutus Dragster",  # -> Coupe Clash
+	"drop_top_challenge": "Brutus Dragster",  # -> Sleeper Showdown
 	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
 	"nineties_heroes": "Strandberg Colosso",  # -> Swedish Cup
 	"sleeper_showdown": "Schroder Atrix Q32", # -> German Cup

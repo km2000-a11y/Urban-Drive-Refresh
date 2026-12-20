@@ -24,7 +24,7 @@ CARS = {
 "Kronstadt Atrocity":("ml_55","2001 Mercedes-Benz ML55 AMG"),
 "Schroder Prince":("passat","2001 VW Passat W8"),
 "Zenith Horizon":("nissan_350z","2003 Nissan 350Z"),
-"Brutus Dragster":("pontiac_gto","2004 Pontiac GTO"),
+"Brutus Dragster":("lacrosse_super","2007 Buick LaCrosse Super"),
 "Kestrel Seabird":("lotus_exige_s","2005 Lotus Exige"),
 "Kuro Serenity":("lexus_sc","1999 Lexus SC400"),
 "Kestrel Speedster":("morgan_aero_8","2001 Morgan Aero 8"),

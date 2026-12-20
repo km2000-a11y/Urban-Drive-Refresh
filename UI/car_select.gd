@@ -59,7 +59,7 @@ var car_prices := {
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
-	"Brutus Dragster": 140000,
+	"Brutus Dragster": 85000,
 
 	# Sport Racing
 	"Berkshire V12-S": 220000,
@@ -125,7 +125,7 @@ var car_sell_prices := {
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
-	"Brutus Dragster": 102500,
+	"Brutus Dragster": 63750,
 
 	# Sport Racing
 	"Berkshire V12-S": 165000,
@@ -721,14 +721,14 @@ var car_colors = {
 	Color8(20,20,20)
 ],
 "Brutus Dragster": [
-	Color8(255, 255, 0),    # Bright Yellow (default)
-	Color8(20, 20, 20),     # Black
-	Color8(255, 255, 255),  # White
-	Color8(180, 180, 180),  # Silver
-	Color8(120, 15, 15),    # Dark Red
-	Color8(30, 60, 120),    # Deep Blue
-	Color8(214, 198, 161),  # Champagne Metallic
-	Color8(40, 80, 40)      # Dark Green
+	Color8(115, 15, 25),  # Crimson Red Tintcoat (default)
+	Color8(15, 15, 17),  # Black Onyx
+	Color8(236, 236, 230),  # White Opal
+	Color8(180, 182, 185),  # Platinum Metallic
+	Color8(70, 74, 80),  # Dark Slate Metallic
+	Color8(40, 55, 90),  # Ming Blue Metallic
+	Color8(170, 150, 115),  # Gold Mist Metallic
+	Color8(95, 10, 20)   # Red Jewel Tintcoat
 ],
 "Kronstadt Atrocity": [
 	Color8(190,192,195),  # Brilliant Silver (default)
@@ -1075,10 +1075,10 @@ var urban_racers = {
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 	"Brutus Dragster":[
-		"", "Country: USA", "HP: 612", "WEIGHT: 2080 KG",
-		"0-100 KM/H: 4.3s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 500 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
+		"", "Country: USA", "HP: 300", "WEIGHT: 1660 KG",
+		"0-100 KM/H: 6.2s", "TOP SPEED: 240 KM/H",
+		"ENGINE: V8 5.3L", "ASPIRATION: NA", "TORQUE: 438 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
 	"Schroder Prince":[
@@ -1423,7 +1423,7 @@ var car_scene_paths = {
 	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
 	"Berkshire V12-S":"res://Cars/aston_db9.tscn",
 	"Berkshire Tempest":"res://Cars/vanquish.tscn",
-	"Brutus Dragster":"res://Cars/pontiac_gto.tscn",
+	"Brutus Dragster":"res://Cars/lacrosse_super.tscn",
 	"Brutus Miami":"res://Cars/mg_zt_260.tscn",
 	"Schroder Rally":"res://Cars/audi_s2.tscn",
 	"Kuro Serenity":"res://Cars/lexus_sc.tscn",

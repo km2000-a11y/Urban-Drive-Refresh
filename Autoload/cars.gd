@@ -55,6 +55,7 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Strandberg Predator",
 		"Zenith Centerback",
+		"Brutus Dragster",
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Brutus Matador"
@@ -62,7 +63,6 @@ var class_lists: Dictionary = {
 
 	"sport": [
 		"Zenith Horizon",
-		"Brutus Dragster",
 		"Kuro Serenity",
 		"Kestrel Seabird",
 		"Berkshire Blunt",
@@ -145,7 +145,8 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Strandberg Colosso",
 		"Schroder Prince",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Brutus Dragster"
 	],
 
 	"japanese_cup": [
@@ -185,7 +186,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Schroder Rally",
 		"Zenith Centerback",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Dragster"
 	],
 
 	"eisenach_cup": [
@@ -209,7 +211,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Kestrel Speedster",
 		"Brutus Matador",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Dragster"
 	],
 
 	"berkshire_cup": [
@@ -317,7 +320,6 @@ var class_lists: Dictionary = {
 
 	"grand_touring": [
 		"Bartoli Cruiser",
-		"Brutus Dragster",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
@@ -418,7 +420,6 @@ var class_lists: Dictionary = {
 
 	"coupe_clash": [
 		"Zenith Horizon",
-		"Brutus Dragster",
 		"Kuro Serenity",
 		"Schroder Comet",
 		"Schroder Rally"
@@ -445,7 +446,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Matador II",
 		"Berkshire Blunt",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Brutus Dragster"
 	],
 
 	"transatlantic": [
@@ -507,7 +509,7 @@ var car_scene_paths = {
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
 	"Berkshire V12-S":"res://Cars/aston_db9.tscn",
 	"Berkshire Tempest":"res://Cars/vanquish.tscn",
-	"Brutus Dragster":"res://Cars/pontiac_gto.tscn",
+	"Brutus Dragster":"res://Cars/lacrosse_super.tscn",
 	"Brutus Miami":"res://Cars/mg_zt_260.tscn",
 	"Kuro Serenity":"res://Cars/lexus_sc.tscn",
 	"Mir Cars Goblin":"res://Cars/ford_mondeo.tscn",
@@ -1098,14 +1100,14 @@ var car_colors = {
 	Color8(20,20,20)
 ],
 "Brutus Dragster": [
-	Color8(255, 255, 0),    # Bright Yellow (default)
-	Color8(20, 20, 20),     # Black
-	Color8(255, 255, 255),  # White
-	Color8(180, 180, 180),  # Silver
-	Color8(120, 15, 15),    # Dark Red
-	Color8(30, 60, 120),    # Deep Blue
-	Color8(214, 198, 161),  # Champagne Metallic
-	Color8(40, 80, 40)      # Dark Green
+	Color8(115, 15, 25),  # Crimson Red Tintcoat (default)
+	Color8(15, 15, 17),  # Black Onyx
+	Color8(236, 236, 230),  # White Opal
+	Color8(180, 182, 185),  # Platinum Metallic
+	Color8(70, 74, 80),  # Dark Slate Metallic
+	Color8(40, 55, 90),  # Ming Blue Metallic
+	Color8(170, 150, 115),  # Gold Mist Metallic
+	Color8(95, 10, 20)   # Red Jewel Tintcoat
 ],
 "Kronstadt Atrocity": [
 	Color8(190,192,195),  # Brilliant Silver (default)

@@ -115,7 +115,7 @@ var stability_values := {
 	"Kronstadt Atrocity": 3.00,
 	"Zenith Stingray": 3.50,
 	"Schroder Prince": 3.50,
-	"Brutus Dragster": 3.20,
+	"Brutus Dragster": 3.80,
 
 	# Executive
 	"Mir Cars Goblin": 4.00,
@@ -176,7 +176,7 @@ var oversteer_values := {
 	"Schroder Prince": 2.50,
 	"Zenith Stingray": 3.00,
 	"Kronstadt Atrocity": 3.00,
-	"Brutus Dragster": 5.00,
+	"Brutus Dragster": 0.10,
 	"Brutus Mammoth": 6.00,
 
 	# Muscle
@@ -486,7 +486,7 @@ var layout_values := {
 	"Zenith Stingray": Layout.FFL,
 	"Kronstadt Atrocity": Layout.FAL,
 	"Schroder Prince": Layout.FAL,
-	"Brutus Dragster": Layout.FR,
+	"Brutus Dragster": Layout.FFT,
 
 	# Sport Coupe
 	"Zenith Horizon": Layout.FR,
