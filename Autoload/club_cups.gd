@@ -60,7 +60,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kaze Typhoon"
 	],
 
 	"muscle": [
@@ -136,7 +137,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kaze Typhoon"
 	],
 
 	"muscle_hustle": [
@@ -181,7 +183,8 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Zenith Stingray",
 		"Zenith Diplomat",
-		"Zenith Centerback"
+		"Zenith Centerback",
+		"Kaze Typhoon"
 	],
 
 	"diesel_masters": [
@@ -199,7 +202,8 @@ var class_lists: Dictionary = {
 		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	],
 
 	"urban_performance_cars": [
@@ -281,7 +285,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	],
 
 	"low_displacement_challenge": [
@@ -420,7 +425,8 @@ var class_lists: Dictionary = {
 		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kaze Typhoon"
 	],
 
 	"rally_legends": [
@@ -466,7 +472,8 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Matador",
 		"Brutus Matador II",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Kaze Typhoon"
 	],
 
 	"transatlantic": [
