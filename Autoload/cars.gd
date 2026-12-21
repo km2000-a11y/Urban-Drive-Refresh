@@ -67,7 +67,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Schroder Comet",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kronstadt Vesper"
 	],
 
 	"sport_racing": [
@@ -110,6 +111,11 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Brutus Stormbird",
 		"Eisenach Lynx"
+	],
+	"lightweight_scouts": [
+		"Kaze Sprite",
+		"Tsubasa Raiden",
+		"Kestrel Seabird"
 	],
 	"colossus": [
 	"Colossus Titan Max",
@@ -171,7 +177,9 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Zenith Centerback",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"diesel_masters": [
@@ -227,7 +235,8 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Kronstadt Vesper"
 	],
 
 	"berkshire_cup": [
@@ -245,7 +254,8 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Brutus Stormbird",
 		"Brutus Sunstrike",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kaze Sprite"
 	],
 
 	"under_400_hp": [
@@ -281,13 +291,18 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Strandberg Courier",
 		"Brutus Sunstrike",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kaze Sprite",
+		"Tsubasa Raiden",
+		"Kronstadt Vesper"
 	],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
 		"Kestrel Seabird",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"swedish_cup": [
@@ -306,7 +321,8 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
 		"Berkshire Tempest",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Kronstadt Vesper"
 	],
 
 	"american_thunder": [
@@ -354,7 +370,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kronstadt Vesper"
 	],
 
 	"kestrel_max": [
@@ -404,7 +421,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kronstadt Vesper"
 	],
 
 	"colin_tribute": [
@@ -439,14 +457,17 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Straeda Volant",
 		"Kestrel Speedster",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"coupe_clash": [
 		"Zenith Horizon",
 		"Kuro Serenity",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kronstadt Vesper"
 	],
 
 	"nineties_heroes": [
@@ -556,11 +577,14 @@ var car_scene_paths = {
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
+	"Kronstadt Vesper":"res://Cars/clk500.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
 	"Brutus Sunstrike":"res://Cars/solstice_gxp.tscn",
-	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn"
+	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn",
+	"Kaze Sprite":"res://Cars/mx5_nb.tscn",
+	"Tsubasa Raiden":"res://Cars/civic_type_r.tscn"
 
 }
 var radar_target_speeds := {
@@ -575,7 +599,8 @@ var radar_target_speeds := {
 	"supercars": 270,
 	"special": 230,
 	"everyman": 205,
-	"sports_roadster": 215
+	"sports_roadster": 215,
+	"lightweight_scouts": 190
 }
 var car_colors = {
 
@@ -1155,6 +1180,15 @@ var car_colors = {
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
 	],
+	"Kronstadt Vesper":[
+		Color8(172,175,180),   # Brilliant Silver (default)
+		Color8(18,18,20),      # Obsidian Black
+		Color8(236,236,232),   # Alabaster White
+		Color8(150,15,20),     # Mars Red
+		Color8(92,96,102),     # Tectite Grey
+		Color8(30,50,110),     # Capri Blue
+		Color8(190,180,160)    # Desert Silver
+	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)
 		Color8(150,20,25),     # Velocity Red
@@ -1196,6 +1230,22 @@ var car_colors = {
 		Color8(80,82,88),      # Space Grey
 		Color8(150,20,25),     # Vermilion Red
 		Color8(130,105,80)     # Mojave
+	],
+	"Kaze Sprite":[
+		Color8(180,15,20),     # Classic Red (default)
+		Color8(15,15,15),      # Brilliant Black
+		Color8(238,238,234),   # Pure White
+		Color8(170,172,176),   # Sunlight Silver
+		Color8(15,55,35),      # British Racing Green
+		Color8(30,60,130),     # Crystal Blue
+		Color8(95,98,102)      # Titanium Gray
+	],
+	"Tsubasa Raiden":[
+		Color8(238,236,228),   # Championship White (default)
+		Color8(15,15,18),      # Nighthawk Black
+		Color8(170,15,20),     # Milano Red
+		Color8(175,178,182),   # Satin Silver
+		Color8(20,60,150)      # Vivid Blue
 	]
 }
 

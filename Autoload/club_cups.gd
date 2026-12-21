@@ -95,7 +95,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Schroder Comet",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kronstadt Vesper"
 	],
 
 	"sport_racing": [
@@ -138,6 +139,11 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Brutus Stormbird",
 		"Eisenach Lynx"
+	],
+	"lightweight_scouts": [
+		"Kaze Sprite",
+		"Tsubasa Raiden",
+		"Kestrel Seabird"
 	],
 	"colossus": [
 	"Colossus Titan Max",
@@ -199,7 +205,9 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Zenith Centerback",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"diesel_masters": [
@@ -254,7 +262,8 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Kronstadt Vesper"
 	],
 
 	"berkshire_cup": [
@@ -272,7 +281,8 @@ var class_lists: Dictionary = {
 		"Kestrel Speedster",
 		"Brutus Stormbird",
 		"Brutus Sunstrike",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kaze Sprite"
 	],
 
 	"under_400_hp": [
@@ -308,13 +318,18 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Strandberg Courier",
 		"Brutus Sunstrike",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kaze Sprite",
+		"Tsubasa Raiden",
+		"Kronstadt Vesper"
 	],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
 		"Kestrel Seabird",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"swedish_cup": [
@@ -333,7 +348,8 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
 		"Berkshire Tempest",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Kronstadt Vesper"
 	],
 
 	"american_thunder": [
@@ -381,7 +397,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kronstadt Vesper"
 	],
 
 	"kestrel_max": [
@@ -431,7 +448,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kronstadt Vesper"
 	],
 
 	"colin_tribute": [
@@ -466,14 +484,17 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Straeda Volant",
 		"Kestrel Speedster",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"coupe_clash": [
 		"Zenith Horizon",
 		"Kuro Serenity",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Kronstadt Vesper"
 	],
 
 	"nineties_heroes": [

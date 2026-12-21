@@ -84,11 +84,14 @@ var torque_character_values := {
 	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV,
 	"Brutus Stormbird": TorqueCharacter.SPORTS,
 	"Brutus Matador II": TorqueCharacter.TORQUEY,
+	"Kronstadt Vesper": TorqueCharacter.TORQUEY,
 	"Kaze Typhoon": TorqueCharacter.SPORTS,
 	"Hoshi Orion": TorqueCharacter.SPORTS,
 	"Strandberg Courier": TorqueCharacter.DIESEL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
-	"Eisenach Lynx": TorqueCharacter.TORQUEY
+	"Eisenach Lynx": TorqueCharacter.TORQUEY,
+	"Kaze Sprite": TorqueCharacter.NORMAL,
+	"Tsubasa Raiden": TorqueCharacter.HIGH_REV
 }
 
 var stability_values := {
@@ -147,11 +150,14 @@ var stability_values := {
 	"Colossus Titan Max": 12.00,
 	"Brutus Stormbird": 3.00,
 	"Brutus Matador II": 3.60,
+	"Kronstadt Vesper": 3.00,
 	"Kaze Typhoon": 2.60,
 	"Hoshi Orion": 2.80,
 	"Strandberg Courier": 4.00,
 	"Brutus Sunstrike": 2.60,
-	"Eisenach Lynx": 3.20
+	"Eisenach Lynx": 3.20,
+	"Kaze Sprite": 2.40,
+	"Tsubasa Raiden": 3.00
 }
 var oversteer_values := {
 	# AWD SUVs
@@ -216,11 +222,14 @@ var oversteer_values := {
 	"Kestrel Guillotine": 24.00,
 	"Brutus Stormbird": 4.00,
 	"Brutus Matador II": 1.00,
+	"Kronstadt Vesper": 1.60,
 	"Kaze Typhoon": 0.80,
 	"Hoshi Orion": 1.00,
 	"Strandberg Courier": 0.10,
 	"Brutus Sunstrike": 3.00,
-	"Eisenach Lynx": 2.50
+	"Eisenach Lynx": 2.50,
+	"Kaze Sprite": 3.50,
+	"Tsubasa Raiden": 0.40
 }
 enum Layout {
 	FFT, # Front engine, front wheel drive, transverse
@@ -404,11 +413,14 @@ var engine_type_values = {
 	"Bartoli Track Cruiser": EngineType.V12_EXOTIC,
 	"Brutus Stormbird": EngineType.V8_LUXURY,
 	"Brutus Matador II": EngineType.I6_TURBO,
+	"Kronstadt Vesper": EngineType.V8_LUXURY,
 	"Kaze Typhoon": EngineType.I4_TURBO,
 	"Hoshi Orion": EngineType.I4_TURBO,
 	"Strandberg Courier": EngineType.DIESEL_I6,
 	"Brutus Sunstrike": EngineType.I4_TURBO,
-	"Eisenach Lynx": EngineType.V8_LUXURY
+	"Eisenach Lynx": EngineType.V8_LUXURY,
+	"Kaze Sprite": EngineType.I4_NA,
+	"Tsubasa Raiden": EngineType.I4_NA
 }
 
 var wheelbase := 2.5
@@ -527,11 +539,14 @@ var layout_values := {
 	"Bartoli Track Cruiser": Layout.MR,
 	"Brutus Stormbird": Layout.FR,
 	"Brutus Matador II": Layout.FAT,
+	"Kronstadt Vesper": Layout.FR,
 	"Kaze Typhoon": Layout.FAT,
 	"Hoshi Orion": Layout.FAL,
 	"Strandberg Courier": Layout.FFT,
 	"Brutus Sunstrike": Layout.FR,
-	"Eisenach Lynx": Layout.FR
+	"Eisenach Lynx": Layout.FR,
+	"Kaze Sprite": Layout.FR,
+	"Tsubasa Raiden": Layout.FFT
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"

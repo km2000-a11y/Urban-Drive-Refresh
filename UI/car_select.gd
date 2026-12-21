@@ -80,11 +80,14 @@ var car_prices := {
 	"Mir Cars Athletic C70": 700000,
 	"Brutus Stormbird": 90000,
 	"Brutus Matador II": 120000,
+	"Kronstadt Vesper": 95000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
 	"Strandberg Courier": 38000,
 	"Brutus Sunstrike": 52000,
-	"Eisenach Lynx": 92000
+	"Eisenach Lynx": 92000,
+	"Kaze Sprite": 22000,
+	"Tsubasa Raiden": 30000
 }
 var car_sell_prices := {
 	# 4x4 SUV
@@ -149,11 +152,14 @@ var car_sell_prices := {
 	"Mir Cars Athletic C70": 525000,
 	"Brutus Stormbird": 67500,
 	"Brutus Matador II": 73500,
+	"Kronstadt Vesper": 71250,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
 	"Strandberg Courier": 28500,
 	"Brutus Sunstrike": 39000,
-	"Eisenach Lynx": 69000
+	"Eisenach Lynx": 69000,
+	"Kaze Sprite": 16500,
+	"Tsubasa Raiden": 22500
 }
 
 
@@ -764,6 +770,15 @@ var car_colors = {
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
 	],
+	"Kronstadt Vesper":[
+		Color8(172,175,180),   # Brilliant Silver (default)
+		Color8(18,18,20),      # Obsidian Black
+		Color8(236,236,232),   # Alabaster White
+		Color8(150,15,20),     # Mars Red
+		Color8(92,96,102),     # Tectite Grey
+		Color8(30,50,110),     # Capri Blue
+		Color8(190,180,160)    # Desert Silver
+	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)
 		Color8(150,20,25),     # Velocity Red
@@ -805,6 +820,22 @@ var car_colors = {
 		Color8(80,82,88),      # Space Grey
 		Color8(150,20,25),     # Vermilion Red
 		Color8(130,105,80)     # Mojave
+	],
+	"Kaze Sprite":[
+		Color8(180,15,20),     # Classic Red (default)
+		Color8(15,15,15),      # Brilliant Black
+		Color8(238,238,234),   # Pure White
+		Color8(170,172,176),   # Sunlight Silver
+		Color8(15,55,35),      # British Racing Green
+		Color8(30,60,130),     # Crystal Blue
+		Color8(95,98,102)      # Titanium Gray
+	],
+	"Tsubasa Raiden":[
+		Color8(238,236,228),   # Championship White (default)
+		Color8(15,15,18),      # Nighthawk Black
+		Color8(170,15,20),     # Milano Red
+		Color8(175,178,182),   # Satin Silver
+		Color8(20,60,150)      # Vivid Blue
 	]
 
 }
@@ -865,6 +896,12 @@ var everyman_list = [
 var torque_monsters_list = [
 ]
 
+var lightweight_scouts_list = [
+	"Kaze Sprite",
+	"Tsubasa Raiden",
+	"Kestrel Seabird"
+]
+
 var sports_roadster_list = [
 	"Brutus Sunstrike",
 	"Kestrel Speedster",
@@ -879,7 +916,8 @@ var sport_list = [
 	"Schroder Comet",
 	"Berkshire Blunt",
 	"Brutus Stormbird",
-	"Brutus Matador II"
+	"Brutus Matador II",
+	"Kronstadt Vesper"
 ]
 
 var sport_racing_list = [
@@ -1125,6 +1163,21 @@ var urban_racers = {
 	]
 }
 
+var lightweight_scouts = {
+	"Kaze Sprite":[
+		"", "Country: Japan", "HP: 142", "WEIGHT: 1100 KG",
+		"0-100 KM/H: 8.5s", "TOP SPEED: 205 KM/H",
+		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 168 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Tsubasa Raiden":[
+		"", "Country: Japan", "HP: 197", "WEIGHT: 1204 KG",
+		"0-100 KM/H: 6.8s", "TOP SPEED: 235 KM/H",
+		"ENGINE: L4 2.0L", "ASPIRATION: NA", "TORQUE: 196 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
+}
+
 var sports_roadster = {
 	"Brutus Sunstrike":[
 		"", "Country: USA", "HP: 260", "WEIGHT: 1340 KG",
@@ -1186,6 +1239,12 @@ var sport = {
 		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V6 3.5L", "ASPIRATION: Twin-Turbo", "TORQUE: 475 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Kronstadt Vesper":[
+		"", "Country: Germany", "HP: 306", "WEIGHT: 1570 KG",
+		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1394,6 +1453,9 @@ func _ready():
 		$Control/ClassList/SportsRoadsters.disabled = \
 			not _class_has_eligible(sports_roadster_list)
 
+		$Control/ClassList/LightweightScouts.disabled = \
+			not _class_has_eligible(lightweight_scouts_list)
+
 		$Control/ClassList/TorqueMonsters.disabled = \
 			not _class_has_eligible(
 				torque_monsters_list
@@ -1498,11 +1560,14 @@ var car_scene_paths = {
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
+	"Kronstadt Vesper":"res://Cars/clk500.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
 	"Brutus Sunstrike":"res://Cars/solstice_gxp.tscn",
-	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn"
+	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn",
+	"Kaze Sprite":"res://Cars/mx5_nb.tscn",
+	"Tsubasa Raiden":"res://Cars/civic_type_r.tscn"
 
 }
 
@@ -1589,6 +1654,8 @@ func get_base_stats_for(name: String) -> Array:
 		return urban_racers[name]
 	if sports_roadster.has(name):
 		return sports_roadster[name]
+	if lightweight_scouts.has(name):
+		return lightweight_scouts[name]
 	if sedans.has(name):
 		return sedans[name]
 	if sport.has(name):
@@ -2162,8 +2229,8 @@ func _on_select_pressed() -> void:
 	# =========================
 
 	Cars.on_car_selected(car_name)
-	# Everyman and Sports Roadsters mix cars from other classes: race against the class it was picked from.
-	if car_class in ["everyman", "sports_roadster"] and GameMode.game_mode != "Club Cups":
+	# Everyman, Sports Roadsters and Lightweight Scouts mix cars from other classes: race against the class it was picked from.
+	if car_class in ["everyman", "sports_roadster", "lightweight_scouts"] and GameMode.game_mode != "Club Cups":
 		Cars.selected_class = car_class
 	Cars.selected_car_name = car_name
 	Cars.selected_car = Cars.car_scene_paths.get(car_name, "")
@@ -2227,6 +2294,7 @@ func _update_class_locks():
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
 		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
 		$Control/ClassList/SportsRoadsters.disabled = not RoadChallengeSave.unlocked.get("sports_roadster", false)
+		$Control/ClassList/LightweightScouts.disabled = not RoadChallengeSave.unlocked.get("lightweight_scouts", false)
 		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
 		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
 		$Control/ClassList/Supercars.disabled = not RoadChallengeSave.unlocked["supercars"]
@@ -2323,6 +2391,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return muscle_list
 		"sports_roadster":
 			return sports_roadster_list
+		"lightweight_scouts":
+			return lightweight_scouts_list
 		"torque_monsters":
 			return torque_monsters_list
 		"everyman":
@@ -2358,6 +2428,8 @@ func get_stats_for(name: String) -> Array:
 		"everyman":
 			return get_base_stats_for(name)
 		"sports_roadster":
+			return get_base_stats_for(name)
+		"lightweight_scouts":
 			return get_base_stats_for(name)
 		"sport":
 			return sport[name]
@@ -2650,6 +2722,18 @@ func _on_torque_monsters_pressed() -> void:
 	_reset_color()
 
 
+func _on_lightweight_scouts_pressed() -> void:
+	car_class = "lightweight_scouts"
+
+	var list = _get_filtered_list(lightweight_scouts_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(get_base_stats_for(car_name), car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
 func _on_sports_roadsters_pressed() -> void:
 	car_class = "sports_roadster"
 
@@ -2761,9 +2845,12 @@ func car_has_bodykits() -> bool:
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Matador II",
+		"Kronstadt Vesper",
 		"Kaze Typhoon",
 		"Hoshi Orion",
 		"Strandberg Courier",
 		"Brutus Sunstrike",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	]
