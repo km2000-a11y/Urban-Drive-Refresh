@@ -1,4 +1,14 @@
 from carbody import rrect, ellipse
+import math
+
+
+def peanut(a, b, n=32):
+    """One outline around two overlapping ellipses (x, y, w, h): twin-lamp "peanut" housings."""
+    def inside(p, e):
+        return ((p[0] - e[0]) / (e[2] / 2)) ** 2 + ((p[1] - e[1]) / (e[3] / 2)) ** 2 < 1.0
+    pts = [p for p in ellipse(*a, n) if not inside(p, b)] + [p for p in ellipse(*b, n) if not inside(p, a)]
+    cx, cy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+    return sorted(pts, key=lambda p: math.atan2(p[1] - cy, p[0] - cx))
 def P(tag, u0, u1, s0, s1, ease=1.0): return ("patch", tag, u0, u1, s0, s1, ease)
 def F(tag, poly, layer=1): return ("cap", tag, True, poly, layer)
 def R(tag, poly, layer=1): return ("cap", tag, False, poly, layer)
@@ -232,10 +242,9 @@ CARS = {
  "Kestrel Seabird":      ("lotus_exige_s", "mid", 3.80, 1.72, 1.16, 2.30, 0.75, 0.60, dict(ws=.30, rf=.48, rr=.58, bw=.84, wing=(.92, .10, .07, .92), wheel="spoke5")),
  "Kronstadt Vesper":     ("clk500", "coupe", 4.64, 1.74, 1.37, 2.72, 0.85, 0.64, dict(rho=.95, ws=.31, rf=.45, rr=.74, bw=.86, rear_curve=.45, tail_top=.66, deck=.70, nose_top=.54, hood_f=.56, nose_pinch=.05,
         nose_round=.08, tail_round=.10, wheel="spoke5", flare=.015, extras=[("exhaust", 2, .32, .07)],
-        decals=[F("chrome", ellipse(.50, .645, .175, .155, 16), 1), F("chrome", ellipse(.765, .635, .195, .175, 16, -6), 1),
-                F("headlight", ellipse(.50, .645, .155, .135, 16), 2), F("headlight", ellipse(.765, .635, .175, .155, 16, -6), 2),
-                F("chrome", ellipse(.50, .645, .105, .09, 14), 3), F("lit:ffffff", ellipse(.50, .645, .08, .068, 12), 4),
-                F("chrome", ellipse(.765, .635, .12, .105, 14), 3), F("lit:ffffff", ellipse(.765, .635, .092, .078, 12), 4),
+        decals=[F("chrome", peanut((.52, .645, .30, .27), (.775, .635, .32, .29)), 1), F("headlight", peanut((.52, .645, .26, .23), (.775, .635, .28, .25)), 2),
+                F("chrome", ellipse(.52, .645, .17, .15, 14), 3), F("lit:ffffff", ellipse(.52, .645, .13, .11, 12), 4),
+                F("chrome", ellipse(.775, .635, .19, .17, 14), 3), F("lit:ffffff", ellipse(.775, .635, .15, .13, 12), 4),
                 F("chrome", [(-.30, .46), (.30, .46), (.26, .76), (-.26, .76)], 1), F("grille", [(-.26, .49), (.26, .49), (.23, .73), (-.23, .73)], 2),
                 F("chrome", rrect(0, .565, .48, .025, .3), 3), F("chrome", rrect(0, .655, .44, .025, .3), 3),
                 F("chrome", ellipse(0, .61, .10, .13, 14), 4), F("grille", ellipse(0, .61, .075, .10, 14), 5),
