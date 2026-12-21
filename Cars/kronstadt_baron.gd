@@ -12,10 +12,10 @@ var zero_to_hundred_display := 6.5
 func _ready():
 	# GAMEPLAY STATS
 	mass = 1855.0
-	horsepower = 306
+	horsepower = 274
 	max_rpm = 6000.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.5
+	zero_to_hundred = 6.7
 	top_speed_kmh = 250   # electronically limited
 
 	transmission = "Rear wheel drive"

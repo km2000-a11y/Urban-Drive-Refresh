@@ -47,7 +47,9 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Zenith Stingray",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Prince",
+		"Strandberg Jetstream"
 	],
 
 	"urban": [
@@ -56,8 +58,8 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
-		"Schroder Prince",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Zenith Panther"
 	],
 
 	"sport": [
@@ -154,7 +156,8 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Zenith Diplomat",
 		"Zenith Centerback",
-		"Zenith Stingray"
+		"Zenith Stingray",
+		"Zenith Panther"
 	],
 
 	"businessman_racers": [
@@ -173,7 +176,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Brutus Dragster",
 		"Brutus Ambassador",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Strandberg Jetstream"
 	],
 
 	"japanese_cup": [
@@ -187,7 +191,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Hoshi Orion",
 		"Kaze Sprite",
-		"Tsubasa Raiden"
+		"Tsubasa Raiden",
+		"Zenith Panther"
 	],
 
 	"diesel_masters": [
@@ -206,7 +211,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Zenith Panther"
 	],
 
 	"urban_performance_cars": [
@@ -217,7 +223,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Zenith Centerback",
 		"Brutus Matador",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Zenith Panther"
 	],
 
 	"eisenach_cup": [
@@ -246,7 +253,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Zenith Panther"
 	],
 
 	"berkshire_cup": [
@@ -306,7 +314,9 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Strandberg Jetstream",
+		"Zenith Panther"
 	],
 
 	"low_displacement_challenge": [
@@ -320,7 +330,8 @@ var class_lists: Dictionary = {
 	"swedish_cup": [
 		"Strandberg Predator",
 		"Strandberg Colosso",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Strandberg Jetstream"
 	],
 
 	"gentleman_racers": [
@@ -438,7 +449,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Kronstadt Vesper",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Zenith Panther"
 	],
 
 	"colin_tribute": [
@@ -458,7 +470,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Hoshi Orion",
 		"Strandberg Courier",
-		"Brutus Sunstrike"
+		"Brutus Sunstrike",
+		"Strandberg Jetstream"
 	],
 
 	"rally_legends": [
@@ -494,7 +507,8 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Strandberg Predator",
 		"Brutus Matador",
-		"Brutus Ambassador"
+		"Brutus Ambassador",
+		"Strandberg Jetstream"
 	],
 
 	"sleeper_showdown": [
@@ -510,7 +524,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Kaze Typhoon",
 		"Brutus Dragster",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Jetstream"
 	],
 
 	"transatlantic": [
@@ -597,6 +612,8 @@ var car_scene_paths = {
 	"Kronstadt Vesper":"res://Cars/clk500.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
+	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
+	"Zenith Panther":"res://Cars/infiniti_fx45.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
@@ -1226,6 +1243,21 @@ var car_colors = {
 		Color8(25,35,60),      # Black Opal
 		Color8(190,180,160),   # Desert Silver
 		Color8(100,20,30)      # Almandine Red
+	],
+	"Strandberg Jetstream":[
+		Color8(35,85,165),     # Lightning Blue (default)
+		Color8(235,190,20),    # Monte Carlo Yellow
+		Color8(15,15,17),      # Black
+		Color8(175,178,182),   # Silver
+		Color8(95,98,104)      # Steel Grey
+	],
+	"Zenith Panther":[
+		Color8(176,178,180),   # Liquid Platinum (default)
+		Color8(15,15,18),      # Black Obsidian
+		Color8(70,72,78),      # Diamond Graphite
+		Color8(236,236,230),   # Moonlight White
+		Color8(130,55,30),     # Autumn Rust
+		Color8(40,60,95)       # Twilight Blue
 	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)

@@ -83,6 +83,8 @@ var car_prices := {
 	"Kronstadt Vesper": 95000,
 	"Brutus Ambassador": 48000,
 	"Kronstadt Baron": 85000,
+	"Strandberg Jetstream": 40000,
+	"Zenith Panther": 70000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
 	"Strandberg Courier": 38000,
@@ -157,6 +159,8 @@ var car_sell_prices := {
 	"Kronstadt Vesper": 71250,
 	"Brutus Ambassador": 36000,
 	"Kronstadt Baron": 63750,
+	"Strandberg Jetstream": 30000,
+	"Zenith Panther": 52500,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
 	"Strandberg Courier": 28500,
@@ -801,6 +805,21 @@ var car_colors = {
 		Color8(190,180,160),   # Desert Silver
 		Color8(100,20,30)      # Almandine Red
 	],
+	"Strandberg Jetstream":[
+		Color8(35,85,165),     # Lightning Blue (default)
+		Color8(235,190,20),    # Monte Carlo Yellow
+		Color8(15,15,17),      # Black
+		Color8(175,178,182),   # Silver
+		Color8(95,98,104)      # Steel Grey
+	],
+	"Zenith Panther":[
+		Color8(176,178,180),   # Liquid Platinum (default)
+		Color8(15,15,18),      # Black Obsidian
+		Color8(70,72,78),      # Diamond Graphite
+		Color8(236,236,230),   # Moonlight White
+		Color8(130,55,30),     # Autumn Rust
+		Color8(40,60,95)       # Twilight Blue
+	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)
 		Color8(150,20,25),     # Velocity Red
@@ -892,10 +911,10 @@ var urban_list = [
 	"Brutus Mammoth",
 	"Strandberg Predator",
 	"Kronstadt Atrocity",
-	"Schroder Prince",
 	"Brutus Dragster",
 	"Zenith Centerback",
 	"Brutus Matador",
+	"Zenith Panther",
 ]
 
 var sedans_list = [
@@ -905,6 +924,8 @@ var sedans_list = [
 	"Zenith Stingray",
 	"Kuro Vault",
 	"Berkshire Mocha",
+	"Schroder Prince",
+	"Strandberg Jetstream",
 ]
 
 var everyman_list = [
@@ -1133,6 +1154,18 @@ var sedans = {
 	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
 	"TRANSMISSION: REAR-WHEEL DRIVE"
 ],
+	"Schroder Prince":[
+		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
+		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Strandberg Jetstream":[
+		"", "Country: Sweden", "HP: 230", "WEIGHT: 1435 KG",
+		"0-100 KM/H: 6.8s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
 }
 
 var urban_racers = {
@@ -1183,11 +1216,10 @@ var urban_racers = {
 		"ENGINE: V8 5.3L", "ASPIRATION: NA", "TORQUE: 438 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-
-	"Schroder Prince":[
-		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
-		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
+	"Zenith Panther":[
+		"", "Country: Japan", "HP: 315", "WEIGHT: 1940 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 446 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
@@ -1610,6 +1642,8 @@ var car_scene_paths = {
 	"Kronstadt Vesper":"res://Cars/clk500.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
+	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
+	"Zenith Panther":"res://Cars/infiniti_fx45.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
@@ -2916,6 +2950,8 @@ func car_has_bodykits() -> bool:
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
+		"Strandberg Jetstream",
+		"Zenith Panther",
 		"Kaze Typhoon",
 		"Hoshi Orion",
 		"Strandberg Courier",
