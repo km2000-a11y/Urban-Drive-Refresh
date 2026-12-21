@@ -82,7 +82,9 @@ var car_prices := {
 	"Brutus Matador II": 120000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
-	"Strandberg Courier": 38000
+	"Strandberg Courier": 38000,
+	"Brutus Sunstrike": 52000,
+	"Eisenach Lynx": 92000
 }
 var car_sell_prices := {
 	# 4x4 SUV
@@ -149,7 +151,9 @@ var car_sell_prices := {
 	"Brutus Matador II": 73500,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
-	"Strandberg Courier": 28500
+	"Strandberg Courier": 28500,
+	"Brutus Sunstrike": 39000,
+	"Eisenach Lynx": 69000
 }
 
 
@@ -784,6 +788,23 @@ var car_colors = {
 		Color8(238,238,235),   # Ice White
 		Color8(100,102,106),   # Titanium Grey
 		Color8(35,50,80)       # Barents Blue
+	],
+	"Brutus Sunstrike":[
+		Color8(160,15,20),     # Liquid Red (default)
+		Color8(40,45,60),      # Mysterious
+		Color8(175,178,182),   # Cool Silver
+		Color8(15,15,15),      # Black
+		Color8(95,98,102),     # Sly Gray
+		Color8(235,190,20)     # Mean Yellow
+	],
+	"Eisenach Lynx":[
+		Color8(25,40,75),      # Monaco Blue (default)
+		Color8(240,240,236),   # Alpine White
+		Color8(20,22,26),      # Black Sapphire
+		Color8(180,183,186),   # Titanium Silver
+		Color8(80,82,88),      # Space Grey
+		Color8(150,20,25),     # Vermilion Red
+		Color8(130,105,80)     # Mojave
 	]
 
 }
@@ -845,6 +866,10 @@ var torque_monsters_list = [
 ]
 
 var sports_roadster_list = [
+	"Brutus Sunstrike",
+	"Kestrel Speedster",
+	"Brutus Stormbird",
+	"Eisenach Lynx"
 ]
 
 var sport_list = [
@@ -1101,7 +1126,18 @@ var urban_racers = {
 }
 
 var sports_roadster = {
-
+	"Brutus Sunstrike":[
+		"", "Country: USA", "HP: 260", "WEIGHT: 1340 KG",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 229 KM/H",
+		"ENGINE: L4 2.0L", "ASPIRATION: Turbo", "TORQUE: 353 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Eisenach Lynx":[
+		"", "Country: Germany", "HP: 360", "WEIGHT: 1850 KG",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.8L", "ASPIRATION: NA", "TORQUE: 490 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	]
 }
 
 var sport = {
@@ -1464,7 +1500,9 @@ var car_scene_paths = {
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
-	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn"
+	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
+	"Brutus Sunstrike":"res://Cars/solstice_gxp.tscn",
+	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn"
 
 }
 
@@ -2124,9 +2162,9 @@ func _on_select_pressed() -> void:
 	# =========================
 
 	Cars.on_car_selected(car_name)
-	# Everyman mixes cars from other classes: race against the class it was picked from.
-	if car_class == "everyman" and GameMode.game_mode != "Club Cups":
-		Cars.selected_class = "everyman"
+	# Everyman and Sports Roadsters mix cars from other classes: race against the class it was picked from.
+	if car_class in ["everyman", "sports_roadster"] and GameMode.game_mode != "Club Cups":
+		Cars.selected_class = car_class
 	Cars.selected_car_name = car_name
 	Cars.selected_car = Cars.car_scene_paths.get(car_name, "")
 	Cars.selected_color = car_colors.get(car_name, [])[color_index]
@@ -2188,6 +2226,7 @@ func _update_class_locks():
 		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
 		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
+		$Control/ClassList/SportsRoadsters.disabled = not RoadChallengeSave.unlocked.get("sports_roadster", false)
 		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
 		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
 		$Control/ClassList/Supercars.disabled = not RoadChallengeSave.unlocked["supercars"]
@@ -2319,7 +2358,7 @@ func get_stats_for(name: String) -> Array:
 		"everyman":
 			return get_base_stats_for(name)
 		"sports_roadster":
-			return sports_roadster[name]
+			return get_base_stats_for(name)
 		"sport":
 			return sport[name]
 		"sport_racing":
@@ -2619,7 +2658,7 @@ func _on_sports_roadsters_pressed() -> void:
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(sports_roadster[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2724,5 +2763,7 @@ func car_has_bodykits() -> bool:
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Brutus Sunstrike",
+		"Eisenach Lynx"
 	]
