@@ -1,6 +1,6 @@
 extends CarController
 
-# 2007 Buick LaCrosse Super: 5.3 L LS4 V8, 4-speed automatic, front-wheel drive.
+# 2008 Pontiac Grand Prix GXP body on 2007 Buick LaCrosse Super specs: 5.3 L LS4 V8, 4-speed automatic, front-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Dragster"
