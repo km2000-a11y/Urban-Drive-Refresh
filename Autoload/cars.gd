@@ -97,6 +97,13 @@ var class_lists: Dictionary = {
 	"special": [
 		"Berkshire Sheriff"
 	],
+
+	"everyman": [
+		"Hoshi Orion",
+		"Kaze Typhoon",
+		"Zenith Stingray",
+		"Brutus Matador"
+	],
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
@@ -157,7 +164,8 @@ var class_lists: Dictionary = {
 		"Zenith Stingray",
 		"Zenith Diplomat",
 		"Zenith Centerback",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Hoshi Orion"
 	],
 
 	"diesel_masters": [
@@ -176,7 +184,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Hoshi Orion"
 	],
 
 	"urban_performance_cars": [
@@ -261,7 +270,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Matador II",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Hoshi Orion"
 	],
 
 	"low_displacement_challenge": [
@@ -400,7 +410,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Hoshi Orion"
 	],
 
 	"rally_legends": [
@@ -408,7 +419,8 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Schroder Prince",
 		"Strandberg Regent",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		"Hoshi Orion"
 	],
 
 	"featherweights": [
@@ -447,7 +459,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Berkshire Blunt",
 		"Kaze Typhoon",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Hoshi Orion"
 	],
 
 	"transatlantic": [
@@ -532,7 +545,8 @@ var car_scene_paths = {
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
-	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn"
+	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
+	"Hoshi Orion":"res://Cars/legacy_gt.tscn"
 
 }
 var radar_target_speeds := {
@@ -545,7 +559,8 @@ var radar_target_speeds := {
 	"sport": 210,
 	"sport_racing": 250,
 	"supercars": 270,
-	"special": 230
+	"special": 230,
+	"everyman": 205
 }
 var car_colors = {
 
@@ -1155,6 +1170,15 @@ var car_colors = {
 		Color8(15,15,18),      # Onyx Black
 		Color8(235,235,232),   # Pearl White
 		Color8(170,172,176)    # Sunlight Silver
+	],
+	"Hoshi Orion":[
+		Color8(20,35,90),      # Regal Blue Pearl (default)
+		Color8(110,15,25),     # Garnet Red Pearl
+		Color8(175,178,182),   # Brilliant Silver
+		Color8(15,15,17),      # Obsidian Black Pearl
+		Color8(235,235,228),   # Satin White Pearl
+		Color8(180,160,120),   # Champagne Gold Opal
+		Color8(90,94,100)      # Diamond Gray
 	]
 }
 

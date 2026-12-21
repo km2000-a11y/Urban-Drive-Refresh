@@ -49,6 +49,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Urban Performance Cars"
 
+[node name="Everyman" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Everyman Performance Cars"
+
 [node name="SportsRoadsters" type="Button" parent="Control/ClassList"]
 visible = false
 layout_mode = 2
@@ -352,6 +357,7 @@ offset_bottom = 614.0
 [connection signal="pressed" from="Control/ClassList/TorqueMonsters" to="." method="_on_torque_monsters_pressed"]
 [connection signal="pressed" from="Control/ClassList/Sedans" to="." method="_on_sedans_pressed"]
 [connection signal="pressed" from="Control/ClassList/UrbanRacers" to="." method="_on_urban_racers_pressed"]
+[connection signal="pressed" from="Control/ClassList/Everyman" to="." method="_on_everyman_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportsRoadsters" to="." method="_on_sports_roadsters_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportCoupe" to="." method="_on_sport_coupe_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportRacing" to="." method="_on_sport_racing_pressed"]

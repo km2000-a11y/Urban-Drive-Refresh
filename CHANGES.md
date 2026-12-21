@@ -66,6 +66,8 @@ Changes on top of the original commit (`3rtr`).
 - New compact car: the Kaze Typhoon, a 2006 Mazdaspeed 6 (274 hp turbo AWD, 6-speed manual, 0-100 5.8 s, 240 km/h) with two body kits. Races in Street Tuners, Japanese Cup, All Wheel Grip, Boost Club, Sleeper Showdown and Under 400 HP.
 - Brutus Dragster reworked from a 2004 Pontiac GTO coupe into a 2007 Buick LaCrosse Super (5.3 L V8, 300 hp, front-wheel drive, 4-speed auto). It is now an urban sedan everywhere (`cars.gd` had it in sport), leaves Coupe Clash and Grand Touring, and joins Businessman Racers, V8 Fury and Sleeper Showdown. Files renamed to `lacrosse_super`.
 - Brutus Dragster's body redone as a 2008 Pontiac Grand Prix GXP (twin-port grille, hood vents, pedestal spoiler); it keeps the LaCrosse Super's specs, colours and file names.
+- New car: Hoshi Orion, a 2004 Subaru Legacy GT (2.0 L turbo flat-four, 276 hp, AWD, 5-speed manual, 0-100 5.9 s, 240 km/h) with two body kits.
+- New car select class, Everyman Performance Cars: Hoshi Orion, Kaze Typhoon, Zenith Stingray and Brutus Matador. A car picked from this tab races the other Everyman cars; the class is locked in Road Challenge.
 - Brutus Mammoth reworked from an F-150-style pickup into a 2006 Trailblazer SS-style sport SUV (6.0 L V8, 395 hp, 0-60 mph 5.7 s, 245 km/h); its files are now `Cars/trailblazer_ss.tscn`/`.gd` and `Models/Cars/trailblazer_ss/`.
 - Kronstadt Atrocity reworked from an E55-style sedan into a boxy 2001 ML55 AMG-style SUV (5.4 L V8, 347 hp, AWD, 0-100 6.3 s, 254 km/h); its files are now `Cars/ml_55.tscn`/`.gd` and `Models/Cars/ml_55/`.
 - Club Cups race wins pay $7,000 instead of $4,000, set once in `ClubCups.RACE_WIN_REWARD` for the race, elimination and radar win screens.
