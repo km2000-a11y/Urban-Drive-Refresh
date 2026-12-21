@@ -47,7 +47,6 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Zenith Stingray",
-		"Strandberg Regent",
 		"Berkshire Mocha"
 	],
 
@@ -102,7 +101,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Zenith Stingray",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Strandberg Courier"
 	],
 	"colossus": [
 	"Colossus Titan Max",
@@ -141,7 +141,6 @@ var class_lists: Dictionary = {
 	"businessman_racers": [
 		"Brutus Miami",
 		"Kuro Vault",
-		"Strandberg Regent",
 		"Strandberg Predator",
 		"Zenith Diplomat",
 		"Zenith Centerback",
@@ -170,7 +169,7 @@ var class_lists: Dictionary = {
 
 	"diesel_masters": [
 		"Berkshire Siamese",
-		"Strandberg Regent"
+		"Strandberg Courier"
 	],
 
 	"all_wheel_grip": [
@@ -180,7 +179,6 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
-		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
@@ -252,7 +250,6 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Zenith Horizon",
 		"Kuro Serenity",
-		"Strandberg Regent",
 		"Berkshire Mocha",
 		"Mir Cars Goblin",
 		"Brutus Miami",
@@ -271,7 +268,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Courier"
 	],
 
 	"low_displacement_challenge": [
@@ -283,7 +281,7 @@ var class_lists: Dictionary = {
 	"swedish_cup": [
 		"Strandberg Predator",
 		"Strandberg Colosso",
-		"Strandberg Regent"
+		"Strandberg Courier"
 	],
 
 	"gentleman_racers": [
@@ -406,19 +404,18 @@ var class_lists: Dictionary = {
 	"boost_club": [
 		"Straeda Volant",
 		"Strandberg Predator",
-		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Courier"
 	],
 
 	"rally_legends": [
 		"Schroder Rally",
 		"Schroder Atrix Q32",
 		"Schroder Prince",
-		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Hoshi Orion"
 	],
@@ -489,7 +486,6 @@ var car_scene_paths = {
 	"Schroder Atrix Q32":"res://Cars/audi_tt.tscn",
 
 	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
-	"Strandberg Regent":"res://Cars/e320.tscn",
 
 
 	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
@@ -546,7 +542,8 @@ var car_scene_paths = {
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
-	"Hoshi Orion":"res://Cars/legacy_gt.tscn"
+	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
+	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn"
 
 }
 var radar_target_speeds := {
@@ -1014,29 +1011,6 @@ var car_colors = {
 	Color8(20, 65, 35),    # Designo Green
 	Color8(120, 20, 20)    # Designo Red
 ],
-"Strandberg Regent": [
-
-	Color8(245, 245, 245), # Ice White (default)
-
-	Color8(20, 20, 20),    # Onyx Black
-
-	Color8(185, 185, 185), # Scandinavian Silver
-
-	Color8(105, 105, 105), # Granite Grey
-
-	Color8(20, 40, 80),    # Nautic Blue
-
-	Color8(135, 155, 170), # Ice Blue Metallic
-
-	Color8(35, 65, 45),    # Pine Green
-
-	Color8(115, 105, 90),  # Nordic Beige
-
-	Color8(110, 20, 20),   # Deep Bordeaux
-
-	Color8(70, 85, 105)    # Fjord Blue Grey
-
-],
 
 
 # SUPERCARS
@@ -1179,6 +1153,14 @@ var car_colors = {
 		Color8(235,235,228),   # Satin White Pearl
 		Color8(180,160,120),   # Champagne Gold Opal
 		Color8(90,94,100)      # Diamond Gray
+	],
+	"Strandberg Courier":[
+		Color8(170,173,177),   # Silver Metallic (default)
+		Color8(20,22,26),      # Black Sapphire
+		Color8(140,20,25),     # Passion Red
+		Color8(238,238,235),   # Ice White
+		Color8(100,102,106),   # Titanium Grey
+		Color8(35,50,80)       # Barents Blue
 	]
 }
 

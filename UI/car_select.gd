@@ -37,7 +37,6 @@ var car_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 60000,
-	"Strandberg Regent": 55000,
 	"Brutus Miami": 75000,
 	"Berkshire Mocha": 80000,
 	"Kuro Vault": 85000,
@@ -82,7 +81,8 @@ var car_prices := {
 	"Brutus Stormbird": 90000,
 	"Brutus Matador II": 120000,
 	"Kaze Typhoon": 65000,
-	"Hoshi Orion": 62000
+	"Hoshi Orion": 62000,
+	"Strandberg Courier": 38000
 }
 var car_sell_prices := {
 	# 4x4 SUV
@@ -104,7 +104,6 @@ var car_sell_prices := {
 
 	# Executive
 	"Mir Cars Goblin": 45000,
-	"Strandberg Regent": 41250,
 	"Brutus Miami": 56250,
 	"Berkshire Mocha": 60000,
 	"Kuro Vault": 63750,
@@ -149,7 +148,8 @@ var car_sell_prices := {
 	"Brutus Stormbird": 67500,
 	"Brutus Matador II": 73500,
 	"Kaze Typhoon": 48750,
-	"Hoshi Orion": 46500
+	"Hoshi Orion": 46500,
+	"Strandberg Courier": 28500
 }
 
 
@@ -622,29 +622,6 @@ var car_colors = {
 	Color8(20, 65, 35),    # Designo Green
 	Color8(120, 20, 20)    # Designo Red
 ],
-"Strandberg Regent": [
-
-	Color8(245, 245, 245), # Ice White (default)
-
-	Color8(20, 20, 20),    # Onyx Black
-
-	Color8(185, 185, 185), # Scandinavian Silver
-
-	Color8(105, 105, 105), # Granite Grey
-
-	Color8(20, 40, 80),    # Nautic Blue
-
-	Color8(135, 155, 170), # Ice Blue Metallic
-
-	Color8(35, 65, 45),    # Pine Green
-
-	Color8(115, 105, 90),  # Nordic Beige
-
-	Color8(110, 20, 20),   # Deep Bordeaux
-
-	Color8(70, 85, 105)    # Fjord Blue Grey
-
-],
 
 
 # SUPERCARS
@@ -799,6 +776,14 @@ var car_colors = {
 		Color8(235,235,228),   # Satin White Pearl
 		Color8(180,160,120),   # Champagne Gold Opal
 		Color8(90,94,100)      # Diamond Gray
+	],
+	"Strandberg Courier":[
+		Color8(170,173,177),   # Silver Metallic (default)
+		Color8(20,22,26),      # Black Sapphire
+		Color8(140,20,25),     # Passion Red
+		Color8(238,238,235),   # Ice White
+		Color8(100,102,106),   # Titanium Grey
+		Color8(35,50,80)       # Barents Blue
 	]
 
 }
@@ -845,7 +830,6 @@ var sedans_list = [
 	"Zenith Diplomat",
 	"Zenith Stingray",
 	"Kuro Vault",
-	"Strandberg Regent",
 	"Berkshire Mocha",
 ]
 
@@ -853,7 +837,8 @@ var everyman_list = [
 	"Hoshi Orion",
 	"Kaze Typhoon",
 	"Zenith Stingray",
-	"Brutus Matador"
+	"Brutus Matador",
+	"Strandberg Courier"
 ]
 
 var torque_monsters_list = [
@@ -992,6 +977,12 @@ var everyman = {
 		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
 		"ENGINE: H4 2.0L", "ASPIRATION: Turbo", "TORQUE: 343 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Strandberg Courier":[
+		"", "Country: Sweden", "HP: 177", "WEIGHT: 1450 KG",
+		"0-100 KM/H: 8.3s", "TOP SPEED: 225 KM/H",
+		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo", "TORQUE: 400 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
 }
 
@@ -1012,13 +1003,6 @@ var sedans = {
 		"ENGINE: V8 4.2L", "ASPIRATION: NA",
 		"TORQUE: 420 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-	"Strandberg Regent":[
-		"", "Country: Germany", "HP: 233", "WEIGHT: 1665 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 250 KM/H",
-		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo",
-		"TORQUE: 410 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 	"Zenith Touring":[
 		"", "Country: Japan", "HP: 340", "WEIGHT: 1850 KG",
@@ -1420,7 +1404,6 @@ var car_scene_paths = {
 	"Schroder Atrix Q32":"res://Cars/audi_tt.tscn",
 	"Straeda B32":"res://Cars/cooper_s.tscn",
 	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
-	"Strandberg Regent":"res://Cars/e320.tscn",
 
 
 	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
@@ -1480,7 +1463,8 @@ var car_scene_paths = {
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
-	"Hoshi Orion":"res://Cars/legacy_gt.tscn"
+	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
+	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn"
 
 }
 
@@ -2739,5 +2723,6 @@ func car_has_bodykits() -> bool:
 		"Brutus Stormbird",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Courier"
 	]

@@ -75,7 +75,6 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Zenith Stingray",
-		"Strandberg Regent",
 		"Berkshire Mocha"
 	],
 
@@ -130,7 +129,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Zenith Stingray",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Strandberg Courier"
 	],
 	"colossus": [
 	"Colossus Titan Max",
@@ -169,7 +169,6 @@ var class_lists: Dictionary = {
 	"businessman_racers": [
 		"Brutus Miami",
 		"Kuro Vault",
-		"Strandberg Regent",
 		"Strandberg Predator",
 		"Zenith Diplomat",
 		"Zenith Centerback",
@@ -198,7 +197,7 @@ var class_lists: Dictionary = {
 
 	"diesel_masters": [
 		"Berkshire Siamese",
-		"Strandberg Regent"
+		"Strandberg Courier"
 	],
 
 	"all_wheel_grip": [
@@ -208,7 +207,6 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
-		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
@@ -279,7 +277,6 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Zenith Horizon",
 		"Kuro Serenity",
-		"Strandberg Regent",
 		"Berkshire Mocha",
 		"Mir Cars Goblin",
 		"Brutus Miami",
@@ -298,7 +295,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Courier"
 	],
 
 	"low_displacement_challenge": [
@@ -310,7 +308,7 @@ var class_lists: Dictionary = {
 	"swedish_cup": [
 		"Strandberg Predator",
 		"Strandberg Colosso",
-		"Strandberg Regent"
+		"Strandberg Courier"
 	],
 
 	"gentleman_racers": [
@@ -433,19 +431,18 @@ var class_lists: Dictionary = {
 	"boost_club": [
 		"Straeda Volant",
 		"Strandberg Predator",
-		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Courier"
 	],
 
 	"rally_legends": [
 		"Schroder Rally",
 		"Schroder Atrix Q32",
 		"Schroder Prince",
-		"Strandberg Regent",
 		"Berkshire Siamese",
 		"Hoshi Orion"
 	],

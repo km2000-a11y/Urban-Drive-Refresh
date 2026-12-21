@@ -16,7 +16,6 @@ CARS = {
 "Brutus Miami":("mg_zt_260","2002 Cadillac Seville STS"),
 "Kuro Vault":("lexus_ls430","1998 Lexus LS400"),
 "Zenith Diplomat":("q45","1999 Infiniti Q45t"),
-"Strandberg Regent":("e320","2006 Volvo S80 D5"),
 "Berkshire Mocha":("jaguar_xj8_2006","2006 Jaguar XJ8"),
 "Brutus Mammoth":("trailblazer_ss","2006 Chevrolet Trailblazer SS"),
 "Strandberg Predator":("s60r","1996 Volvo 850R"),
