@@ -46,7 +46,6 @@ var torque_character_values := {
 	"Zenith Diplomat": TorqueCharacter.NORMAL,
 	"Zenith Centerback": TorqueCharacter.NORMAL,
 	"Brutus Matador": TorqueCharacter.HIGH_REV,
-	"Strandberg Regent": TorqueCharacter.DIESEL,
 	"Berkshire Mocha": TorqueCharacter.NORMAL,
 
 	# Urban Performance
@@ -86,7 +85,8 @@ var torque_character_values := {
 	"Brutus Stormbird": TorqueCharacter.SPORTS,
 	"Brutus Matador II": TorqueCharacter.TORQUEY,
 	"Kaze Typhoon": TorqueCharacter.SPORTS,
-	"Hoshi Orion": TorqueCharacter.SPORTS
+	"Hoshi Orion": TorqueCharacter.SPORTS,
+	"Strandberg Courier": TorqueCharacter.DIESEL
 }
 
 var stability_values := {
@@ -126,7 +126,6 @@ var stability_values := {
 	"Brutus Matador": 3.80,
 	"Berkshire Mocha": 4.80,
 	"Kuro Vault": 5.00,
-	"Strandberg Regent": 5.20,
 
 	# Compact
 	"Straeda Volant": 4.00,
@@ -147,7 +146,8 @@ var stability_values := {
 	"Brutus Stormbird": 3.00,
 	"Brutus Matador II": 3.60,
 	"Kaze Typhoon": 2.60,
-	"Hoshi Orion": 2.80
+	"Hoshi Orion": 2.80,
+	"Strandberg Courier": 4.00
 }
 var oversteer_values := {
 	# AWD SUVs
@@ -158,7 +158,6 @@ var oversteer_values := {
 
 	# Executive
 	"Kuro Vault": 0.01,
-	"Strandberg Regent": 0.02,
 	"Mir Cars Goblin": 0.05,
 	"Zenith Diplomat": 0.10,
 	"Zenith Centerback": 0.12,
@@ -214,7 +213,8 @@ var oversteer_values := {
 	"Brutus Stormbird": 4.00,
 	"Brutus Matador II": 1.00,
 	"Kaze Typhoon": 0.80,
-	"Hoshi Orion": 1.00
+	"Hoshi Orion": 1.00,
+	"Strandberg Courier": 0.10
 }
 enum Layout {
 	FFT, # Front engine, front wheel drive, transverse
@@ -360,7 +360,6 @@ var engine_type_values = {
 	"Zenith Diplomat": EngineType.V8_LUXURY,
 	"Zenith Centerback": EngineType.V8_LUXURY,
 	"Brutus Matador": EngineType.V8_LUXURY,
-	"Strandberg Regent": EngineType.DIESEL_I6,
 	"Berkshire Mocha": EngineType.V8_LUXURY,
 
 	# Urban Performance
@@ -400,7 +399,8 @@ var engine_type_values = {
 	"Brutus Stormbird": EngineType.V8_LUXURY,
 	"Brutus Matador II": EngineType.I6_TURBO,
 	"Kaze Typhoon": EngineType.I4_TURBO,
-	"Hoshi Orion": EngineType.I4_TURBO
+	"Hoshi Orion": EngineType.I4_TURBO,
+	"Strandberg Courier": EngineType.DIESEL_I6
 }
 
 var wheelbase := 2.5
@@ -481,7 +481,6 @@ var layout_values := {
 	"Zenith Diplomat": Layout.FFL,
 	"Zenith Centerback": Layout.FFL,
 	"Brutus Matador": Layout.FFT,
-	"Strandberg Regent": Layout.FR,
 	"Berkshire Mocha": Layout.FR,
 
 	# Urban Performance
@@ -521,7 +520,8 @@ var layout_values := {
 	"Brutus Stormbird": Layout.FR,
 	"Brutus Matador II": Layout.FAT,
 	"Kaze Typhoon": Layout.FAT,
-	"Hoshi Orion": Layout.FAL
+	"Hoshi Orion": Layout.FAL,
+	"Strandberg Courier": Layout.FFT
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"

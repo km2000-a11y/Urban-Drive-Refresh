@@ -1,14 +1,26 @@
-[gd_scene load_steps=17 format=3 uid="uid://brvgrsxad74wv"]
+[gd_scene load_steps=19 format=3]
 
-[ext_resource type="Script" uid="uid://cecgroqf5slhq" path="res://Cars/e_320.gd" id="1_4pf88"]
-[ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_4mwud"]
-[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_4mwud"]
-[ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="3_4pf88"]
-[ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_wt33b"]
-[ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_thw0x"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/e320/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/e320/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="Script" uid="uid://ca5ddvxdv8n3o" path="res://Cars/strandberg_courier.gd" id="1_vrity"]
+
+[ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
+
+[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_8b1ay"]
+
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
+
+[ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
+
+[ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s40_d5/shell.res" id="ud_shell"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s40_d5/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s40_d5/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s40_d5/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
@@ -41,50 +53,51 @@ color_ramp = SubResource("GradientTexture1D_nfu50")
 [sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
 size = Vector2(0.5, 0.5)
 
-[node name="E320 CDI" type="CharacterBody3D"]
+[node name="S40 D5" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
-script = ExtResource("1_4pf88")
+script = ExtResource("1_vrity")
 
 [node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179, 2, 8)
 current = true
 fov = 55.0
-script = ExtResource("2_4mwud")
+script = ExtResource("2_e4t44")
 target = NodePath("..")
 
 [node name="ModelRoot" type="Node3D" parent="."]
-transform = Transform3D(-1, 0, -2.11394e-07, 0, 1, 0, 1.50996e-07, 0, -1.4, 3.91593e-08, -0.315375, 0.25934)
+transform = Transform3D(-1.2, 0, -1.88745e-07, 0, 1, 0, 1.81195e-07, 0, -1.25, 0, -0.315375, 0)
 
 [node name="WheelHolder" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(0, -0.09936, 0, 0.1188, 0, 0, 0, 0, 0.0848571, -0.0954058, 0.224879, 0.039203)
+transform = Transform3D(0, -0.0828, 0, 0.1134, 0, 0, 0, 0, 0.09072, -0.0222624, 0.219479, 0.189056)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(0, 0.09936, 0, 0.1188, 0, 0, 0, 0, -0.0848571, -0.042876, 0.386309, 0.046363)
+transform = Transform3D(0, 0.0828, 0, 0.1134, 0, 0, 0, 0, -0.09072, -0.0840194, 0.380909, 0.196216)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0, -0.09936, 0, 0.1188, 0, 0, 0, 0, 0.0848571, 0.190719, 0.267635, 0.34084)
+transform = Transform3D(0, -0.0828, 0, 0.1134, 0, 0, 0, 0, 0.09072, 0.263862, 0.262235, 0.533584)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(0, 0.09936, 0, 0.1188, 0, 0, 0, 0, -0.0848571, 0.143886, 0.34368, -0.128288)
+transform = Transform3D(0, 0.0828, 0, 0.1134, 0, 0, 0, 0, -0.09072, 0.102742, 0.33828, 0.0644558)
 mesh = ExtResource("ud_wheel")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9, 0, 0, 0)
 
 [node name="Shell" type="MeshInstance3D" parent="ModelRoot/Body"]
 material_override = SubResource("StandardMaterial3D_udpaint")
@@ -93,13 +106,28 @@ mesh = ExtResource("ud_shell")
 [node name="Details" type="MeshInstance3D" parent="ModelRoot"]
 mesh = ExtResource("ud_details")
 
-[node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.267141, 0.197135, 0.913086)
-script = ExtResource("3_4mwud")
+[node name="BodyKit1" type="Node3D" parent="ModelRoot"]
+visible = false
 
-[node name="MeshInstance3D19" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.245142, 0.197135, 0.913086)
-script = ExtResource("3_4mwud")
+[node name="Kit" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
+mesh = ExtResource("ud_kit1")
+
+[node name="BodyKit2" type="Node3D" parent="ModelRoot"]
+visible = false
+
+[node name="Kit" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
+mesh = ExtResource("ud_kit2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.212459, -0.114314, -0.281275)
+script = ExtResource("3_e4t44")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.200447, -0.114314, -0.281275)
+script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0383226, 0.144474, -0.156084)
@@ -122,13 +150,13 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_4pf88")
+stream = ExtResource("3_8b1ay")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("4_wt33b")
+stream = ExtResource("4_ki686")
 
 [node name="CrashPlayer" type="AudioStreamPlayer3D" parent="."]
 
 [node name="SkidPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("5_thw0x")
+stream = ExtResource("5_bgsmp")
