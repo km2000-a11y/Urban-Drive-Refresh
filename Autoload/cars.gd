@@ -117,6 +117,12 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Kestrel Seabird"
 	],
+	"luxury_boat": [
+		"Brutus Ambassador",
+		"Brutus Miami",
+		"Zenith Diplomat",
+		"Kronstadt Baron"
+	],
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
@@ -165,7 +171,9 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Schroder Prince",
 		"Brutus Matador II",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Brutus Ambassador",
+		"Kronstadt Baron"
 	],
 
 	"japanese_cup": [
@@ -236,7 +244,9 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Dragster",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Brutus Ambassador",
+		"Kronstadt Baron"
 	],
 
 	"berkshire_cup": [
@@ -294,7 +304,9 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Brutus Ambassador",
+		"Kronstadt Baron"
 	],
 
 	"low_displacement_challenge": [
@@ -322,7 +334,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Tempest",
 		"Schroder Comet",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kronstadt Baron"
 	],
 
 	"american_thunder": [
@@ -339,7 +352,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Matador II",
-		"Brutus Sunstrike"
+		"Brutus Sunstrike",
+		"Brutus Ambassador"
 	],
 
 	"british_invasion": [
@@ -371,7 +385,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Eisenach Lynx",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kronstadt Baron"
 	],
 
 	"kestrel_max": [
@@ -422,7 +437,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kronstadt Baron"
 	],
 
 	"colin_tribute": [
@@ -477,7 +493,8 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Kuro Serenity",
 		"Strandberg Predator",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Ambassador"
 	],
 
 	"sleeper_showdown": [
@@ -578,6 +595,8 @@ var car_scene_paths = {
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
 	"Kronstadt Vesper":"res://Cars/clk500.tscn",
+	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
+	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
@@ -600,7 +619,8 @@ var radar_target_speeds := {
 	"special": 230,
 	"everyman": 205,
 	"sports_roadster": 215,
-	"lightweight_scouts": 190
+	"lightweight_scouts": 190,
+	"luxury_boat": 200
 }
 var car_colors = {
 
@@ -1188,6 +1208,24 @@ var car_colors = {
 		Color8(92,96,102),     # Tectite Grey
 		Color8(30,50,110),     # Capri Blue
 		Color8(190,180,160)    # Desert Silver
+	],
+	"Brutus Ambassador":[
+		Color8(18,18,20),      # Black Clearcoat (default)
+		Color8(180,182,186),   # Silver Frost
+		Color8(238,238,232),   # Performance White
+		Color8(110,20,28),     # Autumn Red
+		Color8(205,195,170),   # Light Parchment
+		Color8(60,62,66),      # Deep Charcoal
+		Color8(20,30,60)       # Midnight Blue
+	],
+	"Kronstadt Baron":[
+		Color8(18,18,20),      # Obsidian Black (default)
+		Color8(172,175,180),   # Brilliant Silver
+		Color8(236,236,232),   # Alabaster White
+		Color8(92,96,102),     # Tectite Grey
+		Color8(25,35,60),      # Black Opal
+		Color8(190,180,160),   # Desert Silver
+		Color8(100,20,30)      # Almandine Red
 	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)

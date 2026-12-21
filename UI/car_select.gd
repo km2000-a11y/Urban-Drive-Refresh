@@ -81,6 +81,8 @@ var car_prices := {
 	"Brutus Stormbird": 90000,
 	"Brutus Matador II": 120000,
 	"Kronstadt Vesper": 95000,
+	"Brutus Ambassador": 48000,
+	"Kronstadt Baron": 85000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
 	"Strandberg Courier": 38000,
@@ -153,6 +155,8 @@ var car_sell_prices := {
 	"Brutus Stormbird": 67500,
 	"Brutus Matador II": 73500,
 	"Kronstadt Vesper": 71250,
+	"Brutus Ambassador": 36000,
+	"Kronstadt Baron": 63750,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
 	"Strandberg Courier": 28500,
@@ -779,6 +783,24 @@ var car_colors = {
 		Color8(30,50,110),     # Capri Blue
 		Color8(190,180,160)    # Desert Silver
 	],
+	"Brutus Ambassador":[
+		Color8(18,18,20),      # Black Clearcoat (default)
+		Color8(180,182,186),   # Silver Frost
+		Color8(238,238,232),   # Performance White
+		Color8(110,20,28),     # Autumn Red
+		Color8(205,195,170),   # Light Parchment
+		Color8(60,62,66),      # Deep Charcoal
+		Color8(20,30,60)       # Midnight Blue
+	],
+	"Kronstadt Baron":[
+		Color8(18,18,20),      # Obsidian Black (default)
+		Color8(172,175,180),   # Brilliant Silver
+		Color8(236,236,232),   # Alabaster White
+		Color8(92,96,102),     # Tectite Grey
+		Color8(25,35,60),      # Black Opal
+		Color8(190,180,160),   # Desert Silver
+		Color8(100,20,30)      # Almandine Red
+	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)
 		Color8(150,20,25),     # Velocity Red
@@ -894,6 +916,13 @@ var everyman_list = [
 ]
 
 var torque_monsters_list = [
+]
+
+var luxury_boat_list = [
+	"Brutus Ambassador",
+	"Brutus Miami",
+	"Zenith Diplomat",
+	"Kronstadt Baron"
 ]
 
 var lightweight_scouts_list = [
@@ -1160,6 +1189,21 @@ var urban_racers = {
 		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
 		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	]
+}
+
+var luxury_boat = {
+	"Brutus Ambassador":[
+		"", "Country: USA", "HP: 275", "WEIGHT: 1755 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 240 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 373 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+	"Kronstadt Baron":[
+		"", "Country: Germany", "HP: 306", "WEIGHT: 1855 KG",
+		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1456,6 +1500,9 @@ func _ready():
 		$Control/ClassList/LightweightScouts.disabled = \
 			not _class_has_eligible(lightweight_scouts_list)
 
+		$Control/ClassList/LuxuryBoats.disabled = \
+			not _class_has_eligible(luxury_boat_list)
+
 		$Control/ClassList/TorqueMonsters.disabled = \
 			not _class_has_eligible(
 				torque_monsters_list
@@ -1561,6 +1608,8 @@ var car_scene_paths = {
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
 	"Kronstadt Vesper":"res://Cars/clk500.tscn",
+	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
+	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
@@ -1656,6 +1705,8 @@ func get_base_stats_for(name: String) -> Array:
 		return sports_roadster[name]
 	if lightweight_scouts.has(name):
 		return lightweight_scouts[name]
+	if luxury_boat.has(name):
+		return luxury_boat[name]
 	if sedans.has(name):
 		return sedans[name]
 	if sport.has(name):
@@ -2229,8 +2280,8 @@ func _on_select_pressed() -> void:
 	# =========================
 
 	Cars.on_car_selected(car_name)
-	# Everyman, Sports Roadsters and Lightweight Scouts mix cars from other classes: race against the class it was picked from.
-	if car_class in ["everyman", "sports_roadster", "lightweight_scouts"] and GameMode.game_mode != "Club Cups":
+	# Everyman, Sports Roadsters, Lightweight Scouts and Luxury Boats mix cars from other classes: race against the class it was picked from.
+	if car_class in ["everyman", "sports_roadster", "lightweight_scouts", "luxury_boat"] and GameMode.game_mode != "Club Cups":
 		Cars.selected_class = car_class
 	Cars.selected_car_name = car_name
 	Cars.selected_car = Cars.car_scene_paths.get(car_name, "")
@@ -2295,6 +2346,7 @@ func _update_class_locks():
 		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
 		$Control/ClassList/SportsRoadsters.disabled = not RoadChallengeSave.unlocked.get("sports_roadster", false)
 		$Control/ClassList/LightweightScouts.disabled = not RoadChallengeSave.unlocked.get("lightweight_scouts", false)
+		$Control/ClassList/LuxuryBoats.disabled = not RoadChallengeSave.unlocked.get("luxury_boat", false)
 		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
 		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
 		$Control/ClassList/Supercars.disabled = not RoadChallengeSave.unlocked["supercars"]
@@ -2393,6 +2445,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return sports_roadster_list
 		"lightweight_scouts":
 			return lightweight_scouts_list
+		"luxury_boat":
+			return luxury_boat_list
 		"torque_monsters":
 			return torque_monsters_list
 		"everyman":
@@ -2430,6 +2484,8 @@ func get_stats_for(name: String) -> Array:
 		"sports_roadster":
 			return get_base_stats_for(name)
 		"lightweight_scouts":
+			return get_base_stats_for(name)
+		"luxury_boat":
 			return get_base_stats_for(name)
 		"sport":
 			return sport[name]
@@ -2722,6 +2778,18 @@ func _on_torque_monsters_pressed() -> void:
 	_reset_color()
 
 
+func _on_luxury_boats_pressed() -> void:
+	car_class = "luxury_boat"
+
+	var list = _get_filtered_list(luxury_boat_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(get_base_stats_for(car_name), car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
 func _on_lightweight_scouts_pressed() -> void:
 	car_class = "lightweight_scouts"
 
@@ -2846,6 +2914,8 @@ func car_has_bodykits() -> bool:
 		"Brutus Stormbird",
 		"Brutus Matador II",
 		"Kronstadt Vesper",
+		"Brutus Ambassador",
+		"Kronstadt Baron",
 		"Kaze Typhoon",
 		"Hoshi Orion",
 		"Strandberg Courier",
