@@ -1,6 +1,6 @@
 extends CarController
 
-# 2006 Infiniti FX45: 4.5 L V8, 5-speed automatic, all-wheel drive.
+# 2010 Infiniti FX37 (S51) body. Keeps the stats it had as an FX45: 4.5 L V8, 5-speed automatic, all-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Zenith Panther"
