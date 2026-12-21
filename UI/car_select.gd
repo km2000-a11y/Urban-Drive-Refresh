@@ -1643,7 +1643,7 @@ var car_scene_paths = {
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
-	"Zenith Panther":"res://Cars/infiniti_fx45.tscn",
+	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
