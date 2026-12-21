@@ -85,7 +85,8 @@ var torque_character_values := {
 	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV,
 	"Brutus Stormbird": TorqueCharacter.SPORTS,
 	"Brutus Matador II": TorqueCharacter.TORQUEY,
-	"Kaze Typhoon": TorqueCharacter.SPORTS
+	"Kaze Typhoon": TorqueCharacter.SPORTS,
+	"Hoshi Orion": TorqueCharacter.SPORTS
 }
 
 var stability_values := {
@@ -145,7 +146,8 @@ var stability_values := {
 	"Colossus Titan Max": 12.00,
 	"Brutus Stormbird": 3.00,
 	"Brutus Matador II": 3.60,
-	"Kaze Typhoon": 2.60
+	"Kaze Typhoon": 2.60,
+	"Hoshi Orion": 2.80
 }
 var oversteer_values := {
 	# AWD SUVs
@@ -211,7 +213,8 @@ var oversteer_values := {
 	"Kestrel Guillotine": 24.00,
 	"Brutus Stormbird": 4.00,
 	"Brutus Matador II": 1.00,
-	"Kaze Typhoon": 0.80
+	"Kaze Typhoon": 0.80,
+	"Hoshi Orion": 1.00
 }
 enum Layout {
 	FFT, # Front engine, front wheel drive, transverse
@@ -396,7 +399,8 @@ var engine_type_values = {
 	"Bartoli Track Cruiser": EngineType.V12_EXOTIC,
 	"Brutus Stormbird": EngineType.V8_LUXURY,
 	"Brutus Matador II": EngineType.I6_TURBO,
-	"Kaze Typhoon": EngineType.I4_TURBO
+	"Kaze Typhoon": EngineType.I4_TURBO,
+	"Hoshi Orion": EngineType.I4_TURBO
 }
 
 var wheelbase := 2.5
@@ -516,7 +520,8 @@ var layout_values := {
 	"Bartoli Track Cruiser": Layout.MR,
 	"Brutus Stormbird": Layout.FR,
 	"Brutus Matador II": Layout.FAT,
-	"Kaze Typhoon": Layout.FAT
+	"Kaze Typhoon": Layout.FAT,
+	"Hoshi Orion": Layout.FAL
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"

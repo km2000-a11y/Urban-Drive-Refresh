@@ -81,7 +81,8 @@ var car_prices := {
 	"Mir Cars Athletic C70": 700000,
 	"Brutus Stormbird": 90000,
 	"Brutus Matador II": 120000,
-	"Kaze Typhoon": 65000
+	"Kaze Typhoon": 65000,
+	"Hoshi Orion": 62000
 }
 var car_sell_prices := {
 	# 4x4 SUV
@@ -147,7 +148,8 @@ var car_sell_prices := {
 	"Mir Cars Athletic C70": 525000,
 	"Brutus Stormbird": 67500,
 	"Brutus Matador II": 73500,
-	"Kaze Typhoon": 48750
+	"Kaze Typhoon": 48750,
+	"Hoshi Orion": 46500
 }
 
 
@@ -788,6 +790,15 @@ var car_colors = {
 		Color8(15,15,18),      # Onyx Black
 		Color8(235,235,232),   # Pearl White
 		Color8(170,172,176)    # Sunlight Silver
+	],
+	"Hoshi Orion":[
+		Color8(20,35,90),      # Regal Blue Pearl (default)
+		Color8(110,15,25),     # Garnet Red Pearl
+		Color8(175,178,182),   # Brilliant Silver
+		Color8(15,15,17),      # Obsidian Black Pearl
+		Color8(235,235,228),   # Satin White Pearl
+		Color8(180,160,120),   # Champagne Gold Opal
+		Color8(90,94,100)      # Diamond Gray
 	]
 
 }
@@ -836,6 +847,13 @@ var sedans_list = [
 	"Kuro Vault",
 	"Strandberg Regent",
 	"Berkshire Mocha",
+]
+
+var everyman_list = [
+	"Hoshi Orion",
+	"Kaze Typhoon",
+	"Zenith Stingray",
+	"Brutus Matador"
 ]
 
 var torque_monsters_list = [
@@ -965,6 +983,15 @@ var muscle = {
 		"0-100 KM/H: 5.6s", "TOP SPEED: 221 KM/H",
 		"ENGINE: V8 7.1L", "ASPIRATION: NA", "TORQUE: 560 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	]
+}
+
+var everyman = {
+	"Hoshi Orion":[
+		"", "Country: Japan", "HP: 276", "WEIGHT: 1430 KG",
+		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
+		"ENGINE: H4 2.0L", "ASPIRATION: Turbo", "TORQUE: 343 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
 
@@ -1338,6 +1365,9 @@ func _ready():
 		$Control/ClassList/UrbanRacers.disabled = \
 			not _class_has_eligible(urban_list)
 
+		$Control/ClassList/Everyman.disabled = \
+			not _class_has_eligible(everyman_list)
+
 		$Control/ClassList/Sedans.disabled = \
 			not _class_has_eligible(sedans_list)
 
@@ -1449,7 +1479,8 @@ var car_scene_paths = {
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
-	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn"
+	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
+	"Hoshi Orion":"res://Cars/legacy_gt.tscn"
 
 }
 
@@ -1542,6 +1573,8 @@ func get_base_stats_for(name: String) -> Array:
 		return sport[name]
 	if torque_monsters.has(name):
 		return torque_monsters[name]
+	if everyman.has(name):
+		return everyman[name]
 	if sport_racing.has(name):
 		return sport_racing[name]
 	if supercars.has(name):
@@ -1797,6 +1830,18 @@ func _on_urban_racers_pressed():
 
 	car_name = list[car_index]
 	update_car_ui(urban_racers[car_name], car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+func _on_everyman_pressed():
+	car_class = "everyman"
+
+	var list = _get_filtered_list(everyman_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2095,6 +2140,9 @@ func _on_select_pressed() -> void:
 	# =========================
 
 	Cars.on_car_selected(car_name)
+	# Everyman mixes cars from other classes: race against the class it was picked from.
+	if car_class == "everyman" and GameMode.game_mode != "Club Cups":
+		Cars.selected_class = "everyman"
 	Cars.selected_car_name = car_name
 	Cars.selected_car = Cars.car_scene_paths.get(car_name, "")
 	Cars.selected_color = car_colors.get(car_name, [])[color_index]
@@ -2155,6 +2203,7 @@ func _update_class_locks():
 		$Control/ClassList/CompactCars.disabled = not RoadChallengeSave.unlocked["compact"]
 		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
+		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
 		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
 		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
 		$Control/ClassList/Supercars.disabled = not RoadChallengeSave.unlocked["supercars"]
@@ -2253,6 +2302,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return sports_roadster_list
 		"torque_monsters":
 			return torque_monsters_list
+		"everyman":
+			return everyman_list
 		"urban":
 			return urban_list
 		"sedans":
@@ -2281,6 +2332,8 @@ func get_stats_for(name: String) -> Array:
 			return sedans[name]
 		"torque_monsters":
 			return torque_monsters[name]
+		"everyman":
+			return get_base_stats_for(name)
 		"sports_roadster":
 			return sports_roadster[name]
 		"sport":
@@ -2685,5 +2738,6 @@ func car_has_bodykits() -> bool:
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Matador II",
-		"Kaze Typhoon"
+		"Kaze Typhoon",
+		"Hoshi Orion"
 	]
