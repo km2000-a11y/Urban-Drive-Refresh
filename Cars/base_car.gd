@@ -86,7 +86,9 @@ var torque_character_values := {
 	"Brutus Matador II": TorqueCharacter.TORQUEY,
 	"Kaze Typhoon": TorqueCharacter.SPORTS,
 	"Hoshi Orion": TorqueCharacter.SPORTS,
-	"Strandberg Courier": TorqueCharacter.DIESEL
+	"Strandberg Courier": TorqueCharacter.DIESEL,
+	"Brutus Sunstrike": TorqueCharacter.SPORTS,
+	"Eisenach Lynx": TorqueCharacter.TORQUEY
 }
 
 var stability_values := {
@@ -147,7 +149,9 @@ var stability_values := {
 	"Brutus Matador II": 3.60,
 	"Kaze Typhoon": 2.60,
 	"Hoshi Orion": 2.80,
-	"Strandberg Courier": 4.00
+	"Strandberg Courier": 4.00,
+	"Brutus Sunstrike": 2.60,
+	"Eisenach Lynx": 3.20
 }
 var oversteer_values := {
 	# AWD SUVs
@@ -214,7 +218,9 @@ var oversteer_values := {
 	"Brutus Matador II": 1.00,
 	"Kaze Typhoon": 0.80,
 	"Hoshi Orion": 1.00,
-	"Strandberg Courier": 0.10
+	"Strandberg Courier": 0.10,
+	"Brutus Sunstrike": 3.00,
+	"Eisenach Lynx": 2.50
 }
 enum Layout {
 	FFT, # Front engine, front wheel drive, transverse
@@ -400,7 +406,9 @@ var engine_type_values = {
 	"Brutus Matador II": EngineType.I6_TURBO,
 	"Kaze Typhoon": EngineType.I4_TURBO,
 	"Hoshi Orion": EngineType.I4_TURBO,
-	"Strandberg Courier": EngineType.DIESEL_I6
+	"Strandberg Courier": EngineType.DIESEL_I6,
+	"Brutus Sunstrike": EngineType.I4_TURBO,
+	"Eisenach Lynx": EngineType.V8_LUXURY
 }
 
 var wheelbase := 2.5
@@ -521,7 +529,9 @@ var layout_values := {
 	"Brutus Matador II": Layout.FAT,
 	"Kaze Typhoon": Layout.FAT,
 	"Hoshi Orion": Layout.FAL,
-	"Strandberg Courier": Layout.FFT
+	"Strandberg Courier": Layout.FFT,
+	"Brutus Sunstrike": Layout.FR,
+	"Eisenach Lynx": Layout.FR
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"

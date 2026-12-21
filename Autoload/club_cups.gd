@@ -132,6 +132,13 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Strandberg Courier"
 	],
+
+	"sports_roadster": [
+		"Brutus Sunstrike",
+		"Kestrel Speedster",
+		"Brutus Stormbird",
+		"Eisenach Lynx"
+	],
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
@@ -225,7 +232,8 @@ var class_lists: Dictionary = {
 	],
 
 	"eisenach_cup": [
-		"Eisenach Bengal"
+		"Eisenach Bengal",
+		"Eisenach Lynx"
 	],
 
 	"v8_fury": [
@@ -262,7 +270,9 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Sunstrike",
+		"Eisenach Lynx"
 	],
 
 	"under_400_hp": [
@@ -296,7 +306,9 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Brutus Sunstrike",
+		"Eisenach Lynx"
 	],
 
 	"low_displacement_challenge": [
@@ -337,7 +349,8 @@ var class_lists: Dictionary = {
 		"Brutus Thunderbolt",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Brutus Sunstrike"
 	],
 
 	"british_invasion": [
@@ -367,7 +380,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Eisenach Lynx"
 	],
 
 	"kestrel_max": [
@@ -436,7 +450,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Brutus Sunstrike"
 	],
 
 	"rally_legends": [

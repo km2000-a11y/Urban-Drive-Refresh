@@ -104,6 +104,13 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Strandberg Courier"
 	],
+
+	"sports_roadster": [
+		"Brutus Sunstrike",
+		"Kestrel Speedster",
+		"Brutus Stormbird",
+		"Eisenach Lynx"
+	],
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
@@ -198,7 +205,8 @@ var class_lists: Dictionary = {
 	],
 
 	"eisenach_cup": [
-		"Eisenach Bengal"
+		"Eisenach Bengal",
+		"Eisenach Lynx"
 	],
 
 	"v8_fury": [
@@ -235,7 +243,9 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Brutus Sunstrike",
+		"Eisenach Lynx"
 	],
 
 	"under_400_hp": [
@@ -269,7 +279,9 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Brutus Sunstrike",
+		"Eisenach Lynx"
 	],
 
 	"low_displacement_challenge": [
@@ -310,7 +322,8 @@ var class_lists: Dictionary = {
 		"Brutus Thunderbolt",
 		"Brutus Matador",
 		"Brutus Stormbird",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Brutus Sunstrike"
 	],
 
 	"british_invasion": [
@@ -340,7 +353,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Prince",
 		"Schroder Comet",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Eisenach Lynx"
 	],
 
 	"kestrel_max": [
@@ -409,7 +423,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Brutus Sunstrike"
 	],
 
 	"rally_legends": [
@@ -543,7 +558,9 @@ var car_scene_paths = {
 	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
-	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn"
+	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
+	"Brutus Sunstrike":"res://Cars/solstice_gxp.tscn",
+	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn"
 
 }
 var radar_target_speeds := {
@@ -557,7 +574,8 @@ var radar_target_speeds := {
 	"sport_racing": 250,
 	"supercars": 270,
 	"special": 230,
-	"everyman": 205
+	"everyman": 205,
+	"sports_roadster": 215
 }
 var car_colors = {
 
@@ -1161,6 +1179,23 @@ var car_colors = {
 		Color8(238,238,235),   # Ice White
 		Color8(100,102,106),   # Titanium Grey
 		Color8(35,50,80)       # Barents Blue
+	],
+	"Brutus Sunstrike":[
+		Color8(160,15,20),     # Liquid Red (default)
+		Color8(40,45,60),      # Mysterious
+		Color8(175,178,182),   # Cool Silver
+		Color8(15,15,15),      # Black
+		Color8(95,98,102),     # Sly Gray
+		Color8(235,190,20)     # Mean Yellow
+	],
+	"Eisenach Lynx":[
+		Color8(25,40,75),      # Monaco Blue (default)
+		Color8(240,240,236),   # Alpine White
+		Color8(20,22,26),      # Black Sapphire
+		Color8(180,183,186),   # Titanium Silver
+		Color8(80,82,88),      # Space Grey
+		Color8(150,20,25),     # Vermilion Red
+		Color8(130,105,80)     # Mojave
 	]
 }
 
