@@ -145,6 +145,12 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Kestrel Seabird"
 	],
+	"luxury_boat": [
+		"Brutus Ambassador",
+		"Brutus Miami",
+		"Zenith Diplomat",
+		"Kronstadt Baron"
+	],
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
@@ -193,7 +199,9 @@ var class_lists: Dictionary = {
 		"Strandberg Colosso",
 		"Schroder Prince",
 		"Brutus Matador II",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Brutus Ambassador",
+		"Kronstadt Baron"
 	],
 
 	"japanese_cup": [
@@ -263,7 +271,9 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Dragster",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Brutus Ambassador",
+		"Kronstadt Baron"
 	],
 
 	"berkshire_cup": [
@@ -321,7 +331,9 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Brutus Ambassador",
+		"Kronstadt Baron"
 	],
 
 	"low_displacement_challenge": [
@@ -349,7 +361,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Tempest",
 		"Schroder Comet",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kronstadt Baron"
 	],
 
 	"american_thunder": [
@@ -366,7 +379,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Matador II",
-		"Brutus Sunstrike"
+		"Brutus Sunstrike",
+		"Brutus Ambassador"
 	],
 
 	"british_invasion": [
@@ -398,7 +412,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Eisenach Lynx",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kronstadt Baron"
 	],
 
 	"kestrel_max": [
@@ -449,7 +464,8 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kronstadt Baron"
 	],
 
 	"colin_tribute": [
@@ -504,7 +520,8 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Kuro Serenity",
 		"Strandberg Predator",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Brutus Ambassador"
 	],
 
 	"sleeper_showdown": [
