@@ -73,7 +73,8 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Strandberg Jetstream",
 		"Schroder Prince",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Sochaux Mistral"
 	],
 
 	"urban": [
@@ -172,7 +173,8 @@ var class_lists: Dictionary = {
 		"Zenith Stingray",
 		"Brutus Matador II",
 		"Zenith Panther",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Sochaux Mistral"
 	],
 
 	"zenith_competition": [
@@ -197,7 +199,8 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Berkshire Greyhound",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Sochaux Mistral"
 	],
 
 	"japanese_cup": [
@@ -219,7 +222,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Strandberg Courier",
 		"Colossus Titan Max",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Sochaux Mistral"
 	],
 
 	"all_wheel_grip": [
@@ -347,7 +351,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Bartoli Cruiser",
 		"Brutus Widowmaker",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Sochaux Mistral"
 	],
 
 	"low_displacement_challenge": [
@@ -521,7 +526,8 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Colossus Titan Max",
 		"Berkshire Blunt",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Sochaux Mistral"
 	],
 
 	"rally_legends": [

@@ -45,7 +45,8 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Strandberg Jetstream",
 		"Schroder Prince",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Sochaux Mistral"
 	],
 
 	"urban": [
@@ -144,7 +145,8 @@ var class_lists: Dictionary = {
 		"Zenith Stingray",
 		"Brutus Matador II",
 		"Zenith Panther",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Sochaux Mistral"
 	],
 
 	"zenith_competition": [
@@ -169,7 +171,8 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Berkshire Greyhound",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Sochaux Mistral"
 	],
 
 	"japanese_cup": [
@@ -191,7 +194,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Strandberg Courier",
 		"Colossus Titan Max",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Sochaux Mistral"
 	],
 
 	"all_wheel_grip": [
@@ -319,7 +323,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Bartoli Cruiser",
 		"Brutus Widowmaker",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Sochaux Mistral"
 	],
 
 	"low_displacement_challenge": [
@@ -493,7 +498,8 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Colossus Titan Max",
 		"Berkshire Blunt",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Sochaux Mistral"
 	],
 
 	"rally_legends": [
@@ -588,6 +594,7 @@ var car_scene_paths = {
 	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
+	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
 	"Brutus Thunderbolt":"res://Cars/shelby_cobra_concept.tscn",
@@ -946,6 +953,15 @@ var car_colors = {
 	Color8(80,20,20)      # Burgundy
 ],
 
+"Sochaux Mistral":[
+	Color8(150,152,156),  # Aluminium Grey (default)
+	Color8(16,16,18),     # Obsidian Black
+	Color8(28,40,72),     # Montebello Blue
+	Color8(78,80,84),     # Hurricane Grey
+	Color8(120,18,22),    # Lucifer Red
+	Color8(236,236,232),  # Banquise White
+	Color8(104,96,86)     # Thorium Grey
+],
 "Schroder Prince": [
 	Color8(0, 0, 50),      # Midnight Blue (default)
 	Color8(185, 185, 175), # Reflex Silver
