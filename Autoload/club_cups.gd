@@ -76,7 +76,8 @@ var class_lists: Dictionary = {
 		"Zenith Stingray",
 		"Berkshire Mocha",
 		"Schroder Prince",
-		"Strandberg Jetstream"
+		"Strandberg Jetstream",
+		"Kaze Typhoon"
 	],
 
 	"urban": [
@@ -158,15 +159,14 @@ var class_lists: Dictionary = {
 	"Colossus Behemoth",
 	"Strandberg Colosso",
 	"Mir Cars Nightwolf"
-],
+	],
 
 	"street_tuners": [
 		"Straeda Volant",
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally",
-		"Kaze Typhoon"
+		"Schroder Rally"
 	],
 
 	"muscle_hustle": [
@@ -177,7 +177,8 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
 		"Zenith Stingray",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Zenith Panther"
 	],
 
 	"zenith_competition": [
@@ -191,22 +192,18 @@ var class_lists: Dictionary = {
 	"businessman_racers": [
 		"Brutus Miami",
 		"Kuro Vault",
-		"Strandberg Predator",
 		"Zenith Diplomat",
 		"Zenith Centerback",
 		"Mir Cars Goblin",
 		"Zenith Stingray",
 		"Berkshire Mocha",
 		"Berkshire Siamese",
-		"Brutus Mammoth",
-		"Strandberg Colosso",
 		"Schroder Prince",
-		"Brutus Matador II",
 		"Brutus Dragster",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
-		"Strandberg Jetstream",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Blunt"
 	],
 
 	"japanese_cup": [
@@ -226,7 +223,8 @@ var class_lists: Dictionary = {
 
 	"diesel_masters": [
 		"Berkshire Siamese",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Colossus Titan Max"
 	],
 
 	"all_wheel_grip": [
@@ -236,19 +234,18 @@ var class_lists: Dictionary = {
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
 		"Strandberg Colosso",
-		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Kronstadt Atrocity"
 	],
 
 	"urban_performance_cars": [
 		"Brutus Mammoth",
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
-		"Schroder Prince",
 		"Brutus Dragster",
 		"Zenith Centerback",
 		"Brutus Matador",
@@ -283,8 +280,11 @@ var class_lists: Dictionary = {
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
-		"Zenith Panther",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Colossus Behemoth",
+		"Mir Cars Nightwolf",
+		"Brutus Venom",
+		"Eisenach Lynx"
 	],
 
 	"berkshire_cup": [
@@ -293,7 +293,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Berkshire Sheriff"
+		"Berkshire Greyhound"
 	],
 
 	"drop_top_challenge": [
@@ -329,7 +329,6 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
 		"Schroder Comet",
 		"Schroder Rally",
 		"Brutus Matador",
@@ -347,15 +346,21 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
 		"Zenith Panther",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Brutus Dragster",
+		"Kronstadt Atrocity",
+		"Bartoli Cruiser"
 	],
 
 	"low_displacement_challenge": [
 		"Straeda Volant",
 		"Kestrel Seabird",
-		"Berkshire Siamese",
 		"Kaze Sprite",
-		"Tsubasa Raiden"
+		"Tsubasa Raiden",
+		"Hoshi Orion",
+		"Brutus Sunstrike"
 	],
 
 	"swedish_cup": [
@@ -370,14 +375,13 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Kuro Serenity",
-		"Zenith Stingray",
-		"Strandberg Predator",
 		"Bartoli Cruiser",
 		"Berkshire Mocha",
 		"Berkshire Tempest",
 		"Schroder Comet",
 		"Kronstadt Vesper",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Eisenach Lynx"
 	],
 
 	"american_thunder": [
@@ -395,7 +399,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Brutus Matador II",
 		"Brutus Sunstrike",
-		"Brutus Ambassador"
+		"Brutus Ambassador",
+		"Mir Cars Raptor"
 	],
 
 	"british_invasion": [
@@ -408,15 +413,18 @@ var class_lists: Dictionary = {
 		"Berkshire Tempest",
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine",
-		"Berkshire Sheriff"
+		"Straeda Volant",
+		"Berkshire Greyhound"
 	],
 
 	"grand_touring": [
 		"Bartoli Cruiser",
-		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Brutus Stormbird"
+		"Brutus Stormbird",
+		"Kuro Serenity",
+		"Kronstadt Vesper",
+		"Eisenach Lynx"
 	],
 
 	"german_cup": [
@@ -457,12 +465,14 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Berkshire Sheriff",
 		"Bartoli Cruiser",
 		"Bartoli Track Cruiser",
 		"Linetti Shepherd",
 		"Linetti Firestorm",
-		"Linetti Terror"
+		"Linetti Terror",
+		"Straeda Volant",
+		"Berkshire Greyhound",
+		"Mir Cars Athletic C70"
 	],
 
 	"japan_vs_germany": [
@@ -481,7 +491,12 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Kronstadt Vesper",
 		"Kronstadt Baron",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Hoshi Orion",
+		"Kaze Typhoon",
+		"Eisenach Lynx",
+		"Kaze Sprite",
+		"Tsubasa Raiden"
 	],
 
 	"colin_tribute": [
@@ -502,24 +517,25 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Strandberg Courier",
 		"Brutus Sunstrike",
-		"Strandberg Jetstream"
+		"Strandberg Jetstream",
+		"Colossus Titan Max",
+		"Berkshire Blunt"
 	],
 
 	"rally_legends": [
 		"Schroder Rally",
-		"Schroder Atrix Q32",
-		"Schroder Prince",
-		"Berkshire Siamese",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Straeda Volant",
+		"Strandberg Jetstream"
 	],
 
 	"featherweights": [
 		"Kestrel Seabird",
 		"Straeda Volant",
-		"Kestrel Speedster",
 		"Schroder Comet",
 		"Kaze Sprite",
-		"Tsubasa Raiden"
+		"Tsubasa Raiden",
+		"Brutus Sunstrike"
 	],
 
 	"coupe_clash": [
@@ -527,7 +543,8 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Schroder Comet",
 		"Schroder Rally",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Kestrel Seabird"
 	],
 
 	"nineties_heroes": [
@@ -538,8 +555,7 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Strandberg Predator",
 		"Brutus Matador",
-		"Brutus Ambassador",
-		"Strandberg Jetstream"
+		"Brutus Ambassador"
 	],
 
 	"sleeper_showdown": [
@@ -548,16 +564,15 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Schroder Prince",
 		"Brutus Mammoth",
-		"Schroder Rally",
 		"Zenith Centerback",
 		"Brutus Matador",
 		"Brutus Matador II",
-		"Berkshire Blunt",
 		"Kaze Typhoon",
 		"Brutus Dragster",
 		"Hoshi Orion",
 		"Strandberg Jetstream",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Brutus Miami"
 	],
 
 	"transatlantic": [
