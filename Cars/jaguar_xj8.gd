@@ -14,9 +14,8 @@ func _ready():
 	max_rpm = 6500.0
 	idle_rpm = 650.0
 
-	zero_to_hundred = 7.2
-	top_speed_kmh = 259
-
+	zero_to_hundred = 7.3
+	top_speed_kmh = 258
 	transmission = "Rear wheel drive"
 
 	# Luxury performance sedan

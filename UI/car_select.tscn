@@ -32,12 +32,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Compact Cars"
 
-[node name="TorqueMonsters" type="Button" parent="Control/ClassList"]
-visible = false
+[node name="LightweightScouts" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
-text = "Torque Monsters
-"
+text = "Lightweight Goblins"
+
+[node name="Everyman" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Everyman Performance Cars"
+
+[node name="LuxuryBoats" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Luxury Boats"
 
 [node name="Sedans" type="Button" parent="Control/ClassList"]
 layout_mode = 2
@@ -49,30 +57,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Urban Performance Cars"
 
-[node name="Everyman" type="Button" parent="Control/ClassList"]
+[node name="SportCoupe" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
-text = "Everyman Performance Cars"
+text = "Sport Coupe"
 
 [node name="SportsRoadsters" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Sports Roadsters"
-
-[node name="LightweightScouts" type="Button" parent="Control/ClassList"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Lightweight Scouts"
-
-[node name="LuxuryBoats" type="Button" parent="Control/ClassList"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Luxury Boats"
-
-[node name="SportCoupe" type="Button" parent="Control/ClassList"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "Sport Coupe"
 
 [node name="SportRacing" type="Button" parent="Control/ClassList"]
 layout_mode = 2
@@ -88,6 +81,13 @@ text = "Supercars"
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Track Cars"
+
+[node name="TorqueMonsters" type="Button" parent="Control/ClassList"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Torque Monsters
+"
 
 [node name="Cars" type="VBoxContainer" parent="Control"]
 layout_mode = 0

@@ -902,7 +902,7 @@ var suv_list = [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
 	"Schroder Nomad",
-	"Mir Cars Nightwolf",
+	"Mir Cars Nightwolf"
 ]
 
 
@@ -921,49 +921,44 @@ var compact_list = [
 
 var urban_list = [
 	"Brutus Mammoth",
-	"Strandberg Predator",
-	"Kronstadt Atrocity",
-	"Brutus Dragster",
-	"Zenith Centerback",
-	"Brutus Matador",
-	"Zenith Panther",
 	"Berkshire Greyhound",
+	"Strandberg Predator",
+	"Zenith Panther",
+	"Zenith Centerback",
+	"Kronstadt Atrocity",
+	"Brutus Dragster"
 ]
 
 var sedans_list = [
 	"Mir Cars Goblin",
-	"Brutus Miami",
-	"Zenith Diplomat",
-	"Zenith Stingray",
 	"Kuro Vault",
-	"Berkshire Mocha",
-	"Schroder Prince",
 	"Strandberg Jetstream",
-	"Kaze Typhoon",
+	"Schroder Prince",
+	"Berkshire Mocha"
 ]
 
 var everyman_list = [
 	"Hoshi Orion",
 	"Kaze Typhoon",
 	"Zenith Stingray",
-	"Brutus Matador",
-	"Strandberg Courier"
+	"Strandberg Courier",
+	"Brutus Matador"
 ]
 
 var torque_monsters_list = [
 ]
 
 var luxury_boat_list = [
-	"Brutus Ambassador",
-	"Brutus Miami",
 	"Zenith Diplomat",
+	"Brutus Miami",
+	"Brutus Ambassador",
 	"Kronstadt Baron"
 ]
 
 var lightweight_scouts_list = [
-	"Kaze Sprite",
 	"Tsubasa Raiden",
-	"Kestrel Seabird"
+	"Kestrel Seabird",
+	"Kaze Sprite"
 ]
 
 var sports_roadster_list = [
@@ -974,37 +969,34 @@ var sports_roadster_list = [
 ]
 
 var sport_list = [
-	"Kuro Serenity",
 	"Zenith Horizon",
-	"Kestrel Seabird",
+	"Kuro Serenity",
+	"Brutus Matador II",
 	"Schroder Comet",
 	"Berkshire Blunt",
-	"Brutus Stormbird",
-	"Brutus Matador II",
 	"Kronstadt Vesper"
 ]
 
 var sport_racing_list = [
-	"Kestrel Speedster",
-	"Brutus Venom",
-	"Kestrel Battleaxe",
-	"Berkshire Tempest",
 	"Berkshire V12-S",
-	"Bartoli Cruiser"
+	"Bartoli Cruiser",
+	"Berkshire Tempest",
+	"Brutus Venom",
+	"Kestrel Battleaxe"
 ]
 
 var supercars_list = [
 	"Linetti Shepherd",
 	"Linetti Firestorm",
-	"Mir Cars Raptor",
 	"Linetti Terror",
+	"Mir Cars Raptor"
 ]
 
 var track_cars_list = [
 	"Kestrel Guillotine",
-	"Bartoli Track Cruiser",
 	"Brutus Thunderbolt",
 	"Mir Cars Athletic C70",
+	"Bartoli Track Cruiser"
 ]
 
 
@@ -1018,12 +1010,14 @@ var suv = {
 		"ENGINE: V8 6.5L DIESEL", "ASPIRATION: Turbo", "TORQUE: 583 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+
 	"Colossus Behemoth":[
 		"", "Country: USA", "HP: 316", "WEIGHT: 2900 KG",
 		"0-100 KM/H: 10.2s", "TOP SPEED: 198 KM/H",
 		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 488 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+
 	"Schroder Nomad":[
 	"",
 	"Country: Germany",
@@ -1036,6 +1030,7 @@ var suv = {
 	"TORQUE: 750 NM",
 	"TRANSMISSION: FOUR-WHEEL DRIVE"
 ],
+
 	"Mir Cars Nightwolf":[
 		"", "Country: UAE", "HP: 220", "WEIGHT: 2668 KG",
 		"0-100 KM/H: 12.0s", "TOP SPEED: 195 KM/H",
@@ -1051,30 +1046,34 @@ var compact = {
 		"ENGINE: L4 1.6L", "ASPIRATION: Turbo", "TORQUE: 260 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-	"Schroder Rally":[
-	"", "Country: Germany", "HP: 230", "WEIGHT: 1430 KG",
-	"0-100 KM/H: 5.9s", "TOP SPEED: 250 KM/H",
-	"ENGINE: L5 2.2L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
-	"TRANSMISSION: FOUR-WHEEL DRIVE"
-],
+
 	"Eisenach Bengal":[
 		"", "Country: Germany", "HP: 265", "WEIGHT: 1430 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 246 KM/H",
 		"ENGINE: L6 3.0L", "ASPIRATION: NA", "TORQUE: 320 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
+
 	"Schroder Atrix Q32":[
 		"", "Country: Germany", "HP: 247", "WEIGHT: 1470 KG",
 		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 320 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+
 	"Berkshire Siamese":[
 		"", "Country: UK", "HP: 247", "WEIGHT: 1470 KG",
 		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L4 2.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 360 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	]
+	],
+
+	"Schroder Rally":[
+	"", "Country: Germany", "HP: 230", "WEIGHT: 1430 KG",
+	"0-100 KM/H: 5.9s", "TOP SPEED: 250 KM/H",
+	"ENGINE: L5 2.2L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
+	"TRANSMISSION: FOUR-WHEEL DRIVE"
+]
 }
 
 var muscle = {
@@ -1084,6 +1083,7 @@ var muscle = {
 		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 540 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
+
 	"Mir Cars Hutch":[
 		"", "Country: UAE", "HP: 372", "WEIGHT: 1780 KG",
 		"0-100 KM/H: 5.6s", "TOP SPEED: 221 KM/H",
@@ -1099,16 +1099,37 @@ var everyman = {
 		"ENGINE: H4 2.0L", "ASPIRATION: Turbo", "TORQUE: 343 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+
+	"Kaze Typhoon":[
+		"", "Country: Japan", "HP: 274", "WEIGHT: 1590 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 240 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 380 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Zenith Stingray": [
+	"", "Country: Japan", "HP: 255", "WEIGHT: 1475 KG",
+	"0-100 KM/H: 6.3s", "TOP SPEED: 252 KM/H",
+	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
+],
+
 	"Strandberg Courier":[
 		"", "Country: Sweden", "HP: 177", "WEIGHT: 1450 KG",
 		"0-100 KM/H: 8.3s", "TOP SPEED: 225 KM/H",
 		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo", "TORQUE: 400 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	]
+	],
+
+	"Brutus Matador":[
+	"", "Country: USA", "HP: 220", "WEIGHT: 1520 KG",
+	"0-100 KM/H: 6.8s", "TOP SPEED: 230 KM/H",
+	"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 271 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
+]
 }
 
 var torque_monsters = {
-	
 }
 
 var sedans = {
@@ -1118,67 +1139,34 @@ var sedans = {
 		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 380 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Berkshire Mocha":[
-		"", "Country: UK", "HP: 400", "WEIGHT: 1810 KG",
-		"0-100 KM/H: 5.0s", "TOP SPEED: 259 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: NA",
-		"TORQUE: 420 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-	"Zenith Touring":[
-		"", "Country: Japan", "HP: 340", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 360 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-	"Brutus Miami":[
-	"",
-	"Country: USA",
-	"HP: 300",
-	"WEIGHT: 1810 KG",
-	"0-100 KM/H: 6.2s",
-	"TOP SPEED: 250 KM/H",
-	"ENGINE: V8 4.6L",
-	"ASPIRATION: NA",
-	"TORQUE: 400 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
-],
+
 	"Kuro Vault":[
 		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 256 KM/H",
 		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	
-	"Zenith Stingray": [
-	"", "Country: Japan", "HP: 255", "WEIGHT: 1475 KG",
-	"0-100 KM/H: 6.3s", "TOP SPEED: 252 KM/H",
-	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
-],
-	"Zenith Diplomat":[
-	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
-	"0-100 KM/H: 6.7s", "TOP SPEED: 259 KM/H",
-	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
-	"TRANSMISSION: REAR-WHEEL DRIVE"
-],
-	"Schroder Prince":[
-		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
-		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
+
 	"Strandberg Jetstream":[
 		"", "Country: Sweden", "HP: 230", "WEIGHT: 1435 KG",
 		"0-100 KM/H: 6.8s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-	"Kaze Typhoon":[
-		"", "Country: Japan", "HP: 274", "WEIGHT: 1590 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 240 KM/H",
-		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 380 NM",
+
+	"Schroder Prince":[
+		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
+		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Berkshire Mocha":[
+		"", "Country: UK", "HP: 400", "WEIGHT: 1810 KG",
+		"0-100 KM/H: 5.0s", "TOP SPEED: 259 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA",
+		"TORQUE: 420 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1190,6 +1178,13 @@ var urban_racers = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
+	"Berkshire Greyhound":[
+		"", "Country: UK", "HP: 256", "WEIGHT: 1640 KG",
+		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
 	"Strandberg Predator":[
 		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
 		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
@@ -1198,18 +1193,18 @@ var urban_racers = {
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
+	"Zenith Panther":[
+		"", "Country: Japan", "HP: 325", "WEIGHT: 1950 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 233 KM/H",
+		"ENGINE: V6 3.7L", "ASPIRATION: NA", "TORQUE: 362 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
 	"Zenith Centerback":[
 	"", "Country: Japan", "HP: 340", "WEIGHT: 1800 KG",
 	"0-100 KM/H: 6.0s", "TOP SPEED: 262 KM/H",
 	"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 452 NM",
 	"TRANSMISSION: REAR-WHEEL DRIVE"
-],
-
-	"Brutus Matador":[
-	"", "Country: USA", "HP: 220", "WEIGHT: 1520 KG",
-	"0-100 KM/H: 6.8s", "TOP SPEED: 230 KM/H",
-	"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 271 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
 ],
 
 	"Kronstadt Atrocity":[
@@ -1224,33 +1219,43 @@ var urban_racers = {
 		"TORQUE: 510 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
+
 	"Brutus Dragster":[
 		"", "Country: USA", "HP: 300", "WEIGHT: 1660 KG",
 		"0-100 KM/H: 6.2s", "TOP SPEED: 240 KM/H",
 		"ENGINE: V8 5.3L", "ASPIRATION: NA", "TORQUE: 438 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-	"Zenith Panther":[
-		"", "Country: Japan", "HP: 325", "WEIGHT: 1950 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 233 KM/H",
-		"ENGINE: V6 3.7L", "ASPIRATION: NA", "TORQUE: 362 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-	"Berkshire Greyhound":[
-		"", "Country: UK", "HP: 256", "WEIGHT: 1640 KG",
-		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
 var luxury_boat = {
+	"Zenith Diplomat":[
+	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
+	"0-100 KM/H: 6.7s", "TOP SPEED: 259 KM/H",
+	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
+	"TRANSMISSION: REAR-WHEEL DRIVE"
+],
+
+	"Brutus Miami":[
+	"",
+	"Country: USA",
+	"HP: 300",
+	"WEIGHT: 1810 KG",
+	"0-100 KM/H: 6.2s",
+	"TOP SPEED: 250 KM/H",
+	"ENGINE: V8 4.6L",
+	"ASPIRATION: NA",
+	"TORQUE: 400 NM",
+	"TRANSMISSION: FRONT-WHEEL DRIVE"
+],
+
 	"Brutus Ambassador":[
 		"", "Country: USA", "HP: 275", "WEIGHT: 1755 KG",
 		"0-100 KM/H: 6.6s", "TOP SPEED: 240 KM/H",
 		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 373 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
+
 	"Kronstadt Baron":[
 		"", "Country: Germany", "HP: 306", "WEIGHT: 1855 KG",
 		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
@@ -1260,17 +1265,25 @@ var luxury_boat = {
 }
 
 var lightweight_scouts = {
-	"Kaze Sprite":[
-		"", "Country: Japan", "HP: 142", "WEIGHT: 1100 KG",
-		"0-100 KM/H: 8.5s", "TOP SPEED: 205 KM/H",
-		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 168 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
 	"Tsubasa Raiden":[
 		"", "Country: Japan", "HP: 197", "WEIGHT: 1204 KG",
 		"0-100 KM/H: 6.8s", "TOP SPEED: 235 KM/H",
 		"ENGINE: L4 2.0L", "ASPIRATION: NA", "TORQUE: 196 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Kestrel Seabird":[
+		"", "Country: UK", "HP: 192", "WEIGHT: 875 KG",
+		"0-100 KM/H: 5.2s", "TOP SPEED: 246 KM/H",
+		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 181 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kaze Sprite":[
+		"", "Country: Japan", "HP: 142", "WEIGHT: 1100 KG",
+		"0-100 KM/H: 8.5s", "TOP SPEED: 205 KM/H",
+		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 168 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1281,6 +1294,21 @@ var sports_roadster = {
 		"ENGINE: L4 2.0L", "ASPIRATION: Turbo", "TORQUE: 353 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
+
+	"Kestrel Speedster":[
+		"", "Country: UK", "HP: 362", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
+		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Brutus Stormbird":[
+		"", "Country: USA", "HP: 280", "WEIGHT: 1717 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 230 KM/H",
+		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 388 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
 	"Eisenach Lynx":[
 		"", "Country: Germany", "HP: 360", "WEIGHT: 1850 KG",
 		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
@@ -1297,6 +1325,20 @@ var sport = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
+	"Kuro Serenity":[
+		"", "Country: Japan", "HP: 362", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
+		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Brutus Matador II":[
+		"", "Country: USA", "HP: 365", "WEIGHT: 1980 KG",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: Twin-Turbo", "TORQUE: 475 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
 	"Schroder Comet":[
 	"", "Country: Germany", "HP: 285", "WEIGHT: 1370 KG",
 	"0-100 KM/H: 5.2s", "TOP SPEED: 275 KM/H",
@@ -1304,38 +1346,13 @@ var sport = {
 	"TRANSMISSION: REAR-WHEEL DRIVE"
 ],
 
-	"Kestrel Seabird":[
-		"", "Country: UK", "HP: 192", "WEIGHT: 875 KG",
-		"0-100 KM/H: 5.2s", "TOP SPEED: 246 KM/H",
-		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 181 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	
-	"Kuro Serenity":[
-		"", "Country: Japan", "HP: 362", "WEIGHT: 1165 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
-		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
 	"Berkshire Blunt":[
 		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
 		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Brutus Stormbird":[
-		"", "Country: USA", "HP: 280", "WEIGHT: 1717 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 230 KM/H",
-		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 388 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-	"Brutus Matador II":[
-		"", "Country: USA", "HP: 365", "WEIGHT: 1980 KG",
-		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: Twin-Turbo", "TORQUE: 475 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
+
 	"Kronstadt Vesper":[
 		"", "Country: Germany", "HP: 306", "WEIGHT: 1570 KG",
 		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
@@ -1345,33 +1362,6 @@ var sport = {
 }
 
 var sport_racing = {
-	"Brutus Venom":[
-		"", "Country: USA", "HP: 415", "WEIGHT: 1560 KG",
-		"0-100 KM/H: 4.1s", "TOP SPEED: 300 KM/H",
-		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 565 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-	"Kestrel Speedster":[
-		"", "Country: UK", "HP: 362", "WEIGHT: 1165 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
-		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Berkshire Tempest":[
-		"", "Country: UK", "HP: 460", "WEIGHT: 1780 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 311 KM/H",
-		"ENGINE: V12 5.9L", "ASPIRATION: NA", "TORQUE: 580 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kestrel Battleaxe":[
-		"", "Country: UK", "HP: 406", "WEIGHT: 1078 KG",
-		"0-100 KM/H: 3.9s", "TOP SPEED: 293 KM/H",
-		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 475 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Berkshire V12-S":[
 		"", "Country: UK", "HP: 420", "WEIGHT: 1740 KG",
 		"0-100 KM/H: 5.0s", "TOP SPEED: 295 KM/H",
@@ -1383,6 +1373,27 @@ var sport_racing = {
 		"", "Country: Italy", "HP: 434", "WEIGHT: 1880 KG",
 		"0-100 KM/H: 4.7s", "TOP SPEED: 295 KM/H",
 		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 450 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire Tempest":[
+		"", "Country: UK", "HP: 460", "WEIGHT: 1780 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 311 KM/H",
+		"ENGINE: V12 5.9L", "ASPIRATION: NA", "TORQUE: 580 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Brutus Venom":[
+		"", "Country: USA", "HP: 415", "WEIGHT: 1560 KG",
+		"0-100 KM/H: 4.1s", "TOP SPEED: 300 KM/H",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 565 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kestrel Battleaxe":[
+		"", "Country: UK", "HP: 406", "WEIGHT: 1078 KG",
+		"0-100 KM/H: 3.9s", "TOP SPEED: 293 KM/H",
+		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 475 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1402,18 +1413,18 @@ var supercars = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
-	"Mir Cars Raptor":[
-		"", "Country: USA", "HP: 532", "WEIGHT: 1378 KG",
-		"0-100 KM/H: 3.8s", "TOP SPEED: 327 KM/H",
-		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 700 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Linetti Terror":[
 		"", "Country: Italy", "HP: 572", "WEIGHT: 1630 KG",
 		"0-100 KM/H: 3.7s", "TOP SPEED: 330 KM/H",
 		"ENGINE: V12 6.2L", "ASPIRATION: NA", "TORQUE: 650 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Mir Cars Raptor":[
+		"", "Country: USA", "HP: 532", "WEIGHT: 1378 KG",
+		"0-100 KM/H: 3.8s", "TOP SPEED: 327 KM/H",
+		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 700 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1422,13 +1433,6 @@ var track_cars = {
 		"", "Country: UK", "HP: 440", "WEIGHT: 1100 KG",
 		"0-100 KM/H: 3.6s", "TOP SPEED: 315 KM/H",
 		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 450 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Bartoli Track Cruiser":[
-		"", "Country: Italy", "HP: 621", "WEIGHT: 1335 KG",
-		"0-100 KM/H: 3.4s", "TOP SPEED: 335 KM/H",
-		"ENGINE: V12 6.0L", "ASPIRATION: NA", "TORQUE: 652 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1443,6 +1447,13 @@ var track_cars = {
 		"", "Country: UAE", "HP: 655", "WEIGHT: 1378 KG",
 		"0-100 KM/H: 3.65s", "TOP SPEED: 342 KM/H",
 		"ENGINE: V12 7.5L", "ASPIRATION: NA", "TORQUE: 650 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Bartoli Track Cruiser":[
+		"", "Country: Italy", "HP: 621", "WEIGHT: 1335 KG",
+		"0-100 KM/H: 3.4s", "TOP SPEED: 335 KM/H",
+		"ENGINE: V12 6.0L", "ASPIRATION: NA", "TORQUE: 652 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -2335,9 +2346,6 @@ func _on_select_pressed() -> void:
 	# =========================
 
 	Cars.on_car_selected(car_name)
-	# Everyman, Sports Roadsters, Lightweight Scouts and Luxury Boats mix cars from other classes: race against the class it was picked from.
-	if car_class in ["everyman", "sports_roadster", "lightweight_scouts", "luxury_boat"] and GameMode.game_mode != "Club Cups":
-		Cars.selected_class = car_class
 	Cars.selected_car_name = car_name
 	Cars.selected_car = Cars.car_scene_paths.get(car_name, "")
 	Cars.selected_color = car_colors.get(car_name, [])[color_index]
@@ -2521,37 +2529,7 @@ func get_list_for_class(class_id: String) -> Array:
 		_:
 			return []
 func get_stats_for(name: String) -> Array:
-	match car_class:
-		"suv":
-			return suv[name]
-		"compact":
-			return compact[name]
-		"muscle":
-			return muscle[name]
-		"urban":
-			return urban_racers[name]
-		"sedans":
-			return sedans[name]
-		"torque_monsters":
-			return torque_monsters[name]
-		"everyman":
-			return get_base_stats_for(name)
-		"sports_roadster":
-			return get_base_stats_for(name)
-		"lightweight_scouts":
-			return get_base_stats_for(name)
-		"luxury_boat":
-			return get_base_stats_for(name)
-		"sport":
-			return sport[name]
-		"sport_racing":
-			return sport_racing[name]
-		"supercars":
-			return supercars[name]
-		"track_cars":
-			return track_cars[name]
-		_:
-			return []
+	return get_base_stats_for(name)
 
 
 func _on_buy_btn_pressed() -> void:

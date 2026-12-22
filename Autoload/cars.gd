@@ -42,59 +42,51 @@ var class_lists: Dictionary = {
 
 	"sedans": [
 		"Mir Cars Goblin",
-		"Brutus Miami",
 		"Kuro Vault",
-		"Zenith Diplomat",
-		"Zenith Stingray",
-		"Berkshire Mocha",
-		"Schroder Prince",
 		"Strandberg Jetstream",
-		"Kaze Typhoon"
+		"Schroder Prince",
+		"Berkshire Mocha"
 	],
 
 	"urban": [
 		"Brutus Mammoth",
+		"Berkshire Greyhound",
 		"Strandberg Predator",
-		"Zenith Centerback",
-		"Brutus Dragster",
-		"Kronstadt Atrocity",
-		"Brutus Matador",
 		"Zenith Panther",
-		"Berkshire Greyhound"
+		"Zenith Centerback",
+		"Kronstadt Atrocity",
+		"Brutus Dragster"
 	],
 
 	"sport": [
 		"Zenith Horizon",
 		"Kuro Serenity",
-		"Kestrel Seabird",
-		"Berkshire Blunt",
-		"Schroder Comet",
-		"Brutus Stormbird",
 		"Brutus Matador II",
+		"Schroder Comet",
+		"Berkshire Blunt",
 		"Kronstadt Vesper"
 	],
 
 	"sport_racing": [
-		"Brutus Venom",
-		"Kestrel Battleaxe",
-		"Berkshire Tempest",
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
-		"Kestrel Speedster"
+		"Berkshire Tempest",
+		"Brutus Venom",
+		"Kestrel Battleaxe"
 	],
 
 	"supercars": [
 		"Linetti Shepherd",
 		"Linetti Firestorm",
-		"Mir Cars Raptor",
-		"Linetti Terror"
+		"Linetti Terror",
+		"Mir Cars Raptor"
 	],
 
 	"track_cars": [
 		"Kestrel Guillotine",
-		"Bartoli Track Cruiser",
 		"Brutus Thunderbolt",
-		"Mir Cars Athletic C70"
+		"Mir Cars Athletic C70",
+		"Bartoli Track Cruiser"
 	],
 
 	"special": [
@@ -105,8 +97,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Zenith Stingray",
-		"Brutus Matador",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Brutus Matador"
 	],
 
 	"sports_roadster": [
@@ -116,14 +108,14 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx"
 	],
 	"lightweight_scouts": [
-		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Kestrel Seabird"
+		"Kestrel Seabird",
+		"Kaze Sprite"
 	],
 	"luxury_boat": [
-		"Brutus Ambassador",
-		"Brutus Miami",
 		"Zenith Diplomat",
+		"Brutus Miami",
+		"Brutus Ambassador",
 		"Kronstadt Baron"
 	],
 	"colossus": [
@@ -221,7 +213,6 @@ var class_lists: Dictionary = {
 		"Strandberg Predator",
 		"Kronstadt Atrocity",
 		"Zenith Centerback",
-		"Brutus Matador",
 		"Brutus Dragster",
 		"Zenith Panther",
 		"Berkshire Greyhound"
@@ -509,7 +500,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Brutus Sunstrike"
+		"Brutus Sunstrike",
+		"Kestrel Speedster"
 	],
 
 	"coupe_clash": [
