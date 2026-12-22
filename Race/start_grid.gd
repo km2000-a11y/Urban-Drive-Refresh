@@ -45,7 +45,8 @@ static func arrange(track: Node3D) -> void:
 			front = maxf(front, ahead)
 	front += s_player
 	# Height of the road relative to the path, taken at the player's spawn.
-	var lift := spawn.global_position.y - _at(pts, cum, s_player)[0].y + LIFT
+	var road_y: float = _at(pts, cum, s_player)[0].y
+	var lift := spawn.global_position.y - road_y + LIFT
 
 	for k in ai.size():
 		ai[k].global_transform = _slot(pts, cum, front - k * CAR_GAP, LANE if k % 2 == 0 else -LANE, lift)
