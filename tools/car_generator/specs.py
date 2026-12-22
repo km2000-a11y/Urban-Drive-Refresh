@@ -121,6 +121,19 @@ CARS = {
                 P("taillight", .968, 1.0, (.40, .50), (.40, .52))])),
  # 1997 Ford Taurus SHO: rounded "oval" body, sloping nose with a small oval grille, oval swept
  # headlamps, a big oval lower intake, rounded boot with oval tail lamps, dual exhaust.
+ # 2003 MG ZT 260: an ordinary-looking Rover 75 saloon. Upright glasshouse, short boot, twin round
+ # lamps in plain housings, modest mesh grille, small lower intake, no spoiler.
+ "Berkshire Greyhound":  ("mg_zt", "sedan", 4.75, 1.78, 1.42, 2.75, 0.95, 0.66, dict(rho=.62, ws=.33, rf=.46, rr=.74, bw=.86, rear_curve=.22, roof_drop=.02, tumble=.22,
+        nose_top=.54, hood_f=.58, cowl=.62, belt_r=.62, deck=.70, tail_top=.66, nose_round=.10, tail_round=.10, wheel="spoke5", tire_w=.23,
+        extras=[("exhaust", 2, .30, .06)],
+        decals=[F("headlight", rrect(.66, .68, .44, .22, .45), 2),
+                F("chrome", ellipse(.55, .68, .15, .14, 14), 3), F("lit:ffffff", ellipse(.55, .68, .11, .10, 12), 4),
+                F("chrome", ellipse(.77, .68, .15, .14, 14), 3), F("lit:ffffff", ellipse(.77, .68, .11, .10, 12), 4),
+                F("chrome", rrect(0, .62, .40, .24, .35), 1), F("grille", rrect(0, .62, .36, .20, .35), 2), F("chrome", ellipse(0, .64, .06, .07, 10), 3),
+                F("grille", rrect(0, .28, .60, .10, .4), 2), F("trim", rrect(0, .12, 1.4, .06, .4)),
+                P("taillight", .960, 1.0, (.44, .58), (.44, .60)),
+                R("taillight", rrect(.74, .64, .36, .18, .4), 1), R("lit:ffffff", rrect(.84, .64, .08, .08, .3), 2),
+                R("chrome", rrect(0, .66, .52, .03, .3), 1), R("trim", rrect(0, .24, 1.4, .10, .5))])),
  "Brutus Matador":       ("taurus_sho", "sedan", 5.02, 1.85, 1.41, 2.76, 1.02, 0.64, dict(rho=1.0, nose_round=.16, tail_round=.12, nose_top=.43, hood_f=.55, ws=.35, rf=.48, rr=.70, bw=.86,
         rear_curve=.45, ws_curve=.5, roof_drop=.06, deck=.66, tail_top=.60, tail_pinch=.10, wheel="spoke5", extras=[("exhaust", 2, .30, .06)],
         decals=[F("chrome", ellipse(.68, .76, .50, .25, 16), 1), F("headlight", ellipse(.68, .76, .44, .20, 16), 2), F("lit:e0861c", ellipse(.94, .74, .08, .12, 10), 2),
@@ -456,6 +469,8 @@ KITS = {
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .08, .05, .88), ("stripes", C("0b4ea2"), .05, .03)]},
  "Strandberg Courier":  {1: [("splitter", "trim", .012), ("skirts",), ("diffuser",)],
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .08, .05, .88), ("stripes", C("f2f2f2"), .05, .03)]},
+ "Berkshire Greyhound": {1: [("splitter",), ("skirts",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("stripes", C("f2f2f2"), .05, .03)]},
  "Brutus Matador":      {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("0d2a73"), .05, .03)]},
  "Straeda Volant":      {1:[("splitter",), ("skirts",), ("ducktail",)],

@@ -87,7 +87,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
 		"Brutus Matador",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"sport": [
@@ -205,7 +206,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
-		"Strandberg Jetstream"
+		"Strandberg Jetstream",
+		"Berkshire Greyhound"
 	],
 
 	"japanese_cup": [
@@ -251,7 +253,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Zenith Centerback",
 		"Brutus Matador",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"eisenach_cup": [
@@ -281,7 +284,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"berkshire_cup": [
@@ -343,7 +347,8 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"low_displacement_challenge": [
@@ -552,7 +557,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Brutus Dragster",
 		"Hoshi Orion",
-		"Strandberg Jetstream"
+		"Strandberg Jetstream",
+		"Berkshire Greyhound"
 	],
 
 	"transatlantic": [

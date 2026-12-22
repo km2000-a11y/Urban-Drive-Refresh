@@ -80,6 +80,8 @@ Changes on top of the original commit (`3rtr`).
 - New Executive car: Strandberg Jetstream, a 2000 Saab 9-3 Viggen (2.3 L turbo four, 230 hp, FWD, 5-speed manual, 0-100 6.8 s), with two body kits.
 - New Urban Performance car: Zenith Panther, a 2006 Infiniti FX45 (4.5 L V8, 315 hp, AWD, 5-speed auto, 0-100 6.4 s), with two body kits.
 - Zenith Panther restyled as a 2010 Infiniti FX37 (S51 body); its stats are unchanged.
+- Zenith Panther now has real FX37 specs: 3.7 L V6, 325 hp, 362 Nm, 7-speed auto, AWD, 1950 kg, 0-100 6.4 s, 233 km/h.
+- New Urban Performance car: Berkshire Greyhound, a 2003 MG ZT 260 (4.6 L V8, 256 hp, RWD, 5-speed manual, 0-100 6.2 s), plain-looking saloon with two body kits.
 - Brutus Mammoth reworked from an F-150-style pickup into a 2006 Trailblazer SS-style sport SUV (6.0 L V8, 395 hp, 0-60 mph 5.7 s, 245 km/h); its files are now `Cars/trailblazer_ss.tscn`/`.gd` and `Models/Cars/trailblazer_ss/`.
 - Kronstadt Atrocity reworked from an E55-style sedan into a boxy 2001 ML55 AMG-style SUV (5.4 L V8, 347 hp, AWD, 0-100 6.3 s, 254 km/h); its files are now `Cars/ml_55.tscn`/`.gd` and `Models/Cars/ml_55/`.
 - Club Cups race wins pay $7,000 instead of $4,000, set once in `ClubCups.RACE_WIN_REWARD` for the race, elimination and radar win screens.
