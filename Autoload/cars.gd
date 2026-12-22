@@ -1540,6 +1540,7 @@ func save_unlocked_cars() -> void:
 # Cars renamed since earlier versions: old save name -> current name.
 const RENAMED_CARS := {
 	"Brutus Viper": "Brutus Widowmaker",
+	"Strandberg Colosso": "Schroder Nomad",
 }
 
 # Moves save entries kept under an old car name to the car's current name.
