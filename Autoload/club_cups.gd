@@ -64,7 +64,7 @@ var class_lists: Dictionary = {
 	],
 
 	"muscle": [
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch"
 	],
 
@@ -170,7 +170,7 @@ var class_lists: Dictionary = {
 	],
 
 	"muscle_hustle": [
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch"
 	],
 	"v6_engines": [
@@ -260,7 +260,7 @@ var class_lists: Dictionary = {
 	],
 
 	"v8_fury": [
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Kuro Vault",
 		"Mir Cars Goblin",
@@ -347,7 +347,7 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Zenith Panther",
 		"Berkshire Greyhound",
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
@@ -384,7 +384,7 @@ var class_lists: Dictionary = {
 	],
 
 	"american_thunder": [
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
 		"Colossus Titan Max",
@@ -578,7 +578,7 @@ var class_lists: Dictionary = {
 	],
 
 	"transatlantic": [
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
 		"Brutus Venom",
@@ -596,7 +596,7 @@ var cup_rewards: Dictionary = {
 	# Each prize car is one you can enter in a championship coming up,
 	# and single-car cups get their car from the cup right before them.
 	"colossus": "Straeda Volant",             # -> Street Tuners
-	"street_tuners": "Brutus Viper",          # -> Muscle Hustle
+	"street_tuners": "Brutus Widowmaker",          # -> Muscle Hustle
 	"muscle_hustle": "Zenith Horizon",        # -> V6 Engines
 	"v6_engines": "Zenith Diplomat",          # -> Zenith Competition
 	"zenith_competition": "Kuro Vault",       # -> Businessman Racers

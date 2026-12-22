@@ -124,7 +124,8 @@ func _show_cup(cup_id: String):
 		)
 	)
 
-	$Control/CupInfo/Label.text = text
+	$Control/CupInfo/InfoScroll/Label.text = text
+	$Control/CupInfo/InfoScroll.scroll_vertical = 0
 
 
 func _on_list_btn_pressed():
@@ -170,7 +171,8 @@ func _on_list_btn_pressed():
 	):
 		text += "• " + car + "\n"
 
-	$Control/CupInfo/Label.text = text
+	$Control/CupInfo/InfoScroll/Label.text = text
+	$Control/CupInfo/InfoScroll.scroll_vertical = 0
 
 
 func _on_go_pressed():

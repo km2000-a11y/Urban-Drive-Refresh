@@ -1195,8 +1195,8 @@
   ],
   "kits": {}
  },
- "Brutus Viper": {
-  "scene": "gt500",
+ "Brutus Widowmaker": {
+  "scene": "shelby_gt500_1967",
   "xc": -0.0,
   "coll_c": [
    0.0383226,
@@ -1548,7 +1548,7 @@
   }
  },
  "Mir Cars Hutch": {
-  "scene": "chevelle_ss",
+  "scene": "chevrolet_chevelle_ss",
   "xc": -0.0,
   "coll_c": [
    0.0383226,
@@ -1900,7 +1900,7 @@
   }
  },
  "Straeda Volant": {
-  "scene": "cooper_s",
+  "scene": "mini_cooper_s_cabrio",
   "xc": 0.112,
   "coll_c": [
    0.0383226,
@@ -2252,7 +2252,7 @@
   }
  },
  "Eisenach Bengal": {
-  "scene": "bmw_135",
+  "scene": "bmw_130i",
   "xc": -0.039,
   "coll_c": [
    0.0383226,
@@ -2604,7 +2604,7 @@
   }
  },
  "Schroder Atrix Q32": {
-  "scene": "audi_tt",
+  "scene": "audi_tt_roadster",
   "xc": -0.014,
   "coll_c": [
    0.0383226,
@@ -3255,7 +3255,7 @@
   "kits": {}
  },
  "Mir Cars Goblin": {
-  "scene": "ford_mondeo",
+  "scene": "lincoln_ls",
   "xc": -0.028,
   "coll_c": [
    0.0383226,
@@ -3554,7 +3554,7 @@
   "kits": {}
  },
  "Brutus Miami": {
-  "scene": "mg_zt_260",
+  "scene": "cadillac_seville_sts",
   "xc": -0.022,
   "coll_c": [
    0.0383226,
@@ -3853,7 +3853,7 @@
   "kits": {}
  },
  "Kuro Vault": {
-  "scene": "lexus_ls430",
+  "scene": "lexus_ls400",
   "xc": -0.028,
   "coll_c": [
    0.0383226,
@@ -4152,7 +4152,7 @@
   "kits": {}
  },
  "Zenith Diplomat": {
-  "scene": "q45",
+  "scene": "infiniti_q45t_1997",
   "xc": 0.006,
   "coll_c": [
    0.0383226,
@@ -4750,7 +4750,7 @@
   "kits": {}
  },
  "Brutus Mammoth": {
-  "scene": "trailblazer_ss",
+  "scene": "chevrolet_trailblazer_ss",
   "xc": -0.029,
   "coll_c": [
    0.0383226,
@@ -5102,7 +5102,7 @@
   }
  },
  "Strandberg Predator": {
-  "scene": "s60r",
+  "scene": "volvo_850r",
   "xc": -0.012,
   "coll_c": [
    0.0383226,
@@ -5454,7 +5454,7 @@
   }
  },
  "Zenith Stingray": {
-  "scene": "infiniti_m56",
+  "scene": "infiniti_i35",
   "xc": 0.096,
   "coll_c": [
    0.0383226,
@@ -5806,7 +5806,7 @@
   }
  },
  "Kronstadt Atrocity": {
-  "scene": "ml_55",
+  "scene": "mercedes_ml55",
   "xc": -0.029,
   "coll_c": [
    0.0383226,
@@ -6105,7 +6105,7 @@
   "kits": {}
  },
  "Schroder Prince": {
-  "scene": "passat",
+  "scene": "vw_passat_w8",
   "xc": -0.028,
   "coll_c": [
    0.0383226,
@@ -6809,7 +6809,7 @@
   }
  },
  "Brutus Dragster": {
-  "scene": "lacrosse_super",
+  "scene": "buick_lacrosse_super",
   "xc": 0.104,
   "coll_c": [
    0.0383226,
@@ -7460,7 +7460,7 @@
   "kits": {}
  },
  "Kuro Serenity": {
-  "scene": "lexus_sc",
+  "scene": "lexus_sc400",
   "xc": -0.028,
   "coll_c": [
    0.0383226,
@@ -8463,7 +8463,7 @@
   }
  },
  "Berkshire V12-S": {
-  "scene": "aston_db9",
+  "scene": "aston_martin_db9",
   "xc": 0.001,
   "coll_c": [
    0.0383226,
@@ -8762,7 +8762,7 @@
   "kits": {}
  },
  "Bartoli Cruiser": {
-  "scene": "4200_gt",
+  "scene": "maserati_4200_gt",
   "xc": 0.001,
   "coll_c": [
    0.0383226,
@@ -9061,7 +9061,7 @@
   "kits": {}
  },
  "Berkshire Tempest": {
-  "scene": "vanquish",
+  "scene": "aston_martin_vanquish",
   "xc": 0.001,
   "coll_c": [
    0.0383226,
@@ -9360,7 +9360,7 @@
   "kits": {}
  },
  "Brutus Venom": {
-  "scene": "corvette_z06",
+  "scene": "chevrolet_corvette_z06",
   "xc": 0.027,
   "coll_c": [
    0.0383226,
@@ -9659,7 +9659,7 @@
   "kits": {}
  },
  "Kestrel Battleaxe": {
-  "scene": "sagaris",
+  "scene": "tvr_sagaris",
   "xc": 0.024,
   "coll_c": [
    0.0383226,
@@ -9958,7 +9958,7 @@
   "kits": {}
  },
  "Linetti Shepherd": {
-  "scene": "gallardo",
+  "scene": "lamborghini_gallardo",
   "xc": -0.0,
   "coll_c": [
    0.0383226,
@@ -10257,7 +10257,7 @@
   "kits": {}
  },
  "Linetti Firestorm": {
-  "scene": "diablo_road",
+  "scene": "lamborghini_diablo_roadster",
   "xc": 0.0,
   "coll_c": [
    0.0383226,
@@ -10556,7 +10556,7 @@
   "kits": {}
  },
  "Linetti Terror": {
-  "scene": "murcielago",
+  "scene": "lamborghini_murcielago",
   "xc": -0.0,
   "coll_c": [
    0.0383226,
@@ -11453,7 +11453,7 @@
   "kits": {}
  },
  "Brutus Thunderbolt": {
-  "scene": "ford_cobra",
+  "scene": "shelby_cobra_concept",
   "xc": 0.008,
   "coll_c": [
    0.0383226,
@@ -11752,7 +11752,7 @@
   "kits": {}
  },
  "Mir Cars Athletic C70": {
-  "scene": "zonda",
+  "scene": "pagani_zonda_c12s",
   "xc": 0.002,
   "coll_c": [
    0.0383226,
@@ -12051,7 +12051,7 @@
   "kits": {}
  },
  "Bartoli Track Cruiser": {
-  "scene": "mc12",
+  "scene": "maserati_mc12",
   "xc": 0.002,
   "coll_c": [
    0.0383226,
@@ -12350,7 +12350,7 @@
   "kits": {}
  },
  "Zenith Centerback": {
-  "scene": "q45_f50",
+  "scene": "infiniti_q45_2003",
   "xc": 0.006,
   "coll_c": [
    0.0383226,
@@ -12702,7 +12702,7 @@
   }
  },
  "Brutus Matador": {
-  "scene": "taurus_sho",
+  "scene": "ford_taurus_sho_1997",
   "xc": 0.006,
   "coll_c": [
    0.0383226,
@@ -13406,7 +13406,7 @@
   }
  },
  "Brutus Matador II": {
-  "scene": "taurus_sho_2011",
+  "scene": "ford_taurus_sho_2011",
   "xc": 0.006,
   "coll_c": [
    0.0383226,
@@ -14110,7 +14110,7 @@
   }
  },
  "Hoshi Orion": {
-  "scene": "legacy_gt",
+  "scene": "subaru_legacy_gt",
   "xc": 0.006,
   "coll_c": [
    0.0383226,
@@ -14814,7 +14814,7 @@
   }
  },
  "Brutus Sunstrike": {
-  "scene": "solstice_gxp",
+  "scene": "pontiac_solstice_gxp",
   "xc": 0.095,
   "coll_c": [
    0.0383226,
@@ -15518,7 +15518,7 @@
   }
  },
  "Kaze Sprite": {
-  "scene": "mx5_nb",
+  "scene": "mazda_mx5_nb",
   "xc": 0.095,
   "coll_c": [
    0.0383226,
@@ -15870,7 +15870,7 @@
   }
  },
  "Tsubasa Raiden": {
-  "scene": "civic_type_r",
+  "scene": "honda_civic_type_r",
   "xc": -0.039,
   "coll_c": [
    0.0383226,
@@ -16222,7 +16222,7 @@
   }
  },
  "Kronstadt Vesper": {
-  "scene": "clk500",
+  "scene": "mercedes_clk500",
   "xc": 0.083,
   "coll_c": [
    0.0383226,
@@ -16926,7 +16926,7 @@
   }
  },
  "Kronstadt Baron": {
-  "scene": "s500_w220",
+  "scene": "mercedes_s500_w220",
   "xc": 0.006,
   "coll_c": [
    0.0383226,
