@@ -173,6 +173,21 @@ CARS = {
                 F("trim", rrect(0, .18, 1.3, .08, .5)),
                 R("taillight", rrect(.70, .70, .56, .24, .3), 1), R("lit:ffffff", rrect(.84, .70, .09, .09, .2), 2),
                 R("chrome", rrect(0, .70, .46, .035, .3), 1), R("trim", rrect(0, .26, 1.3, .10, .5))])),
+ # 2008 MKZ 3.5 V6: mid-size near-luxury saloon on the Fusion platform, tall flat flanks,
+ # high boot, big swept projector lamps in chrome, a broad chrome-framed grille with fine
+ # bars (not the brand's split-wing grille), round fogs, wide tail lamps joined by a chrome
+ # bar across the boot lid, 17" ten-spoke alloys.
+ "Mir Cars Meridian":    ("lincoln_mkz", "sedan", 4.84, 1.83, 1.45, 2.73, 0.98, 0.65, dict(rho=.68, nose_round=.08, tail_round=.07, nose_top=.55, hood_f=.57, hood_u=.04, cowl=.63, ws=.34, rf=.47, rr=.73, bw=.86,
+        rear_curve=.28, ws_curve=.30, roof_drop=.03, deck=.71, tail_top=.68, tail_pinch=.04, wheel="spoke10", extras=[("exhaust", 2, .30, .06)],
+        decals=[F("chrome", [(.40, .60), (.96, .63), (.94, .90), (.44, .84)], 1), F("headlight", [(.43, .63), (.93, .66), (.91, .87), (.47, .81)], 2),
+                F("chrome", ellipse(.60, .73, .10, .10, 12), 3), F("lit:ffffff", ellipse(.60, .73, .07, .07, 12), 4), F("lit:e0861c", rrect(.88, .76, .05, .09, .3), 3),
+                F("chrome", rrect(0, .66, .74, .30, .25), 1), F("grille", rrect(0, .66, .66, .23, .25), 2),
+                F("chrome", rrect(0, .62, .64, .015, .5), 3), F("chrome", rrect(0, .70, .64, .015, .5), 3),
+                F("grille", rrect(0, .36, .62, .12, .4), 2),
+                F("chrome", ellipse(.76, .36, .08, .08, 10), 2), F("lit:ffffff", ellipse(.76, .36, .055, .055, 10), 3),
+                F("trim", rrect(0, .18, 1.3, .08, .5)),
+                R("taillight", rrect(.74, .72, .44, .26, .3), 1), R("lit:ffffff", rrect(.86, .70, .08, .08, .2), 2),
+                R("chrome", rrect(0, .74, .62, .05, .3), 1), R("trim", rrect(0, .28, 1.3, .10, .5))])),
  # 1999 Lincoln Continental: long, soft-edged aero sedan, wide wraparound lamps, narrow
  # chrome waterfall grille, full-width red light bar across the boot lid.
  "Brutus Ambassador":    ("lincoln_continental", "lux", 5.29, 1.87, 1.42, 2.77, 1.12, 0.68, dict(rho=.72, nose_round=.14, tail_round=.14, nose_top=.50, hood_f=.58, cowl=.64,
@@ -517,6 +532,8 @@ KITS = {
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .08, .05, .88), ("stripes", C("f2f2f2"), .05, .03)]},
  "Berkshire Greyhound": {1: [("splitter",), ("skirts",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("stripes", C("f2f2f2"), .05, .03)]},
+ "Mir Cars Meridian":   {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85)]},
  "Sochaux Mistral":     {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",)]},
  "Brutus Matador":      {1: [("splitter",), ("skirts",), ("ducktail",)],

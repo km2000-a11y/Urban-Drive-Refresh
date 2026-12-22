@@ -17,7 +17,7 @@ extends Node
 const METRES_PER_CAR := 120.0
 const MIN_CARS := 10
 const MAX_CARS := 20      # recycling keeps the road ahead busy; more cars only cost CPU
-const START_CLEAR_RADIUS := 45.0     # keep the starting grid free
+const START_CLEAR_RADIUS := 45.0     # keep this far from every grid slot
 
 const RECYCLE_INTERVAL := 0.5
 const RECYCLE_BEHIND := 180.0        # further behind the player than this: move it
@@ -35,8 +35,8 @@ var cars: Array[CharacterBody3D] = []
 var _recycle_timer := 0.0
 
 
-## Spawns the traffic for this track. `start_pos` is the grid, kept clear.
-func setup(main_scene: Node, waypoint_root: Node3D, start_pos: Vector3) -> void:
+## Spawns the traffic for this track. `grid` holds the start slots, kept clear.
+func setup(main_scene: Node, waypoint_root: Node3D, grid: PackedVector3Array) -> void:
 	main = main_scene
 	wp_root = waypoint_root
 	waypoints.clear()
@@ -65,10 +65,17 @@ func setup(main_scene: Node, waypoint_root: Node3D, start_pos: Vector3) -> void:
 		while next_at <= travelled + seg_len and cars.size() < count:
 			var pos := a.lerp(b, (next_at - travelled) / maxf(seg_len, 0.01))
 			next_at += spacing * randf_range(0.7, 1.3)
-			if pos.distance_to(start_pos) < START_CLEAR_RADIUS:
+			if _near_grid(pos, grid):
 				continue
 			_spawn_car(pos)
 		travelled += seg_len
+
+
+func _near_grid(pos: Vector3, grid: PackedVector3Array) -> bool:
+	for g in grid:
+		if pos.distance_to(g) < START_CLEAR_RADIUS:
+			return true
+	return false
 
 
 func _physics_process(delta: float) -> void:

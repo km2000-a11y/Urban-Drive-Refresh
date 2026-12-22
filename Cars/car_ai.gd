@@ -44,6 +44,8 @@ const OVERTAKE_OFFSET := 3.4         # lateral metres to pull out
 const OVERTAKE_MIN_ROOM := 4.5       # side must have at least this much room to start
 const OFFSET_RATE := 3.5             # m/s the lane offset can change
 const OVERTAKE_MIN_CORNER_DIST := 45.0
+const LANE_HALF_WIDTH := 2.3       # a car this close to the target lane's centre fills it
+const PASS_SPEED_MARGIN := 15.0     # m/s: a pass can add this much speed before a corner counts
 
 const NITRO_MIN_STRAIGHT := 160.0    # metres of clear road before nitro is considered
 
@@ -70,7 +72,9 @@ const DODGE_GAIN := 0.9
 const STUCK_SPEED_KMH := 4.0
 const STUCK_TIME := 1.2
 
-## +-4% pace nudge toward the player. Set to 0.0 to disable rubber-banding.
+## Up to +25% pace for an AI behind the player. An AI ahead eases off by
+## Global.ai_lead_ease() instead (25% easy, 4% normal, none on hard).
+## Set to 0.0 to disable rubber-banding.
 const RUBBER_BAND := 0.25
 
 ## Physics mask for the wall probes. Set to your track/wall layers if you want it tighter.
@@ -119,6 +123,7 @@ var _emergency := false
 
 # Speed & steering control
 var _corner_dist := INF
+var _pass_corner_dist := INF   # next corner slow enough to matter for a pass
 var _braking := false
 var _look_idx := 0
 var _smooth_steer := 0.0
@@ -355,8 +360,9 @@ func update(delta: float) -> void:
 		_nitro_roll = randf()
 	_was_straight = straight
 
-	var chance := clampf(lerpf(0.35, 0.9, aggression) + maxf(rubber, 0.0) * 4.0, 0.0, 1.0)
-	var reserve := 0 if aggression > 0.6 else 1
+	var nitro_mult := clampf(Global.ai_nitro_chance(), 0.0, 2.0)
+	var chance := clampf(lerpf(0.35, 0.9, aggression) * nitro_mult + maxf(rubber, 0.0) * 4.0, 0.0, 1.0)
+	var reserve := 0 if aggression > 0.6 or nitro_mult > 1.0 else 1
 	car.ai_wants_nitro = (
 		straight
 		and car.nitro_bottles > reserve
@@ -452,7 +458,8 @@ func _corner_speed(k: float) -> float:
 	var w0 := car.turn_speed * _agility() * 0.85
 	var v_steer := r * w0 / (1.0 + r * w0 * 0.55 * 3.6 / 250.0)
 
-	return clampf(minf(v_grip, v_steer) * skill, MIN_CORNER_MS, top_ms * 1.2)
+	var mult := skill * clampf(Global.ai_corner_mult(), 0.7, 1.2)
+	return clampf(minf(v_grip, v_steer) * mult, MIN_CORNER_MS, top_ms * 1.2)
 
 
 func _max_yaw(speed_kmh: float) -> float:
@@ -601,6 +608,8 @@ func _speed_envelope() -> float:
 	var top_ms := car.top_speed_kmh / 3.6
 	var my := car.global_position
 	_corner_dist = INF
+	_pass_corner_dist = INF
+	var pass_ms := minf(top_ms * 0.85, maxf(car.current_speed, 0.0) / 3.6 + PASS_SPEED_MARGIN)
 
 	var env := top_ms * 1.2
 
@@ -615,6 +624,8 @@ func _speed_envelope() -> float:
 		env = minf(env, sqrt(maxf(v_lim * v_lim + 2.0 * decel * dist, 0.0)))
 		if v_lim < top_ms * 0.85 and _corner_dist == INF:
 			_corner_dist = dist
+		if v_lim < pass_ms and _pass_corner_dist == INF:
+			_pass_corner_dist = dist
 		dist += _seg_len[idx]
 		if dist > ENVELOPE_RANGE:
 			break
@@ -934,7 +945,7 @@ func _lane_free(side: float, forward: Vector3, right: Vector3) -> bool:
 		var rear_window := -7.0 - maxf(closing_from_behind * 1.2, 0.0)
 		if ahead < rear_window or ahead > 35.0:
 			continue
-		if absf(rel.dot(right) - lane_lat) < 3.2:
+		if absf(rel.dot(right) - lane_lat) < LANE_HALF_WIDTH:
 			return false
 	return true
 
@@ -967,7 +978,7 @@ func _update_lane(delta: float, forward: Vector3, right: Vector3, blocker: Dicti
 			or (gap < lerpf(10.0, 20.0, aggression) and closing > -1.0)
 		)
 		if _side == 0.0 and _hold_timer <= 0.0 and want_pass \
-				and _corner_dist > OVERTAKE_MIN_CORNER_DIST:
+				and _pass_corner_dist > OVERTAKE_MIN_CORNER_DIST:
 			_try_start_overtake(float(blocker["lateral"]), forward, right)
 
 		if _side == 0.0 or absf(_offset) < 1.8:
@@ -1016,7 +1027,10 @@ func _rubber_band() -> float:
 		return 0.0
 	var span := maxf(float(_pos.size()) * 0.05, 3.0)
 	var diff := car.get_race_progress() - _player.get_race_progress()
-	return -clampf(diff / span, -1.0, 1.0) * RUBBER_BAND
+	var r := -clampf(diff / span, -1.0, 1.0)
+	if r < 0.0:
+		return r * clampf(Global.ai_lead_ease(), 0.0, RUBBER_BAND)   # ahead of the player
+	return r * RUBBER_BAND
 
 
 # ----------------------------------------------------------------------------

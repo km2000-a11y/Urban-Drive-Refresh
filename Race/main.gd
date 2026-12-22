@@ -5,7 +5,7 @@ const TrafficDirectorScript := preload("res://Race/traffic_director.gd")
 const SolidWalls := preload("res://Race/solid_walls.gd")
 const StartGrid := preload("res://Race/start_grid.gd")
 
-var lan_laps := 0
+var lan_laps := -1   # completed laps; the start crossing makes it 0
 var lan_finished := false
 var lan_winner_id := 0
 var lan_lap_cooldown := false
@@ -113,8 +113,13 @@ func _ready():
 		track_instance.name = track_name
 		SolidWalls.solidify(track_instance)   # hollow wall mesh -> solid blocks
 		add_child(track_instance)
-		# Spread the AI grid along the road in the modes that race a pack of AI.
-		if not is_lan and (mode.to_lower() == "normal race" or mode == "Elimination" or mode == "Cop Chase"):
+		# Start grid along the road, everyone behind the lap line (crossing it at
+		# the start begins lap 1). Radar Race and free drive keep the track's spot.
+		if is_lan:
+			StartGrid.arrange(track_instance, 0)
+		elif mode == "Duel":
+			StartGrid.arrange(track_instance, 1)
+		elif mode.to_lower() == "normal race" or mode == "Elimination" or mode == "Cop Chase":
 			StartGrid.arrange(track_instance)
 
 		await get_tree().process_frame
@@ -260,6 +265,8 @@ func _setup_duel():
 		asp = safe_get(root, "AISpawnPoint")
 
 	DuelManager.player_spawn = psp.global_position if psp else Vector3.ZERO
+	DuelManager.player_spawn_basis = psp.global_basis if psp else Basis.IDENTITY
+	DuelManager.ai_spawn_basis = asp.global_basis if asp else DuelManager.player_spawn_basis
 	if asp:
 		DuelManager.ai_spawn = asp.global_position
 	elif psp:
@@ -725,13 +732,20 @@ func _spawn_traffic(track: Node) -> void:
 	var wp_root := safe_get(track, "Waypoints") as Node3D
 	if wp_root == null:
 		return
-	var spawn_point := safe_get(track, "SpawnPoint") as Node3D
-	var start_pos := spawn_point.global_position if spawn_point else wp_root.global_position
+	# Keep the whole start grid clear, not just the player's slot.
+	var grid := PackedVector3Array()
+	for slot in ["SpawnPoint", "AISpawnPoint1", "AISpawnPoint2", "AISpawnPoint3", "AISpawnPoint4",
+			"AISpawnPoint5", "AISpawnPoint6", "AISpawnPoint7"]:
+		var node := safe_get(track, slot) as Node3D
+		if node:
+			grid.append(node.global_position)
+	if grid.is_empty():
+		grid.append(wp_root.global_position)
 
 	var director := TrafficDirectorScript.new()
 	director.name = "TrafficDirector"
 	add_child(director)
-	director.setup(self, wp_root, start_pos)
+	director.setup(self, wp_root, grid)
 
 func get_random_traffic_path() -> String:
 	var track_name := TrackName.track_name

@@ -99,7 +99,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Zenith Stingray",
 		"Strandberg Courier",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Mir Cars Meridian"
 	],
 
 	"sports_roadster": [
@@ -146,7 +147,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Zenith Panther",
 		"Brutus Matador",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Meridian"
 	],
 
 	"zenith_competition": [
@@ -172,7 +174,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Meridian"
 	],
 
 	"japanese_cup": [
@@ -324,7 +327,8 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Meridian"
 	],
 
 	"low_displacement_challenge": [
@@ -373,7 +377,8 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Brutus Ambassador",
 		"Mir Cars Raptor",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Mir Cars Meridian"
 	],
 
 	"british_invasion": [
@@ -595,6 +600,7 @@ var car_scene_paths = {
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
 	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
+	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
 	"Brutus Thunderbolt":"res://Cars/shelby_cobra_concept.tscn",
@@ -953,6 +959,15 @@ var car_colors = {
 	Color8(80,20,20)      # Burgundy
 ],
 
+"Mir Cars Meridian":[
+	Color8(232,232,226),  # White Platinum (default)
+	Color8(14,14,16),     # Black
+	Color8(170,174,178),  # Vapor Silver
+	Color8(24,30,52),     # Dark Ink Blue
+	Color8(150,16,22),    # Vivid Red
+	Color8(150,156,136),  # Light Sage
+	Color8(88,88,90)      # Tungsten Grey
+],
 "Sochaux Mistral":[
 	Color8(150,152,156),  # Aluminium Grey (default)
 	Color8(16,16,18),     # Obsidian Black

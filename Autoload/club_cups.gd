@@ -127,7 +127,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Zenith Stingray",
 		"Strandberg Courier",
-		"Brutus Matador"
+		"Brutus Matador",
+		"Mir Cars Meridian"
 	],
 
 	"sports_roadster": [
@@ -174,7 +175,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Zenith Panther",
 		"Brutus Matador",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Meridian"
 	],
 
 	"zenith_competition": [
@@ -200,7 +202,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Meridian"
 	],
 
 	"japanese_cup": [
@@ -352,7 +355,8 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Meridian"
 	],
 
 	"low_displacement_challenge": [
@@ -401,7 +405,8 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Brutus Ambassador",
 		"Mir Cars Raptor",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Mir Cars Meridian"
 	],
 
 	"british_invasion": [

@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://66aejnneromh" path="res://Cars/sochaux_mistral.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_8b1ay"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/kit2.res" id="ud_kit2"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/shell.res" id="ud_shell"]
+[ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="9_yftpp"]
+[ext_resource type="ArrayMesh" uid="uid://c2ykkyie4bjrq" path="res://Models/Cars/peugeot_607/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://4q10hkom8le1" path="res://Models/Cars/peugeot_607/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" uid="uid://c36ep7r24prsn" path="res://Models/Cars/peugeot_607/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" uid="uid://n7yklw8imvl0" path="res://Models/Cars/peugeot_607/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
@@ -140,7 +140,7 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_8b1ay")
+stream = ExtResource("9_yftpp")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

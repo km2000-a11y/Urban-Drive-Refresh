@@ -90,6 +90,7 @@ var car_prices := {
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
 	"Strandberg Courier": 38000,
+	"Mir Cars Meridian": 55000,
 	"Brutus Sunstrike": 52000,
 	"Eisenach Lynx": 92000,
 	"Berkshire Falcon": 84000,
@@ -169,6 +170,7 @@ var car_sell_prices := {
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
 	"Strandberg Courier": 28500,
+	"Mir Cars Meridian": 41250,
 	"Brutus Sunstrike": 39000,
 	"Eisenach Lynx": 69000,
 	"Berkshire Falcon": 63000,
@@ -468,6 +470,15 @@ var car_colors = {
 	Color8(80,20,20)      # Burgundy
 ],
 
+"Mir Cars Meridian":[
+	Color8(232,232,226),  # White Platinum (default)
+	Color8(14,14,16),     # Black
+	Color8(170,174,178),  # Vapor Silver
+	Color8(24,30,52),     # Dark Ink Blue
+	Color8(150,16,22),    # Vivid Red
+	Color8(150,156,136),  # Light Sage
+	Color8(88,88,90)      # Tungsten Grey
+],
 "Sochaux Mistral":[
 	Color8(150,152,156),  # Aluminium Grey (default)
 	Color8(16,16,18),     # Obsidian Black
@@ -953,7 +964,8 @@ var everyman_list = [
 	"Kaze Typhoon",
 	"Zenith Stingray",
 	"Strandberg Courier",
-	"Brutus Matador"
+	"Brutus Matador",
+	"Mir Cars Meridian"
 ]
 
 var torque_monsters_list = [
@@ -1138,7 +1150,14 @@ var everyman = {
 	"0-100 KM/H: 6.8s", "TOP SPEED: 230 KM/H",
 	"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 271 NM",
 	"TRANSMISSION: FRONT-WHEEL DRIVE"
-]
+],
+
+	"Mir Cars Meridian":[
+		"", "Country: USA", "HP: 263", "WEIGHT: 1610 KG",
+		"0-100 KM/H: 7.0s", "TOP SPEED: 210 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 337 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
 }
 
 var torque_monsters = {
@@ -1651,6 +1670,7 @@ var car_scene_paths = {
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
 	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
+	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",

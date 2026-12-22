@@ -1,30 +1,33 @@
 extends RefCounted
 ## Lays out the race start: the AI cars in two staggered lanes along the road,
-## the player behind them.
+## the player behind them, everyone behind the lap line.
 ##
 ## The tracks' own grid has the cars 8 m apart, so the pack piled into each
-## other at the start. The front car stays where the track puts it (just
-## before the start line); every car after it is CAR_GAP metres further back
-## along the waypoint path, alternating lanes, and the player starts CAR_GAP
-## behind the last one. Going along the path (rather than straight back from
-## the spawn point) keeps the grid on the road if it reaches back into a bend.
+## other at the start, and it sits just past the lap line. Here the front car
+## starts just behind the LapLine trigger; every car after it is CAR_GAP metres
+## further back along the waypoint path, alternating lanes, and the player
+## starts CAR_GAP behind the last one. So every car crosses the line once at
+## the start, which begins lap 1 (the race managers start lap counts at -1).
+## Going along the path (rather than straight back from the spawn point)
+## keeps the grid on the road if it reaches back into a bend.
 
 const CAR_GAP := 18.0     # metres along the road between one car and the next
 const LANE := 3.2         # metres either side of the road's centre line
 const LIFT := 0.3         # start a little above the road; the cars settle onto it
+const LINE_CLEARANCE := 3.5   # metres between the trigger's back edge and the front car's centre
 
-static func arrange(track: Node3D) -> void:
+## ai_count: how many AISpawnPoints the mode uses (7 for a full race, 1 for a
+## duel, 0 when only the player starts, as in LAN). Unused ones are left alone.
+static func arrange(track: Node3D, ai_count: int = 7) -> void:
 	var spawn := track.get_node_or_null("SpawnPoint") as Node3D
 	var wp_root := track.find_child("Waypoints", true, false) as Node3D
 	if spawn == null or wp_root == null or wp_root.get_child_count() < 3:
 		return
 	var ai: Array[Node3D] = []
-	for i in range(1, 8):
+	for i in range(1, ai_count + 1):
 		var p := track.get_node_or_null("AISpawnPoint%d" % i) as Node3D
 		if p:
 			ai.append(p)
-	if ai.is_empty():
-		return
 
 	var pts := PackedVector3Array()
 	for wp in wp_root.get_children():
@@ -36,22 +39,36 @@ static func arrange(track: Node3D) -> void:
 		cum.append(cum[i] + _flat(pts[(i + 1) % n] - pts[i]).length())
 	var loop_len := cum[n]
 
-	# Front of the grid: the AI slot furthest down the road from the player.
 	var s_player := _project(pts, cum, spawn.global_position)
 	var front := 0.0
-	for p in ai:
-		var ahead := fposmod(_project(pts, cum, p.global_position) - s_player, loop_len)
-		if ahead < loop_len * 0.5:
-			front = maxf(front, ahead)
-	front += s_player
+	var line := track.find_child("LapLine", true, false) as Node3D
+	if line:
+		# Front of the grid: just behind the lap line's trigger.
+		front = _project(pts, cum, line.global_position) - _line_half_depth(line) - LINE_CLEARANCE
+	else:
+		# No lap line: keep the front where the track's own grid has it.
+		for p in ai:
+			var ahead := fposmod(_project(pts, cum, p.global_position) - s_player, loop_len)
+			if ahead < loop_len * 0.5:
+				front = maxf(front, ahead)
+		front += s_player
 	# Height of the road relative to the path, taken at the player's spawn.
 	var road_y: float = _at(pts, cum, s_player)[0].y
 	var lift := spawn.global_position.y - road_y + LIFT
 
 	for k in ai.size():
 		ai[k].global_transform = _slot(pts, cum, front - k * CAR_GAP, LANE if k % 2 == 0 else -LANE, lift)
-	var player_lane := -LANE if ai.size() % 2 == 0 else LANE
-	spawn.global_transform = _slot(pts, cum, front - ai.size() * CAR_GAP, -player_lane, lift)
+	# The player takes the next slot, in the other lane from the last AI car.
+	spawn.global_transform = _slot(pts, cum, front - ai.size() * CAR_GAP, LANE if ai.size() % 2 == 0 else -LANE, lift)
+
+## Half the lap-line trigger's depth (its largest box extent, to be safe).
+static func _line_half_depth(line: Node3D) -> float:
+	var half := 0.0
+	for c in line.get_children():
+		if c is CollisionShape3D and c.shape is BoxShape3D:
+			var size: Vector3 = (c.shape as BoxShape3D).size * c.global_basis.get_scale()
+			half = maxf(half, maxf(size.x, size.z) * 0.5)
+	return half
 
 static func _slot(pts: PackedVector3Array, cum: PackedFloat32Array, s: float, lane: float, lift: float) -> Transform3D:
 	var at := _at(pts, cum, s)

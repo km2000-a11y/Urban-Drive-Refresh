@@ -94,6 +94,7 @@ var torque_character_values := {
 	"Hoshi Orion": TorqueCharacter.SPORTS,
 	"Strandberg Courier": TorqueCharacter.DIESEL,
 	"Sochaux Mistral": TorqueCharacter.DIESEL,
+	"Mir Cars Meridian": TorqueCharacter.NORMAL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
 	"Eisenach Lynx": TorqueCharacter.TORQUEY,
 	"Berkshire Falcon": TorqueCharacter.TORQUEY,
@@ -167,6 +168,7 @@ var stability_values := {
 	"Hoshi Orion": 2.80,
 	"Strandberg Courier": 4.00,
 	"Sochaux Mistral": 4.00,
+	"Mir Cars Meridian": 3.80,
 	"Brutus Sunstrike": 2.60,
 	"Eisenach Lynx": 3.20,
 	"Berkshire Falcon": 3.20,
@@ -246,6 +248,7 @@ var oversteer_values := {
 	"Hoshi Orion": 1.00,
 	"Strandberg Courier": 0.10,
 	"Sochaux Mistral": 0.10,
+	"Mir Cars Meridian": 0.10,
 	"Brutus Sunstrike": 3.00,
 	"Eisenach Lynx": 2.50,
 	"Berkshire Falcon": 2.50,
@@ -444,6 +447,7 @@ var engine_type_values = {
 	"Hoshi Orion": EngineType.I4_TURBO,
 	"Strandberg Courier": EngineType.DIESEL_I6,
 	"Sochaux Mistral": EngineType.DIESEL_V6,
+	"Mir Cars Meridian": EngineType.V6_NA,
 	"Brutus Sunstrike": EngineType.I4_TURBO,
 	"Eisenach Lynx": EngineType.V8_LUXURY,
 	"Berkshire Falcon": EngineType.V8_LUXURY,
@@ -577,6 +581,7 @@ var layout_values := {
 	"Hoshi Orion": Layout.FAL,
 	"Strandberg Courier": Layout.FFT,
 	"Sochaux Mistral": Layout.FFT,
+	"Mir Cars Meridian": Layout.FFT,
 	"Brutus Sunstrike": Layout.FR,
 	"Eisenach Lynx": Layout.FR,
 	"Berkshire Falcon": Layout.FR,
@@ -2262,8 +2267,9 @@ func get_race_progress() -> float:
 
 
 # Call when this car crosses the lap line. Returns true if the lap counts.
-# first_crossing_free keeps the existing rule that the first crossing after
-# the start always counts (cars spawn just behind the line).
+# first_crossing_free: the first crossing after the start is always accepted.
+# Cars spawn behind the line, so it begins lap 1; the race managers start
+# their lap counts at -1 so it isn't counted as a finished lap.
 func try_register_lap(first_crossing_free: bool = true) -> bool:
 	var n := waypoints.size()
 	var prog := get_race_progress()

@@ -154,6 +154,7 @@ var TEXT := {
 		"italy": "Italy",
 		"uk": "UK",
 		"sweden": "Sweden",
+		"france": "France",
 		"uae": "UAE",
 		# HUD and settings
 		"elimination_in": "Elimination in",
@@ -331,6 +332,7 @@ var TEXT := {
 		"italy": "Italie",
 		"uk": "Royaume-Uni",
 		"sweden": "Suède",
+		"france": "France",
 		"uae": "EAU",
 		# HUD and settings
 		"elimination_in": "Élimination dans",
@@ -508,6 +510,7 @@ var TEXT := {
 		"italy": "Italien",
 		"uk": "Vereinigtes Königreich",
 		"sweden": "Schweden",
+		"france": "Frankreich",
 		"uae": "VAE",
 		# HUD and settings
 		"elimination_in": "Ausscheidung in",
@@ -685,6 +688,7 @@ var TEXT := {
 		"italy": "Италия",
 		"uk": "Великобритания",
 		"sweden": "Швеция",
+		"france": "Франция",
 		"uae": "ОАЭ",
 		# HUD and settings
 		"elimination_in": "Выбывание через",
@@ -862,6 +866,7 @@ var TEXT := {
 		"italy": "Italija",
 		"uk": "Ujedinjeno Kraljevstvo",
 		"sweden": "Švedska",
+		"france": "Francuska",
 		"uae": "UAE",
 		# HUD and settings
 		"elimination_in": "Eliminacija za",
@@ -1039,6 +1044,7 @@ var TEXT := {
 		"italy": "Italia",
 		"uk": "Reino Unido",
 		"sweden": "Suecia",
+		"france": "Francia",
 		"uae": "EAU",
 		# HUD and settings
 		"elimination_in": "Eliminación en",
@@ -1216,6 +1222,7 @@ var TEXT := {
 		"italy": "إيطاليا",
 		"uk": "المملكة المتحدة",
 		"sweden": "السويد",
+		"france": "فرنسا",
 		"uae": "الإمارات",
 		# HUD and settings
 		"elimination_in": "الإقصاء خلال",
@@ -1393,6 +1400,7 @@ var TEXT := {
 		"italy": "İtalya",
 		"uk": "Birleşik Krallık",
 		"sweden": "İsveç",
+		"france": "Fransa",
 		"uae": "BAE",
 		# HUD and settings
 		"elimination_in": "Elemeye kalan",
@@ -1570,6 +1578,7 @@ var TEXT := {
 		"italy": "Italia",
 		"uk": "Uingereza",
 		"sweden": "Uswidi",
+		"france": "Ufaransa",
 		"uae": "Falme za Kiarabu",
 		# HUD and settings
 		"elimination_in": "Kuondolewa baada ya",

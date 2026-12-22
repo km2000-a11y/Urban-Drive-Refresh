@@ -16,10 +16,13 @@ var nitro_timer := 0.0
 const SETTINGS_PATH := "user://gameplay_settings.cfg"  # own file: Localization rewrites settings.cfg
 var ai_difficulty: int = 1
 
-# Multipliers per difficulty: [easy, normal, hard]
-const AI_THROTTLE := [0.9, 1.0, 1.0]
-const AI_CORNER_SPEED := [0.85, 1.0, 1.12]
-const AI_NITRO_CHANCE := [0.0, 0.6, 1.0]
+# Per difficulty: [easy, normal, hard]
+const AI_THROTTLE := [0.9, 1.0, 1.0]        # target-speed multiplier
+const AI_CORNER_SPEED := [0.85, 1.05, 1.12]  # cornering speed multiplier
+const AI_NITRO_CHANCE := [0.3, 1.0, 1.5]    # nitro-use multiplier
+# How much an AI that leads the player eases off (catch-up help for the player).
+# AI behind the player still speed up the same on every level.
+const AI_LEAD_EASE := [0.25, 0.04, 0.0]
 
 func _ready() -> void:
 	load_settings()
@@ -37,6 +40,9 @@ func ai_corner_mult() -> float:
 
 func ai_nitro_chance() -> float:
 	return AI_NITRO_CHANCE[ai_difficulty]
+
+func ai_lead_ease() -> float:
+	return AI_LEAD_EASE[ai_difficulty]
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()

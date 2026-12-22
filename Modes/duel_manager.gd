@@ -5,6 +5,9 @@ var ai_car_path: String = ""
 
 var player_spawn: Vector3 = Vector3.ZERO
 var ai_spawn: Vector3 = Vector3.ZERO
+# Facing of each start slot (the grid follows the road, so not always the world axis).
+var player_spawn_basis: Basis = Basis.IDENTITY
+var ai_spawn_basis: Basis = Basis.IDENTITY
 
 var player_car: CarController = null
 var ai_car: CarController = null
@@ -12,8 +15,8 @@ var ai_car: CarController = null
 var duel_active: bool = false
 var winner: String = ""
 
-var player_laps: int = 0
-var ai_laps: int = 0
+var player_laps: int = -1   # completed laps; -1 until the start crossing
+var ai_laps: int = -1
 var total_laps: int = 2
 
 var lap_cooldown := {}   # per car, so two cars crossing together both count
@@ -52,7 +55,7 @@ func spawn_duel(main_scene: Node) -> void:
 	# PLAYER
 	var player_scene := load(player_car_path)
 	player_car = player_scene.instantiate() as CarController
-	player_car.global_position = player_spawn
+	player_car.global_transform = Transform3D(player_spawn_basis, player_spawn)
 	player_car.is_ai = false
 	player_car.controls_enabled = false
 
@@ -73,7 +76,7 @@ func spawn_duel(main_scene: Node) -> void:
 	# AI
 	var ai_scene := load(ai_car_path)
 	ai_car = ai_scene.instantiate() as CarController
-	ai_car.global_position = ai_spawn
+	ai_car.global_transform = Transform3D(ai_spawn_basis, ai_spawn)
 	ai_car.is_ai = true
 	ai_car.controls_enabled = false
 
@@ -96,8 +99,9 @@ func spawn_duel(main_scene: Node) -> void:
 	ai_car.set_waypoints(wp_root)
 
 	# RESET RACE STATE
-	player_laps = 0
-	ai_laps = 0
+	# Both cars start behind the line: crossing it at the start begins lap 1.
+	player_laps = -1
+	ai_laps = -1
 	player_crossed_start = false
 	ai_crossed_start = false
 	player_finished = false
@@ -109,7 +113,7 @@ func spawn_duel(main_scene: Node) -> void:
 
 	duel_active = true
 
-	hud.update_lap(1, total_laps)
+	hud.update_lap(0, total_laps)
 	hud.update_position(2, 2)
 
 	# START COUNTDOWN AFTER BOTH CARS EXIST
@@ -213,7 +217,7 @@ func update_duel() -> void:
 			
 		hud.update_stopwatch(player_car.total_race_time)
 			
-	hud.update_lap(player_laps + 1, total_laps)
+	hud.update_lap(clampi(player_laps + 1, 0, total_laps), total_laps)
 	var player_pos := _calculate_position()
 
 	player_car.race_position = player_pos
