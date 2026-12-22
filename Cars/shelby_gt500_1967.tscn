@@ -10,7 +10,7 @@
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/kit1.res" id="ud_kit1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/kit2.res" id="ud_kit2"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_classic.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://8hgdqm3ico0g" path="res://Models/Cars/Wheels/wheel_classic.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0.501961, 1)
