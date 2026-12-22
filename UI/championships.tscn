@@ -40,9 +40,9 @@ theme_override_font_sizes/font_size = 30
 visible = false
 layout_mode = 0
 offset_left = 767.0
-offset_top = 355.0
+offset_top = 110.0
 offset_right = 1192.0
-offset_bottom = 404.0
+offset_bottom = 159.0
 
 [node name="ListBtn" type="Button" parent="Control/CupInfo"]
 layout_mode = 2
@@ -54,9 +54,17 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "GO!"
 
-[node name="Label" type="Label" parent="Control/CupInfo"]
+[node name="InfoScroll" type="ScrollContainer" parent="Control/CupInfo"]
+custom_minimum_size = Vector2(425, 440)
 layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Label" type="Label" parent="Control/CupInfo/InfoScroll"]
+custom_minimum_size = Vector2(405, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
 
 [connection signal="pressed" from="Control/BackBtn" to="." method="_on_back_btn_pressed"]
 [connection signal="pressed" from="Control/CupInfo/ListBtn" to="." method="_on_list_btn_pressed"]

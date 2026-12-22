@@ -29,7 +29,7 @@ var torque_character_values := {
 	"Mir Cars Nightwolf": TorqueCharacter.NORMAL,
 
 	# Muscle
-	"Brutus Viper": TorqueCharacter.TORQUEY,
+	"Brutus Widowmaker": TorqueCharacter.TORQUEY,
 	"Mir Cars Hutch": TorqueCharacter.TORQUEY,
 
 	# Compact
@@ -145,7 +145,7 @@ var stability_values := {
 	"Berkshire Siamese": 4.50,
 
 	# Muscle
-	"Brutus Viper": 3.20,
+	"Brutus Widowmaker": 3.20,
 	"Mir Cars Hutch": 3.50,
 
 	# SUVs
@@ -202,7 +202,7 @@ var oversteer_values := {
 
 	# Muscle
 	"Mir Cars Hutch": 5.50,
-	"Brutus Viper": 7.00,
+	"Brutus Widowmaker": 7.00,
 
 	# Sport Coupe
 	"Kuro Serenity": 0.50,
@@ -373,7 +373,7 @@ var engine_type_values = {
 	"Mir Cars Nightwolf": EngineType.V8_LUXURY,
 
 	# Muscle
-	"Brutus Viper": EngineType.V8_MUSCLE,
+	"Brutus Widowmaker": EngineType.V8_MUSCLE,
 	"Mir Cars Hutch": EngineType.V8_MUSCLE,
 
 	# Compact
@@ -504,7 +504,7 @@ var layout_values := {
 	"Mir Cars Nightwolf": Layout.FAL,
 
 	# Muscle
-	"Brutus Viper": Layout.FR,
+	"Brutus Widowmaker": Layout.FR,
 	"Mir Cars Hutch": Layout.FR,
 
 	# Compact

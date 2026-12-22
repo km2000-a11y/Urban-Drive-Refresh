@@ -24,7 +24,7 @@ var car_prices := {
 	"Schroder Nomad": 62000,
 
 	# Muscle
-	"Brutus Viper": 40000,
+	"Brutus Widowmaker": 40000,
 	"Mir Cars Hutch": 55000,
 
 	# Compact
@@ -102,7 +102,7 @@ var car_sell_prices := {
 	"Schroder Nomad": 46500,
 
 	# Muscle
-	"Brutus Viper": 30000,
+	"Brutus Widowmaker": 30000,
 	"Mir Cars Hutch": 41250,
 
 	# Compact
@@ -299,7 +299,7 @@ var car_colors = {
 
 # MUSCLE
 
-"Brutus Viper":[
+"Brutus Widowmaker":[
 	Color8(0,0,128),
 	Color8(255,255,255),
 	Color8(200,200,200),
@@ -906,7 +906,7 @@ var suv_list = [
 
 
 var muscle_list = [
-	"Brutus Viper",
+	"Brutus Widowmaker",
 	"Mir Cars Hutch"
 ]
 
@@ -1077,7 +1077,7 @@ var compact = {
 }
 
 var muscle = {
-	"Brutus Viper":[
+	"Brutus Widowmaker":[
 		"", "Country: USA", "HP: 355", "WEIGHT: 1650 KG",
 		"0-100 KM/H: 5.8s", "TOP SPEED: 216 KM/H",
 		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 540 NM",
@@ -1597,80 +1597,80 @@ var car_scene_paths = {
 	"Berkshire Mocha":"res://Cars/jaguar_xj8_2006.tscn",
 	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
 
-	"Schroder Atrix Q32":"res://Cars/audi_tt.tscn",
-	"Straeda B32":"res://Cars/cooper_s.tscn",
+	"Schroder Atrix Q32":"res://Cars/audi_tt_roadster.tscn",
+	"Straeda B32":"res://Cars/mini_cooper_s_cabrio.tscn",
 	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
 
 
 	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
 	"Eisenach Roadstar":"res://Cars/bmw_z8.tscn",
-	"Zenith Stingray":"res://Cars/infiniti_m56.tscn",
+	"Zenith Stingray":"res://Cars/infiniti_i35.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
-	"Brutus Viper":"res://Cars/gt500.tscn",
-	"Mir Cars Hutch":"res://Cars/chevelle_ss.tscn",
+	"Brutus Widowmaker":"res://Cars/shelby_gt500_1967.tscn",
+	"Mir Cars Hutch":"res://Cars/chevrolet_chevelle_ss.tscn",
 	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
-	"Eisenach Bengal":"res://Cars/bmw_135.tscn",
-	"Schroder Prince":"res://Cars/passat.tscn",
-	"Mir Cars Athletic C70":"res://Cars/zonda.tscn",
-	"Bartoli Track Cruiser":"res://Cars/mc12.tscn",
+	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
+	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
+	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
+	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
-	"Brutus Thunderbolt":"res://Cars/ford_cobra.tscn",
+	"Brutus Thunderbolt":"res://Cars/shelby_cobra_concept.tscn",
 	"Eisenach Monarch":"res://Cars/bmw_745.tscn",
-	"Straeda Volant":"res://Cars/cooper_s.tscn",
-	"Strandberg Predator":"res://Cars/s60r.tscn",
-	"Bartoli Cruiser":"res://Cars/4200_gt.tscn",
-	"Kronstadt Atrocity":"res://Cars/ml_55.tscn",
+	"Straeda Volant":"res://Cars/mini_cooper_s_cabrio.tscn",
+	"Strandberg Predator":"res://Cars/volvo_850r.tscn",
+	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
+	"Kronstadt Atrocity":"res://Cars/mercedes_ml55.tscn",
 
-	"Berkshire Falcon":"res://Cars/xk8.tscn",
-	"Kuro Vault":"res://Cars/lexus_ls430.tscn",
-	"Kronstadt Crest":"res://Cars/slk.tscn",
-	"Zenith Diplomat":"res://Cars/q45.tscn",
-	"Zenith Centerback":"res://Cars/q45_f50.tscn",
-	"Brutus Matador":"res://Cars/taurus_sho.tscn",
+	"Berkshire Falcon":"res://Cars/jaguar_xk8.tscn",
+	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
+	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
+	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
+	"Zenith Centerback":"res://Cars/infiniti_q45_2003.tscn",
+	"Brutus Matador":"res://Cars/ford_taurus_sho_1997.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
-	"Brutus Mammoth":"res://Cars/trailblazer_ss.tscn",
-	"Berkshire V12-S":"res://Cars/aston_db9.tscn",
-	"Berkshire Tempest":"res://Cars/vanquish.tscn",
-	"Brutus Dragster":"res://Cars/lacrosse_super.tscn",
-	"Brutus Miami":"res://Cars/mg_zt_260.tscn",
+	"Brutus Mammoth":"res://Cars/chevrolet_trailblazer_ss.tscn",
+	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
+	"Berkshire Tempest":"res://Cars/aston_martin_vanquish.tscn",
+	"Brutus Dragster":"res://Cars/buick_lacrosse_super.tscn",
+	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
 	"Schroder Rally":"res://Cars/audi_s2.tscn",
-	"Kuro Serenity":"res://Cars/lexus_sc.tscn",
-	"Mir Cars Goblin":"res://Cars/ford_mondeo.tscn",
+	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
+	"Mir Cars Goblin":"res://Cars/lincoln_ls.tscn",
 
 
 	"Schroder Atrocity":"res://Cars/audi_s6.tscn",
-	"Kestrel Battleaxe":"res://Cars/sagaris.tscn",
-	"Linetti Shepherd":"res://Cars/gallardo.tscn",
-	"Brutus Venom":"res://Cars/corvette_z06.tscn",
-	"Kronstadt Fortress":"res://Cars/s600.tscn",
+	"Kestrel Battleaxe":"res://Cars/tvr_sagaris.tscn",
+	"Linetti Shepherd":"res://Cars/lamborghini_gallardo.tscn",
+	"Brutus Venom":"res://Cars/chevrolet_corvette_z06.tscn",
+	"Kronstadt Fortress":"res://Cars/mercedes_s600.tscn",
 	"Zenith Touring":"res://Cars/infiniti_g35.tscn",
 
-	"Linetti Terror":"res://Cars/murcielago.tscn",
-	"Linetti Firestorm":"res://Cars/diablo_road.tscn",
+	"Linetti Terror":"res://Cars/lamborghini_murcielago.tscn",
+	"Linetti Firestorm":"res://Cars/lamborghini_diablo_roadster.tscn",
 	
-	"Schroder Comet":"res://Cars/coupe_993.tscn",
+	"Schroder Comet":"res://Cars/porsche_993.tscn",
 	"Kestrel Guillotine":"res://Cars/tvr_tuscan.tscn",
 	"Mir Cars Raptor":"res://Cars/saleen_s7.tscn",
 	"Kuro Zephyr":"res://Cars/lexus_is250.tscn",
 	"Schroder Suppressor":"res://Cars/audi_a4.tscn",
-	"Mir Cars Blazer":"res://Cars/sl500.tscn",
+	"Mir Cars Blazer":"res://Cars/mercedes_sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
-	"Brutus Matador II":"res://Cars/taurus_sho_2011.tscn",
-	"Kronstadt Vesper":"res://Cars/clk500.tscn",
+	"Brutus Matador II":"res://Cars/ford_taurus_sho_2011.tscn",
+	"Kronstadt Vesper":"res://Cars/mercedes_clk500.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
-	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
+	"Kronstadt Baron":"res://Cars/mercedes_s500_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
-	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
+	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
-	"Brutus Sunstrike":"res://Cars/solstice_gxp.tscn",
+	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
 	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn",
-	"Kaze Sprite":"res://Cars/mx5_nb.tscn",
-	"Tsubasa Raiden":"res://Cars/civic_type_r.tscn"
+	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
+	"Tsubasa Raiden":"res://Cars/honda_civic_type_r.tscn"
 
 }
 
@@ -2953,7 +2953,7 @@ func car_has_bodykits() -> bool:
 		"Berkshire Blunt",
 		"Eisenach Bengal",
 		"Schroder Prince",
-		"Brutus Viper",
+		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Kestrel Speedster",
 		"Schroder Atrix Q32",
