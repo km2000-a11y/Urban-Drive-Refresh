@@ -914,8 +914,7 @@ var compact_list = [
 	"Eisenach Bengal",
 	"Schroder Atrix Q32",
 	"Berkshire Siamese",
-	"Schroder Rally",
-	"Kaze Typhoon"
+	"Schroder Rally"
 ]
 
 var urban_list = [
@@ -938,6 +937,7 @@ var sedans_list = [
 	"Berkshire Mocha",
 	"Schroder Prince",
 	"Strandberg Jetstream",
+	"Kaze Typhoon",
 ]
 
 var everyman_list = [
@@ -1072,12 +1072,6 @@ var compact = {
 		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L4 2.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 360 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-	"Kaze Typhoon":[
-		"", "Country: Japan", "HP: 274", "WEIGHT: 1590 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 240 KM/H",
-		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 380 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
 
@@ -1177,6 +1171,12 @@ var sedans = {
 		"0-100 KM/H: 6.8s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+	"Kaze Typhoon":[
+		"", "Country: Japan", "HP: 274", "WEIGHT: 1590 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 240 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 380 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
 
