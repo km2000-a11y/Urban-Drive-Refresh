@@ -1,26 +1,16 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=19 format=3 uid="uid://consu3v6csnop"]
 
 [ext_resource type="Script" uid="uid://0h3sswulptny" path="res://Cars/berkshire_greyhound.gd" id="1_vrity"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_8b1ay"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt/shell.res" id="ud_shell"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt/kit1.res" id="ud_kit1"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" uid="uid://d3a375ljqel1c" path="res://Models/Cars/mg_zt/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://gdi3n5ieal4g" path="res://Models/Cars/mg_zt/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" uid="uid://c8s4geqddmgwa" path="res://Models/Cars/mg_zt/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" uid="uid://d2apwmclq7uy7" path="res://Models/Cars/mg_zt/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)

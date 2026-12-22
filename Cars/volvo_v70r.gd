@@ -14,7 +14,7 @@ func _ready():
 	horsepower = 300
 	max_rpm = 6400.0
 
-	zero_to_hundred = 6.2
+	zero_to_hundred = 6.6
 	top_speed_kmh = 250
 
 	turn_speed = 2.20

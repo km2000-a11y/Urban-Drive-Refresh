@@ -61,7 +61,6 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
 		"Schroder Rally",
-		"Kaze Typhoon"
 	],
 
 	"muscle": [

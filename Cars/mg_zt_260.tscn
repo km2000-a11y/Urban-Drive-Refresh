@@ -1,28 +1,14 @@
 [gd_scene load_steps=17 format=3 uid="uid://d3eg13a0vaj4p"]
 
 [ext_resource type="Script" uid="uid://b7855jd4mkxsg" path="res://Cars/volvo_v70r.gd" id="1_ckgo7"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_gb32h"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_nhaje"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_yqy1t"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_0oqth"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="6_gb32h"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt_260/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt_260/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
-albedo_color = Color(0.5, 0.5, 0.52, 1)
-metallic = 0.12
-metallic_specular = 0.6
-roughness = 0.32
+[ext_resource type="ArrayMesh" path="res://Models/Cars/mg_zt_260/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://bgtu5n3iu57p1" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
@@ -48,6 +34,12 @@ color_ramp = SubResource("GradientTexture1D_nfu50")
 
 [sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
 size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
+albedo_color = Color(0.5, 0.5, 0.52, 1)
+metallic = 0.12
+metallic_specular = 0.6
+roughness = 0.32
 
 [node name="VOLVO V70R" type="CharacterBody3D"]
 axis_lock_angular_x = true
