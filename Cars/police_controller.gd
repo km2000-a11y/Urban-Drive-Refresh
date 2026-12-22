@@ -60,12 +60,6 @@ const STEERING_RESPONSE: float = 5.0
 const CORNER_SLOWDOWN_ANGLE: float = 0.65
 const SHARP_CORNER_ANGLE: float = 1.2
 
-# Road driving: outside this range, or without a clear line to the target,
-# the cop drives the road with the racing AI (corner braking, walls, traffic).
-const DIRECT_RANGE: float = 45.0
-const SIGHT_INTERVAL: float = 0.1
-const SIGHT_HEIGHT: float = 0.8
-
 const STUCK_SPEED: float = 2.0
 const STUCK_DELAY: float = 2.0
 const REVERSE_DURATION: float = 1.0
@@ -83,10 +77,6 @@ var _smooth_steer: float = 0.0
 var _contact_cooldown: float = 0.0
 var _regroup_time: float = 0.0
 var _damage_cooldown: float = 0.0
-
-var _nav: CarAI = null
-var _sight_timer: float = 0.0
-var _has_sight: bool = false
 
 
 # =========================================================
@@ -382,21 +372,6 @@ func _update_ai_inputs(delta: float) -> void:
 
 
 	# =====================================================
-	# ROAD DRIVING
-	# =====================================================
-
-	# Far away, or the target is round a corner / behind a wall: drive the road
-	# like a racer instead of aiming through the scenery.
-	_sight_timer -= delta
-	if _sight_timer <= 0.0:
-		_sight_timer = SIGHT_INTERVAL
-		_has_sight = _clear_line(target_position) and _clear_line(target_car.global_position)
-
-	if (distance > DIRECT_RANGE or not _has_sight) and not unstucking:
-		_drive_road(delta, distance)
-		return
-
-	# =====================================================
 	# STEERING
 	# =====================================================
 
@@ -558,45 +533,6 @@ func _catch_up_boost(distance: float) -> float:
 	)
 
 	return boost * (0.5 + aggression * 0.5)
-
-
-# =========================================================
-# ROAD DRIVING (racing AI)
-# =========================================================
-
-func _drive_road(delta: float, distance: float) -> void:
-	if _nav == null:
-		_nav = CarAI.new(self)
-		_nav.set_driver(1.0, clampf(0.6 + aggression * 0.4, 0.0, 1.0))
-	stuck_time = 0.0
-	_nav.update(delta)
-	# Same mild catch-up help as before when far behind.
-	ai_throttle = clampf(ai_throttle * (1.0 + _catch_up_boost(distance)), 0.0, 1.2)
-	_smooth_steer = ai_steer
-
-
-## True when nothing solid (walls, buildings) is between the cop and `point`.
-## Other cars don't count: they move, and ramming through them is the point.
-func _clear_line(point: Vector3) -> bool:
-	var world := get_world_3d()
-	if world == null:
-		return true
-	var from := global_position + Vector3.UP * SIGHT_HEIGHT
-	var to := point + Vector3.UP * SIGHT_HEIGHT
-	var exclude: Array[RID] = [get_rid()]
-	if is_instance_valid(target_car):
-		exclude.append(target_car.get_rid())
-	for _i in 4:
-		var hit := world.direct_space_state.intersect_ray(
-			PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF, exclude))
-		if hit.is_empty():
-			return true
-		var col = hit.get("collider")
-		if col is CharacterBody3D or col is RigidBody3D:
-			exclude.append(hit["rid"])   # a car: look past it
-			continue
-		return false
-	return true
 
 
 # =========================================================
