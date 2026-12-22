@@ -88,6 +88,7 @@ Changes on top of the original commit (`3rtr`).
 - Car scenes and model folders renamed after the real cars they represent (e.g. s60r -> volvo_850r, ford_mondeo -> lincoln_ls, mg_zt_260 -> cadillac_seville_sts, gallardo -> lamborghini_gallardo); all paths and the car generator tables updated.
 - Brutus Viper renamed Brutus Widowmaker. Existing saves keep the car and its upgrades (the old name is migrated on load).
 - Brutus Matador is now a 1993 Ford Taurus SHO instead of a 1997: 3.0 L Yamaha V6, 220 hp, 5-speed manual, 1520 kg, 0-100 6.8 s, 230 km/h. New body (flush wraparound headlamps, no grille, fog-lamp intake), period colours, scene renamed `ford_taurus_sho_1993`. Moved from V8 Fury to V6 Engines.
+- Saves that owned or upgraded the Strandberg Colosso now carry it over to the Schroder Nomad that replaced it.
 - Brutus Mammoth reworked from an F-150-style pickup into a 2006 Trailblazer SS-style sport SUV (6.0 L V8, 395 hp, 0-60 mph 5.7 s, 245 km/h); its files are now `Cars/trailblazer_ss.tscn`/`.gd` and `Models/Cars/trailblazer_ss/`.
 - Kronstadt Atrocity reworked from an E55-style sedan into a boxy 2001 ML55 AMG-style SUV (5.4 L V8, 347 hp, AWD, 0-100 6.3 s, 254 km/h); its files are now `Cars/ml_55.tscn`/`.gd` and `Models/Cars/ml_55/`.
 - Club Cups race wins pay $7,000 instead of $4,000, set once in `ClubCups.RACE_WIN_REWARD` for the race, elimination and radar win screens.
