@@ -160,6 +160,19 @@ CARS = {
                 P("taillight", .962, 1.0, (.44, .58), (.44, .60)),
                 R("taillight", rrect(.70, .68, .48, .26, .25)), R("lit:5c0606", rrect(0, .68, .50, .12, .25), 1), R("lit:ffffff", rrect(.80, .64, .10, .07, .2), 2),
                 R("trim", rrect(0, .40, .48, .17, .3)), R("trim", rrect(0, .22, 1.3, .10, .5))])),
+ # 2006 607 2.7 HDi: long, tall-tailed French saloon, narrow swept headlamps, a slim
+ # upper slot and a wide trapezoid lower intake (no lion badge or brand grille), long
+ # horizontal tail lamps with a chrome strip across the boot, 17" seven-spoke alloys.
+ "Sochaux Mistral":      ("peugeot_607", "sedan", 4.90, 1.84, 1.46, 2.80, 1.00, 0.66, dict(rho=.72, nose_round=.10, tail_round=.08, nose_top=.54, hood_f=.57, hood_u=.03, cowl=.63, ws=.34, rf=.46, rr=.72, bw=.86,
+        rear_curve=.30, ws_curve=.35, roof_drop=.03, deck=.70, tail_top=.66, tail_pinch=.04, wheel="spoke7", extras=[("exhaust", 1, .30, .06)],
+        decals=[F("chrome", [(.38, .58), (.95, .64), (.93, .90), (.42, .80)], 1), F("headlight", [(.41, .61), (.92, .67), (.90, .87), (.45, .78)], 2),
+                F("chrome", ellipse(.58, .71, .11, .10, 12), 3), F("lit:ffffff", ellipse(.58, .71, .08, .07, 12), 4), F("lit:e0861c", rrect(.88, .76, .05, .10, .3), 3),
+                F("grille", rrect(0, .76, .40, .06, .5), 2),
+                F("chrome", [(-.46, .30), (.46, .30), (.40, .54), (-.40, .54)], 1), F("grille", [(-.42, .32), (.42, .32), (.37, .51), (-.37, .51)], 2),
+                F("chrome", ellipse(.76, .36, .08, .07, 10), 2), F("lit:ffffff", ellipse(.76, .36, .055, .05, 10), 3),
+                F("trim", rrect(0, .18, 1.3, .08, .5)),
+                R("taillight", rrect(.70, .70, .56, .24, .3), 1), R("lit:ffffff", rrect(.84, .70, .09, .09, .2), 2),
+                R("chrome", rrect(0, .70, .46, .035, .3), 1), R("trim", rrect(0, .26, 1.3, .10, .5))])),
  # 1999 Lincoln Continental: long, soft-edged aero sedan, wide wraparound lamps, narrow
  # chrome waterfall grille, full-width red light bar across the boot lid.
  "Brutus Ambassador":    ("lincoln_continental", "lux", 5.29, 1.87, 1.42, 2.77, 1.12, 0.68, dict(rho=.72, nose_round=.14, tail_round=.14, nose_top=.50, hood_f=.58, cowl=.64,
@@ -504,6 +517,8 @@ KITS = {
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .08, .05, .88), ("stripes", C("f2f2f2"), .05, .03)]},
  "Berkshire Greyhound": {1: [("splitter",), ("skirts",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("stripes", C("f2f2f2"), .05, .03)]},
+ "Sochaux Mistral":     {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter", "trim", .012), ("skirts",), ("diffuser",)]},
  "Brutus Matador":      {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("0d2a73"), .05, .03)]},
  "Straeda Volant":      {1:[("splitter",), ("skirts",), ("ducktail",)],

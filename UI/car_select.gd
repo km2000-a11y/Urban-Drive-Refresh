@@ -46,6 +46,7 @@ var car_prices := {
 
 	# Urban Performance
 	"Schroder Prince": 95000,
+	"Sochaux Mistral": 58000,
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
 	"Strandberg Predator": 165000,
@@ -124,6 +125,7 @@ var car_sell_prices := {
 
 	# Urban Performance
 	"Schroder Prince": 71250,
+	"Sochaux Mistral": 43500,
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
 	"Strandberg Predator": 123750,
@@ -466,6 +468,15 @@ var car_colors = {
 	Color8(80,20,20)      # Burgundy
 ],
 
+"Sochaux Mistral":[
+	Color8(150,152,156),  # Aluminium Grey (default)
+	Color8(16,16,18),     # Obsidian Black
+	Color8(28,40,72),     # Montebello Blue
+	Color8(78,80,84),     # Hurricane Grey
+	Color8(120,18,22),    # Lucifer Red
+	Color8(236,236,232),  # Banquise White
+	Color8(104,96,86)     # Thorium Grey
+],
 "Schroder Prince": [
 	Color8(0, 0, 50),      # Midnight Blue (default)
 	Color8(185, 185, 175), # Reflex Silver
@@ -933,7 +944,8 @@ var sedans_list = [
 	"Kuro Vault",
 	"Strandberg Jetstream",
 	"Schroder Prince",
-	"Berkshire Mocha"
+	"Berkshire Mocha",
+	"Sochaux Mistral"
 ]
 
 var everyman_list = [
@@ -1167,6 +1179,13 @@ var sedans = {
 		"ENGINE: V8 4.2L", "ASPIRATION: NA",
 		"TORQUE: 420 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Sochaux Mistral":[
+		"", "Country: France", "HP: 204", "WEIGHT: 1795 KG",
+		"0-100 KM/H: 8.7s", "TOP SPEED: 230 KM/H",
+		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 440 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
 }
 
@@ -1631,6 +1650,7 @@ var car_scene_paths = {
 	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
+	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
