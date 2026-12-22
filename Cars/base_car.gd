@@ -95,6 +95,7 @@ var torque_character_values := {
 	"Strandberg Courier": TorqueCharacter.DIESEL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
 	"Eisenach Lynx": TorqueCharacter.TORQUEY,
+	"Berkshire Falcon": TorqueCharacter.TORQUEY,
 	"Kaze Sprite": TorqueCharacter.NORMAL,
 	"Tsubasa Raiden": TorqueCharacter.HIGH_REV
 }
@@ -166,6 +167,7 @@ var stability_values := {
 	"Strandberg Courier": 4.00,
 	"Brutus Sunstrike": 2.60,
 	"Eisenach Lynx": 3.20,
+	"Berkshire Falcon": 3.20,
 	"Kaze Sprite": 2.40,
 	"Tsubasa Raiden": 3.00
 }
@@ -243,6 +245,7 @@ var oversteer_values := {
 	"Strandberg Courier": 0.10,
 	"Brutus Sunstrike": 3.00,
 	"Eisenach Lynx": 2.50,
+	"Berkshire Falcon": 2.50,
 	"Kaze Sprite": 3.50,
 	"Tsubasa Raiden": 0.40
 }
@@ -439,6 +442,7 @@ var engine_type_values = {
 	"Strandberg Courier": EngineType.DIESEL_I6,
 	"Brutus Sunstrike": EngineType.I4_TURBO,
 	"Eisenach Lynx": EngineType.V8_LUXURY,
+	"Berkshire Falcon": EngineType.V8_LUXURY,
 	"Kaze Sprite": EngineType.I4_NA,
 	"Tsubasa Raiden": EngineType.I4_NA
 }
@@ -570,6 +574,7 @@ var layout_values := {
 	"Strandberg Courier": Layout.FFT,
 	"Brutus Sunstrike": Layout.FR,
 	"Eisenach Lynx": Layout.FR,
+	"Berkshire Falcon": Layout.FR,
 	"Kaze Sprite": Layout.FR,
 	"Tsubasa Raiden": Layout.FFT
 }

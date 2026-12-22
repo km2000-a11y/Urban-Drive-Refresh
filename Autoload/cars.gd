@@ -105,7 +105,8 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Kestrel Speedster",
 		"Brutus Stormbird",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Berkshire Falcon"
 	],
 	"lightweight_scouts": [
 		"Tsubasa Raiden",
@@ -247,7 +248,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Brutus Venom",
 		"Eisenach Lynx",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Berkshire Falcon"
 	],
 
 	"berkshire_cup": [
@@ -256,7 +258,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Falcon"
 	],
 
 	"drop_top_challenge": [
@@ -266,7 +269,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Brutus Sunstrike",
 		"Eisenach Lynx",
-		"Kaze Sprite"
+		"Kaze Sprite",
+		"Berkshire Falcon"
 	],
 
 	"under_400_hp": [
@@ -314,7 +318,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
 		"Bartoli Cruiser",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Berkshire Falcon"
 	],
 
 	"low_displacement_challenge": [
@@ -343,7 +348,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Kronstadt Vesper",
 		"Kronstadt Baron",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Berkshire Falcon"
 	],
 
 	"american_thunder": [
@@ -376,7 +382,8 @@ var class_lists: Dictionary = {
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine",
 		"Straeda Volant",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Falcon"
 	],
 
 	"grand_touring": [
@@ -386,7 +393,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Kuro Serenity",
 		"Kronstadt Vesper",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Berkshire Falcon"
 	],
 
 	"german_cup": [
@@ -435,7 +443,8 @@ var class_lists: Dictionary = {
 		"Linetti Terror",
 		"Straeda Volant",
 		"Berkshire Greyhound",
-		"Mir Cars Athletic C70"
+		"Mir Cars Athletic C70",
+		"Berkshire Falcon"
 	],
 
 	"japan_vs_germany": [
@@ -588,7 +597,7 @@ var car_scene_paths = {
 	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
 	"Kronstadt Atrocity":"res://Cars/mercedes_ml55.tscn",
 
-	"Berkshire Falcon":"res://Cars/jaguar_xk8.tscn",
+	"Berkshire Falcon":"res://Cars/jaguar_xk8_convertible.tscn",
 	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
 	"Schroder Comet":"res://Cars/porsche_993.tscn",
 	"Schroder Rally":"res://Cars/audi_s2.tscn",
@@ -1088,16 +1097,13 @@ var car_colors = {
 	Color8(200,40,40)
 ],
 "Berkshire Falcon":[
-	Color8(0,66,37),
-	Color8(232,214,179),  # Platinum Silver (default)
-	Color8(180,180,180),   # Champagne Gold
-	Color8(25,35,80),     # Sapphire Blue
-	Color8(110,20,20),    # Bordeaux Red
-	Color8(255,248,220),  # Ivory White
-	Color8(70,70,70),     # Anthracite Grey
-	Color8(0,0,0),        # Black
-	Color8(48, 78, 58),
-	Color8(145,145,125)   # Willow Green Metallic
+	Color8(12,52,32),     # British Racing Green (default)
+	Color8(185,186,182),  # Platinum Silver
+	Color8(18,18,20),     # Ebony
+	Color8(28,40,78),     # Sapphire Blue
+	Color8(140,20,26),    # Phoenix Red
+	Color8(62,64,68),     # Anthracite
+	Color8(170,150,112)   # Topaz
 ],
 "Mir Cars Blazer": [
 	Color8(15, 15, 15),    # Obsidian Black (default)
