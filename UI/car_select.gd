@@ -21,7 +21,7 @@ var car_prices := {
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 25000,
 	"Colossus Titan Max": 50000,
-	"Strandberg Colosso": 55000,
+	"Schroder Nomad": 62000,
 
 	# Muscle
 	"Brutus Viper": 40000,
@@ -99,7 +99,7 @@ var car_sell_prices := {
 	"Colossus Behemoth": 0,
 	"Mir Cars Nightwolf": 18750,
 	"Colossus Titan Max": 37500,
-	"Strandberg Colosso": 41250,
+	"Schroder Nomad": 46500,
 
 	# Muscle
 	"Brutus Viper": 30000,
@@ -215,13 +215,14 @@ var car_colors = {
 	Color8(0,0,0)
 ],
 
-"Strandberg Colosso": [
-	Color8(180, 180, 180), # Default silver
-	Color8(255, 255, 255), # White
-	Color8(60, 60, 60),    # Dark grey
-	Color8(0, 70, 120),    # Deep blue
-	Color8(0, 60, 20),     # Dark green
-	Color8(120, 0, 0)      # Burgundy red
+"Schroder Nomad": [
+	Color8(178, 180, 182), # Reflex Silver (default)
+	Color8(15, 15, 17),    # Black
+	Color8(236, 236, 232), # Campanella White
+	Color8(95, 98, 100),   # Offroad Grey
+	Color8(30, 45, 80),    # Shadow Blue
+	Color8(110, 20, 30),   # Wild Cherry Red
+	Color8(85, 95, 80)     # Galapagos
 ],
 
 "Mir Cars Nightwolf":[
@@ -899,7 +900,7 @@ var car_colors = {
 var suv_list = [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
-	"Strandberg Colosso",
+	"Schroder Nomad",
 	"Mir Cars Nightwolf",
 ]
 
@@ -1022,16 +1023,16 @@ var suv = {
 		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 488 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-	"Strandberg Colosso":[
+	"Schroder Nomad":[
 	"",
-	"Country: Sweden",
-	"HP: 311",
-	"WEIGHT: 2175 KG",
-	"0-100 KM/H: 7.3s",
-	"TOP SPEED: 215 KM/H",
-	"ENGINE: V8 4.4L",
-	"ASPIRATION: NA",
-	"TORQUE: 440 NM",
+	"Country: Germany",
+	"HP: 313",
+	"WEIGHT: 2550 KG",
+	"0-100 KM/H: 7.8s",
+	"TOP SPEED: 225 KM/H",
+	"ENGINE: V10 5.0L DIESEL",
+	"ASPIRATION: Twin-Turbo",
+	"TORQUE: 750 NM",
 	"TRANSMISSION: FOUR-WHEEL DRIVE"
 ],
 	"Mir Cars Nightwolf":[
@@ -1608,7 +1609,7 @@ var car_scene_paths = {
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
 	"Brutus Viper":"res://Cars/gt500.tscn",
 	"Mir Cars Hutch":"res://Cars/chevelle_ss.tscn",
-	"Strandberg Colosso":"res://Cars/audi_q7.tscn",
+	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
 	"Eisenach Bengal":"res://Cars/bmw_135.tscn",
 	"Schroder Prince":"res://Cars/passat.tscn",
 	"Mir Cars Athletic C70":"res://Cars/zonda.tscn",

@@ -23,7 +23,7 @@ var class_lists: Dictionary = {
 	"suv": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Colosso",
+		"Schroder Nomad",
 		"Mir Cars Nightwolf"
 	],
 
@@ -129,7 +129,7 @@ var class_lists: Dictionary = {
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
-	"Strandberg Colosso",
+	"Schroder Nomad",
 	"Mir Cars Nightwolf"
 	],
 
@@ -196,7 +196,8 @@ var class_lists: Dictionary = {
 	"diesel_masters": [
 		"Berkshire Siamese",
 		"Strandberg Courier",
-		"Colossus Titan Max"
+		"Colossus Titan Max",
+		"Schroder Nomad"
 	],
 
 	"all_wheel_grip": [
@@ -205,7 +206,7 @@ var class_lists: Dictionary = {
 		"Colossus Behemoth",
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
-		"Strandberg Colosso",
+		"Schroder Nomad",
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
@@ -240,7 +241,6 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Kuro Serenity",
 		"Brutus Mammoth",
-		"Strandberg Colosso",
 		"Brutus Miami",
 		"Kronstadt Atrocity",
 		"Berkshire Mocha",
@@ -282,7 +282,7 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
-		"Strandberg Colosso",
+		"Schroder Nomad",
 		"Straeda Volant",
 		"Zenith Stingray",
 		"Schroder Atrix Q32",
@@ -337,7 +337,6 @@ var class_lists: Dictionary = {
 
 	"swedish_cup": [
 		"Strandberg Predator",
-		"Strandberg Colosso",
 		"Strandberg Courier",
 		"Strandberg Jetstream"
 	],
@@ -408,7 +407,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Eisenach Lynx",
 		"Kronstadt Vesper",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Schroder Nomad"
 	],
 
 	"kestrel_max": [
@@ -468,7 +468,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Eisenach Lynx",
 		"Kaze Sprite",
-		"Tsubasa Raiden"
+		"Tsubasa Raiden",
+		"Schroder Nomad"
 	],
 
 	"colin_tribute": [
@@ -491,7 +492,8 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Strandberg Jetstream",
 		"Colossus Titan Max",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Schroder Nomad"
 	],
 
 	"rally_legends": [
@@ -582,7 +584,7 @@ var car_scene_paths = {
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
 	"Brutus Viper":"res://Cars/gt500.tscn",
 	"Mir Cars Hutch":"res://Cars/chevelle_ss.tscn",
-	"Strandberg Colosso":"res://Cars/audi_q7.tscn",
+	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
 	"Eisenach Bengal":"res://Cars/bmw_135.tscn",
 	"Schroder Prince":"res://Cars/passat.tscn",
 	"Mir Cars Athletic C70":"res://Cars/zonda.tscn",
@@ -692,13 +694,14 @@ var car_colors = {
 	Color8(0,0,0)
 ],
 
-"Strandberg Colosso": [
-	Color8(180, 180, 180), # Default silver
-	Color8(255, 255, 255), # White
-	Color8(60, 60, 60),    # Dark grey
-	Color8(0, 70, 120),    # Deep blue
-	Color8(0, 60, 20),     # Dark green
-	Color8(120, 0, 0)      # Burgundy red
+"Schroder Nomad": [
+	Color8(178, 180, 182), # Reflex Silver (default)
+	Color8(15, 15, 17),    # Black
+	Color8(236, 236, 232), # Campanella White
+	Color8(95, 98, 100),   # Offroad Grey
+	Color8(30, 45, 80),    # Shadow Blue
+	Color8(110, 20, 30),   # Wild Cherry Red
+	Color8(85, 95, 80)     # Galapagos
 ],
 
 "Mir Cars Nightwolf":[

@@ -4,7 +4,7 @@ REPO=os.environ.get('URBAN_DRIVE_ROOT', os.path.abspath(os.path.join(os.path.dir
 CARS = {
 "Colossus Titan Max":("hummer_h1","2000 Hummer H1"),
 "Colossus Behemoth":("hummer_h2","2003 Hummer H2"),
-"Strandberg Colosso":("audi_q7","2008 Volvo XC90 V8"),
+"Schroder Nomad":("vw_touareg","2005 VW Touareg V10 TDI"),
 "Mir Cars Nightwolf":("lexus_lx470","2002 Lexus LX470"),
 "Brutus Viper":("gt500","1967 Shelby GT500"),
 "Mir Cars Hutch":("chevelle_ss","1972 Chevelle SS"),

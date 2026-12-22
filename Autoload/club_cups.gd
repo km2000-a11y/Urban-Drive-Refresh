@@ -51,7 +51,7 @@ var class_lists: Dictionary = {
 	"suv": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Colosso",
+		"Schroder Nomad",
 		"Mir Cars Nightwolf"
 	],
 
@@ -157,7 +157,7 @@ var class_lists: Dictionary = {
 	"colossus": [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
-	"Strandberg Colosso",
+	"Schroder Nomad",
 	"Mir Cars Nightwolf"
 	],
 
@@ -224,7 +224,8 @@ var class_lists: Dictionary = {
 	"diesel_masters": [
 		"Berkshire Siamese",
 		"Strandberg Courier",
-		"Colossus Titan Max"
+		"Colossus Titan Max",
+		"Schroder Nomad"
 	],
 
 	"all_wheel_grip": [
@@ -233,7 +234,7 @@ var class_lists: Dictionary = {
 		"Colossus Behemoth",
 		"Schroder Prince",
 		"Mir Cars Nightwolf",
-		"Strandberg Colosso",
+		"Schroder Nomad",
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
@@ -268,7 +269,6 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Kuro Serenity",
 		"Brutus Mammoth",
-		"Strandberg Colosso",
 		"Brutus Miami",
 		"Kronstadt Atrocity",
 		"Berkshire Mocha",
@@ -310,7 +310,7 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
-		"Strandberg Colosso",
+		"Schroder Nomad",
 		"Straeda Volant",
 		"Zenith Stingray",
 		"Schroder Atrix Q32",
@@ -365,7 +365,6 @@ var class_lists: Dictionary = {
 
 	"swedish_cup": [
 		"Strandberg Predator",
-		"Strandberg Colosso",
 		"Strandberg Courier",
 		"Strandberg Jetstream"
 	],
@@ -436,7 +435,8 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Eisenach Lynx",
 		"Kronstadt Vesper",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Schroder Nomad"
 	],
 
 	"kestrel_max": [
@@ -496,7 +496,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Eisenach Lynx",
 		"Kaze Sprite",
-		"Tsubasa Raiden"
+		"Tsubasa Raiden",
+		"Schroder Nomad"
 	],
 
 	"colin_tribute": [
@@ -519,7 +520,8 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Strandberg Jetstream",
 		"Colossus Titan Max",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Schroder Nomad"
 	],
 
 	"rally_legends": [
@@ -613,7 +615,7 @@ var cup_rewards: Dictionary = {
 	"stingray_competition": "Brutus Stormbird", # -> Drop Top Challenge
 	"drop_top_challenge": "Brutus Dragster",  # -> Sleeper Showdown
 	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
-	"nineties_heroes": "Strandberg Colosso",  # -> Swedish Cup
+	"nineties_heroes": "Schroder Nomad",  # -> Swedish Cup
 	"sleeper_showdown": "Schroder Atrix Q32", # -> German Cup
 	"japan_vs_germany": "Mir Cars Hutch",     # -> Transatlantic / American Thunder
 	"british_invasion": "Berkshire V12-S",    # -> Gentleman Racers / Grand Touring

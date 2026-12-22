@@ -597,8 +597,8 @@
   ],
   "kits": {}
  },
- "Strandberg Colosso": {
-  "scene": "audi_q7",
+ "Schroder Nomad": {
+  "scene": "vw_touareg",
   "xc": -0.021,
   "coll_c": [
    0.0,
