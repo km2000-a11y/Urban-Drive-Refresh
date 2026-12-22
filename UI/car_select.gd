@@ -91,6 +91,7 @@ var car_prices := {
 	"Strandberg Courier": 38000,
 	"Brutus Sunstrike": 52000,
 	"Eisenach Lynx": 92000,
+	"Berkshire Falcon": 84000,
 	"Kaze Sprite": 22000,
 	"Tsubasa Raiden": 30000
 }
@@ -168,6 +169,7 @@ var car_sell_prices := {
 	"Strandberg Courier": 28500,
 	"Brutus Sunstrike": 39000,
 	"Eisenach Lynx": 69000,
+	"Berkshire Falcon": 63000,
 	"Kaze Sprite": 16500,
 	"Tsubasa Raiden": 22500
 }
@@ -625,16 +627,13 @@ var car_colors = {
 	Color8(200,40,40)
 ],
 "Berkshire Falcon":[
-	Color8(0,66,37),
-	Color8(232,214,179),  # Platinum Silver (default)
-	Color8(180,180,180),   # Champagne Gold
-	Color8(25,35,80),     # Sapphire Blue
-	Color8(110,20,20),    # Bordeaux Red
-	Color8(255,248,220),  # Ivory White
-	Color8(70,70,70),     # Anthracite Grey
-	Color8(0,0,0),        # Black
-	Color8(48, 78, 58),
-	Color8(145,145,125)   # Willow Green Metallic
+	Color8(12,52,32),     # British Racing Green (default)
+	Color8(185,186,182),  # Platinum Silver
+	Color8(18,18,20),     # Ebony
+	Color8(28,40,78),     # Sapphire Blue
+	Color8(140,20,26),    # Phoenix Red
+	Color8(62,64,68),     # Anthracite
+	Color8(170,150,112)   # Topaz
 ],
 "Mir Cars Blazer": [
 	Color8(15, 15, 15),    # Obsidian Black (default)
@@ -965,7 +964,8 @@ var sports_roadster_list = [
 	"Brutus Sunstrike",
 	"Kestrel Speedster",
 	"Brutus Stormbird",
-	"Eisenach Lynx"
+	"Eisenach Lynx",
+	"Berkshire Falcon"
 ]
 
 var sport_list = [
@@ -1314,6 +1314,13 @@ var sports_roadster = {
 		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V8 4.8L", "ASPIRATION: NA", "TORQUE: 490 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire Falcon":[
+		"", "Country: UK", "HP: 294", "WEIGHT: 1760 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 411 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1634,7 +1641,7 @@ var car_scene_paths = {
 	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
 	"Kronstadt Atrocity":"res://Cars/mercedes_ml55.tscn",
 
-	"Berkshire Falcon":"res://Cars/jaguar_xk8.tscn",
+	"Berkshire Falcon":"res://Cars/jaguar_xk8_convertible.tscn",
 	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",

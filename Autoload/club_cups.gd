@@ -133,7 +133,8 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Kestrel Speedster",
 		"Brutus Stormbird",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Berkshire Falcon"
 	],
 	"lightweight_scouts": [
 		"Tsubasa Raiden",
@@ -275,7 +276,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Brutus Venom",
 		"Eisenach Lynx",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Berkshire Falcon"
 	],
 
 	"berkshire_cup": [
@@ -284,7 +286,8 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Falcon"
 	],
 
 	"drop_top_challenge": [
@@ -294,7 +297,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Brutus Sunstrike",
 		"Eisenach Lynx",
-		"Kaze Sprite"
+		"Kaze Sprite",
+		"Berkshire Falcon"
 	],
 
 	"under_400_hp": [
@@ -342,7 +346,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
 		"Bartoli Cruiser",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Berkshire Falcon"
 	],
 
 	"low_displacement_challenge": [
@@ -371,7 +376,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Kronstadt Vesper",
 		"Kronstadt Baron",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Berkshire Falcon"
 	],
 
 	"american_thunder": [
@@ -404,7 +410,8 @@ var class_lists: Dictionary = {
 		"Kestrel Battleaxe",
 		"Kestrel Guillotine",
 		"Straeda Volant",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Falcon"
 	],
 
 	"grand_touring": [
@@ -414,7 +421,8 @@ var class_lists: Dictionary = {
 		"Brutus Stormbird",
 		"Kuro Serenity",
 		"Kronstadt Vesper",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Berkshire Falcon"
 	],
 
 	"german_cup": [
@@ -463,7 +471,8 @@ var class_lists: Dictionary = {
 		"Linetti Terror",
 		"Straeda Volant",
 		"Berkshire Greyhound",
-		"Mir Cars Athletic C70"
+		"Mir Cars Athletic C70",
+		"Berkshire Falcon"
 	],
 
 	"japan_vs_germany": [
