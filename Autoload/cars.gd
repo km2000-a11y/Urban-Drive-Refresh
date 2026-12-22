@@ -59,7 +59,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
 		"Brutus Matador",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"sport": [
@@ -177,7 +178,8 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
-		"Strandberg Jetstream"
+		"Strandberg Jetstream",
+		"Berkshire Greyhound"
 	],
 
 	"japanese_cup": [
@@ -224,7 +226,8 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Matador",
 		"Brutus Dragster",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"eisenach_cup": [
@@ -254,7 +257,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"berkshire_cup": [
@@ -316,7 +320,8 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Berkshire Greyhound"
 	],
 
 	"low_displacement_challenge": [
@@ -525,7 +530,8 @@ var class_lists: Dictionary = {
 		"Kaze Typhoon",
 		"Brutus Dragster",
 		"Hoshi Orion",
-		"Strandberg Jetstream"
+		"Strandberg Jetstream",
+		"Berkshire Greyhound"
 	],
 
 	"transatlantic": [
@@ -614,6 +620,7 @@ var car_scene_paths = {
 	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
+	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
@@ -1258,6 +1265,15 @@ var car_colors = {
 		Color8(236,236,230),   # Moonlight White
 		Color8(130,55,30),     # Autumn Rust
 		Color8(40,60,95)       # Twilight Blue
+	],
+	"Berkshire Greyhound":[
+		Color8(25,50,120),     # Trophy Blue (default)
+		Color8(150,20,25),     # Firestorm Red
+		Color8(110,112,116),   # X-Power Grey
+		Color8(55,58,62),      # Anthracite
+		Color8(15,15,17),      # Black
+		Color8(20,60,40),      # Le Mans Green
+		Color8(185,188,192)    # Starlight Silver
 	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)

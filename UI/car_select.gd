@@ -85,6 +85,7 @@ var car_prices := {
 	"Kronstadt Baron": 85000,
 	"Strandberg Jetstream": 40000,
 	"Zenith Panther": 70000,
+	"Berkshire Greyhound": 45000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
 	"Strandberg Courier": 38000,
@@ -161,6 +162,7 @@ var car_sell_prices := {
 	"Kronstadt Baron": 63750,
 	"Strandberg Jetstream": 30000,
 	"Zenith Panther": 52500,
+	"Berkshire Greyhound": 33750,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
 	"Strandberg Courier": 28500,
@@ -820,6 +822,15 @@ var car_colors = {
 		Color8(130,55,30),     # Autumn Rust
 		Color8(40,60,95)       # Twilight Blue
 	],
+	"Berkshire Greyhound":[
+		Color8(25,50,120),     # Trophy Blue (default)
+		Color8(150,20,25),     # Firestorm Red
+		Color8(110,112,116),   # X-Power Grey
+		Color8(55,58,62),      # Anthracite
+		Color8(15,15,17),      # Black
+		Color8(20,60,40),      # Le Mans Green
+		Color8(185,188,192)    # Starlight Silver
+	],
 	"Kaze Typhoon":[
 		Color8(30,60,140),     # Winning Blue (default)
 		Color8(150,20,25),     # Velocity Red
@@ -915,6 +926,7 @@ var urban_list = [
 	"Zenith Centerback",
 	"Brutus Matador",
 	"Zenith Panther",
+	"Berkshire Greyhound",
 ]
 
 var sedans_list = [
@@ -1217,10 +1229,16 @@ var urban_racers = {
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 	"Zenith Panther":[
-		"", "Country: Japan", "HP: 315", "WEIGHT: 1940 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 446 NM",
+		"", "Country: Japan", "HP: 325", "WEIGHT: 1950 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 233 KM/H",
+		"ENGINE: V6 3.7L", "ASPIRATION: NA", "TORQUE: 362 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Berkshire Greyhound":[
+		"", "Country: UK", "HP: 256", "WEIGHT: 1640 KG",
+		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 410 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1644,6 +1662,7 @@ var car_scene_paths = {
 	"Kronstadt Baron":"res://Cars/s500_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
+	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
@@ -2952,6 +2971,7 @@ func car_has_bodykits() -> bool:
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
 		"Zenith Panther",
+		"Berkshire Greyhound",
 		"Kaze Typhoon",
 		"Hoshi Orion",
 		"Strandberg Courier",
