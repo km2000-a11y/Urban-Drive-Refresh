@@ -1,26 +1,16 @@
 [gd_scene load_steps=25 format=3 uid="uid://c1c8cpynqamkv"]
 
 [ext_resource type="Script" uid="uid://cjknvqs0siy0c" path="res://Cars/shelby_gt500_1968.gd" id="1_madci"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_1hchx"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_1hchx"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_madci"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_q2nk6"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_vclxy"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_classic.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_classic.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0.501961, 1)
@@ -32,16 +22,16 @@ roughness = 0.32
 albedo_color = Color(0.04, 0.05, 0.12, 1)
 roughness = 0.4
 
+[sub_resource type="TextMesh" id="TextMesh_xneao"]
+text = "19"
+depth = 0.004
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udes4"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="TextMesh" id="TextMesh_18hds"]
 text = "NAGAZUMI COMPUTING"
 font_size = 6
-depth = 0.004
-
-[sub_resource type="TextMesh" id="TextMesh_xneao"]
-text = "19"
 depth = 0.004
 
 [sub_resource type="TextMesh" id="TextMesh_6lxgw"]
