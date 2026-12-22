@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://bpgo5tshq0k51"]
 
-[ext_resource type="Script" uid="uid://bvduopof30vx4" path="res://Cars/audi_q_7.gd" id="1_jow4p"]
+[ext_resource type="Script" uid="uid://bvduopof30vx4" path="res://Cars/schroder_nomad.gd" id="1_jow4p"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_rle36"]
 
@@ -14,9 +14,9 @@
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="6_dffnq"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_q7/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/vw_touareg/shell.res" id="ud_shell"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_q7/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/vw_touareg/details.res" id="ud_details"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
@@ -53,7 +53,7 @@ size = Vector2(0.5, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2o1hv"]
 
-[node name="Audi Q7" type="CharacterBody3D"]
+[node name="TOUAREG" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_jow4p")
@@ -72,36 +72,36 @@ transform = Transform3D(-1.1, 0, -1.35896e-07, 0, 0.9, 0, 1.66095e-07, 0, -0.9, 
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(0, -0.147273, 0, 0.253333, 0, 0, 0, 0, 0.253333, -0.113925, 0.378616, 0.515774)
+transform = Transform3D(0, -0.163636, 0, 0.26, 0, 0, 0, 0, 0.26, -0.11412, 0.385282, 0.519107)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(0, 0.147273, 0, 0.253333, 0, 0, 0, 0, -0.253333, 0.277257, 0.540046, 0.522934)
+transform = Transform3D(0, 0.163636, 0, 0.26, 0, 0, 0, 0, -0.26, 0.277452, 0.546712, 0.526268)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0, 0.147273, 0, 0.253333, 0, 0, 0, 0, -0.253333, 1.086, 0.421372, 2.00665)
+transform = Transform3D(0, 0.163636, 0, 0.26, 0, 0, 0, 0, -0.26, 1.08619, 0.428038, 2.00998)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(0, -0.147273, 0, 0.253333, 0, 0, 0, 0, 0.253333, -0.449779, 0.497417, 1.53752)
+transform = Transform3D(0, -0.163636, 0, 0.26, 0, 0, 0, 0, 0.26, -0.449974, 0.504083, 1.54085)
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542746, 0.567634, 0.778255)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.549108, 0.624518, 0.762255)
 script = ExtResource("3_rle36")
 
 [node name="MeshInstance3D13" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542746, 0.567634, 0.778255)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.549108, 0.624518, 0.762255)
 script = ExtResource("3_rle36")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
