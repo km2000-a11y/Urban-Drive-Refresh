@@ -1,24 +1,15 @@
 [gd_scene load_steps=19 format=3 uid="uid://bpgo5tshq0k51"]
 
 [ext_resource type="Script" uid="uid://bvduopof30vx4" path="res://Cars/schroder_nomad.gd" id="1_jow4p"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_rle36"]
-
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_jow4p"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_rle36"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_hi5oi"]
-
 [ext_resource type="AudioStream" uid="uid://cpontoff1o0wi" path="res://Audio/SFX/crash.mp3" id="5_t6xsc"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="6_dffnq"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/vw_touareg/shell.res" id="ud_shell"]
-
+[ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="7_sy3ud"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/vw_touareg/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/vw_touareg/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.705882, 0.705882, 0.705882, 1)
@@ -134,7 +125,7 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_jow4p")
+stream = ExtResource("7_sy3ud")
 volume_db = -10.0
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]
