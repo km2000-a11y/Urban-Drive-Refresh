@@ -148,13 +148,18 @@ CARS = {
                 P("taillight", .960, 1.0, (.44, .58), (.44, .60)),
                 R("taillight", rrect(.74, .64, .36, .18, .4), 1), R("lit:ffffff", rrect(.84, .64, .08, .08, .3), 2),
                 R("chrome", rrect(0, .66, .52, .03, .3), 1), R("trim", rrect(0, .24, 1.4, .10, .5))])),
- "Brutus Matador":       ("ford_taurus_sho_1997", "sedan", 5.02, 1.85, 1.41, 2.76, 1.02, 0.64, dict(rho=1.0, nose_round=.16, tail_round=.12, nose_top=.43, hood_f=.55, ws=.35, rf=.48, rr=.70, bw=.86,
-        rear_curve=.45, ws_curve=.5, roof_drop=.06, deck=.66, tail_top=.60, tail_pinch=.10, wheel="spoke5", extras=[("exhaust", 2, .30, .06)],
-        decals=[F("chrome", ellipse(.68, .76, .50, .25, 16), 1), F("headlight", ellipse(.68, .76, .44, .20, 16), 2), F("lit:e0861c", ellipse(.94, .74, .08, .12, 10), 2),
-                F("chrome", ellipse(0, .66, .36, .20, 14), 1), F("grille", ellipse(0, .66, .30, .14, 14), 2),
-                F("grille", ellipse(0, .27, 1.10, .18, 18)), F("trim", rrect(0, .18, 1.2, .08, .5)),
-                P("taillight", .962, 1.0, (.24, .46), (.24, .48)),
-                R("taillight", ellipse(.70, .64, .46, .26, 16)), R("lit:5c0606", rrect(0, .66, .50, .14, .5), 1), R("chrome", rrect(0, .74, .52, .03, .3), 2)])),
+ # 1993 Taurus SHO (2nd gen): softened three-box aero sedan, upright glasshouse, wide flush
+ # wraparound headlamps with a thin slot between them and no grille, big lower intake with round
+ # fog lamps, wide tail lamps joined by a red reflector band, 16" five-spoke alloys.
+ "Brutus Matador":       ("ford_taurus_sho_1993", "sedan", 4.88, 1.81, 1.38, 2.69, 0.98, 0.65, dict(rho=.78, nose_round=.08, tail_round=.08, nose_top=.56, hood_f=.58, ws=.34, rf=.47, rr=.72, bw=.86,
+        rear_curve=.30, ws_curve=.35, roof_drop=.03, deck=.67, tail_top=.62, tail_pinch=.06, wheel="spoke5", extras=[("exhaust", 2, .30, .06)],
+        decals=[F("chrome", rrect(.66, .76, .54, .30, .3), 1), F("headlight", rrect(.63, .76, .46, .24, .3), 2), F("lit:e0861c", rrect(.92, .76, .10, .24, .3), 2),
+                F("grille", rrect(0, .78, .40, .05, .5), 2),
+                F("grille", rrect(0, .52, .80, .16, .4), 2), F("chrome", ellipse(.74, .52, .12, .12, 12), 2), F("lit:ffffff", ellipse(.74, .52, .09, .09, 12), 3),
+                F("trim", rrect(0, .36, 1.3, .06, .5)),
+                P("taillight", .962, 1.0, (.44, .58), (.44, .60)),
+                R("taillight", rrect(.70, .68, .48, .26, .25)), R("lit:5c0606", rrect(0, .68, .50, .12, .25), 1), R("lit:ffffff", rrect(.80, .64, .10, .07, .2), 2),
+                R("trim", rrect(0, .40, .48, .17, .3)), R("trim", rrect(0, .22, 1.3, .10, .5))])),
  # 1999 Lincoln Continental: long, soft-edged aero sedan, wide wraparound lamps, narrow
  # chrome waterfall grille, full-width red light bar across the boot lid.
  "Brutus Ambassador":    ("lincoln_continental", "lux", 5.29, 1.87, 1.42, 2.77, 1.12, 0.68, dict(rho=.72, nose_round=.14, tail_round=.14, nose_top=.50, hood_f=.58, cowl=.64,

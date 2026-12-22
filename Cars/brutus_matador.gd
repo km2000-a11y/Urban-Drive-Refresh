@@ -1,21 +1,21 @@
 extends CarController
 
-# 1997 Ford Taurus SHO: 3.4 L V8, 4-speed automatic, front-wheel drive.
+# 1993 Ford Taurus SHO: 3.0 L Yamaha V6 (24 valves, 7300 rpm redline), 5-speed manual, front-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Matador"
 var country := "USA"
-var engine := "V8 3.4L"
-var weight_kg := 1590
-var zero_to_hundred_display := 6.6   # 0-60 mph in 6.4 s
+var engine := "V6 3.0L"
+var weight_kg := 1520
+var zero_to_hundred_display := 6.8   # 0-60 mph in 6.6 s
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1590.0
-	horsepower = 235
-	max_rpm = 7000.0
+	mass = 1520.0
+	horsepower = 220
+	max_rpm = 7300.0
 	idle_rpm = 700.0
-	zero_to_hundred = 6.4   # in-game launch is a bit quicker than this number: 7.1 gives 0-60 mph in ~6.4 s
+	zero_to_hundred = 6.6
 	top_speed_kmh = 250
 
 	transmission = "Front wheel drive"
@@ -25,16 +25,16 @@ func _ready():
 	brake_strength = 12.0
 	lateral_friction = 1.05
 
-	# 4-speed automatic
+	# 5-speed manual
 	gear_count = 5
 	gear_ratios = [
 		3.21, # 1st
 		2.09, # 2nd
 		1.38, # 3rd
 		1.02, # 4th
-		0.74  # 5th - overdrive (effective ratio)
+		0.74  # 5th - overdrive
 	]
-	shift_up_rpm = 6800
+	shift_up_rpm = 7100
 	shift_down_rpm = 2500
 
 	apply_stats()

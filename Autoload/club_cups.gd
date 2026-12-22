@@ -170,15 +170,16 @@ var class_lists: Dictionary = {
 	],
 
 	"muscle_hustle": [
-		"Brutus Widowmaker",
-		"Mir Cars Hutch"
+		"Mir Cars Hutch",
+		"Brutus Widowmaker"
 	],
 	"v6_engines": [
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
 		"Zenith Stingray",
 		"Brutus Matador II",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Brutus Matador"
 	],
 
 	"zenith_competition": [
@@ -260,7 +261,6 @@ var class_lists: Dictionary = {
 	],
 
 	"v8_fury": [
-		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Kuro Vault",
 		"Mir Cars Goblin",
@@ -274,7 +274,6 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster",
-		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Dragster",
 		"Kronstadt Vesper",
@@ -284,7 +283,8 @@ var class_lists: Dictionary = {
 		"Colossus Behemoth",
 		"Mir Cars Nightwolf",
 		"Brutus Venom",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Brutus Widowmaker"
 	],
 
 	"berkshire_cup": [
@@ -347,11 +347,11 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Zenith Panther",
 		"Berkshire Greyhound",
-		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
 		"Kronstadt Atrocity",
-		"Bartoli Cruiser"
+		"Bartoli Cruiser",
+		"Brutus Widowmaker"
 	],
 
 	"low_displacement_challenge": [
@@ -384,7 +384,6 @@ var class_lists: Dictionary = {
 	],
 
 	"american_thunder": [
-		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
 		"Colossus Titan Max",
@@ -399,7 +398,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Brutus Sunstrike",
 		"Brutus Ambassador",
-		"Mir Cars Raptor"
+		"Mir Cars Raptor",
+		"Brutus Widowmaker"
 	],
 
 	"british_invasion": [
@@ -578,14 +578,14 @@ var class_lists: Dictionary = {
 	],
 
 	"transatlantic": [
-		"Brutus Widowmaker",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
 		"Brutus Venom",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
-		"Schroder Comet"
+		"Schroder Comet",
+		"Brutus Widowmaker"
 	],
 
 	"stingray_competition": [

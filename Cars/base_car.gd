@@ -389,7 +389,7 @@ var engine_type_values = {
 	"Kuro Vault": EngineType.V8_LUXURY,
 	"Zenith Diplomat": EngineType.V8_LUXURY,
 	"Zenith Centerback": EngineType.V8_LUXURY,
-	"Brutus Matador": EngineType.V8_LUXURY,
+	"Brutus Matador": EngineType.V6_NA,
 	"Berkshire Mocha": EngineType.V8_LUXURY,
 
 	# Urban Performance

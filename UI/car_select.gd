@@ -42,7 +42,7 @@ var car_prices := {
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
 	"Zenith Centerback": 104000,
-	"Brutus Matador": 82000,
+	"Brutus Matador": 78000,
 
 	# Urban Performance
 	"Schroder Prince": 95000,
@@ -119,7 +119,7 @@ var car_sell_prices := {
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
 	"Zenith Centerback": 78000,
-	"Brutus Matador": 61500,
+	"Brutus Matador": 58500,
 
 	# Urban Performance
 	"Schroder Prince": 71250,
@@ -447,12 +447,13 @@ var car_colors = {
 ],
 
 "Brutus Matador":[
-	Color8(150,20,25),    # Toreador Red (default)
+	Color8(160,18,24),    # Electric Red (default)
 	Color8(15,15,18),     # Black
-	Color8(185,188,192),  # Silver Frost
+	Color8(185,188,192),  # Silver
 	Color8(235,235,232),  # Oxford White
-	Color8(25,60,45),     # Pacific Green
-	Color8(55,80,125)     # Wedgewood Blue
+	Color8(20,58,42),     # Deep Emerald Green
+	Color8(35,45,85),     # Twilight Blue
+	Color8(110,90,78)     # Mocha Frost
 ],
 
 "Zenith Diplomat":[
@@ -1205,9 +1206,9 @@ var urban_racers = {
 ],
 
 	"Brutus Matador":[
-	"", "Country: USA", "HP: 235", "WEIGHT: 1590 KG",
-	"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
-	"ENGINE: V8 3.4L", "ASPIRATION: NA", "TORQUE: 312 NM",
+	"", "Country: USA", "HP: 220", "WEIGHT: 1520 KG",
+	"0-100 KM/H: 6.8s", "TOP SPEED: 230 KM/H",
+	"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 271 NM",
 	"TRANSMISSION: FRONT-WHEEL DRIVE"
 ],
 
@@ -1627,7 +1628,7 @@ var car_scene_paths = {
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
 	"Zenith Centerback":"res://Cars/infiniti_q45_2003.tscn",
-	"Brutus Matador":"res://Cars/ford_taurus_sho_1997.tscn",
+	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
 	"Brutus Mammoth":"res://Cars/chevrolet_trailblazer_ss.tscn",
 	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
