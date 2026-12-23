@@ -98,6 +98,7 @@ Changes on top of the original commit (`3rtr`).
 - Traffic no longer spawns among the start grid (it only kept clear of the player's slot, so cars further up could start stuck behind a civilian car).
 - Opponents are harder: an AI that leads you now eases off by at most 4% on Normal (was up to 25%) and not at all on Hard; Hard's cornering and nitro settings now actually apply (they were never read); Normal corners 5% faster; and the AI passes traffic more readily (any bend used to count as too close to a corner to overtake, and the lane check counted the car being passed).
 - Police drive the road like the racing AI (braking for corners, steering round walls and traffic, recovering when stuck) and only go straight for you when within 45 m with a clear line; before, they aimed through walls whenever they were close.
+- Cop Chase is harder: police hits really turn the car, cops attack about twice as often, cars in front stay there and brake in your path (they used to turn round), and they box you in when you slow down. Three cops at the start, heat rises every 25 s, roadblocks from heat 2, and BUSTED takes 6 s pinned under 15 km/h instead of about 14 s under 10.
 - New car: Mir Cars Meridian (2008 Lincoln MKZ 3.5 V6, 263 hp, 6-speed auto, front-wheel drive, 1610 kg) in Everyman Performance, with a new generated body (no brand grille), seven period colours and two body kits. It joins V6 Engines, Under 400 HP, American Thunder and Businessman Racers.
 - Brutus Mammoth reworked from an F-150-style pickup into a 2006 Trailblazer SS-style sport SUV (6.0 L V8, 395 hp, 0-60 mph 5.7 s, 245 km/h); its files are now `Cars/trailblazer_ss.tscn`/`.gd` and `Models/Cars/trailblazer_ss/`.
 - Kronstadt Atrocity reworked from an E55-style sedan into a boxy 2001 ML55 AMG-style SUV (5.4 L V8, 347 hp, AWD, 0-100 6.3 s, 254 km/h); its files are now `Cars/ml_55.tscn`/`.gd` and `Models/Cars/ml_55/`.
@@ -111,6 +112,10 @@ Changes on top of the original commit (`3rtr`).
 - Eisenach Lynx is now a BMW 635d Convertible (3.0 twin-turbo diesel, 286 hp, 580 Nm, 0-100 6.6 s) and Kronstadt Baron a Mercedes S320 CDI W220 (204 hp, 500 Nm, 0-100 7.9 s). Names and bodies are unchanged. All three leave V8 Fury for Diesel Masters and Boost Club, and have the diesel engine sound.
 - New car: Kuro Kitsune (1994 Toyota MR2 Turbo SW20, 245 hp, mid-engined, 1270 kg, 0-100 6.0 s) in Lightweight Goblins, with seven colours and two body kits.
 - The body kits of the Berkshire Falcon, Sochaux Mistral and Mir Cars Meridian can now be fitted in the garage; the buttons were hidden.
+- New joke car: Schroder Smokescreen (1999 Audi A3 1.9 TDI tuned to 250 hp, front-wheel drive, 1210 kg, 0-100 6.6 s) in Everyman Performance, with wild torque steer, front wheelspin and tyre smoke, six colours and two body kits.
+- New car: Berkshire Ocelot (2009 Jaguar XF 3.0 V6 Diesel S, 275 hp, 600 Nm, rear-wheel drive, 1820 kg, 0-100 6.4 s) in Sport Coupe, with a new body, seven colours and two body kits.
+- Diesel cars belch black soot when floored, pulling away and after gear changes.
+- Strandberg Courier (Volvo S40 D5) moved from Everyman Performance to Compact, and into Street Tuners.
 
 ## Known, from the original
 - AI cars spend a lot of time stuck against walls on some tracks (the original AI does too; the new version is somewhat better). Worth a dedicated pass.

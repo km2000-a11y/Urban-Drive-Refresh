@@ -47,6 +47,7 @@ var car_prices := {
 	# Urban Performance
 	"Schroder Prince": 95000,
 	"Sochaux Mistral": 58000,
+	"Berkshire Ocelot": 88000,
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
 	"Strandberg Predator": 165000,
@@ -90,6 +91,7 @@ var car_prices := {
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
 	"Strandberg Courier": 38000,
+	"Schroder Smokescreen": 32000,
 	"Mir Cars Meridian": 55000,
 	"Brutus Sunstrike": 52000,
 	"Eisenach Lynx": 92000,
@@ -128,6 +130,7 @@ var car_sell_prices := {
 	# Urban Performance
 	"Schroder Prince": 71250,
 	"Sochaux Mistral": 43500,
+	"Berkshire Ocelot": 66000,
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
 	"Strandberg Predator": 123750,
@@ -171,6 +174,7 @@ var car_sell_prices := {
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
 	"Strandberg Courier": 28500,
+	"Schroder Smokescreen": 24000,
 	"Mir Cars Meridian": 41250,
 	"Brutus Sunstrike": 39000,
 	"Eisenach Lynx": 69000,
@@ -482,6 +486,15 @@ var car_colors = {
 	Color8(150,16,22),    # Vivid Red
 	Color8(150,156,136),  # Light Sage
 	Color8(88,88,90)      # Tungsten Grey
+],
+"Berkshire Ocelot":[
+	Color8(88,92,98),     # Lunar Grey (default)
+	Color8(14,14,16),     # Ebony Black
+	Color8(178,180,182),  # Liquid Silver
+	Color8(26,38,74),     # Indigo Blue
+	Color8(96,16,26),     # Claret
+	Color8(236,234,226),  # Porcelain White
+	Color8(120,140,152)   # Frost Blue
 ],
 "Sochaux Mistral":[
 	Color8(150,152,156),  # Aluminium Grey (default)
@@ -875,6 +888,14 @@ var car_colors = {
 		Color8(180,160,120),   # Champagne Gold Opal
 		Color8(90,94,100)      # Diamond Gray
 	],
+	"Schroder Smokescreen":[
+		Color8(170,172,176),   # Light Silver (default)
+		Color8(16,16,18),      # Brilliant Black
+		Color8(160,20,26),     # Laser Red
+		Color8(28,44,92),      # Santorin Blue
+		Color8(225,180,30),    # Imola Yellow
+		Color8(236,236,232)    # Casablanca White
+	],
 	"Strandberg Courier":[
 		Color8(170,173,177),   # Silver Metallic (default)
 		Color8(20,22,26),      # Black Sapphire
@@ -950,7 +971,8 @@ var compact_list = [
 	"Eisenach Bengal",
 	"Schroder Atrix Q32",
 	"Berkshire Siamese",
-	"Schroder Rally"
+	"Schroder Rally",
+	"Strandberg Courier"
 ]
 
 var urban_list = [
@@ -976,9 +998,9 @@ var everyman_list = [
 	"Hoshi Orion",
 	"Kaze Typhoon",
 	"Zenith Stingray",
-	"Strandberg Courier",
 	"Brutus Matador",
-	"Mir Cars Meridian"
+	"Mir Cars Meridian",
+	"Schroder Smokescreen"
 ]
 
 var torque_monsters_list = [
@@ -1012,7 +1034,8 @@ var sport_list = [
 	"Brutus Matador II",
 	"Schroder Comet",
 	"Berkshire Blunt",
-	"Kronstadt Vesper"
+	"Kronstadt Vesper",
+	"Berkshire Ocelot"
 ]
 
 var sport_racing_list = [
@@ -1111,7 +1134,14 @@ var compact = {
 	"0-100 KM/H: 5.9s", "TOP SPEED: 250 KM/H",
 	"ENGINE: L5 2.2L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
 	"TRANSMISSION: FOUR-WHEEL DRIVE"
-]
+],
+
+	"Strandberg Courier":[
+		"", "Country: Sweden", "HP: 177", "WEIGHT: 1450 KG",
+		"0-100 KM/H: 8.3s", "TOP SPEED: 225 KM/H",
+		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo", "TORQUE: 400 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
 }
 
 var muscle = {
@@ -1152,13 +1182,6 @@ var everyman = {
 	"TRANSMISSION: FRONT-WHEEL DRIVE"
 ],
 
-	"Strandberg Courier":[
-		"", "Country: Sweden", "HP: 177", "WEIGHT: 1450 KG",
-		"0-100 KM/H: 8.3s", "TOP SPEED: 225 KM/H",
-		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo", "TORQUE: 400 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
 	"Brutus Matador":[
 	"", "Country: USA", "HP: 220", "WEIGHT: 1520 KG",
 	"0-100 KM/H: 6.8s", "TOP SPEED: 230 KM/H",
@@ -1170,6 +1193,13 @@ var everyman = {
 		"", "Country: USA", "HP: 263", "WEIGHT: 1610 KG",
 		"0-100 KM/H: 7.0s", "TOP SPEED: 210 KM/H",
 		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 337 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Schroder Smokescreen":[
+		"", "Country: Germany", "HP: 250", "WEIGHT: 1210 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 238 KM/H",
+		"ENGINE: L4 1.9L DIESEL", "ASPIRATION: Turbo", "TORQUE: 520 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
 }
@@ -1423,6 +1453,13 @@ var sport = {
 		"", "Country: Germany", "HP: 306", "WEIGHT: 1570 KG",
 		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire Ocelot":[
+		"", "Country: UK", "HP: 275", "WEIGHT: 1820 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 600 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1691,6 +1728,7 @@ var car_scene_paths = {
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
 	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
+	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
@@ -1747,6 +1785,7 @@ var car_scene_paths = {
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
+	"Schroder Smokescreen":"res://Cars/audi_a3_tdi.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
 	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
@@ -3031,5 +3070,7 @@ func car_has_bodykits() -> bool:
 		"Berkshire Falcon",
 		"Sochaux Mistral",
 		"Mir Cars Meridian",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Schroder Smokescreen",
+		"Berkshire Ocelot"
 	]

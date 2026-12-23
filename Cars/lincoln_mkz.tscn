@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://jfg4v3aoc44p"]
 
-[ext_resource type="Script" path="res://Cars/mir_cars_meridian.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://cqbkd1w88x35h" path="res://Cars/mir_cars_meridian.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_8b1ay"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]

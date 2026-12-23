@@ -1,22 +1,14 @@
-[gd_scene load_steps=18 format=3 uid="uid://cno8vamavv10f"]
+[gd_scene load_steps=18 format=3 uid="uid://b1av6pppo6kwq"]
 
-[ext_resource type="Script" uid="uid://f2chpmrpwgv6" path="res://Cars/toyota_land_cruiser_80.gd" id="1_h2ebh"]
-
+[ext_resource type="Script" uid="uid://f2chpmrpwgv6" path="res://Cars/toyota_land_cruiser_80.gd" id="1_tu547"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_2unh6"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_2unh6"]
-
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="3_6hled"]
-
 [ext_resource type="AudioStream" uid="uid://cpontoff1o0wi" path="res://Audio/SFX/crash.mp3" id="4_s07to"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_idfgx"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/toyota_land_cruiser_80/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/toyota_land_cruiser_80/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/toyota_land_cruiser_80/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0.752941, 1)
@@ -54,7 +46,7 @@ size = Vector2(0.5, 0.5)
 [node name="LandCruiser80" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
-script = ExtResource("1_h2ebh")
+script = ExtResource("1_tu547")
 
 [node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179, 2, 8)

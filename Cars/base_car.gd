@@ -93,7 +93,9 @@ var torque_character_values := {
 	"Kaze Typhoon": TorqueCharacter.SPORTS,
 	"Hoshi Orion": TorqueCharacter.SPORTS,
 	"Strandberg Courier": TorqueCharacter.DIESEL,
+	"Schroder Smokescreen": TorqueCharacter.DIESEL,
 	"Sochaux Mistral": TorqueCharacter.DIESEL,
+	"Berkshire Ocelot": TorqueCharacter.DIESEL,
 	"Mir Cars Meridian": TorqueCharacter.NORMAL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
 	"Eisenach Lynx": TorqueCharacter.DIESEL,
@@ -168,7 +170,9 @@ var stability_values := {
 	"Kaze Typhoon": 2.60,
 	"Hoshi Orion": 2.80,
 	"Strandberg Courier": 4.00,
+	"Schroder Smokescreen": 2.40,
 	"Sochaux Mistral": 4.00,
+	"Berkshire Ocelot": 2.60,
 	"Mir Cars Meridian": 3.80,
 	"Brutus Sunstrike": 2.60,
 	"Eisenach Lynx": 3.20,
@@ -249,7 +253,9 @@ var oversteer_values := {
 	"Kaze Typhoon": 0.80,
 	"Hoshi Orion": 1.00,
 	"Strandberg Courier": 0.10,
+	"Schroder Smokescreen": 0.10,
 	"Sochaux Mistral": 0.10,
+	"Berkshire Ocelot": 2.20,
 	"Mir Cars Meridian": 0.10,
 	"Brutus Sunstrike": 3.00,
 	"Eisenach Lynx": 2.50,
@@ -449,7 +455,9 @@ var engine_type_values = {
 	"Kaze Typhoon": EngineType.I4_TURBO,
 	"Hoshi Orion": EngineType.I4_TURBO,
 	"Strandberg Courier": EngineType.DIESEL_I6,
+	"Schroder Smokescreen": EngineType.DIESEL_I6,
 	"Sochaux Mistral": EngineType.DIESEL_V6,
+	"Berkshire Ocelot": EngineType.DIESEL_V6,
 	"Mir Cars Meridian": EngineType.V6_NA,
 	"Brutus Sunstrike": EngineType.I4_TURBO,
 	"Eisenach Lynx": EngineType.DIESEL_I6,
@@ -584,7 +592,9 @@ var layout_values := {
 	"Kaze Typhoon": Layout.FAT,
 	"Hoshi Orion": Layout.FAL,
 	"Strandberg Courier": Layout.FFT,
+	"Schroder Smokescreen": Layout.FFT,
 	"Sochaux Mistral": Layout.FFT,
+	"Berkshire Ocelot": Layout.FR,
 	"Mir Cars Meridian": Layout.FFT,
 	"Brutus Sunstrike": Layout.FR,
 	"Eisenach Lynx": Layout.FR,
@@ -596,6 +606,22 @@ var layout_values := {
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"
 var is_diesel := false
+# Overpowered front-wheel drive (0 = off; set by the car's own script).
+var fwd_wheelspin := 0.0      # how badly the front tyres spin under power, 0..1
+var torque_steer := 0.0       # how hard the wheel is wrenched aside, rad/s at worst
+var wheelspin := 0.0          # live: 0 = hooked up, 1 = tyres on fire
+var _torque_steer_time := 0.0
+var _road_rpm := -1.0         # rpm without the wheelspin flare, for the gearbox
+const WHEELSPIN_END_KMH := 95.0
+const WHEELSPIN_ACCEL_LOSS := 0.60
+# Black exhaust smoke on diesels.
+var soot_level := 0.6         # 0..1, how thick this car's soot is
+var _soot: GPUParticles3D = null
+var _tyre_smoke: GPUParticles3D = null
+var _soot_puff := 0.0
+var _soot_last_accel := 0.0
+var _soot_last_gear := 1
+var _soot_ref_speed := 0.0
 var nitro_time: float = 0.0
 var nitro_cooldown: float = 0.0
 var nitro_active: bool = false
@@ -803,6 +829,131 @@ func _ready() -> void:
 func _on_rev_finished() -> void:
 	if RevPlayer and RevPlayer.stream:
 		RevPlayer.play()	
+## Too much power for the front tyres: they spin, and the wheel gets wrenched
+## left and right while they do. Lift off or counter-steer to keep it straight.
+func _update_wheelspin(delta: float, accel: float, speed_kmh: float) -> void:
+	var target := 0.0
+	var power := clampf((accel - 0.35) / 0.65, 0.0, 1.0)
+	if is_on_floor() and not reversing and not shifting:
+		var fade := clampf((WHEELSPIN_END_KMH - speed_kmh) / 70.0, 0.0, 1.0)
+		# Cornering unloads the inside tyre, so it lights up again at higher speeds.
+		if speed_kmh < 140.0:
+			fade = maxf(fade, absf(steering) * 0.45)
+		target = fwd_wheelspin * power * fade
+	# AI drivers know their car: less spin and less fight, so they stay on the road.
+	var pull := torque_steer
+	if is_ai:
+		target *= 0.5
+		pull *= 0.3
+	wheelspin = move_toward(wheelspin, target, delta * (5.0 if target > wheelspin else 3.0))
+
+	if speed_kmh < 3.0 or reversing or not is_on_floor():
+		return
+	_torque_steer_time += delta
+	var t := _torque_steer_time
+	var tug := (sin(t * 2.3) + 0.6 * sin(t * 5.1 + 1.3)) / 1.6
+	tug = clampf(tug + steering * 0.4, -1.0, 1.0)
+	var grip_fade := clampf((170.0 - speed_kmh) / 110.0, 0.0, 1.0)
+	rotation.y += tug * pull * power * grip_fade * (0.55 + 0.45 * wheelspin) * delta
+
+static var _puff_texture: GradientTexture2D = null
+
+## A smoke emitter that leaves its puffs behind in the world.
+func _make_smoke(color: Color, amount: int, life: float, puff_size: float, spread_box: Vector3) -> GPUParticles3D:
+	if _puff_texture == null:
+		var fall := Gradient.new()
+		fall.set_color(0, Color.WHITE)
+		fall.set_color(1, Color(1, 1, 1, 0))
+		_puff_texture = GradientTexture2D.new()
+		_puff_texture.gradient = fall
+		_puff_texture.fill = GradientTexture2D.FILL_RADIAL
+		_puff_texture.fill_from = Vector2(0.5, 0.5)
+		_puff_texture.fill_to = Vector2(0.5, 0.0)
+		_puff_texture.width = 64
+		_puff_texture.height = 64
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = _puff_texture
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * puff_size
+	quad.material = mat
+	var grow := Curve.new()
+	grow.add_point(Vector2(0.0, 0.3))
+	grow.add_point(Vector2(1.0, 1.0))
+	var grow_tex := CurveTexture.new()
+	grow_tex.curve = grow
+	var fade := Gradient.new()
+	fade.set_color(0, color)
+	fade.set_color(1, Color(color.r, color.g, color.b, 0.0))
+	var fade_tex := GradientTexture1D.new()
+	fade_tex.gradient = fade
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = spread_box
+	pm.direction = Vector3(0.0, 0.35, 1.0)
+	pm.spread = 18.0
+	pm.initial_velocity_min = 0.6
+	pm.initial_velocity_max = 1.8
+	pm.gravity = Vector3(0.0, 0.7, 0.0)
+	pm.scale_min = 0.6
+	pm.scale_max = 1.2
+	pm.scale_curve = grow_tex
+	pm.color_ramp = fade_tex
+	var p := GPUParticles3D.new()
+	p.amount = amount
+	p.lifetime = life
+	p.local_coords = false
+	p.process_material = pm
+	p.draw_pass_1 = quad
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.visibility_aabb = AABB(Vector3(-6, -3, -6), Vector3(12, 8, 80))
+	p.emitting = false
+	return p
+
+func _setup_smoke() -> void:
+	# Most diesels are only marked by the engine sound picked in their scene.
+	if is_diesel or (RevPlayer and RevPlayer.stream == DIESEL_AUDIO):
+		_soot = _make_smoke(Color(0.02, 0.02, 0.02, 0.85), 56, 1.2, 0.55, Vector3(0.04, 0.02, 0.02))
+		$Exhaust.add_child(_soot)
+		_soot.position = nitro.position
+	if fwd_wheelspin > 0.0:
+		_tyre_smoke = _make_smoke(Color(0.85, 0.85, 0.87, 0.45), 32, 0.8, 0.5, Vector3(0.3, 0.02, 0.05))
+		add_child(_tyre_smoke)
+		# Between the front wheels, at the road.
+		var front := Vector3(0.0, 0.0, INF)
+		for holder in $ModelRoot.get_children():
+			if holder.name.begins_with("WheelHolder") and holder.get_child_count() > 0:
+				var at: Vector3 = to_local((holder.get_child(0) as Node3D).global_position)
+				if at.z < front.z:
+					front = at
+		if front.z < INF:
+			_tyre_smoke.position = Vector3(0.0, front.y - 0.08, front.z + 0.1)
+
+## Soot comes when a diesel gets more fuel than air: flooring it, pulling away
+## and picking up after a gear change. Holding full throttle at speed burns clean.
+func _update_smoke(delta: float, accel: float) -> void:
+	if _tyre_smoke:
+		_tyre_smoke.emitting = wheelspin > 0.3
+	if _soot == null:
+		return
+	if accel > 0.5 and _soot_last_accel <= 0.5:
+		_soot_puff = 1.0
+	elif accel > 0.5 and current_gear != _soot_last_gear:
+		_soot_puff = maxf(_soot_puff, 0.8)
+	_soot_last_accel = accel
+	_soot_last_gear = current_gear
+	_soot_puff = maxf(_soot_puff - delta * 1.1, 0.0)
+	var haze := 0.0
+	if accel > 0.5:
+		haze = wheelspin if current_speed > 60.0 else maxf(0.55, wheelspin)
+	var thick := maxf(_soot_puff, haze) * soot_level
+	_soot.emitting = accel > 0.5 and thick > 0.02
+	if _soot.emitting:
+		_soot.amount_ratio = clampf(thick, 0.05, 1.0)
+
 func update_gears(speed_kmh: float) -> void:
 
 	if shifting:
@@ -841,6 +992,7 @@ func _physics_process(delta: float) -> void:
 		# Engine sound on its own bus so it has its own volume slider.
 		if RevPlayer and AudioServer.get_bus_index("Engine") != -1:
 			RevPlayer.bus = "Engine"
+		_setup_smoke()
 	if shift_timer > 0.0:
 		shift_timer -= delta
 
@@ -851,6 +1003,8 @@ func _physics_process(delta: float) -> void:
 	if is_ai:
 		update_position_label()
 	if race_finished:
+		wheelspin = 0.0
+		_update_smoke(delta, 0.0)
 
 	# Disable throttle but allow natural rolling
 		throttle_input = 0.0
@@ -892,6 +1046,9 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		velocity = sync_velocity
 		global_transform = sync_transform
+		# The other player's throttle isn't sent, so go by whether they speed up.
+		_soot_ref_speed = lerpf(_soot_ref_speed, velocity.length(), clampf(delta * 4.0, 0.0, 1.0))
+		_update_smoke(delta, 1.0 if velocity.length() > _soot_ref_speed + 0.4 else 0.0)
 		return
 	speed_samples.append(current_speed)
 	if speed_samples.size() > 60: # last 1 second
@@ -932,6 +1089,8 @@ func _physics_process(delta: float) -> void:
 			)
 
 			launch_boost = 1.0
+
+		_update_smoke(delta, fake_throttle)
 
 		if not is_ai:
 			Global.speed = 0
@@ -1086,7 +1245,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		pass
 	# Skid sound: play while drifting, stop when the drift ends.
 	# (The old else was attached to the inner if, so it stuttered and never stopped.)
-	if drifting:
+	if drifting or wheelspin > 0.35:
 		if not SkidPlayer.playing:
 			SkidPlayer.play()
 	elif SkidPlayer.playing:
@@ -1160,6 +1319,9 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		if car_name == "Kestrel Seabird":
 			steering_factor *= 1.4
+
+		# Spinning front tyres can't steer.
+		steering_factor *= 1.0 - 0.45 * wheelspin
 
 		rotate_y(
 			steering
@@ -1402,6 +1564,9 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	# --- RPM & GEARS ---
 	# (This used to run twice per frame, which could trigger double shifts.)
+	if _road_rpm >= 0.0:
+		rpm = _road_rpm
+		_road_rpm = -1.0
 	if reversing:
 
 		rpm = lerp(
@@ -1426,6 +1591,12 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		rpm = lerp(rpm, wheel_rpm, delta * 4.0)
 	rpm = clamp(rpm, idle_rpm, max_rpm)
 	update_gears(speed_kmh)
+	if fwd_wheelspin > 0.0:
+		_update_wheelspin(delta, accel, speed_kmh)
+		if wheelspin > 0.05:
+			_road_rpm = rpm
+			rpm = lerpf(rpm, max_rpm * 0.97, wheelspin * 0.9)
+	_update_smoke(delta, accel)
 	var rpm_ratio := rpm / max_rpm
 
 	# UPDATE ENGINE AUDIO HERE
@@ -1846,6 +2017,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			accel_ms *= NITRO_ACCEL_BOOST
 		if shifting:
 			accel_ms *= 0.15
+		accel_ms *= 1.0 - WHEELSPIN_ACCEL_LOSS * wheelspin
 
 		# Apply acceleration directly
 		const REVERSE_LIMIT := 48.0 # 30 mph ≈ 48 km/h

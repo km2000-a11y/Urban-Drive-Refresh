@@ -32,7 +32,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Strandberg Courier"
 	],
 
 	"muscle": [
@@ -65,7 +66,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Schroder Comet",
 		"Berkshire Blunt",
-		"Kronstadt Vesper"
+		"Kronstadt Vesper",
+		"Berkshire Ocelot"
 	],
 
 	"sport_racing": [
@@ -98,9 +100,9 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Zenith Stingray",
-		"Strandberg Courier",
 		"Brutus Matador",
-		"Mir Cars Meridian"
+		"Mir Cars Meridian",
+		"Schroder Smokescreen"
 	],
 
 	"sports_roadster": [
@@ -134,7 +136,8 @@ var class_lists: Dictionary = {
 		"Eisenach Bengal",
 		"Schroder Atrix Q32",
 		"Berkshire Siamese",
-		"Schroder Rally"
+		"Schroder Rally",
+		"Strandberg Courier"
 	],
 
 	"muscle_hustle": [
@@ -149,7 +152,8 @@ var class_lists: Dictionary = {
 		"Zenith Panther",
 		"Brutus Matador",
 		"Sochaux Mistral",
-		"Mir Cars Meridian"
+		"Mir Cars Meridian",
+		"Berkshire Ocelot"
 	],
 
 	"zenith_competition": [
@@ -176,7 +180,8 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
 		"Sochaux Mistral",
-		"Mir Cars Meridian"
+		"Mir Cars Meridian",
+		"Berkshire Ocelot"
 	],
 
 	"japanese_cup": [
@@ -203,7 +208,9 @@ var class_lists: Dictionary = {
 		"Sochaux Mistral",
 		"Mir Cars Nightwolf",
 		"Eisenach Lynx",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Schroder Smokescreen",
+		"Berkshire Ocelot"
 	],
 
 	"all_wheel_grip": [
@@ -268,7 +275,8 @@ var class_lists: Dictionary = {
 		"Berkshire V12-S",
 		"Berkshire Tempest",
 		"Berkshire Greyhound",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Berkshire Ocelot"
 	],
 
 	"drop_top_challenge": [
@@ -331,7 +339,9 @@ var class_lists: Dictionary = {
 		"Berkshire Falcon",
 		"Sochaux Mistral",
 		"Mir Cars Meridian",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Schroder Smokescreen",
+		"Berkshire Ocelot"
 	],
 
 	"low_displacement_challenge": [
@@ -341,7 +351,8 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Hoshi Orion",
 		"Brutus Sunstrike",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Schroder Smokescreen"
 	],
 
 	"swedish_cup": [
@@ -362,7 +373,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Vesper",
 		"Kronstadt Baron",
 		"Eisenach Lynx",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Berkshire Ocelot"
 	],
 
 	"american_thunder": [
@@ -397,7 +409,8 @@ var class_lists: Dictionary = {
 		"Kestrel Guillotine",
 		"Straeda Volant",
 		"Berkshire Greyhound",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Berkshire Ocelot"
 	],
 
 	"grand_touring": [
@@ -421,7 +434,8 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kronstadt Vesper",
 		"Kronstadt Baron",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Schroder Smokescreen"
 	],
 
 	"kestrel_max": [
@@ -458,7 +472,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Berkshire Greyhound",
 		"Mir Cars Athletic C70",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Berkshire Ocelot"
 	],
 
 	"japan_vs_germany": [
@@ -484,7 +499,8 @@ var class_lists: Dictionary = {
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Schroder Nomad",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Schroder Smokescreen"
 	],
 
 	"colin_tribute": [
@@ -513,7 +529,9 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Eisenach Lynx",
 		"Kuro Kitsune",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Schroder Smokescreen",
+		"Berkshire Ocelot"
 	],
 
 	"rally_legends": [
@@ -531,7 +549,8 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Brutus Sunstrike",
 		"Kestrel Speedster",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Schroder Smokescreen"
 	],
 
 	"coupe_clash": [
@@ -554,7 +573,8 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Ambassador",
 		"Mir Cars Nightwolf",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Schroder Smokescreen"
 	],
 
 	"sleeper_showdown": [
@@ -571,7 +591,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Strandberg Jetstream",
 		"Berkshire Greyhound",
-		"Brutus Miami"
+		"Brutus Miami",
+		"Schroder Smokescreen"
 	],
 
 	"transatlantic": [
@@ -613,6 +634,7 @@ var car_scene_paths = {
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
 	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
+	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
@@ -666,6 +688,7 @@ var car_scene_paths = {
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
+	"Schroder Smokescreen":"res://Cars/audi_a3_tdi.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
 	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
@@ -983,6 +1006,15 @@ var car_colors = {
 	Color8(150,16,22),    # Vivid Red
 	Color8(150,156,136),  # Light Sage
 	Color8(88,88,90)      # Tungsten Grey
+],
+"Berkshire Ocelot":[
+	Color8(88,92,98),     # Lunar Grey (default)
+	Color8(14,14,16),     # Ebony Black
+	Color8(178,180,182),  # Liquid Silver
+	Color8(26,38,74),     # Indigo Blue
+	Color8(96,16,26),     # Claret
+	Color8(236,234,226),  # Porcelain White
+	Color8(120,140,152)   # Frost Blue
 ],
 "Sochaux Mistral":[
 	Color8(150,152,156),  # Aluminium Grey (default)
@@ -1353,6 +1385,14 @@ var car_colors = {
 		Color8(235,235,228),   # Satin White Pearl
 		Color8(180,160,120),   # Champagne Gold Opal
 		Color8(90,94,100)      # Diamond Gray
+	],
+	"Schroder Smokescreen":[
+		Color8(170,172,176),   # Light Silver (default)
+		Color8(16,16,18),      # Brilliant Black
+		Color8(160,20,26),     # Laser Red
+		Color8(28,44,92),      # Santorin Blue
+		Color8(225,180,30),    # Imola Yellow
+		Color8(236,236,232)    # Casablanca White
 	],
 	"Strandberg Courier":[
 		Color8(170,173,177),   # Silver Metallic (default)

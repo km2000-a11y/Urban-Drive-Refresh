@@ -11,7 +11,8 @@ extends CarController
 # 2 = BLOCKER
 #
 # Designed for fun arcade police pursuits.
-# Police remain threatening without being unfair.
+# They shove hard enough to turn you, brake in front of you,
+# and box you in as soon as you slow down.
 # =========================================================
 
 
@@ -37,15 +38,21 @@ var wrecked: bool = false
 const ROAD_FOLLOW_DISTANCE: float = 40.0
 const ENGAGE_DISTANCE: float = 13.0
 
-# Gentle impacts instead of violent spins.
-const PIT_SPIN: float = 0.55
-const SIDE_SLAM_SPIN: float = 0.25
+# rad/s. A spin dies out at 6 rad/s², so it turns the car by about spin² / 12 rad:
+# 1.0 = 5 degrees, 2.0 = 19 degrees.
+const PIT_SPIN: float = 2.4
+const SIDE_SLAM_SPIN: float = 1.1
 
-const BRAKE_CHECK_SPEED_KEPT: float = 0.94
+const BRAKE_CHECK_SPEED_KEPT: float = 0.85
 
 # Longer cooldown means fewer repeated attacks.
-const CONTACT_COOLDOWN: float = 3.0
-const REGROUP_TIME: float = 2.5
+const CONTACT_COOLDOWN: float = 1.6
+const REGROUP_TIME: float = 0.9
+
+# Boxing in: below this player speed (m/s) nobody backs off any more.
+const BOX_IN_SPEED: float = 10.0
+const BOX_IN_RANGE: float = 18.0
+const PIN_RANGE: float = 6.5
 
 # Heavy vehicles resist police attacks.
 const WEIGHT_RESIST_SCALE: float = 0.65
@@ -226,12 +233,12 @@ func _update_ai_inputs(delta: float) -> void:
 	# PLAYER PREDICTION
 	# -----------------------------------------------------
 
-	# Short prediction prevents exaggerated turns.
+	# Meaner cops look further ahead and cut corners on you.
 
 	var lead_time: float = clampf(
-		distance / 80.0,
+		distance / 60.0,
 		0.0,
-		0.45
+		0.45 + aggression * 0.35
 	)
 
 	var predicted_position: Vector3 = (
@@ -257,7 +264,24 @@ func _update_ai_inputs(delta: float) -> void:
 	# RECOVER AFTER CONTACT
 	# -----------------------------------------------------
 
-	if _regroup_time > 0.0:
+	var boxing_in: bool = (
+		player_speed < BOX_IN_SPEED
+		and distance < BOX_IN_RANGE
+	)
+
+	if boxing_in:
+
+		# Chasers lean on the car, the others park across its nose.
+		target_position = target_car.global_position
+
+		if police_role != 0:
+			target_position += player_forward * 4.0
+
+		if distance > PIN_RANGE and my_speed > player_speed + 9.0:
+			throttle = 0.0
+			brake = 0.5
+
+	elif _regroup_time > 0.0:
 
 		target_position = (
 			target_car.global_position
@@ -323,21 +347,10 @@ func _update_ai_inputs(delta: float) -> void:
 
 				if along > 3.0 and along < 25.0:
 
-					target_position = (
-						target_car.global_position
-						+ player_forward * 9.0
-					)
-
-					var desired_speed: float = player_speed * 0.95
-
-					if my_speed > desired_speed + 4.0:
-
-						throttle = 0.0
-						brake = 0.15
-
-					else:
-
-						throttle = 0.8
+					target_position = _block_point(player_forward, player_right, lateral)
+					var pace: Vector2 = _hold_speed(my_speed, player_speed * 0.85)
+					throttle = pace.x
+					brake = pace.y
 
 				else:
 
@@ -360,16 +373,10 @@ func _update_ai_inputs(delta: float) -> void:
 
 				if along > 5.0 and distance < 35.0:
 
-					target_position = (
-						target_car.global_position
-						+ player_forward * 8.0
-						+ player_right * (_flank_side * 1.5)
-					)
-
-					throttle = 0.5
-
-					if my_speed > player_speed:
-						brake = 0.15
+					target_position = _block_point(player_forward, player_right, lateral)
+					var pace: Vector2 = _hold_speed(my_speed, player_speed * 0.65)
+					throttle = pace.x
+					brake = pace.y
 
 				else:
 
@@ -452,7 +459,10 @@ func _update_ai_inputs(delta: float) -> void:
 
 	if not unstucking:
 
-		if my_speed < STUCK_SPEED and throttle > 0.3:
+		# Holding the player against something isn't being stuck.
+		var pinning: bool = boxing_in and distance < PIN_RANGE
+
+		if my_speed < STUCK_SPEED and throttle > 0.3 and not pinning:
 
 			stuck_time += delta
 
@@ -543,6 +553,34 @@ func _set_inputs(
 
 
 # =========================================================
+# BLOCKING FROM IN FRONT
+# =========================================================
+
+## A point further up the road, on the player's line. It must stay ahead of
+## the cop: aiming back at the player made cops in front turn round.
+func _block_point(
+	player_forward: Vector3,
+	player_right: Vector3,
+	lateral: float
+) -> Vector3:
+
+	return (
+		global_position
+		+ player_forward * 14.0
+		- player_right * clampf(lateral, -5.0, 5.0)
+	)
+
+
+## (throttle, brake) that settles at `wanted` m/s.
+func _hold_speed(my_speed: float, wanted: float) -> Vector2:
+
+	if my_speed > wanted + 2.0:
+		return Vector2(0.0, 0.5 + aggression * 0.4)
+
+	return Vector2(1.0 if my_speed < wanted else 0.3, 0.0)
+
+
+# =========================================================
 # CATCH UP BOOST
 # =========================================================
 
@@ -567,7 +605,7 @@ func _catch_up_boost(distance: float) -> float:
 func _drive_road(delta: float, distance: float) -> void:
 	if _nav == null:
 		_nav = CarAI.new(self)
-		_nav.set_driver(1.0, clampf(0.6 + aggression * 0.4, 0.0, 1.0))
+		_nav.set_driver(1.05, clampf(0.6 + aggression * 0.4, 0.0, 1.0))
 	stuck_time = 0.0
 	_nav.update(delta)
 	# Same mild catch-up help as before when far behind.
@@ -685,9 +723,9 @@ func _on_car_contact(other_car: CarController) -> void:
 
 	var strength: float = clampf(
 		relative_speed / 18.0,
-		0.2,
-		0.8
-	)
+		0.45,
+		1.0
+	) * lerpf(0.7, 1.1, aggression)
 
 	# =====================================================
 	# WEIGHT RESISTANCE
@@ -696,7 +734,7 @@ func _on_car_contact(other_car: CarController) -> void:
 	var effect: float = clampf(
 		mass / maxf(other_car.mass, 1.0) * WEIGHT_RESIST_SCALE,
 		MIN_HIT_EFFECT,
-		0.8
+		1.0
 	)
 
 	# =====================================================

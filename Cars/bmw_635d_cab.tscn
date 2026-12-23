@@ -1,26 +1,16 @@
-[gd_scene load_steps=24 format=3 uid="uid://bl1mjxjxiufng"]
+[gd_scene load_steps=24 format=3 uid="uid://i46lx7rbp6bh"]
 
 [ext_resource type="Script" uid="uid://c5l3y40l005u3" path="res://Cars/eisenach_lynx.gd" id="1_8csix"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_8csix"]
-
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="3_8csix"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_hckqp"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_pf3kd"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_gnug7"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/bmw_635d_cab/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/bmw_635d_cab/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/bmw_635d_cab/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/bmw_635d_cab/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/bmw_635d_cab/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0.258824, 0.145098, 1)
