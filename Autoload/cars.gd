@@ -687,7 +687,7 @@ var car_scene_paths = {
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
-	"Schroder Smokescreen":"res://Cars/audi_a3_tdi.tscn",
+	"Schroder Smokescreen":"res://Cars/audi_a4_tdi.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
 	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",

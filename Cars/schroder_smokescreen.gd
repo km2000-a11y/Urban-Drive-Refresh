@@ -1,17 +1,17 @@
 extends CarController
 
-# 1999 Audi A3 (8L) 1.9 TDI, chipped to 250 hp: every bit of it through the front wheels.
+# 1998 Audi A4 (B5) 1.9 TDI, chipped to 250 hp: every bit of it through the front wheels.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Schroder Smokescreen"
 var country := "Germany"
 var engine := "L4 1.9L TDI (tuned)"
-var weight_kg := 1210
+var weight_kg := 1240
 var zero_to_hundred_display := 6.6
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1210.0
+	mass = 1240.0
 	horsepower = 250
 	max_rpm = 5000.0
 	idle_rpm = 850.0

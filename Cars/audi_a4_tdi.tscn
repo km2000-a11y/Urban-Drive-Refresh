@@ -12,15 +12,15 @@
 
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="9_7jj6u"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a3_tdi/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a4_tdi/shell.res" id="ud_shell"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a3_tdi/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a4_tdi/details.res" id="ud_details"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a3_tdi/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a4_tdi/kit1.res" id="ud_kit1"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a3_tdi/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_a4_tdi/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
@@ -72,28 +72,28 @@ transform = Transform3D(-1.2, 0, -1.88745e-07, 0, 1, 0, 1.81195e-07, 0, -1.25, 0
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(0, -0.09315, 0, 0.1152, 0, 0, 0, 0, 0.09216, -0.0117123, 0.221279, 0.239456)
+transform = Transform3D(0, -0.09315, 0, 0.1152, 0, 0, 0, 0, 0.09216, -0.0117123, 0.221279, 0.197696)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(0, 0.09315, 0, 0.1152, 0, 0, 0, 0, -0.09216, -0.0945695, 0.382709, 0.246616)
+transform = Transform3D(0, 0.09315, 0, 0.1152, 0, 0, 0, 0, -0.09216, -0.0945695, 0.382709, 0.204856)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0, -0.09315, 0, 0.1152, 0, 0, 0, 0, 0.09216, 0.274413, 0.264035, 0.546544)
+transform = Transform3D(0, -0.09315, 0, 0.1152, 0, 0, 0, 0, 0.09216, 0.274413, 0.264035, 0.535024)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(0, 0.09315, 0, 0.1152, 0, 0, 0, 0, -0.09216, 0.0921923, 0.34008, 0.0774158)
+transform = Transform3D(0, 0.09315, 0, 0.1152, 0, 0, 0, 0, -0.09216, 0.0921923, 0.34008, 0.0658958)
 mesh = ExtResource("ud_wheel")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
@@ -122,11 +122,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.208376, -0.123613, -0.331963)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.208376, -0.131858, -0.281275)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.196365, -0.123613, -0.331963)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.196365, -0.131858, -0.281275)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

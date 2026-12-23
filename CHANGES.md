@@ -116,6 +116,7 @@ Changes on top of the original commit (`3rtr`).
 - New car: Berkshire Ocelot (2009 Jaguar XF 3.0 V6 Diesel S, 275 hp, 600 Nm, rear-wheel drive, 1820 kg, 0-100 6.4 s) in Sport Coupe, with a new body, seven colours and two body kits.
 - Zenith Panther is now a 2012 Infiniti QX56 instead of an FX37: new full-size SUV body and kits, 5.6 L V8, 400 hp, 560 Nm, AWD, 2650 kg, 0-100 6.2 s, 243 km/h. It moves from the V6 cup to V8 Fury and leaves Under 400 HP.
 - Car select shows the real figures for the Zenith Panther (0-100 6.2 s, 243 km/h) and Eisenach Lynx (0-100 6.7 s).
+- Schroder Smokescreen is now a 1998 Audi A4 1.9 TDI instead of an A3: new saloon body and kits, 1240 kg; everything else about it is the same.
 - Diesel cars belch black soot when floored, pulling away and after gear changes.
 - Strandberg Courier (Volvo S40 D5) moved from Everyman Performance to Compact, and into Street Tuners.
 
