@@ -1277,7 +1277,7 @@ var urban_racers = {
 
 	"Zenith Panther":[
 		"", "Country: Japan", "HP: 400", "WEIGHT: 2650 KG",
-		"0-100 KM/H: 6.8s", "TOP SPEED: 214 KM/H",
+		"0-100 KM/H: 6.2s", "TOP SPEED: 243 KM/H",
 		"ENGINE: V8 5.6L", "ASPIRATION: NA", "TORQUE: 560 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
@@ -1400,7 +1400,7 @@ var sports_roadster = {
 
 	"Eisenach Lynx":[
 		"", "Country: Germany", "HP: 286", "WEIGHT: 1860 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 580 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],

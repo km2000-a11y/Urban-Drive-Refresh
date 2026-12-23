@@ -7,7 +7,7 @@ var def_car_name := "Zenith Panther"
 var country := "Japan"
 var engine := "V8 5.6L"
 var weight_kg := 2650
-var zero_to_hundred_display := 6.8
+var zero_to_hundred_display := 6.2
 
 func _ready():
 	# GAMEPLAY STATS

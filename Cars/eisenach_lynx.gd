@@ -7,7 +7,7 @@ var def_car_name := "Eisenach Lynx"
 var country := "Germany"
 var engine := "L6 3.0L TD"
 var weight_kg := 1860
-var zero_to_hundred_display := 6.6
+var zero_to_hundred_display := 6.7
 
 func _ready():
 	# GAMEPLAY STATS
