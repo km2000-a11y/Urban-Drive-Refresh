@@ -111,6 +111,10 @@ Changes on top of the original commit (`3rtr`).
 - Eisenach Lynx is now a BMW 635d Convertible (3.0 twin-turbo diesel, 286 hp, 580 Nm, 0-100 6.6 s) and Kronstadt Baron a Mercedes S320 CDI W220 (204 hp, 500 Nm, 0-100 7.9 s). Names and bodies are unchanged. All three leave V8 Fury for Diesel Masters and Boost Club, and have the diesel engine sound.
 - New car: Kuro Kitsune (1994 Toyota MR2 Turbo SW20, 245 hp, mid-engined, 1270 kg, 0-100 6.0 s) in Lightweight Goblins, with seven colours and two body kits.
 - The body kits of the Berkshire Falcon, Sochaux Mistral and Mir Cars Meridian can now be fitted in the garage; the buttons were hidden.
+- New joke car: Schroder Smokescreen (1999 Audi A3 1.9 TDI tuned to 250 hp, front-wheel drive, 1210 kg, 0-100 6.6 s) in Everyman Performance, with wild torque steer, front wheelspin and tyre smoke, six colours and two body kits.
+- New car: Berkshire Ocelot (2009 Jaguar XF 3.0 V6 Diesel S, 275 hp, 600 Nm, rear-wheel drive, 1820 kg, 0-100 6.4 s) in Sport Coupe, with a new body, seven colours and two body kits.
+- Diesel cars belch black soot when floored, pulling away and after gear changes.
+- Strandberg Courier (Volvo S40 D5) moved from Everyman Performance to Compact, and into Street Tuners.
 
 ## Known, from the original
 - AI cars spend a lot of time stuck against walls on some tracks (the original AI does too; the new version is somewhat better). Worth a dedicated pass.
