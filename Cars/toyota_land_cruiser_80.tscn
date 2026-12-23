@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://cno8vamavv10f"]
 
-[ext_resource type="Script" uid="uid://f2chpmrpwgv6" path="res://Cars/mir_cars_nightwolf.gd" id="1_h2ebh"]
+[ext_resource type="Script" uid="uid://f2chpmrpwgv6" path="res://Cars/toyota_land_cruiser_80.gd" id="1_h2ebh"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_2unh6"]
 

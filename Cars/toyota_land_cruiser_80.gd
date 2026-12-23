@@ -7,7 +7,7 @@ var def_car_name := "Mir Cars Nightwolf"
 var country := "UAE"
 var engine := "L6 4.2L TD"
 var weight_kg := 2220
-var zero_to_hundred_display := 12.7
+var zero_to_hundred_display := 11.4
 
 func _ready():
 	# GAMEPLAY STATS
@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 168
 	max_rpm = 4400.0
 	idle_rpm = 650.0
-	zero_to_hundred = 12.7
-	top_speed_kmh = 170
+	zero_to_hundred = 11.4
+	top_speed_kmh = 190
 
 	transmission = "Four wheel drive"
 	has_turbo = true

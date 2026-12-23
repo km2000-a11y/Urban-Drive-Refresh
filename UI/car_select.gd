@@ -1071,7 +1071,7 @@ var suv = {
 
 	"Mir Cars Nightwolf":[
 		"", "Country: UAE", "HP: 168", "WEIGHT: 2220 KG",
-		"0-100 KM/H: 12.7s", "TOP SPEED: 170 KM/H",
+		"0-100 KM/H: 11.4s", "TOP SPEED: 190 KM/H",
 		"ENGINE: L6 4.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 380 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
