@@ -113,7 +113,8 @@ var class_lists: Dictionary = {
 	"lightweight_scouts": [
 		"Tsubasa Raiden",
 		"Kestrel Seabird",
-		"Kaze Sprite"
+		"Kaze Sprite",
+		"Kuro Kitsune"
 	],
 	"luxury_boat": [
 		"Zenith Diplomat",
@@ -190,7 +191,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Kuro Kitsune"
 	],
 
 	"diesel_masters": [
@@ -198,7 +200,10 @@ var class_lists: Dictionary = {
 		"Strandberg Courier",
 		"Colossus Titan Max",
 		"Schroder Nomad",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Nightwolf",
+		"Eisenach Lynx",
+		"Kronstadt Baron"
 	],
 
 	"all_wheel_grip": [
@@ -249,12 +254,9 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
-		"Kronstadt Baron",
 		"Berkshire Greyhound",
 		"Colossus Behemoth",
-		"Mir Cars Nightwolf",
 		"Brutus Venom",
-		"Eisenach Lynx",
 		"Brutus Widowmaker",
 		"Berkshire Falcon"
 	],
@@ -328,7 +330,8 @@ var class_lists: Dictionary = {
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
 		"Sochaux Mistral",
-		"Mir Cars Meridian"
+		"Mir Cars Meridian",
+		"Kuro Kitsune"
 	],
 
 	"low_displacement_challenge": [
@@ -337,7 +340,8 @@ var class_lists: Dictionary = {
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Hoshi Orion",
-		"Brutus Sunstrike"
+		"Brutus Sunstrike",
+		"Kuro Kitsune"
 	],
 
 	"swedish_cup": [
@@ -479,7 +483,8 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Kuro Kitsune"
 	],
 
 	"colin_tribute": [
@@ -504,7 +509,11 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Berkshire Blunt",
 		"Schroder Nomad",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Nightwolf",
+		"Eisenach Lynx",
+		"Kuro Kitsune",
+		"Kronstadt Baron"
 	],
 
 	"rally_legends": [
@@ -521,7 +530,8 @@ var class_lists: Dictionary = {
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Brutus Sunstrike",
-		"Kestrel Speedster"
+		"Kestrel Speedster",
+		"Kuro Kitsune"
 	],
 
 	"coupe_clash": [
@@ -530,7 +540,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Kronstadt Vesper",
-		"Kestrel Seabird"
+		"Kestrel Seabird",
+		"Kuro Kitsune"
 	],
 
 	"nineties_heroes": [
@@ -541,7 +552,9 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Strandberg Predator",
 		"Brutus Matador",
-		"Brutus Ambassador"
+		"Brutus Ambassador",
+		"Mir Cars Nightwolf",
+		"Kuro Kitsune"
 	],
 
 	"sleeper_showdown": [
@@ -581,7 +594,7 @@ var car_scene_paths = {
 	"Colossus Behemoth":"res://Cars/hummer_h2.tscn",
 	"Berkshire Mocha":"res://Cars/jaguar_xj8_2006.tscn",
 	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
-	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
+	"Mir Cars Nightwolf":"res://Cars/toyota_land_cruiser_80.tscn",
 	"Brutus Mammoth":"res://Cars/chevrolet_trailblazer_ss.tscn",
 
 	"Schroder Atrix Q32":"res://Cars/audi_tt_roadster.tscn",
@@ -646,7 +659,7 @@ var car_scene_paths = {
 	"Brutus Matador II":"res://Cars/ford_taurus_sho_2011.tscn",
 	"Kronstadt Vesper":"res://Cars/mercedes_clk500.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
-	"Kronstadt Baron":"res://Cars/mercedes_s500_w220.tscn",
+	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
@@ -654,8 +667,9 @@ var car_scene_paths = {
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
-	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn",
+	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
+	"Kuro Kitsune":"res://Cars/toyota_mr2_sw20.tscn",
 	"Tsubasa Raiden":"res://Cars/honda_civic_type_r.tscn"
 
 }
@@ -719,11 +733,13 @@ var car_colors = {
 ],
 
 "Mir Cars Nightwolf":[
-	Color8(0,0,192),
-	Color8(255,255,255),
-	Color8(64,64,64),
-	Color8(0,80,160),
-	Color8(20,20,20)
+	Color8(20,58,46),     # Dark Green Mica (default)
+	Color8(236,236,232),  # Super White
+	Color8(172,174,176),  # Silver Metallic
+	Color8(30,40,72),     # Dark Blue Mica
+	Color8(18,18,20),     # Black
+	Color8(110,24,30),    # Dark Red Mica
+	Color8(176,162,132)   # Beige Metallic
 ],
 
 # COMPACT
@@ -1371,6 +1387,15 @@ var car_colors = {
 		Color8(15,55,35),      # British Racing Green
 		Color8(30,60,130),     # Crystal Blue
 		Color8(95,98,102)      # Titanium Gray
+	],
+	"Kuro Kitsune":[
+		Color8(185,18,24),     # Super Red (default)
+		Color8(15,15,17),      # Black
+		Color8(238,238,234),   # Super White
+		Color8(150,153,158),   # Sonic Shadow
+		Color8(20,62,48),      # Dark Green Mica
+		Color8(30,55,120),     # Blue Mica
+		Color8(30,130,135)     # Turquoise Mica
 	],
 	"Tsubasa Raiden":[
 		Color8(238,236,228),   # Championship White (default)

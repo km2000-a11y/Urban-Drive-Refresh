@@ -95,6 +95,7 @@ var car_prices := {
 	"Eisenach Lynx": 92000,
 	"Berkshire Falcon": 84000,
 	"Kaze Sprite": 22000,
+	"Kuro Kitsune": 48000,
 	"Tsubasa Raiden": 30000
 }
 var car_sell_prices := {
@@ -175,6 +176,7 @@ var car_sell_prices := {
 	"Eisenach Lynx": 69000,
 	"Berkshire Falcon": 63000,
 	"Kaze Sprite": 16500,
+	"Kuro Kitsune": 36000,
 	"Tsubasa Raiden": 22500
 }
 
@@ -232,11 +234,13 @@ var car_colors = {
 ],
 
 "Mir Cars Nightwolf":[
-	Color8(0,0,192),
-	Color8(255,255,255),
-	Color8(64,64,64),
-	Color8(0,80,160),
-	Color8(20,20,20)
+	Color8(20,58,46),     # Dark Green Mica (default)
+	Color8(236,236,232),  # Super White
+	Color8(172,174,176),  # Silver Metallic
+	Color8(30,40,72),     # Dark Blue Mica
+	Color8(18,18,20),     # Black
+	Color8(110,24,30),    # Dark Red Mica
+	Color8(176,162,132)   # Beige Metallic
 ],
 
 # COMPACT
@@ -905,6 +909,15 @@ var car_colors = {
 		Color8(30,60,130),     # Crystal Blue
 		Color8(95,98,102)      # Titanium Gray
 	],
+	"Kuro Kitsune":[
+		Color8(185,18,24),     # Super Red (default)
+		Color8(15,15,17),      # Black
+		Color8(238,238,234),   # Super White
+		Color8(150,153,158),   # Sonic Shadow
+		Color8(20,62,48),      # Dark Green Mica
+		Color8(30,55,120),     # Blue Mica
+		Color8(30,130,135)     # Turquoise Mica
+	],
 	"Tsubasa Raiden":[
 		Color8(238,236,228),   # Championship White (default)
 		Color8(15,15,18),      # Nighthawk Black
@@ -981,7 +994,8 @@ var luxury_boat_list = [
 var lightweight_scouts_list = [
 	"Tsubasa Raiden",
 	"Kestrel Seabird",
-	"Kaze Sprite"
+	"Kaze Sprite",
+	"Kuro Kitsune"
 ]
 
 var sports_roadster_list = [
@@ -1056,9 +1070,9 @@ var suv = {
 ],
 
 	"Mir Cars Nightwolf":[
-		"", "Country: UAE", "HP: 220", "WEIGHT: 2668 KG",
-		"0-100 KM/H: 12.0s", "TOP SPEED: 195 KM/H",
-		"ENGINE: V8 6.6L", "ASPIRATION: NA", "TORQUE: 450 NM",
+		"", "Country: UAE", "HP: 168", "WEIGHT: 2220 KG",
+		"0-100 KM/H: 12.7s", "TOP SPEED: 170 KM/H",
+		"ENGINE: L6 4.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 380 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
@@ -1295,9 +1309,9 @@ var luxury_boat = {
 	],
 
 	"Kronstadt Baron":[
-		"", "Country: Germany", "HP: 306", "WEIGHT: 1855 KG",
-		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
+		"", "Country: Germany", "HP: 204", "WEIGHT: 1850 KG",
+		"0-100 KM/H: 7.9s", "TOP SPEED: 235 KM/H",
+		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1321,6 +1335,13 @@ var lightweight_scouts = {
 		"", "Country: Japan", "HP: 142", "WEIGHT: 1100 KG",
 		"0-100 KM/H: 8.5s", "TOP SPEED: 205 KM/H",
 		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 168 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kuro Kitsune":[
+		"", "Country: Japan", "HP: 245", "WEIGHT: 1270 KG",
+		"0-100 KM/H: 6.0s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L4 2.0L", "ASPIRATION: Turbo", "TORQUE: 304 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1348,9 +1369,9 @@ var sports_roadster = {
 	],
 
 	"Eisenach Lynx":[
-		"", "Country: Germany", "HP: 360", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.8L", "ASPIRATION: NA", "TORQUE: 490 NM",
+		"", "Country: Germany", "HP: 286", "WEIGHT: 1860 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 580 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1652,7 +1673,7 @@ var car_scene_paths = {
 	"Colossus Titan Max":"res://Cars/hummer_h1.tscn",
 	"Colossus Behemoth":"res://Cars/hummer_h2.tscn",
 	"Berkshire Mocha":"res://Cars/jaguar_xj8_2006.tscn",
-	"Mir Cars Nightwolf":"res://Cars/lexus_lx470.tscn",
+	"Mir Cars Nightwolf":"res://Cars/toyota_land_cruiser_80.tscn",
 
 	"Schroder Atrix Q32":"res://Cars/audi_tt_roadster.tscn",
 	"Straeda B32":"res://Cars/mini_cooper_s_cabrio.tscn",
@@ -1719,7 +1740,7 @@ var car_scene_paths = {
 	"Brutus Matador II":"res://Cars/ford_taurus_sho_2011.tscn",
 	"Kronstadt Vesper":"res://Cars/mercedes_clk500.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
-	"Kronstadt Baron":"res://Cars/mercedes_s500_w220.tscn",
+	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
@@ -1727,8 +1748,9 @@ var car_scene_paths = {
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
-	"Eisenach Lynx":"res://Cars/bmw_650i_cab.tscn",
+	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
+	"Kuro Kitsune":"res://Cars/toyota_mr2_sw20.tscn",
 	"Tsubasa Raiden":"res://Cars/honda_civic_type_r.tscn"
 
 }
@@ -3005,5 +3027,9 @@ func car_has_bodykits() -> bool:
 		"Brutus Sunstrike",
 		"Eisenach Lynx",
 		"Kaze Sprite",
-		"Tsubasa Raiden"
+		"Tsubasa Raiden",
+		"Berkshire Falcon",
+		"Sochaux Mistral",
+		"Mir Cars Meridian",
+		"Kuro Kitsune"
 	]

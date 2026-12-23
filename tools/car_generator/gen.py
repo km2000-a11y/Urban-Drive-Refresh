@@ -6,7 +6,7 @@ import features
 from carbody import Car
 from wheel import build_wheel, STYLES
 
-SUV_SCENES = {"hummer_h1", "hummer_h2", "vw_touareg", "lexus_lx470"}
+SUV_SCENES = {"hummer_h1", "hummer_h2", "vw_touareg", "toyota_land_cruiser_80"}
 K_CAR, K_SUV, WIDTH_F = 0.36, 0.60, 1.08
 
 COL = {"chrome": (0.78, 0.80, 0.83), "skin": (0.86, 0.66, 0.52), "shirt": (0.16, 0.22, 0.38), "hair": (0.18, 0.12, 0.08),

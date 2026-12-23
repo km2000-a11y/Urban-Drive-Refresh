@@ -376,6 +376,7 @@ class Car:
         if sgs: c += [sgs * L]
         st = merge_stations(c, L, 0.004 * L)
         st = [u for u in st if ws < u <= bw + 1e-9]
+        if st[0] > ws + 0.01 * L: st.insert(0, ws + 0.004 * L)   # merge_stations drops it: closes the gap under the screen
         tumble = p.get("tumble", 0.33)
         inset = p.get("gh_inset", 0.90)
         rings = []

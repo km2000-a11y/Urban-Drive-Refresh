@@ -31,7 +31,7 @@ previews/grand_tourers.png and previews/coupes.png.
   Titan Max = slab-sided with a slatted grille and bull bar;
   Behemoth = roof rack, tailgate spare wheel, black fender flares, chrome bar grille, side steps;
   Colosso = rounded with a raked tailgate, tall pillar tail lights, roof rails, grey cladding;
-  Nightwolf = upright with a big chrome grille, chrome trim, roof rails and running boards.
+  Nightwolf = upright with oblong lamps, a barred grille, dark bumpers and roof rails.
 - Body kits rebuilt for the 12 cars that have them, sized to the new bodies.
   Still hidden by default (BodyKit1 / BodyKit2 have visible = false) and switched on by the
   Body Kit 1 / Body Kit 2 buttons in the garage, exactly as before.
