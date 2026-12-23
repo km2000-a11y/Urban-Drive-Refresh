@@ -86,7 +86,7 @@ var car_prices := {
 	"Brutus Ambassador": 48000,
 	"Kronstadt Baron": 85000,
 	"Strandberg Jetstream": 40000,
-	"Zenith Panther": 70000,
+	"Zenith Panther": 85000,
 	"Berkshire Greyhound": 45000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
@@ -169,7 +169,7 @@ var car_sell_prices := {
 	"Brutus Ambassador": 36000,
 	"Kronstadt Baron": 63750,
 	"Strandberg Jetstream": 30000,
-	"Zenith Panther": 52500,
+	"Zenith Panther": 63750,
 	"Berkshire Greyhound": 33750,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
@@ -857,9 +857,9 @@ var car_colors = {
 	"Zenith Panther":[
 		Color8(176,178,180),   # Liquid Platinum (default)
 		Color8(15,15,18),      # Black Obsidian
-		Color8(70,72,78),      # Diamond Graphite
+		Color8(84,76,70),      # Smoky Quartz
 		Color8(236,236,230),   # Moonlight White
-		Color8(130,55,30),     # Autumn Rust
+		Color8(78,20,30),      # Midnight Garnet
 		Color8(40,60,95)       # Twilight Blue
 	],
 	"Berkshire Greyhound":[
@@ -1276,9 +1276,9 @@ var urban_racers = {
 	],
 
 	"Zenith Panther":[
-		"", "Country: Japan", "HP: 325", "WEIGHT: 1950 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 233 KM/H",
-		"ENGINE: V6 3.7L", "ASPIRATION: NA", "TORQUE: 362 NM",
+		"", "Country: Japan", "HP: 400", "WEIGHT: 2650 KG",
+		"0-100 KM/H: 6.8s", "TOP SPEED: 214 KM/H",
+		"ENGINE: V8 5.6L", "ASPIRATION: NA", "TORQUE: 560 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 
@@ -1780,7 +1780,7 @@ var car_scene_paths = {
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
-	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
+	"Zenith Panther":"res://Cars/infiniti_qx56.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",

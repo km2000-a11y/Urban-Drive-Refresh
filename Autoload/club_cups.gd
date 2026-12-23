@@ -177,7 +177,6 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Zenith Stingray",
 		"Brutus Matador II",
-		"Zenith Panther",
 		"Brutus Matador",
 		"Sochaux Mistral",
 		"Mir Cars Meridian",
@@ -293,7 +292,8 @@ var class_lists: Dictionary = {
 		"Colossus Behemoth",
 		"Brutus Venom",
 		"Brutus Widowmaker",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Zenith Panther"
 	],
 
 	"berkshire_cup": [
@@ -357,7 +357,6 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
-		"Zenith Panther",
 		"Berkshire Greyhound",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
