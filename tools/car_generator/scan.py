@@ -5,7 +5,7 @@ CARS = {
 "Colossus Titan Max":("hummer_h1","2000 Hummer H1"),
 "Colossus Behemoth":("hummer_h2","2003 Hummer H2"),
 "Schroder Nomad":("vw_touareg","2005 VW Touareg V10 TDI"),
-"Mir Cars Nightwolf":("lexus_lx470","2002 Lexus LX470"),
+"Mir Cars Nightwolf":("toyota_land_cruiser_80","1997 Toyota Land Cruiser 80 4.2 TD"),
 "Brutus Widowmaker":("shelby_gt500_1967","1967 Shelby GT500"),
 "Mir Cars Hutch":("chevrolet_chevelle_ss","1972 Chevelle SS"),
 "Straeda Volant":("mini_cooper_s_cabrio","2012 Mini Cooper S Cabrio"),

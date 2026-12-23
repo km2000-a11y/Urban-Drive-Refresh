@@ -141,7 +141,8 @@ var class_lists: Dictionary = {
 	"lightweight_scouts": [
 		"Tsubasa Raiden",
 		"Kestrel Seabird",
-		"Kaze Sprite"
+		"Kaze Sprite",
+		"Kuro Kitsune"
 	],
 	"luxury_boat": [
 		"Zenith Diplomat",
@@ -218,7 +219,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Zenith Panther"
+		"Zenith Panther",
+		"Kuro Kitsune"
 	],
 
 	"diesel_masters": [
@@ -226,7 +228,10 @@ var class_lists: Dictionary = {
 		"Strandberg Courier",
 		"Colossus Titan Max",
 		"Schroder Nomad",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Nightwolf",
+		"Eisenach Lynx",
+		"Kronstadt Baron"
 	],
 
 	"all_wheel_grip": [
@@ -277,12 +282,9 @@ var class_lists: Dictionary = {
 		"Brutus Dragster",
 		"Kronstadt Vesper",
 		"Brutus Ambassador",
-		"Kronstadt Baron",
 		"Berkshire Greyhound",
 		"Colossus Behemoth",
-		"Mir Cars Nightwolf",
 		"Brutus Venom",
-		"Eisenach Lynx",
 		"Brutus Widowmaker",
 		"Berkshire Falcon"
 	],
@@ -356,7 +358,8 @@ var class_lists: Dictionary = {
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
 		"Sochaux Mistral",
-		"Mir Cars Meridian"
+		"Mir Cars Meridian",
+		"Kuro Kitsune"
 	],
 
 	"low_displacement_challenge": [
@@ -365,7 +368,8 @@ var class_lists: Dictionary = {
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Hoshi Orion",
-		"Brutus Sunstrike"
+		"Brutus Sunstrike",
+		"Kuro Kitsune"
 	],
 
 	"swedish_cup": [
@@ -507,7 +511,8 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Schroder Nomad"
+		"Schroder Nomad",
+		"Kuro Kitsune"
 	],
 
 	"colin_tribute": [
@@ -532,7 +537,11 @@ var class_lists: Dictionary = {
 		"Colossus Titan Max",
 		"Berkshire Blunt",
 		"Schroder Nomad",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Nightwolf",
+		"Eisenach Lynx",
+		"Kuro Kitsune",
+		"Kronstadt Baron"
 	],
 
 	"rally_legends": [
@@ -549,7 +558,8 @@ var class_lists: Dictionary = {
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Brutus Sunstrike",
-		"Kestrel Speedster"
+		"Kestrel Speedster",
+		"Kuro Kitsune"
 	],
 
 	"coupe_clash": [
@@ -558,7 +568,8 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Kronstadt Vesper",
-		"Kestrel Seabird"
+		"Kestrel Seabird",
+		"Kuro Kitsune"
 	],
 
 	"nineties_heroes": [
@@ -569,7 +580,9 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Strandberg Predator",
 		"Brutus Matador",
-		"Brutus Ambassador"
+		"Brutus Ambassador",
+		"Mir Cars Nightwolf",
+		"Kuro Kitsune"
 	],
 
 	"sleeper_showdown": [

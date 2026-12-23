@@ -26,7 +26,7 @@ var torque_character_values := {
 	"Colossus Titan Max": TorqueCharacter.TORQUEY,
 	"Colossus Behemoth": TorqueCharacter.TORQUEY,
 	"Schroder Nomad": TorqueCharacter.DIESEL,
-	"Mir Cars Nightwolf": TorqueCharacter.NORMAL,
+	"Mir Cars Nightwolf": TorqueCharacter.DIESEL,
 
 	# Muscle
 	"Brutus Widowmaker": TorqueCharacter.TORQUEY,
@@ -86,7 +86,7 @@ var torque_character_values := {
 	"Brutus Matador II": TorqueCharacter.TORQUEY,
 	"Kronstadt Vesper": TorqueCharacter.TORQUEY,
 	"Brutus Ambassador": TorqueCharacter.TORQUEY,
-	"Kronstadt Baron": TorqueCharacter.TORQUEY,
+	"Kronstadt Baron": TorqueCharacter.DIESEL,
 	"Strandberg Jetstream": TorqueCharacter.SPORTS,
 	"Zenith Panther": TorqueCharacter.SPORTS,
 	"Berkshire Greyhound": TorqueCharacter.TORQUEY,
@@ -96,9 +96,10 @@ var torque_character_values := {
 	"Sochaux Mistral": TorqueCharacter.DIESEL,
 	"Mir Cars Meridian": TorqueCharacter.NORMAL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
-	"Eisenach Lynx": TorqueCharacter.TORQUEY,
+	"Eisenach Lynx": TorqueCharacter.DIESEL,
 	"Berkshire Falcon": TorqueCharacter.TORQUEY,
 	"Kaze Sprite": TorqueCharacter.NORMAL,
+	"Kuro Kitsune": TorqueCharacter.SPORTS,
 	"Tsubasa Raiden": TorqueCharacter.HIGH_REV
 }
 
@@ -173,6 +174,7 @@ var stability_values := {
 	"Eisenach Lynx": 3.20,
 	"Berkshire Falcon": 3.20,
 	"Kaze Sprite": 2.40,
+	"Kuro Kitsune": 2.00,
 	"Tsubasa Raiden": 3.00
 }
 var oversteer_values := {
@@ -253,6 +255,7 @@ var oversteer_values := {
 	"Eisenach Lynx": 2.50,
 	"Berkshire Falcon": 2.50,
 	"Kaze Sprite": 3.50,
+	"Kuro Kitsune": 4.00,
 	"Tsubasa Raiden": 0.40
 }
 enum Layout {
@@ -379,7 +382,7 @@ var engine_type_values = {
 	"Colossus Titan Max": EngineType.V8_MUSCLE,
 	"Colossus Behemoth": EngineType.V8_MUSCLE,
 	"Schroder Nomad": EngineType.DIESEL_V8,
-	"Mir Cars Nightwolf": EngineType.V8_LUXURY,
+	"Mir Cars Nightwolf": EngineType.DIESEL_I6,
 
 	# Muscle
 	"Brutus Widowmaker": EngineType.V8_MUSCLE,
@@ -439,7 +442,7 @@ var engine_type_values = {
 	"Brutus Matador II": EngineType.I6_TURBO,
 	"Kronstadt Vesper": EngineType.V8_LUXURY,
 	"Brutus Ambassador": EngineType.V8_LUXURY,
-	"Kronstadt Baron": EngineType.V8_LUXURY,
+	"Kronstadt Baron": EngineType.DIESEL_I6,
 	"Strandberg Jetstream": EngineType.I4_TURBO,
 	"Zenith Panther": EngineType.V6_NA,
 	"Berkshire Greyhound": EngineType.V8_MUSCLE,
@@ -449,9 +452,10 @@ var engine_type_values = {
 	"Sochaux Mistral": EngineType.DIESEL_V6,
 	"Mir Cars Meridian": EngineType.V6_NA,
 	"Brutus Sunstrike": EngineType.I4_TURBO,
-	"Eisenach Lynx": EngineType.V8_LUXURY,
+	"Eisenach Lynx": EngineType.DIESEL_I6,
 	"Berkshire Falcon": EngineType.V8_LUXURY,
 	"Kaze Sprite": EngineType.I4_NA,
+	"Kuro Kitsune": EngineType.I4_TURBO,
 	"Tsubasa Raiden": EngineType.I4_NA
 }
 
@@ -586,6 +590,7 @@ var layout_values := {
 	"Eisenach Lynx": Layout.FR,
 	"Berkshire Falcon": Layout.FR,
 	"Kaze Sprite": Layout.FR,
+	"Kuro Kitsune": Layout.MR,
 	"Tsubasa Raiden": Layout.FFT
 }
 
