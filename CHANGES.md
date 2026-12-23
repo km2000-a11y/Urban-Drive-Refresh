@@ -107,7 +107,7 @@ Changes on top of the original commit (`3rtr`).
 - Folder structure (roadmap item 4): scripts and scenes moved out of the root, `Scenes/` and `Scripts/` into `Autoload/`, `Modes/`, `Race/`, `Cars/`, `UI/`, `Audio/` and `Fonts/`; every path updated.
 - UTF-8 `.gitignore` (the old one was UTF-16 and ignored nothing), README with controls, `print()` silenced in release exports.
 - Builds and the `.godot/` cache are untracked (publish builds as GitHub Releases).
-- Mir Cars Nightwolf is now a 1997 Toyota Land Cruiser 80 4.2 TD (168 hp, 380 Nm, 5-speed manual, 0-100 12.7 s, 170 km/h) with a new body and period colours, replacing the LX470.
+- Mir Cars Nightwolf is now a 1997 Toyota Land Cruiser 80 4.2 TD (168 hp, 380 Nm, 5-speed manual, 0-100 11.4 s, 190 km/h) with a new body and period colours, replacing the LX470.
 - Eisenach Lynx is now a BMW 635d Convertible (3.0 twin-turbo diesel, 286 hp, 580 Nm, 0-100 6.6 s) and Kronstadt Baron a Mercedes S320 CDI W220 (204 hp, 500 Nm, 0-100 7.9 s). Names and bodies are unchanged. All three leave V8 Fury for Diesel Masters and Boost Club, and have the diesel engine sound.
 - New car: Kuro Kitsune (1994 Toyota MR2 Turbo SW20, 245 hp, mid-engined, 1270 kg, 0-100 6.0 s) in Lightweight Goblins, with seven colours and two body kits.
 - The body kits of the Berkshire Falcon, Sochaux Mistral and Mir Cars Meridian can now be fitted in the garage; the buttons were hidden.
