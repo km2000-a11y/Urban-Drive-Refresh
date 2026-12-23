@@ -149,7 +149,6 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Zenith Stingray",
 		"Brutus Matador II",
-		"Zenith Panther",
 		"Brutus Matador",
 		"Sochaux Mistral",
 		"Mir Cars Meridian",
@@ -265,7 +264,8 @@ var class_lists: Dictionary = {
 		"Colossus Behemoth",
 		"Brutus Venom",
 		"Brutus Widowmaker",
-		"Berkshire Falcon"
+		"Berkshire Falcon",
+		"Zenith Panther"
 	],
 
 	"berkshire_cup": [
@@ -329,7 +329,6 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
-		"Zenith Panther",
 		"Berkshire Greyhound",
 		"Mir Cars Hutch",
 		"Brutus Dragster",
@@ -683,7 +682,7 @@ var car_scene_paths = {
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
-	"Zenith Panther":"res://Cars/infiniti_fx37.tscn",
+	"Zenith Panther":"res://Cars/infiniti_qx56.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
@@ -1355,9 +1354,9 @@ var car_colors = {
 	"Zenith Panther":[
 		Color8(176,178,180),   # Liquid Platinum (default)
 		Color8(15,15,18),      # Black Obsidian
-		Color8(70,72,78),      # Diamond Graphite
+		Color8(84,76,70),      # Smoky Quartz
 		Color8(236,236,230),   # Moonlight White
-		Color8(130,55,30),     # Autumn Rust
+		Color8(78,20,30),      # Midnight Garnet
 		Color8(40,60,95)       # Twilight Blue
 	],
 	"Berkshire Greyhound":[
