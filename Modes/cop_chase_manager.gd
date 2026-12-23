@@ -10,7 +10,7 @@ extends Node
 #     aggressive (police_controller.gd `aggression`).
 #   - Cops arrive one at a time, mostly from behind and out of view,
 #     already moving at the player's speed. From heat 2 some arrive
-#     ahead as interceptors/blockers; from heat 3, parked roadblocks
+#     ahead as interceptors/blockers; parked roadblocks
 #     go up across the road with a gap to thread.
 #   - Cops left far behind are recycled to the player's tail, and if
 #     nobody is close for a moment one is sent in straight away.
@@ -28,38 +28,37 @@ signal busted()
 const COP_SCENE := preload("res://Cars/police_caprice.tscn")
 
 # --- Heat ---
-const HEAT_CAPS := [2, 3, 4, 5, 6]      # max cops chasing at heat 1..5
-const HEAT_SECONDS_PER_LEVEL := 35.0
+const HEAT_CAPS := [3, 4, 5, 6, 6]      # max cops chasing at heat 1..5
+const HEAT_SECONDS_PER_LEVEL := 25.0
 const HEAT_PER_WRECK := 10.0            # wrecking a cop = 10 s of heat
 
 # --- Pressure ---
-const SPAWN_INTERVAL := 3.0             # min seconds between two new cops
+const SPAWN_INTERVAL := 2.0             # min seconds between two new cops
 const PRESSURE_RADIUS := 60.0           # a cop this close counts as "on your tail"
-const PRESSURE_GRACE := 2.5             # seconds of breathing room before help is sent in
-const RECYCLE_DISTANCE := 170.0         # cops further back than this get moved to your tail
+const PRESSURE_GRACE := 1.5             # seconds of breathing room before help is sent in
+const RECYCLE_DISTANCE := 130.0         # cops further back than this get moved to your tail
 const RECYCLE_INTERVAL := 2.0
 
 # --- Spawn placement ---
 const SPAWN_BEHIND_MIN := 60.0          # metres behind the player, along the road
 const SPAWN_BEHIND_MAX := 110.0
 const SPAWN_AHEAD_MIN := 120.0
-const AHEAD_SPAWN_CHANCE := 0.25        # from heat 2
+const AHEAD_SPAWN_CHANCE := 0.4        # from heat 2
 const NO_SPAWN_FINAL_WPS := 3           # leave the finish stretch alone
 const MIN_GAP_TO_OTHER_CARS := 7.0
 const DIRECTOR_TICK := 0.25
 
-# --- Roadblocks (parked, from heat 3) ---
-const ROADBLOCK_FROM_HEAT := 3
-const ROADBLOCK_INTERVAL := 25.0
+# --- Roadblocks (parked, from heat 2) ---
+const ROADBLOCK_FROM_HEAT := 2
+const ROADBLOCK_INTERVAL := 18.0
 const ROADBLOCK_AHEAD_MIN := 260.0      # far enough to be out of sight when placed
 const ROADBLOCK_HALF_GAP := 4.5         # cars at ±4.5 m: about a 4 m gap in the middle
 
 # --- Busted ---
-# --- Busted ---
-const BUST_SPEED_KMH := 10.0
-const BUST_RADIUS := 4.0
-const BUST_TIME := 9.0
-const BUST_RECOVER_RATE := 3.0
+const BUST_SPEED_KMH := 15.0
+const BUST_RADIUS := 6.0               # centre to centre: nose to tail is about 5 m
+const BUST_TIME := 6.0                 # seconds held down
+const BUST_RECOVER_RATE := 2.0
 const BUST_HEAVY_MASS := 1500.0
 const BUST_HEAVY_MAX := 1.6
 var player_car_path: String = ""
@@ -295,7 +294,7 @@ func _max_cops() -> int:
 
 
 func _aggression() -> float:
-	return 0.3 + 0.125 * (heat_level - 1)      # 0.3 at heat 1 → 0.8 at heat 5
+	return 0.45 + 0.125 * (heat_level - 1)     # 0.45 at heat 1 → 0.95 at heat 5
 
 
 func _near_finish() -> bool:
@@ -345,7 +344,7 @@ func _update_bust(delta: float) -> void:
 	# Only accumulate bust when nearly stationary
 	# AND an active police car is extremely close.
 	if cop_on_you and speed_kmh < BUST_SPEED_KMH:
-		bust_time += delta * 0.65
+		bust_time += delta
 	else:
 		bust_time = maxf(
 			bust_time - delta * BUST_RECOVER_RATE,
