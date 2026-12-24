@@ -156,3 +156,6 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Brutus Stormbird is now Brutus Roadstar; owned cars and upgrades carry over.
 - Championship car lists follow the new classes, and the Sport Coupe Masters prize is the Kronstadt Bogeyman.
 - Kuro Serenity's figures in the car select table were a copy of the Kestrel Speedster's; they now match the car.
+
+## AI and traffic
+- AI racers see slower traffic about 3.5 seconds ahead along the road (it was 45 m in front of the nose), pick the part of the road with a clear gap early, and brake only when there is none. In test races they hit traffic about half as often per km, and about 70% less often at speed.
