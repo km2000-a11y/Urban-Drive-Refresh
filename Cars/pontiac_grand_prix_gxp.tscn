@@ -1,26 +1,16 @@
-[gd_scene load_steps=22 format=3 uid="uid://bvnw8yn8v5fqt"]
+[gd_scene load_steps=22 format=3 uid="uid://bf8axwvxw2vno"]
 
 [ext_resource type="Script" uid="uid://cuflgetirww6p" path="res://Cars/brutus_dragster.gd" id="1_lp8rw"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_420q0"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_420q0"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_ppk0h"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_a5byg"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_y1yg8"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://daxi48c43bja8" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(1, 1, 0.207843, 1)
