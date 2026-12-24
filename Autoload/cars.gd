@@ -52,7 +52,10 @@ var class_lists: Dictionary = {
 
 	"urban": [
 		"Berkshire Greyhound",
+		"Berkshire Ocelot",
 		"Zenith Centerback",
+		"Berkshire Blunt",
+		"Brutus Matador II",
 		"Brutus Dragster"
 	],
 
@@ -68,10 +71,10 @@ var class_lists: Dictionary = {
 	"sport": [
 		"Zenith Horizon",
 		"Kuro Serenity",
-		"Brutus Matador II",
+		"Schroder Touring",
 		"Schroder Comet",
-		"Berkshire Blunt",
-		"Berkshire Ocelot"
+		"Kronstadt Bogeyman",
+		"Eisenach Lynx"
 	],
 
 	"sport_racing": [
@@ -112,10 +115,10 @@ var class_lists: Dictionary = {
 	"sports_roadster": [
 		"Brutus Sunstrike",
 		"Kestrel Speedster",
-		"Brutus Stormbird",
-		"Eisenach Lynx",
-		"Berkshire Falcon",
-		"Kronstadt Regent"
+		"Brutus Roadstar",
+		"Kronstadt Regent",
+		"Brutus Fighter",
+		"Berkshire Falcon"
 	],
 	"lightweight_scouts": [
 		"Tsubasa Raiden",
@@ -257,7 +260,10 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Zenith Centerback",
 		"Brutus Dragster",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Ocelot",
+		"Berkshire Blunt",
+		"Brutus Matador II"
 	],
 
 	"eisenach_cup": [
@@ -281,7 +287,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Dragster",
 		"Brutus Ambassador",
 		"Berkshire Greyhound",
@@ -295,7 +301,10 @@ var class_lists: Dictionary = {
 		"Schroder Chancellor",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"berkshire_cup": [
@@ -313,12 +322,12 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Sunstrike",
-		"Eisenach Lynx",
 		"Kaze Sprite",
 		"Berkshire Falcon",
-		"Kronstadt Regent"
+		"Kronstadt Regent",
+		"Brutus Fighter"
 	],
 
 	"under_400_hp": [
@@ -347,7 +356,7 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Brutus Matador",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
@@ -382,7 +391,10 @@ var class_lists: Dictionary = {
 		"Strandberg Admiral",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"low_displacement_challenge": [
@@ -417,7 +429,10 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Berkshire Falcon",
 		"Berkshire Ocelot",
-		"Kronstadt Regent"
+		"Kronstadt Regent",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"american_thunder": [
@@ -431,7 +446,7 @@ var class_lists: Dictionary = {
 		"Brutus Venom",
 		"Brutus Thunderbolt",
 		"Brutus Matador",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Matador II",
 		"Brutus Sunstrike",
 		"Brutus Ambassador",
@@ -441,7 +456,8 @@ var class_lists: Dictionary = {
 		"Brutus Picador",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Brutus Fighter"
 	],
 
 	"british_invasion": [
@@ -464,11 +480,14 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Kuro Serenity",
 		"Eisenach Lynx",
 		"Berkshire Falcon",
-		"Kronstadt Regent"
+		"Kronstadt Regent",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"german_cup": [
@@ -487,7 +506,9 @@ var class_lists: Dictionary = {
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
 		"Eisenach Margay",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Schroder Touring",
+		"Kronstadt Bogeyman"
 	],
 
 	"kestrel_max": [
@@ -557,7 +578,9 @@ var class_lists: Dictionary = {
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
 		"Eisenach Margay",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Schroder Touring",
+		"Kronstadt Bogeyman"
 	],
 
 	"colin_tribute": [
@@ -623,7 +646,10 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Kestrel Seabird",
 		"Kuro Kitsune",
-		"Eisenach Margay"
+		"Eisenach Margay",
+		"Eisenach Lynx",
+		"Schroder Touring",
+		"Kronstadt Bogeyman"
 	],
 
 	"nineties_heroes": [
@@ -640,7 +666,8 @@ var class_lists: Dictionary = {
 		"Schroder Blitz",
 		"Kronstadt Regent",
 		"Schroder Chancellor",
-		"Brutus Kudu"
+		"Brutus Kudu",
+		"Schroder Touring"
 	],
 
 	"sleeper_showdown": [
@@ -675,7 +702,10 @@ var class_lists: Dictionary = {
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
 		"Schroder Comet",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"stingray_competition": [
@@ -729,12 +759,12 @@ var car_scene_paths = {
 	"Schroder Rally":"res://Cars/audi_s2.tscn",
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
-	"Zenith Centerback":"res://Cars/infiniti_q45_2003.tscn",
+	"Zenith Centerback":"res://Cars/infiniti_m45_2003.tscn",
 	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
 	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
 	"Berkshire Tempest":"res://Cars/aston_martin_vanquish.tscn",
-	"Brutus Dragster":"res://Cars/buick_lacrosse_super.tscn",
+	"Brutus Dragster":"res://Cars/pontiac_grand_prix_gxp.tscn",
 	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
 	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
 	"Mir Cars Goblin":"res://Cars/lincoln_ls.tscn",
@@ -755,12 +785,15 @@ var car_scene_paths = {
 	"Schroder Suppressor":"res://Cars/audi_a4.tscn",
 	"Mir Cars Blazer":"res://Cars/mercedes_sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
-	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
+	"Brutus Roadstar":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/ford_taurus_sho_2011.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Schroder Chancellor":"res://Cars/audi_a8_d2.tscn",
 	"Strandberg Admiral":"res://Cars/volvo_s80_t6.tscn",
+	"Schroder Touring":"res://Cars/porsche_928_gts.tscn",
+	"Kronstadt Bogeyman":"res://Cars/mercedes_clk55.tscn",
+	"Brutus Fighter":"res://Cars/cadillac_xlr.tscn",
 	"Brutus Kudu":"res://Cars/chevrolet_impala_ss.tscn",
 	"Mir Cars Pillager":"res://Cars/mercury_marauder.tscn",
 	"Brutus Haymaker":"res://Cars/ford_f150.tscn",
@@ -772,7 +805,7 @@ var car_scene_paths = {
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
 	"Schroder Smokescreen":"res://Cars/vw_golf_mk5.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
-	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
+	"Eisenach Lynx":"res://Cars/bmw_635d.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
 	"Kuro Kitsune":"res://Cars/toyota_mr2_sw20.tscn",
 	"Eisenach Margay":"res://Cars/bmw_m3_e30.tscn",
@@ -1431,7 +1464,7 @@ var car_colors = {
 	Color8(30,45,35),      # Dark Green Metallic
 	Color8(60,40,30)       # Bordeaux Brown
 ],
-	"Brutus Stormbird":[
+	"Brutus Roadstar":[
 		Color8(200,20,25),    # Torch Red (default)
 		Color8(80,140,190),   # Thunderbird Blue
 		Color8(240,238,230),  # Whisper White
@@ -1491,6 +1524,30 @@ var car_colors = {
 		Color8(30,52,104),    # True Blue
 		Color8(44,66,50),     # Aspen Green
 		Color8(156,136,104)   # Arizona Beige
+	],
+	"Schroder Touring":[
+		Color8(20,40,34),     # Forest Green (default)
+		Color8(16,16,18),     # Black
+		Color8(170,173,177),  # Polar Silver
+		Color8(104,18,40),    # Amaranth Violet
+		Color8(24,36,78),     # Midnight Blue
+		Color8(178,20,26)     # Guards Red
+	],
+	"Kronstadt Bogeyman":[
+		Color8(184,187,190),  # Brilliant Silver (default)
+		Color8(16,16,18),     # Black
+		Color8(30,42,74),     # Quartz Blue
+		Color8(120,16,28),    # Magma Red
+		Color8(92,95,98),     # Tectite Grey
+		Color8(236,236,232)   # Polar White
+	],
+	"Brutus Fighter":[
+		Color8(186,188,190),  # Light Platinum (default)
+		Color8(16,16,18),     # Black Raven
+		Color8(120,14,26),    # Crimson Pearl
+		Color8(70,96,132),    # Xenon Blue
+		Color8(150,132,104),  # Bronze Mist
+		Color8(74,78,84)      # Thunder Grey
 	],
 	"Strandberg Admiral":[
 		Color8(70,58,50),     # Oyster Brown (default)
@@ -1808,6 +1865,7 @@ func save_unlocked_cars() -> void:
 const RENAMED_CARS := {
 	"Brutus Viper": "Brutus Widowmaker",
 	"Strandberg Colosso": "Schroder Nomad",
+	"Brutus Stormbird": "Brutus Roadstar",
 	"Kronstadt Vesper": "Kronstadt Regent",   # CLK500 dropped; owners get the SL500
 }
 

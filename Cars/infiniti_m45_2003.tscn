@@ -12,15 +12,15 @@
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_m45_2003/shell.res" id="ud_shell"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_m45_2003/details.res" id="ud_details"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_m45_2003/kit1.res" id="ud_kit1"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_m45_2003/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)

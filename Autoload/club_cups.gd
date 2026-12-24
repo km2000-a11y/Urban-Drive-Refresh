@@ -99,7 +99,10 @@ var class_lists: Dictionary = {
 
 	"urban": [
 		"Berkshire Greyhound",
+		"Berkshire Ocelot",
 		"Zenith Centerback",
+		"Berkshire Blunt",
+		"Brutus Matador II",
 		"Brutus Dragster"
 	],
 
@@ -115,10 +118,10 @@ var class_lists: Dictionary = {
 	"sport": [
 		"Zenith Horizon",
 		"Kuro Serenity",
-		"Brutus Matador II",
+		"Schroder Touring",
 		"Schroder Comet",
-		"Berkshire Blunt",
-		"Berkshire Ocelot"
+		"Kronstadt Bogeyman",
+		"Eisenach Lynx"
 	],
 
 	"sport_racing": [
@@ -159,10 +162,10 @@ var class_lists: Dictionary = {
 	"sports_roadster": [
 		"Brutus Sunstrike",
 		"Kestrel Speedster",
-		"Brutus Stormbird",
-		"Eisenach Lynx",
-		"Berkshire Falcon",
-		"Kronstadt Regent"
+		"Brutus Roadstar",
+		"Kronstadt Regent",
+		"Brutus Fighter",
+		"Berkshire Falcon"
 	],
 	"lightweight_scouts": [
 		"Tsubasa Raiden",
@@ -304,7 +307,10 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Brutus Dragster",
 		"Zenith Centerback",
-		"Berkshire Greyhound"
+		"Berkshire Greyhound",
+		"Berkshire Ocelot",
+		"Berkshire Blunt",
+		"Brutus Matador II"
 	],
 
 	"eisenach_cup": [
@@ -328,7 +334,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Blunt",
 		"Kestrel Speedster",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Dragster",
 		"Brutus Ambassador",
 		"Berkshire Greyhound",
@@ -342,7 +348,10 @@ var class_lists: Dictionary = {
 		"Schroder Chancellor",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"berkshire_cup": [
@@ -360,12 +369,12 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Sunstrike",
-		"Eisenach Lynx",
 		"Kaze Sprite",
 		"Berkshire Falcon",
-		"Kronstadt Regent"
+		"Kronstadt Regent",
+		"Brutus Fighter"
 	],
 
 	"under_400_hp": [
@@ -394,7 +403,7 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Brutus Matador",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
@@ -429,7 +438,10 @@ var class_lists: Dictionary = {
 		"Strandberg Admiral",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"low_displacement_challenge": [
@@ -464,7 +476,10 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Berkshire Falcon",
 		"Berkshire Ocelot",
-		"Kronstadt Regent"
+		"Kronstadt Regent",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"american_thunder": [
@@ -478,7 +493,7 @@ var class_lists: Dictionary = {
 		"Brutus Venom",
 		"Brutus Thunderbolt",
 		"Brutus Matador",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Brutus Matador II",
 		"Brutus Sunstrike",
 		"Brutus Ambassador",
@@ -488,7 +503,8 @@ var class_lists: Dictionary = {
 		"Brutus Picador",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Brutus Fighter"
 	],
 
 	"british_invasion": [
@@ -511,11 +527,14 @@ var class_lists: Dictionary = {
 		"Bartoli Cruiser",
 		"Berkshire V12-S",
 		"Berkshire Tempest",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Kuro Serenity",
 		"Eisenach Lynx",
 		"Berkshire Falcon",
-		"Kronstadt Regent"
+		"Kronstadt Regent",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"german_cup": [
@@ -534,7 +553,9 @@ var class_lists: Dictionary = {
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
 		"Eisenach Margay",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Schroder Touring",
+		"Kronstadt Bogeyman"
 	],
 
 	"kestrel_max": [
@@ -604,7 +625,9 @@ var class_lists: Dictionary = {
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
 		"Eisenach Margay",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Schroder Touring",
+		"Kronstadt Bogeyman"
 	],
 
 	"colin_tribute": [
@@ -670,7 +693,10 @@ var class_lists: Dictionary = {
 		"Schroder Rally",
 		"Kestrel Seabird",
 		"Kuro Kitsune",
-		"Eisenach Margay"
+		"Eisenach Margay",
+		"Eisenach Lynx",
+		"Schroder Touring",
+		"Kronstadt Bogeyman"
 	],
 
 	"nineties_heroes": [
@@ -687,7 +713,8 @@ var class_lists: Dictionary = {
 		"Schroder Blitz",
 		"Kronstadt Regent",
 		"Schroder Chancellor",
-		"Brutus Kudu"
+		"Brutus Kudu",
+		"Schroder Touring"
 	],
 
 	"sleeper_showdown": [
@@ -722,7 +749,10 @@ var class_lists: Dictionary = {
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
 		"Schroder Comet",
-		"Brutus Widowmaker"
+		"Brutus Widowmaker",
+		"Schroder Touring",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"stingray_competition": [
@@ -765,7 +795,7 @@ var class_lists: Dictionary = {
 		"Eisenach Caracal",
 		"Kronstadt Viscount",
 		"Berkshire Blunt",
-		"Brutus Stormbird",
+		"Brutus Roadstar",
 		"Kestrel Speedster",
 		"Hoshi Orion",
 		"Schroder Smokescreen",
@@ -774,7 +804,9 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Kronstadt Baron",
 		"Mir Cars Pillager",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Kronstadt Bogeyman",
+		"Brutus Fighter"
 	],
 
 	"five_hundred_club": [
@@ -809,7 +841,7 @@ var cup_rewards: Dictionary = {
 	"colin_tribute": "Kestrel Speedster",     # -> Speedster Tournament
 	"speedster_tournament": "Schroder Comet",            # -> Featherweights
 	"featherweights": "Zenith Stingray",      # -> Stingray Competition
-	"stingray_competition": "Brutus Stormbird", # -> Drop Top Challenge
+	"stingray_competition": "Brutus Roadstar", # -> Drop Top Challenge
 	"drop_top_challenge": "Brutus Dragster",  # -> Sleeper Showdown
 	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
 	"nineties_heroes": "Schroder Nomad",  # -> Swedish Cup
@@ -837,7 +869,7 @@ var cup_rewards: Dictionary = {
 	"luxury_liners": "Kronstadt Baron",
 	"roadster_rally": "Kronstadt Regent",
 	"executive_express": "Berkshire Mocha",
-	"sport_coupe_masters": "Berkshire Blunt",
+	"sport_coupe_masters": "Kronstadt Bogeyman",
 	"berkshire_cup": "Berkshire Falcon",
 	"schroder_cup": "Schroder Blitz",
 	"brutus_brawl": "Brutus Matador II",

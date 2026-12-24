@@ -1,6 +1,6 @@
 [gd_scene load_steps=22 format=3 uid="uid://bvnw8yn8v5fqt"]
 
-[ext_resource type="Script" uid="uid://cuflgetirww6p" path="res://Cars/lacrosse_super.gd" id="1_lp8rw"]
+[ext_resource type="Script" uid="uid://cuflgetirww6p" path="res://Cars/brutus_dragster.gd" id="1_lp8rw"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_420q0"]
 
@@ -12,15 +12,15 @@
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_y1yg8"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/buick_lacrosse_super/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/shell.res" id="ud_shell"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/buick_lacrosse_super/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/details.res" id="ud_details"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/buick_lacrosse_super/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/kit1.res" id="ud_kit1"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/buick_lacrosse_super/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/pontiac_grand_prix_gxp/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(1, 1, 0.207843, 1)

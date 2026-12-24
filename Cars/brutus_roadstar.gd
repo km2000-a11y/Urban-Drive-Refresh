@@ -3,7 +3,7 @@ extends CarController
 # 2003 Ford Thunderbird: 3.9 L V8, 5-speed automatic, rear-wheel drive, two-seat roadster.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Brutus Stormbird"
+var def_car_name := "Brutus Roadstar"
 var country := "USA"
 var engine := "V8 3.9L"
 var weight_kg := 1717
