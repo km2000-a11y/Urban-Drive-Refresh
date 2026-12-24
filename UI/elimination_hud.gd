@@ -10,10 +10,12 @@ var danger_label: Label
 func _ready() -> void:
 	# Same top-left layout as the normal race HUD.
 	HudStyle.fill_screen($Control)
-	HudStyle.style_label(pos_label, 72, HudStyle.TEXT, 10)
-	HudStyle.place(pos_label, 0.0, 0.0, 320, 84)
-	HudStyle.style_label(timer_label, 26, HudStyle.MUTED, 6)
-	HudStyle.place(timer_label, 0.0, 0.0, 420, 34, HudStyle.SAFE_MARGIN, 24 + 88)
+	HudStyle.add_panel($Control, 0.0, 0.0, 300, 122)
+	HudStyle.style_label(pos_label, 60, HudStyle.TEXT, 4)
+	pos_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HudStyle.place(pos_label, 0.0, 0.0, 260, 126, 48, -3)
+	HudStyle.style_label(timer_label, 22, HudStyle.MUTED, 4)
+	HudStyle.place(timer_label, 0.0, 0.0, 264, 46, 48, 90)
 
 	# "You're last" warning, top centre, shown in the final seconds before a cut.
 	danger_label = Label.new()

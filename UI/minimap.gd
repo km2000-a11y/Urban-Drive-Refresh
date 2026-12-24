@@ -75,7 +75,7 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_style_box(HudStyle.panel_box(10), Rect2(Vector2.ZERO, size))
+	draw_style_box(HudStyle.panel_box(), Rect2(Vector2.ZERO, size))
 	if _points.size() < 3:
 		return
 

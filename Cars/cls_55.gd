@@ -45,7 +45,7 @@ func _ready():
 
 	has_supercharger = false
 
-	has_turbo = false
+	has_turbo = true
 
 	# 6-speed automatic
 

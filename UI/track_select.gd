@@ -1,5 +1,35 @@
 extends CanvasLayer
 
+const Kit = preload("res://UI/menu_kit.gd")
+const HudStyle = preload("res://UI/hud_style.gd")
+const TrackMap = preload("res://UI/track_map.gd")
+
+func _ready() -> void:
+	var root := Kit.screen(self, Kit.tr_key("select_track"), _on_back_btn_pressed)
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
+	root.add_child(grid)
+	HudStyle.place(grid, 0.0, 0.0, 1184, 530, Kit.MARGIN, 108)
+	for id: String in TrackRegistry.tracks:
+		var b := Kit.button("", _start_race_with_track.bind(id))
+		b.name = id
+		b.custom_minimum_size = Vector2(225, 254)
+		grid.add_child(b)
+		var map := Kit.track_map(id, 150)
+		b.add_child(map)
+		HudStyle.place(map, 0.5, 0.0, 150, 150, 0, 16)
+		var title := Kit.label(TrackMap.display_name(id), 22, HudStyle.TEXT, true)
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.add_child(title)
+		HudStyle.place(title, 0.5, 1.0, 205, 30, 0, 38)
+		var length := Kit.label(TrackMap.length_text(id), 16, HudStyle.MUTED)
+		length.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.add_child(length)
+		HudStyle.place(length, 0.5, 1.0, 205, 24, 0, 12)
+	(grid.get_child(0) as Button).grab_focus()
+
 func _start_race_with_track(track_name: String) -> void:
 	RoadChallengeState.active_track = track_name
 
@@ -20,33 +50,6 @@ func _start_race_with_track(track_name: String) -> void:
 	else:
 		TrackName.track_name = track_name
 		get_tree().change_scene_to_file("res://Race/main.tscn")
-
-func _on_bogota_airport_pressed() -> void:
-	_start_race_with_track("BogotaAirport")
-
-func _on_chernobyl_pressed() -> void:
-	_start_race_with_track("Chernobyl")
-
-func _on_abu_dhabi_pressed() -> void:
-	_start_race_with_track("AbuDhabi")
-
-func _on_split_pressed() -> void:
-	_start_race_with_track("Split")
-
-func _on_new_york_pressed() -> void:
-	_start_race_with_track("NewYork")
-
-func _on_las_vegas_pressed() -> void:
-	_start_race_with_track("LasVegas")
-
-func _on_miami_pressed() -> void:
-	_start_race_with_track("Miami")
-
-func _on_paris_pressed() -> void:
-	_start_race_with_track("Paris")
-
-func _on_usa_speedway_pressed() -> void:
-	_start_race_with_track("USASpeedway")
 
 func _on_back_btn_pressed() -> void:
 	if Modes.mode == "Cop Chase":

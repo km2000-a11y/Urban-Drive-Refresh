@@ -25,12 +25,13 @@ var nitro_off_style: StyleBoxFlat
 
 func _ready() -> void:
 	HudStyle.fill_screen($Control)
+	HudStyle.add_panel($Control, 1.0, 1.0, CLUSTER_W + 36, 152, 10, 10)
 
 	# Speed: the biggest number on screen.
 	HudStyle.style_label(speed_label, 76, HudStyle.TEXT, 10)
 	speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	speed_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	HudStyle.place(speed_label, 1.0, 1.0, CLUSTER_W - 70, 96, HudStyle.SAFE_MARGIN + 70, 24 + 58)
+	HudStyle.place(speed_label, 1.0, 1.0, CLUSTER_W - 70, 160, HudStyle.SAFE_MARGIN + 70, 34)
 
 	unit_label = Label.new()
 	$Control.add_child(unit_label)

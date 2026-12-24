@@ -135,3 +135,10 @@ Changes on top of the original commit (`3rtr`).
 
 ## Not done (needs art or scene work)
 New in-engine cover, per-city colour grade and landmarks, sponsor branding on barriers, 3D car behind the main menu, moving scripts into folders.
+
+## Career: 56 championships with fixed races, and new menus
+- 18 new championships (56 in all, 223 races). Every race has a fixed mode and track; they are listed in `EVENTS` in `Autoload/club_cups.gd`.
+- Four classes: Beginner, Amateur, Professional, World. Any championship in an open class can be entered; winning 8 opens the next class. Existing progress carries over.
+- Fixed: the career stopped after Grand Touring (Transatlantic had no button); winning a championship with its Radar Race paid nothing; a finished championship paid its prize again on every win; prize cars couldn't be upgraded; resetting progress left championships marked as won.
+- Radar Race target for Track Cars is 280 km/h (300 was out of reach for four of them).
+- Every screen shares one look (`UI/menu_kit.gd`): career, championships, mode, track (with maps), car select, garage, upgrades, language, LAN, results, pause and race HUD. Cars fill the preview in car select. Radar Race uses the normal results card.

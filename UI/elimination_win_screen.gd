@@ -7,7 +7,6 @@ extends CanvasLayer
 const WIN_SOUND = preload("res://Audio/SFX/Victory Lap.mp3")
 const LOSE_SOUND = preload("res://Audio/SFX/Game Over.mp3")
 func show_results(player_won: bool) -> void:
-	print(ClubCups.career_progress)
 	var text := ""
 	if player_won:
 		player.stream = WIN_SOUND

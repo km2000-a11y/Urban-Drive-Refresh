@@ -68,15 +68,29 @@ static func place(c: Control, ax: float, ay: float, w: float, h: float,
 	c.offset_bottom = top + h
 
 
-static func panel_box(radius: int = 8) -> StyleBoxFlat:
+# Dark panel with the accent bar down its left edge, as on the menu cards.
+static func panel_box(accent := ACCENT) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = PANEL
-	s.set_corner_radius_all(radius)
-	s.content_margin_left = 14
+	s.border_color = accent
+	s.border_width_left = 5
+	s.set_corner_radius_all(4)
+	s.content_margin_left = 18
 	s.content_margin_right = 14
 	s.content_margin_top = 8
 	s.content_margin_bottom = 8
 	return s
+
+# A panel behind HUD text, placed like place().
+static func add_panel(root: Control, ax: float, ay: float, w: float, h: float,
+		mx: float = SAFE_MARGIN, my: float = SAFE_MARGIN) -> Panel:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", panel_box())
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(p)
+	root.move_child(p, 0)
+	place(p, ax, ay, w, h, mx, my)
+	return p
 
 
 static func ordinal(pos: int) -> String:

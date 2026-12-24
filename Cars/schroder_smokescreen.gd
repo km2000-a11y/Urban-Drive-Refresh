@@ -15,7 +15,7 @@ func _ready():
 	horsepower = 250
 	max_rpm = 5000.0
 	idle_rpm = 850.0
-	zero_to_hundred = 5.6   # on paper; wheelspin costs it about a second
+	zero_to_hundred = 6.7   # on paper; wheelspin costs it about a second
 	top_speed_kmh = 238
 
 	transmission = "Front wheel drive"

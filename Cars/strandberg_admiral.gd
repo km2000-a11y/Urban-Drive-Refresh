@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 304
 	max_rpm = 6500.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.9
-	top_speed_kmh = 250
+	zero_to_hundred = 6.5
+	top_speed_kmh = 256
 
 	transmission = "Four wheel drive"
 	has_turbo = true

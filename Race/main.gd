@@ -14,11 +14,9 @@ var lan_countdown_started := false
 var lan_begin_received := false
 
 var mode: String
-var win_screen_radar: Node
 var player_car: CarController
 var race_started: bool = false
 var is_lan := false
-var career_progress: Dictionary = {}  # cup_id -> { "normal":false, "duel":false, "elimination":false, "radar":false }
 
 var track_traffic := {
 	"BogotaAirport": [
@@ -91,10 +89,11 @@ func _ready():
 	
 	if not is_lan:
 		Cars.load_color()
-	career_progress = ClubCups.career_progress
 
 	if has_node("EliminationWinScreen"):
 		$EliminationWinScreen.visible = false
+	elimination_hud.visible = Modes.mode == "Elimination"
+	cop_chase_hud.visible = false   # shown when its countdown ends
 
 	if GameMode.game_mode == "Road Challenge":
 		Modes.mode = "Normal Race"
@@ -150,11 +149,8 @@ func _ready():
 		var formatted := _format_radar_speed(target)
 		radar_target_label.text = "%s: %s" % [Localization.translate("target"), formatted]
 
-		var ws_scene = load("res://UI/win_screen_radar.tscn")
-		win_screen_radar = ws_scene.instantiate()
-		add_child(win_screen_radar)
-		win_screen_radar.visible = false
 		radar_target_label.visible = true
+		normal_hud.info_panel.visible = false   # no laps or places here
 	else:
 		radar_target_label.visible = false
 
@@ -572,11 +568,9 @@ func _on_radar_trap_body_entered(body):
 
 		player_car.controls_enabled = false
 		player_car.race_finished = true
-		win_screen_radar.show_win(success)
-
-		if success and GameMode.game_mode == "Club Cups":
-			_update_career_progress()
-			ClubCups.save_progress()
+		if success:
+			_complete_career_event()
+		leaderboard.show_radar_result(success, _format_radar_speed(speed), _format_radar_speed(target_speed))
 
 		MusicManager.stop_music()
 
@@ -635,17 +629,8 @@ func show_finish(player_won: bool):
 		else:
 			# Any other mode should NOT be treated as Road Challenge
 			GameMode.game_mode = Modes.mode
-	# Club Cups reward logic stays here
-	if player_won and GameMode.game_mode == "Club Cups":
-		_update_career_progress()
-		ClubCups.save_progress()
-		var cup_id := ChampionshipState.active_cup
-		var cup_data = ClubCups.career_progress.get(cup_id, {})
-		var completed = cup_data["normal"] and cup_data["duel"] and cup_data["elimination"] and cup_data["radar"]
-		if completed:
-			_show_championship_reward(cup_id)
-			ClubCups.complete_cup(cup_id)
-			ClubCups.save_progress()
+	if player_won:
+		_complete_career_event()
 
 	# Let the finish moment land before the results card covers the screen.
 	# (Real-time timer, so it isn't affected by pausing physics.)
@@ -661,22 +646,17 @@ func show_finish(player_won: bool):
 		else:
 			print("YOU LOSE!")
 
-func _show_championship_reward(cup_id: String):
-	var reward_car := ""
-	var reward_cash := 0
-
-	if ClubCups.cup_rewards.has(cup_id):
-		reward_car = ClubCups.cup_rewards[cup_id]
-
-	if ClubCups.cash_rewards.has(cup_id):
-		reward_cash = ClubCups.cash_rewards[cup_id]
-
-	if leaderboard:
-		leaderboard.show_reward(
-			Localization.translate("championship_completed") + "\n" +
-			Localization.translate("reward_car") + ": " + reward_car + "\n" +
-			Localization.translate("cash_reward") + ": $" + str(reward_cash)
-		)
+# A career race was won: record it and, if it decides the championship, show the prizes.
+func _complete_career_event() -> void:
+	if GameMode.game_mode != "Club Cups" or ChampionshipState.active_cup == "":
+		return
+	var cup_id := ChampionshipState.active_cup
+	if ClubCups.complete_event(cup_id, ChampionshipState.active_event) and leaderboard:
+		var text := Localization.translate("championship_completed") + "   ·   "
+		if ClubCups.cup_rewards.has(cup_id):
+			text += Localization.translate("reward_car") + ": " + ClubCups.cup_rewards[cup_id] + "   ·   "
+		text += Localization.translate("cash_reward") + ": " + preload("res://UI/menu_kit.gd").money(ClubCups.cash_rewards.get(cup_id, 0))
+		leaderboard.show_reward(text)
 
 func _face_away_from_lap_line(car: CarController, root: Node):
 	var lap_line := safe_get(root, "LapLine")
@@ -689,35 +669,6 @@ func _face_away_from_lap_line(car: CarController, root: Node):
 
 	var target_pos := car.global_position + away
 	car.look_at(target_pos, Vector3.UP)
-
-func _update_career_progress():
-	print("UPDATE CAREER PROGRESS CALLED")
-
-	var cup_id = ChampionshipState.active_cup
-
-	if not career_progress.has(cup_id):
-		career_progress[cup_id] = {
-	"normal": false,
-	"duel": false,
-	"elimination": false,
-	"radar": false,
-	"cop_chase": false
-}
-
-	match mode:
-		"Normal Race":
-			career_progress[cup_id]["normal"] = true
-
-		"Duel":
-			career_progress[cup_id]["duel"] = true
-
-		"Elimination":
-			career_progress[cup_id]["elimination"] = true
-
-		"Radar Race":
-			career_progress[cup_id]["radar"] = true
-		"Cop Chase":
-			career_progress[cup_id]["cop_chase"] = true
 
 func _on_countdown_finished():
 	race_started = true

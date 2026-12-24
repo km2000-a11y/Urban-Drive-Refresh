@@ -1723,6 +1723,7 @@ func _ready():
 
 	_build_stat_bars()
 	_build_car_arrows()
+	_restyle()
 
 	RoadChallengeSave.load_progress()
 
@@ -1735,7 +1736,8 @@ func _ready():
 	# -------------------------
 
 	$UpgradeMenu.hide()
-	$MoneyLabel.hide()
+	$MoneyLabel.visible = GameMode.game_mode == "Club Cups"
+	_show_balance()
 	$Control/GarageInfo.hide()
 	$Control/UpgradesButton.hide()
 
@@ -1844,6 +1846,27 @@ func _ready():
 			)
 
 	
+	_open_first_class()
+
+# Open on the car used last, or on the first class with something in it.
+func _open_first_class() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame   # Road Challenge sets its class locks a frame late
+	if not is_inside_tree() or car_class != "":
+		return
+	var last := Cars.selected_car_name
+	var last_button := $Control/ClassList.get_node_or_null(CLASS_BUTTONS.get(Cars.get_class_of_car(last), "-")) as Button
+	if last_button and not last_button.disabled and not Cars.dealership_mode:
+		last_button.pressed.emit()
+		var list := _get_filtered_list(get_list_for_class(car_class))
+		if list.has(last) and list[car_index] != last:
+			switch_car(list.find(last))
+		return
+	for b in $Control/ClassList.get_children():
+		if b.visible and not b.disabled:
+			b.pressed.emit()
+			return
+
 func _apply_dealership_ui():
 	$MoneyLabel.show()
 	$Control/CarStats/PriceLabel.show()
@@ -1855,7 +1878,7 @@ func _apply_dealership_ui():
 
 	# Update balance + price
 	if GameMode.game_mode=="Club Cups":
-		$MoneyLabel.text = "BALANCE: " + str(Cars.player_money)
+		_show_balance()
 	
 var car_scene_paths = {
 	"Colossus Titan Max":"res://Cars/hummer_h1.tscn",
@@ -2124,8 +2147,7 @@ func update_car_ui(stats: Array, name: String):
 		var price: int = car_prices.get(name, 0)
 		var sale_price: int = car_sell_prices.get(name, 0)
 
-		$MoneyLabel.text = \
-			Localization.translate("balance") + ": $" + str(Cars.player_money)
+		_show_balance()
 
 		$Control/Label.text = ""
 		$Control/Label.modulate = Color.WHITE
@@ -2133,10 +2155,7 @@ func update_car_ui(stats: Array, name: String):
 		if Cars.unlocked_cars.has(name) and Cars.unlocked_cars[name]["unlocked"]:
 
 			$Control/CarStats/PriceLabel.text = \
-				"%s: $%d" % [
-					Localization.translate("sale_price"),
-					sale_price
-				]
+				Localization.translate("sale_price") + ": " + Kit.money(sale_price)
 
 			$Select.text = Localization.translate("sell")
 			$Select.disabled = false
@@ -2144,7 +2163,7 @@ func update_car_ui(stats: Array, name: String):
 		else:
 
 			$Control/CarStats/PriceLabel.text = \
-				Localization.translate("price") + ": $" + str(price)
+				Localization.translate("price") + ": " + Kit.money(price)
 
 			$Select.text = Localization.translate("buy")
 			$Select.disabled = false
@@ -2174,7 +2193,11 @@ func load_preview_car(path: String):
 	preview_holder.add_child(car)
 
 	preview_car = car
+	_frame_preview.call_deferred(car)
 
+	car.set_physics_process(false)   # there is no ground here to stand on
+	for flames in car.find_children("*", "GPUParticles3D", true, false):
+		flames.visible = false       # nitro, which that would have switched off
 	car.car_name = car_name
 
 	if car.has_method("apply_stats"):
@@ -2423,14 +2446,14 @@ func _build_car_arrows() -> void:
 	_car_arrows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_car_arrows.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_car_arrows)
-	# Over the left and right edges of the 3D preview (x 785..1285, y 86..436 at 1280x720).
+	# Over the left and right edges of the 3D preview.
 	for d in [-1, 1]:
 		var b := Button.new()
 		b.text = "‹" if d < 0 else "›"   # the game font has no ◀ ▶
 		b.add_theme_font_size_override("font_size", 34)
 		b.focus_mode = Control.FOCUS_NONE
-		b.size = Vector2(64, 90)
-		b.position = Vector2(795 if d < 0 else 1205, 215)
+		b.size = Vector2(48, 90)
+		b.position = Vector2(PREVIEW.position.x if d < 0 else PREVIEW.end.x - 48, 300)
 		b.pressed.connect(switch_car.bind(d))
 		_car_arrows.add_child(b)
 	_car_arrows.visible = false
@@ -2542,7 +2565,7 @@ func update_color_ui():
 # SELECT BUTTON (LAN FIX)
 # -------------------------
 func _on_select_pressed() -> void:
-	if upgrade_mode:
+	if upgrade_mode or car_name == "":
 		return
 
 	if Cars.dealership_mode:
@@ -2574,8 +2597,7 @@ func _on_select_pressed() -> void:
 			$Control/Label.text = Localization.translate("sold")
 			$Control/Label.modulate = Color.GREEN
 
-			$MoneyLabel.text = \
-				Localization.translate("balance") + ": $" + str(Cars.player_money)
+			_show_balance()
 
 			update_car_ui(get_stats_for(car_name), car_name)
 			return
@@ -2605,8 +2627,7 @@ func _on_select_pressed() -> void:
 		$Control/Label.text = Localization.translate("purchased")
 		$Control/Label.modulate = Color.GREEN
 
-		$MoneyLabel.text = \
-			Localization.translate("balance") + ": $" + str(Cars.player_money)
+		_show_balance()
 
 		update_car_ui(get_stats_for(car_name), car_name)
 		return
@@ -2622,6 +2643,10 @@ func _on_select_pressed() -> void:
 
 	Cars.save_color()
 	Cars.selected_body_kit = body_kit
+	# A championship race already has its track.
+	if ChampionshipState.championship_mode:
+		get_tree().change_scene_to_file("res://Race/main.tscn")
+		return
 	get_tree().change_scene_to_file("res://UI/track_select.tscn")
 func _on_back_btn_pressed() -> void:
 
@@ -2635,16 +2660,15 @@ func _on_back_btn_pressed() -> void:
 		upgrade_mode = false
 		$Control.show()
 		$UpgradeMenu.hide()
-		$Select.show()
-
-		if Cars.garage_mode:
-			$Control/UpgradesButton.show()
-
+		_place_preview()
+		switch_car(0)   # show the figures with the new parts
 		return
 
 	if GameMode.game_mode == "Road Challenge":
 		get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 
+	elif ChampionshipState.championship_mode:
+		get_tree().change_scene_to_file("res://UI/championships.tscn")
 	elif GameMode.game_mode == "Club Cups":
 		get_tree().change_scene_to_file("res://UI/career.tscn")
 
@@ -2708,65 +2732,68 @@ func attempt_purchase(car_name: String):
 	print("Purchased:", car_name, "for $", price)
 
 	# Refresh UI
-	$MoneyLabel.text = Localization.translate("balance") + ": $" + str(Cars.player_money)
+	_show_balance()
 	$Control/PriceLabel.text = "Price: $" + str(price)
 
 
 func _on_upgrades_pressed() -> void:
-	if GameMode.game_mode != "Club Cups":
+	if GameMode.game_mode != "Club Cups" or car_name == "":
 		return  # upgrades disabled outside Club Cups
-	upgrade_mode=true
-	if car_name == "":
-		return
-
 	upgrade_mode = true
-
 	$Control.hide()
 	$UpgradeMenu.show()
-	$Select.hide()
-	$MoneyLabel.show()
-	$MoneyLabel.text = Localization.translate("balance") + ": $" + str(Cars.player_money)
+	_place_preview()
 	_update_upgrade_menu()
-func _update_upgrade_menu():
+
+# key in Cars.upgrades -> [text key, price of stage 1]
+const UPGRADES := {
+	"engine": ["engine_tune", 2500],
+	"weight": ["weight_reduction", 2000],
+	"steering": ["steering", 1500],
+	"brakes": ["brakes", 1800],
+}
+const MAX_STAGE := 3
+
+func _update_upgrade_menu() -> void:
+	# Prize cars arrive without an entry.
 	if not Cars.upgrades.has(car_name):
-		return
+		Cars.upgrades[car_name] = {"engine": 0, "weight": 0, "steering": 0, "brakes": 0}
+	var fitted: Dictionary = Cars.upgrades[car_name]
+	var menu: Control = $UpgradeMenu
+	Kit.clear(menu)
+	var box := Kit.vbox(12)
+	menu.add_child(box)
+	box.position = Vector2(Kit.MARGIN, 100)
+	box.size = Vector2(620, 480)
+	box.add_child(Kit.label(car_name, 34, HudStyle.TEXT, true))
+	for key: String in UPGRADES:
+		var stage := int(fitted.get(key, 0))
+		var cost: int = UPGRADES[key][1] * (stage + 1)
+		var card := Kit.card(16)
+		box.add_child(card)
+		var row := Kit.hbox(14)
+		card.add_child(row)
+		var text := Kit.vbox(6)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
+		text.add_child(Kit.label(Localization.translate(UPGRADES[key][0]), 22))
+		var pips := Kit.hbox(6)
+		text.add_child(pips)
+		for i in MAX_STAGE:
+			var pip := ColorRect.new()
+			pip.color = HudStyle.ACCENT if i < stage else Kit.BORDER
+			pip.custom_minimum_size = Vector2(54, 8)
+			pips.add_child(pip)
+		if stage >= MAX_STAGE:
+			row.add_child(Kit.label("MAX", 24, Kit.GOLD, true))
+			continue
+		row.add_child(Kit.label(Kit.money(cost), 24, Kit.GOLD if Cars.player_money >= cost else HudStyle.MUTED, true))
+		var buy := Kit.button(Localization.translate("buy"), _buy_upgrade.bind(key), 20, true)
+		buy.name = "Buy_" + key
+		buy.custom_minimum_size = Vector2(130, 48)
+		buy.disabled = Cars.player_money < cost
+		row.add_child(buy)
 
-	var u = Cars.upgrades[car_name]
-
-	$UpgradeMenu/VBoxContainer/CarLabel.text = car_name
-
-	# Section Titles
-	$UpgradeMenu/VBoxContainer/WeightReduction/Label.text = Localization.translate("weight_reduction")
-	$UpgradeMenu/VBoxContainer/EngineTune/Label.text = Localization.translate("engine_tune")
-	$UpgradeMenu/VBoxContainer/Steering/Label.text = Localization.translate("steering")
-	$UpgradeMenu/VBoxContainer/Brakes/Label.text = Localization.translate("brakes")
-
-	# Weight Reduction
-	$UpgradeMenu/VBoxContainer/WeightReduction/Stage.text = \
-		Localization.translate("stage") + ": " + str(u["weight"])
-	$UpgradeMenu/VBoxContainer/WeightReduction/Price.text = \
-		"$" + str(2000 * (u["weight"] + 1))
-
-	# Engine Tune
-	$UpgradeMenu/VBoxContainer/EngineTune/Stage.text = \
-		Localization.translate("stage") + ": " + str(u["engine"])
-	$UpgradeMenu/VBoxContainer/EngineTune/Price.text = \
-		"$" + str(2500 * (u["engine"] + 1))
-
-	# Steering
-	$UpgradeMenu/VBoxContainer/Steering/Stage.text = \
-		Localization.translate("stage") + ": " + str(u["steering"])
-	$UpgradeMenu/VBoxContainer/Steering/Price.text = \
-		"$" + str(1500 * (u["steering"] + 1))
-
-	# Brakes
-	$UpgradeMenu/VBoxContainer/Brakes/Stage.text = \
-		Localization.translate("stage") + ": " + str(u["brakes"])
-	$UpgradeMenu/VBoxContainer/Brakes/Price.text = \
-		"$" + str(1800 * (u["brakes"] + 1))
-
-	# Money
-	$MoneyLabel.text = Localization.translate("balance") + ": $" + str(Cars.player_money)
 func get_list_for_class(class_id: String) -> Array:
 	match class_id:
 		"suv":
@@ -2805,74 +2832,16 @@ func get_stats_for(name: String) -> Array:
 	return get_base_stats_for(name)
 
 
-func _on_buy_btn_pressed() -> void:
-	if GameMode.game_mode != "Club Cups":
+func _buy_upgrade(key: String) -> void:
+	var fitted: Dictionary = Cars.upgrades[car_name]
+	var stage := int(fitted.get(key, 0))
+	if stage >= MAX_STAGE or not Cars.spend_money(UPGRADES[key][1] * (stage + 1)):
 		return
-
-	var u = Cars.upgrades[car_name]
-	if u["steering"] >= 3:
-		return
-
-	var cost = 1500 * (u["steering"] + 1)
-	if not Cars.spend_money(cost):
-		return
-
-	u["steering"] += 1
+	fitted[key] = stage + 1
 	Cars.save_upgrades()
+	_show_balance()
 	_update_upgrade_menu()
 
-
-
-func _on_buy_btn_2_pressed() -> void:
-	if GameMode.game_mode != "Club Cups":
-		return
-
-	var u = Cars.upgrades[car_name]
-	if u["engine"] >= 3:
-		return
-
-	var cost = 2500 * (u["engine"] + 1)
-	if not Cars.spend_money(cost):
-		return
-
-	u["engine"] += 1
-	Cars.save_upgrades()
-	_update_upgrade_menu()
-
-
-
-func _on_buy_btn_3_pressed() -> void:
-	if GameMode.game_mode != "Club Cups":
-		return
-
-	var u = Cars.upgrades[car_name]
-	if u["weight"] >= 3:
-		return
-
-	var cost = 2000 * (u["weight"] + 1)
-	if not Cars.spend_money(cost):
-		return
-
-	u["weight"] += 1
-	Cars.save_upgrades()
-	_update_upgrade_menu()
-
-
-func _on_buy_btn_4_pressed() -> void:
-	if GameMode.game_mode != "Club Cups":
-		return
-
-	var u = Cars.upgrades[car_name]
-	if u["brakes"] >= 3:
-		return
-
-	var cost = 1800 * (u["brakes"] + 1)
-	if not Cars.spend_money(cost):
-		return
-
-	u["brakes"] += 1
-	Cars.save_upgrades()
-	_update_upgrade_menu()
 func _class_has_eligible(raw_list: Array) -> bool:
 	var filtered := _get_filtered_list(raw_list)
 	return not filtered.is_empty()
@@ -2927,10 +2896,163 @@ func _apply_speed_unit_to_ui():
 			+ " " \
 			+ Localization.translate("kmh")
 # =========================================================
+# LAYOUT
+# Classes on the left, the car in the middle, its figures and the main button on
+# the right. The upgrade shop uses the left half and keeps the car on the right.
+# =========================================================
+const Kit = preload("res://UI/menu_kit.gd")
+const HudStyle = preload("res://UI/hud_style.gd")
+const TrackMap = preload("res://UI/track_map.gd")
+
+const PREVIEW := Rect2(340, 180, 568, 340)
+const PREVIEW_UPGRADES := Rect2(690, 150, 560, 420)
+# class id in Cars.class_lists -> button in ClassList
+const CLASS_BUTTONS := {
+	"suv": "SUV", "muscle": "MuscleCars", "compact": "CompactCars",
+	"lightweight_scouts": "LightweightScouts", "everyman": "Everyman",
+	"luxury_boat": "LuxuryBoats", "sedans": "Sedans", "urban": "UrbanRacers",
+	"sports_wagon": "SportsWagons", "sport": "SportCoupe",
+	"sports_roadster": "SportsRoadsters", "sport_racing": "SportRacing",
+	"supercars": "Supercars", "track_cars": "TrackCars", "special": "TorqueMonsters",
+}
+
+func _set_rect(c: Control, x: float, y: float, w: float, h: float) -> void:
+	c.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	c.position = Vector2(x, y)
+	c.size = Vector2(w, h)
+
+func _show_balance() -> void:
+	$MoneyLabel.text = Localization.translate("balance") + "  " + Kit.money(Cars.player_money)
+
+func _restyle() -> void:
+	var backdrop := Control.new()
+	add_child(backdrop)
+	move_child(backdrop, 0)
+	HudStyle.fill_screen(backdrop)
+	Kit.add_background(backdrop)
+	var title := "select_car"
+	if Cars.garage_mode:
+		title = "garage"
+	elif Cars.dealership_mode:
+		title = "car_dealership"
+	Kit.add_title(backdrop, Localization.translate(title))
+	if ChampionshipState.championship_mode and not Cars.garage_mode and not Cars.dealership_mode:
+		var cup := ChampionshipState.active_cup
+		var event: Array = ClubCups.get_events(cup)[ChampionshipState.active_event]
+		var info := Kit.label("%s  ·  %s  ·  %s" % [Localization.translate(cup), Kit.mode_name(event[0]), TrackMap.display_name(event[1])], 18, HudStyle.MUTED)
+		backdrop.add_child(info)
+		Kit.stretch(info)
+		_set_rect(info, 380, 22, 520, 40)
+
+	for l: Label in [$MoneyLabel, $Control/CarStats/PriceLabel, $Control/Label, $Control/Cars/CarName]:
+		l.set_meta("no_auto_translate", true)
+		l.add_theme_font_override("font", HudStyle.display_font())
+	_set_rect($MoneyLabel, 912, 5, 320, 72)
+	$MoneyLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	$MoneyLabel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	$MoneyLabel.add_theme_font_size_override("font_size", 26)
+	$MoneyLabel.add_theme_color_override("font_color", Kit.GOLD)
+
+	var classes: VBoxContainer = $Control/ClassList
+	classes.add_theme_constant_override("separation", 4)
+	_set_rect.call_deferred(classes, Kit.MARGIN, 100, 272, 528)   # once the buttons have their new width
+	for b: Button in classes.get_children():
+		b.clip_text = true
+		b.text = b.text.strip_edges()
+		Kit.style_button(b, 17, false, 4)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(272, 34)
+		b.pressed.connect(_mark_class.bind(b))
+
+	_set_rect($Control/Cars, 340, 74, 568, 50)
+	$Control/Cars/CarName.add_theme_font_size_override("font_size", 38)
+	$Control/Cars/CarName.add_theme_color_override("font_color", HudStyle.TEXT)
+	_set_rect($Control/ColorSelector, 340, 148, 568, 28)
+	_place_preview()
+
+	# Garage: body kits and upgrades under the car.
+	var x := 340.0
+	for b: Button in [$StockBtn, $Control/BodyKit1Button, $Control/BodyKit2Button, $Control/UpgradesButton]:
+		b.text = b.text.strip_edges()
+		Kit.style_button(b, 17, b == $Control/UpgradesButton)
+		_set_rect(b, x, 534, 136, 46)
+		x += 144
+	_set_rect($Control/GarageInfo, 340, 592, 568, 30)
+	$Control/GarageInfo.add_theme_color_override("font_color", HudStyle.MUTED)
+
+	var card := Panel.new()
+	card.add_theme_stylebox_override("panel", Kit.box(Kit.CARD, Kit.BORDER))
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$Control.add_child(card)
+	$Control.move_child(card, 0)
+	_set_rect(card, 924, 100, 308, 484)
+	_set_rect($Control/CarStats, 942, 112, 272, 460)
+	$Control/CarStats.add_theme_constant_override("separation", 5)
+	for l in $Control/CarStats.get_children():
+		if l is Label:
+			l.add_theme_font_size_override("font_size", 16)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	$Control/CarStats/PriceLabel.add_theme_font_size_override("font_size", 24)
+	$Control/CarStats/PriceLabel.add_theme_color_override("font_color", Kit.GOLD)
+	_set_rect($Control/Label, 924, 592, 308, 40)
+	$Control/Label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	$Select.text = $Select.text.strip_edges()
+	Kit.style_button($Select, 24, true)
+	_set_rect($Select, 924, 642, 308, 54)
+	Kit.style_button($BackBtn, 20)
+	_set_rect($BackBtn, Kit.MARGIN, 650, 200, 46)
+
+	var camera: Camera3D = $SubViewportContainer/SubViewport/CarPreview/PreviewCamera
+	var env := Environment.new()
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.75, 0.8, 0.9)
+	env.ambient_light_energy = 0.6
+	camera.environment = env
+
+func _place_preview() -> void:
+	var r := PREVIEW_UPGRADES if upgrade_mode else PREVIEW
+	$SubViewportContainer.stretch = true
+	_set_rect($SubViewportContainer, r.position.x, r.position.y, r.size.x, r.size.y)
+
+func _mark_class(button: Button) -> void:
+	for b: Button in $Control/ClassList.get_children():
+		Kit.mark_selected(b, b == button)
+
+# Point the camera so every car, from a roadster to an H1, fills the frame while it turns.
+func _frame_preview(car: Node3D) -> void:
+	if not is_instance_valid(car) or not car.is_inside_tree():
+		return
+	var model: Node3D = car.get_node_or_null("ModelRoot")
+	if model == null:
+		model = car
+	var to_model := model.global_transform.affine_inverse()
+	var reach := 0.0   # widest point from the turning axis
+	var low := INF
+	var high := -INF
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if not mesh.is_visible_in_tree() or mesh.mesh == null:
+			continue
+		var b := to_model * mesh.global_transform * mesh.get_aabb()
+		for i in 8:
+			var p := b.get_endpoint(i)
+			reach = maxf(reach, Vector2(p.x, p.z).length())
+			low = minf(low, p.y)
+			high = maxf(high, p.y)
+	if reach <= 0.0:
+		return
+	var size_scale := model.global_transform.basis.get_scale().x
+	var middle := model.global_position + Vector3.UP * (low + high) / 2.0 * size_scale
+	var camera: Camera3D = $SubViewportContainer/SubViewport/CarPreview/PreviewCamera
+	var distance := reach * size_scale * 1.75
+	camera.global_position = middle + Vector3(0, distance * 0.3, distance)
+	camera.look_at(middle)
+	camera.make_current()
+
+# =========================================================
 # STAT BARS
 # Speed / Acceleration / Handling / Braking as bars at the top of the stat
-# column, so cars can be compared at a glance. The full spec sheet is still
-# there, behind a "Specs" toggle. Ranges cover every car in the game.
+# column, so cars can be compared at a glance, with the spec sheet below. Ranges cover every car in the game.
 # =========================================================
 const STAT_RANGES := {
 	"speed": [160.0, 350.0],        # top speed, km/h
@@ -2939,19 +3061,8 @@ const STAT_RANGES := {
 	"braking": [8.0, 24.0],         # brake_strength
 }
 var stat_bars := {}
-var spec_labels: Array[Control] = []
-var specs_button: Button
 
 func _build_stat_bars() -> void:
-	# Same dark background as the main menu (this screen was engine-default grey).
-	var bg := ColorRect.new()
-	bg.color = Color("#0E1014")
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	$Control.add_child(bg)
-	$Control.move_child(bg, 0)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.offset_right = 4000
-	bg.offset_bottom = 4000
 	# Let the 3D car preview sit on the dark background instead of a grey box.
 	var preview_vp := get_node_or_null("SubViewportContainer/SubViewport") as SubViewport
 	if preview_vp:
@@ -2971,14 +3082,14 @@ func _build_stat_bars() -> void:
 		var row := HBoxContainer.new()
 		var name_label := Label.new()
 		name_label.text = Localization.translate("stat_" + key)
-		name_label.custom_minimum_size.x = 130
-		name_label.add_theme_font_size_override("font_size", 18)
+		name_label.custom_minimum_size.x = 124
+		name_label.add_theme_font_size_override("font_size", 16)
 		var bar := ProgressBar.new()
 		bar.min_value = 0.0
 		bar.max_value = 1.0
 		bar.step = 0.001
 		bar.show_percentage = false
-		bar.custom_minimum_size = Vector2(150, 12)
+		bar.custom_minimum_size = Vector2(110, 10)
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		bar.add_theme_stylebox_override("fill", bar_fill)
@@ -2986,23 +3097,6 @@ func _build_stat_bars() -> void:
 		row.add_child(bar)
 		bars.add_child(row)
 		stat_bars[key] = bar
-
-	# Spec sheet behind a toggle (price and PP stay visible).
-	for child in stats_box.get_children():
-		if child is Label and str(child.name) not in ["PriceLabel", "PPLabel"]:
-			spec_labels.append(child)
-	specs_button = Button.new()
-	specs_button.toggle_mode = true
-	specs_button.text = Localization.translate("specs")
-	specs_button.add_theme_font_size_override("font_size", 16)
-	specs_button.toggled.connect(_set_specs_visible)
-	stats_box.add_child(specs_button)
-	stats_box.move_child(specs_button, 1)
-	_set_specs_visible(false)
-
-func _set_specs_visible(on: bool) -> void:
-	for l in spec_labels:
-		l.visible = on
 
 func _stat_ratio(key: String, value: float) -> float:
 	var r: Array = STAT_RANGES[key]

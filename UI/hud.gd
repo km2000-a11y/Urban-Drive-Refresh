@@ -7,6 +7,8 @@ const HudStyle = preload("res://UI/hud_style.gd")
 @onready var pos_label := $Control/PositionLabel
 @onready var radar_target := $Control/RadarTargetLabel
 
+var info_panel: Panel
+
 func _ready() -> void:
 	_layout()
 
@@ -19,19 +21,19 @@ func _ready() -> void:
 func _layout() -> void:
 	HudStyle.fill_screen($Control)
 
-	HudStyle.style_label(pos_label, 72, HudStyle.TEXT, 10)
-	HudStyle.place(pos_label, 0.0, 0.0, 320, 84)
-
-	HudStyle.style_label(lap_label, 26, HudStyle.TEXT, 6)
-	HudStyle.place(lap_label, 0.0, 0.0, 320, 34, HudStyle.SAFE_MARGIN, 24 + 100)
-
-	HudStyle.style_label(stopwatch_label, 26, HudStyle.MUTED, 6)
-	HudStyle.place(stopwatch_label, 0.0, 0.0, 320, 34, HudStyle.SAFE_MARGIN, 24 + 100 + 34)
-
+	info_panel = HudStyle.add_panel($Control, 0.0, 0.0, 220, 152)
+	HudStyle.style_label(pos_label, 60, HudStyle.TEXT, 4)
+	pos_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HudStyle.place(pos_label, 0.0, 0.0, 190, 126, 48, -3)
+	HudStyle.style_label(lap_label, 22, HudStyle.TEXT, 4)
+	HudStyle.place(lap_label, 0.0, 0.0, 190, 46, 48, 88)
+	HudStyle.style_label(stopwatch_label, 22, HudStyle.MUTED, 4)
+	HudStyle.place(stopwatch_label, 0.0, 0.0, 190, 46, 48, 119)
 	# Radar Race target: top centre, where the eye is.
-	HudStyle.style_label(radar_target, 30, HudStyle.WARNING, 8)
+	HudStyle.style_label(radar_target, 28, HudStyle.WARNING, 4)
 	radar_target.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	HudStyle.place(radar_target, 0.5, 0.0, 480, 44, 0, 24)
+	radar_target.add_theme_stylebox_override("normal", HudStyle.panel_box(HudStyle.WARNING))
+	HudStyle.place(radar_target, 0.5, 0.0, 380, 56, 0, 24)
 
 # ============================
 # NORMAL RACE HUD

@@ -1,52 +1,41 @@
 extends CanvasLayer
 
-func _on_english_pressed() -> void:
-	Localization.set_language("en")
-	Localization.refresh_ui()
-	_go_back()
+const Kit = preload("res://UI/menu_kit.gd")
+const HudStyle = preload("res://UI/hud_style.gd")
 
-func _on_french_pressed() -> void:
-	Localization.set_language("fr")
-	Localization.refresh_ui()
-	_go_back()
+const LANGUAGES := {
+	"en": "English",
+	"fr": "Français",
+	"de": "Deutsch",
+	"ru": "Русский",
+	"sh": "Srpskohrvatski",
+	"tr": "Türkçe",
+	"es": "Español",
+	"ar": "العربية",
+	"sw": "Kiswahili",
+}
 
-func _on_german_pressed() -> void:
-	Localization.set_language("de")
-	Localization.refresh_ui()
-	_go_back()
+func _ready() -> void:
+	var root := Kit.screen(self, Kit.tr_key("language_options"), _go_back)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 16)
+	root.add_child(grid)
+	HudStyle.place(grid, 0.0, 0.0, 1184, 400, Kit.MARGIN, 130)
+	for code: String in LANGUAGES:
+		var b := Kit.button(LANGUAGES[code], _pick.bind(code), 28)
+		b.name = code
+		b.custom_minimum_size = Vector2(384, 110)
+		grid.add_child(b)
+		if code == Localization.LANG:
+			Kit.mark_selected(b, true)
+			b.grab_focus()
 
-func _on_russian_pressed() -> void:
-	Localization.set_language("ru")
-	Localization.refresh_ui()
-	_go_back()
-
-func _on_serbo_croatian_pressed() -> void:
-	Localization.set_language("sh")
-	Localization.refresh_ui()
-	_go_back()
-
-func _on_turkish_pressed() -> void:
-	Localization.set_language("tr")
+func _pick(code: String) -> void:
+	Localization.set_language(code)
 	Localization.refresh_ui()
 	_go_back()
 
 func _go_back() -> void:
 	get_tree().change_scene_to_file("res://UI/main_menu.tscn")
-
-
-func _on_spanish_pressed() -> void:
-	Localization.set_language("es")
-	Localization.refresh_ui()
-	_go_back()
-
-
-func _on_arabic_pressed() -> void:
-	Localization.set_language("ar")
-	Localization.refresh_ui()
-	_go_back()
-
-
-func _on_swahili_pressed() -> void:
-	Localization.set_language("sw")
-	Localization.refresh_ui()
-	_go_back()

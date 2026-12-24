@@ -23,7 +23,8 @@ func _refresh_all_ui():
 
 func _update_node_recursive(node):
 	if not is_instance_valid(node): return
-	if node is Label or node is Button:
+	# Screens built with menu_kit.gd translate their own text (names, times, prices).
+	if (node is Label or node is Button) and not node.has_meta("no_auto_translate"):
 		_process_node_text(node)
 	for child in node.get_children():
 		_update_node_recursive(child)

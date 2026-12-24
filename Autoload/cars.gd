@@ -763,7 +763,7 @@ var car_scene_paths = {
 var radar_target_speeds := {
 	"suv": 160,
 	"compact": 185,
-	"track_cars": 300,
+	"track_cars": 280,   # 300 was out of reach for four of the seven without nitro
 	"muscle": 200,
 	"urban": 200,
 	"sedans": 195,
@@ -1682,6 +1682,7 @@ func get_ai_paths_for_class(_unused: Variant) -> Array[String]:
 		print("DEBUG: Shuffled under_400_hp list:", filtered)
 	else:
 		filtered = ClubCups.get_available_cars(cup_id)
+		filtered.shuffle()
 
 	if filtered.is_empty():
 		for i in range(7):
@@ -1859,10 +1860,7 @@ func reset_all_progress():
 	Cars.save_money()
 
 	# Reset Club Cups career
-	ClubCups.current_stage = 0
-	ClubCups.unlocked_cups = ["colossus"]
-	ClubCups.career_progress.clear()
-	ClubCups.save_progress()
+	ClubCups.reset_career()
 
 	# Reset Road Challenge
 	RoadChallengeSave.unlocked.clear()

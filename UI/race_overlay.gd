@@ -108,7 +108,7 @@ func _update_wrong_way(player: CarController, delta: float, started: bool) -> vo
 
 func _build_controls_card() -> PanelContainer:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", HudStyle.panel_box(10))
+	card.add_theme_stylebox_override("panel", HudStyle.panel_box())
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var label := Label.new()
 	label.text = controls_text()

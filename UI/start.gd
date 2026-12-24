@@ -9,6 +9,14 @@ const THREE_SOUND = preload("res://Audio/SFX/three.mp3")
 const TWO_SOUND = preload("res://Audio/SFX/two.mp3")
 const ONE_SOUND = preload("res://Audio/SFX/one.mp3")
 const GO_SOUND = preload("res://Audio/SFX/go.mp3")
+const HudStyle = preload("res://UI/hud_style.gd")
+
+func _ready() -> void:
+	HudStyle.fill_screen($Control)
+	HudStyle.style_label(label, 150, HudStyle.ACCENT, 14)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	HudStyle.place(label, 0.5, 0.0, 600, 300, 0, 10)
+
 func start_countdown(car_list):
 
 	MusicManager.start_countdown()

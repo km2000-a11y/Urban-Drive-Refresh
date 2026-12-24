@@ -1,59 +1,46 @@
 extends CanvasLayer
+# Free Race and LAN: pick a mode. Career races have theirs fixed (ClubCups.EVENTS).
 
-func _ready():
+const Kit = preload("res://UI/menu_kit.gd")
+const HudStyle = preload("res://UI/hud_style.gd")
+
+const MODES := {
+	"NormalRaceBtn": "Normal Race",
+	"DuelBtn": "Duel",
+	"EliminationBtn": "Elimination",
+	"RadarRaceBtn": "Radar Race",
+	"CopChaseBtn": "Cop Chase",
+}
+
+func _ready() -> void:
 	MusicManager.play_menu_music()
-		
-		# Moved definitions up here first!
-	var cup_id = ChampionshipState.active_cup
-	var progress = ClubCups.career_progress.get(cup_id, {})
+	var root := Kit.screen(self, Kit.tr_key("select_mode"), _on_back_btn_pressed)
+	var list := Kit.vbox(12)
+	root.add_child(list)
+	HudStyle.place(list, 0.0, 0.0, 1184, 500, Kit.MARGIN, 116)
+	for id in MODES:
+		var mode: String = MODES[id]
+		var b := Kit.button("", _pick.bind(mode))
+		b.name = id
+		b.custom_minimum_size.y = 88
+		var text := Kit.vbox(-10)
+		text.alignment = BoxContainer.ALIGNMENT_CENTER
+		text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(text)
+		text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		text.offset_left = 28
+		text.offset_right = -20
+		text.add_child(Kit.label(Kit.mode_name(mode), 28, HudStyle.TEXT, true))
+		text.add_child(Kit.label(Kit.tr_key("about_" + mode.to_lower().replace(" ", "_")), 17, HudStyle.MUTED))
+		list.add_child(b)
+	(list.get_child(0) as Button).grab_focus()
 
-		# Now 'progress' safely exists for this check
-	var complete :bool= (
-			progress.get("normal", false)
-			and progress.get("duel", false)
-			and progress.get("elimination", false)
-			and progress.get("radar", false)
-			and progress.get("cop_chase", false)
-		)
-
-	$Control/NormalRaceTrophy.text = "🏆" if progress.get("normal", false) else ""
-	$Control/EliminationTrophy.text = "🏆" if progress.get("elimination", false) else ""
-	$Control/DuelTrophy.text = "🏆" if progress.get("duel", false) else ""
-	$Control/RadarTrophy.text = "🏆" if progress.get("radar", false) else ""
-	$Control/CopChaseTrophy.text = "🏆" if progress.get("cop_chase", false) else ""
-		
-
-func _on_radar_race_btn_pressed() -> void:
-	Modes.mode = "Radar Race"
+func _pick(mode: String) -> void:
+	Modes.mode = mode
+	Cars.dealership_mode = false
 	get_tree().change_scene_to_file("res://UI/car_select.tscn")
-	Cars.dealership_mode=false
-
-func _on_duel_btn_pressed() -> void:
-	Modes.mode = "Duel"
-	get_tree().change_scene_to_file("res://UI/car_select.tscn")
-	Cars.dealership_mode=false
-
-func _on_normal_race_btn_pressed() -> void:
-	Modes.mode = "Normal Race"
-	get_tree().change_scene_to_file("res://UI/car_select.tscn")
-	Cars.dealership_mode=false
-
-func _on_elimination_btn_pressed() -> void:
-	Modes.mode = "Elimination"
-	get_tree().change_scene_to_file("res://UI/car_select.tscn")
-	Cars.dealership_mode=false
 
 func _on_back_btn_pressed() -> void:
-	get_tree().change_scene_to_file("res://UI/main_menu.tscn")
 	ChampionshipState.reset()
 	GameMode.game_mode = ""
-
-func _on_cop_chase_btn_pressed() -> void:
-	Modes.mode = "Cop Chase"
-
-	# Fixed: your actual police car scene
-
-
-	# Fixed: your actual car name
-	# Go straight into the race
-	get_tree().change_scene_to_file("res://UI/car_select.tscn")
+	get_tree().change_scene_to_file("res://UI/main_menu.tscn")

@@ -9,11 +9,14 @@ const HudStyle = preload("res://UI/hud_style.gd")
 @onready var time_left_label := $Control/TimeLeftLabel
 
 func _ready() -> void:
-	# Time left and cops captured pinned top-left, like the race HUD.
-	HudStyle.style_label(time_left_label, 64, HudStyle.TEXT, 10)
-	HudStyle.place(time_left_label, 0.0, 0.0, 320, 76)
-	HudStyle.style_label(captured_label, 26, HudStyle.MUTED, 6)
-	HudStyle.place(captured_label, 0.0, 0.0, 320, 34, HudStyle.SAFE_MARGIN, 24 + 80)
+	HudStyle.fill_screen($Control)   # the busted bar is centred on it
+	# Time left pinned top-left, like the race HUD.
+	HudStyle.add_panel($Control, 0.0, 0.0, 190, 84)
+	HudStyle.style_label(time_left_label, 52, HudStyle.TEXT, 4)
+	time_left_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HudStyle.place(time_left_label, 0.0, 0.0, 150, 110, 48, 10)
+	HudStyle.style_label(captured_label, 22, HudStyle.MUTED, 4)
+	HudStyle.place(captured_label, 0.0, 0.0, 150, 46, 48, 112)
 
 # ============================
 # EMP HUD CONTROL
