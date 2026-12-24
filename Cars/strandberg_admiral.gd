@@ -1,6 +1,6 @@
 extends CarController
 
-# 2010 Volvo S80 T6 AWD Executive: 3.0 L turbo straight six, 6-speed automatic, all-wheel drive.
+# 2010 Volvo S80 T6 Executive: 3.0 L turbo straight six, 6-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Strandberg Admiral"

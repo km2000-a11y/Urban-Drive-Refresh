@@ -16,7 +16,7 @@ func _ready():
 	top_speed_kmh = 246
 	turn_speed = 2.55
 	brake_strength = 12.6
-	lateral_friction = 1.12    # all-wheel drive: planted
+	lateral_friction = 1.12    # four-wheel drive: planted
 	transmission = "Four wheel drive"
 	engine_type = EngineType.I5_TURBO
 

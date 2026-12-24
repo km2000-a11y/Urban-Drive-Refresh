@@ -24,7 +24,7 @@ func _ready():
 	transmission = "Rear wheel drive"
 	gear_count = 6
 	gear_ratios = [
-		3.05,  # 1st — strong RWD launch, not AWD brutal
+		3.05,  # 1st — strong RWD launch, not 4WD brutal
 		2.10,  # 2nd
 		1.55,  # 3rd
 		1.22,  # 4th

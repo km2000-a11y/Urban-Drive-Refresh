@@ -1,6 +1,6 @@
 extends CarController
 
-# 2011 Ford Taurus SHO: 3.5 L EcoBoost twin-turbo V6, 6-speed automatic, all-wheel drive.
+# 2011 Ford Taurus SHO: 3.5 L EcoBoost twin-turbo V6, 6-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Matador II"

@@ -1,6 +1,6 @@
 extends CarController
 
-# 2005 Volkswagen Touareg V10 TDI: 5.0 L twin-turbo V10 diesel, 6-speed automatic, all-wheel drive.
+# 2005 Volkswagen Touareg V10 TDI: 5.0 L twin-turbo V10 diesel, 6-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Schroder Nomad"

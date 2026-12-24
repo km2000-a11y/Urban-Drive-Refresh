@@ -1476,14 +1476,14 @@ var luxury_boat = {
 		"", "Country: Germany", "HP: 300", "WEIGHT: 1750 KG",
 		"0-100 KM/H: 7.3s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 400 NM",
-		"TRANSMISSION: ALL-WHEEL DRIVE"
+		"TRANSMISSION: FOUR WHEEL DRIVE"
 	],
 
 	"Strandberg Admiral":[
 		"", "Country: Sweden", "HP: 304", "WEIGHT: 1817 KG",
 		"0-100 KM/H: 6.7s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L6 3.0L", "ASPIRATION: Turbo", "TORQUE: 440 NM",
-		"TRANSMISSION: ALL-WHEEL DRIVE"
+		"TRANSMISSION: FOUR WHEEL DRIVE"
 	]
 }
 

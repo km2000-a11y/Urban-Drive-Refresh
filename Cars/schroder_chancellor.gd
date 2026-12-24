@@ -1,6 +1,6 @@
 extends CarController
 
-# 1997 Audi A8 4.2 quattro (D2): 4.2 L V8, 5-speed automatic, all-wheel drive, aluminium body.
+# 1997 Audi A8 4.2 quattro (D2): 4.2 L V8, 5-speed automatic, four-wheel drive, aluminium body.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Schroder Chancellor"

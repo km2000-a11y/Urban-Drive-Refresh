@@ -14,7 +14,7 @@ var zero_to_hundred_display := 6.50
 
 func _ready():
 
-	# GAMEPLAY STATS — AWD executive sedan with smooth power delivery
+	# GAMEPLAY STATS — 4WD executive sedan with smooth power delivery
 
 	mass = 1750.0
 
@@ -30,7 +30,7 @@ func _ready():
 
 	brake_strength = 10.8 # Strong executive-car brakes
 
-	lateral_friction = 1.05 # AWD grip but heavy chassis
+	lateral_friction = 1.05 # 4WD grip but heavy chassis
 
 	transmission = "Four wheel drive"
 

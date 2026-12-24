@@ -198,7 +198,7 @@ var stability_values := {
 	"Tsubasa Raiden": 3.00
 }
 var oversteer_values := {
-	# AWD SUVs
+	# 4WD SUVs
 	"Schroder Nomad": 0.00,
 	"Mir Cars Nightwolf": 0.00,
 	"Colossus Behemoth": 0.00,
@@ -294,11 +294,11 @@ enum Layout {
 
 	FR,   # Front engine, rear wheel drive
 
-	FAT, # Front engine, AWD, transverse
-	FAL, # Front engine, AWD, longitudinal
+	FAT, # Front engine, 4WD, transverse
+	FAL, # Front engine, 4WD, longitudinal
 
 	MR,   # Mid engine, rear wheel drive
-	MA,   # Mid engine, AWD
+	MA,   # Mid engine, 4WD
 
 	RR    # Rear engine, rear wheel drive
 }
@@ -1816,7 +1816,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			delta * 5.0
 		)
 
-		# AWD launch bite
+		# 4WD launch bite
 		if speed_kmh < 60.0:
 			pass  # (removed: accel_rate was never used and grew every frame)
 

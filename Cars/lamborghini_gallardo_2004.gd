@@ -25,7 +25,7 @@ func _ready():
 	transmission = "Four wheel drive"
 	gear_count = 6
 	gear_ratios = [
-		3.36,  # 1st - strong AWD launch
+		3.36,  # 1st - strong 4WD launch
 		2.05,  # 2nd
 		1.43,  # 3rd
 		1.12,  # 4th

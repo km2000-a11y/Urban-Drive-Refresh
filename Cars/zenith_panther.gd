@@ -1,6 +1,6 @@
 extends CarController
 
-# 2012 Infiniti QX56 (Z62): 5.6 L VK56VD V8, 7-speed automatic, all-wheel drive.
+# 2012 Infiniti QX56 (Z62): 5.6 L VK56VD V8, 7-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Zenith Panther"

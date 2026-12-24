@@ -1,6 +1,6 @@
 extends CarController
 
-# 2004 Subaru Legacy GT (BL): 2.0 L twin-scroll turbo flat-four, 5-speed manual, all-wheel drive.
+# 2004 Subaru Legacy GT (BL): 2.0 L twin-scroll turbo flat-four, 5-speed manual, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Hoshi Orion"
@@ -21,7 +21,7 @@ func _ready():
 	transmission = "Four wheel drive"
 	has_turbo = true
 
-	# Light, balanced AWD sedan: sure-footed and eager
+	# Light, balanced 4WD sedan: sure-footed and eager
 	turn_speed = 2.60
 	brake_strength = 12.5
 	lateral_friction = 1.07

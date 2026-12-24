@@ -782,7 +782,7 @@ var cup_rewards: Dictionary = {
 	"japanese_cup": "Berkshire Siamese",      # -> Diesel Masters
 	"diesel_masters": "Strandberg Predator",  # -> Boost Club
 	"boost_club": "Schroder Rally",                      # -> Rally Legends
-	"rally_legends": "Schroder Prince",       # -> All Wheel Grip
+	"rally_legends": "Schroder Prince",       # -> Four-Wheel Grip
 	"all_wheel_grip": "Kronstadt Atrocity",   # -> Urban Performance Cars
 	"urban_performance_cars": "Eisenach Bengal",  # -> Eisenach Cup
 	"eisenach_cup": "Kestrel Seabird",        # -> Low Displacement / Colin Tribute

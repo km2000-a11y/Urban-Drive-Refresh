@@ -1,6 +1,6 @@
 extends CarController
 
-# 2006 Mazdaspeed 6: 2.3 L DISI turbo I4, 6-speed manual, all-wheel drive.
+# 2006 Mazdaspeed 6: 2.3 L DISI turbo I4, 6-speed manual, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Kaze Typhoon"
@@ -21,7 +21,7 @@ func _ready():
 	transmission = "Four wheel drive"
 	has_turbo = true
 
-	# Sharp sports sedan: grippy AWD, keen turn-in
+	# Sharp sports sedan: grippy 4WD, keen turn-in
 	turn_speed = 2.55
 	brake_strength = 12.5
 	lateral_friction = 1.06

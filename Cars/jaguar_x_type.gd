@@ -21,7 +21,7 @@ func _ready():
 
 	transmission = "Four wheel drive"
 
-	# Stable AWD diesel character
+	# Stable 4WD diesel character
 	handling_type = "compact"
 
 	# 6-speed manual

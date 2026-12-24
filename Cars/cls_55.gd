@@ -15,7 +15,7 @@ var zero_to_hundred_display := 5.70
 
 func _ready():
 
-	# GAMEPLAY STATS — Volvo S80 V8 AWD
+	# GAMEPLAY STATS — Volvo S80 V8 4WD
 
 	mass = 1710.0
 
@@ -33,7 +33,7 @@ func _ready():
 
 	# HANDLING — Fast Swedish luxury flagship
 	# Extremely stable at speed,
-	# confident AWD grip,
+	# confident 4WD grip,
 	# more autobahn express than sports car
 
 	turn_speed = 2.25
