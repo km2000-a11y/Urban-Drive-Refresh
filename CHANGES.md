@@ -142,3 +142,9 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Fixed: the career stopped after Grand Touring (Transatlantic had no button); winning a championship with its Radar Race paid nothing; a finished championship paid its prize again on every win; prize cars couldn't be upgraded; resetting progress left championships marked as won.
 - Radar Race target for Track Cars is 280 km/h (300 was out of reach for four of them).
 - Every screen shares one look (`UI/menu_kit.gd`): career, championships, mode, track (with maps), car select, garage, upgrades, language, LAN, results, pause and race HUD. Cars fill the preview in car select. Radar Race uses the normal results card.
+
+## New class: Body-on-Frame Brutes
+- Three new cars, each with its own body, six colours and two body kits: Brutus Kudu (1995 Chevrolet Impala SS, 5.7 L V8, 260 hp, 0-100 7.3 s), Mir Cars Pillager (2003 Mercury Marauder, 4.6 L V8, 302 hp, 0-100 7.8 s, limited to 188 km/h) and Brutus Haymaker (2004 Ford F-150 5.4 SuperCrew, 300 hp, four-wheel drive, 0-100 9.4 s, limited to 177 km/h).
+- Brutus Mammoth, Kronstadt Atrocity and Zenith Panther moved there from Urban Performance Cars, and no longer enter that championship.
+- New Amateur championship for the class, Brute Force; its prize car is the Brutus Kudu. The new cars also race in the other championships they fit.
+- The car generator can build an open pickup bed (`bed_depth`).
