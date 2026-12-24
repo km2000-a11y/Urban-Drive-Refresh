@@ -1,26 +1,16 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=19 format=3 uid="uid://c56stf88676d7"]
 
-[ext_resource type="Script" path="res://Cars/brutus_haymaker.gd" id="1_remb6"]
-
+[ext_resource type="Script" uid="uid://ecvlg6mr0mkv" path="res://Cars/brutus_haymaker.gd" id="1_remb6"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_ut3kc"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_rxx1t"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_ut3kc"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_8kg56"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_da8e6"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/ford_f150/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/ford_f150/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/ford_f150/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/ford_f150/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/ford_f150/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.176471, 0.176471, 0.176471, 1)
