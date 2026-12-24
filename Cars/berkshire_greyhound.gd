@@ -1,6 +1,6 @@
 extends CarController
 
-# 2003 MG ZT 260: 4.6 L Ford V8, 5-speed manual, rear-wheel drive (converted from the FWD Rover 75).
+# 2004 MG ZT 260: 4.6 L Ford V8, 5-speed manual, rear-wheel drive (converted from the FWD Rover 75).
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Berkshire Greyhound"

@@ -1,6 +1,6 @@
 extends CarController
 
-# 2007 Pontiac Solstice GXP: 2.0 L direct-injected turbo I4, 5-speed manual, rear-wheel drive.
+# 2008 Pontiac Solstice GXP: 2.0 L direct-injected turbo I4, 5-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Sunstrike"

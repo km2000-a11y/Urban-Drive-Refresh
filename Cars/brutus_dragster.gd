@@ -1,18 +1,18 @@
 extends CarController
 
-# 2008 Pontiac Grand Prix GXP body on 2007 Buick LaCrosse Super specs: 5.3 L LS4 V8, 4-speed automatic, front-wheel drive.
+# 2005 Pontiac Grand Prix GXP: 5.3 L LS4 V8, 4-speed automatic, front-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Dragster"
 var country := "USA"
 var engine := "V8 5.3L"
-var weight_kg := 1660
+var weight_kg := 1633
 var zero_to_hundred_display := 6.2
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1660.0
-	horsepower = 305
+	mass = 1633.0
+	horsepower = 303
 	max_rpm = 6000.0
 	idle_rpm = 650.0
 	zero_to_hundred = 5.8

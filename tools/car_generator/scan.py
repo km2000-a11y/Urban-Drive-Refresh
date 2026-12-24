@@ -23,7 +23,7 @@ CARS = {
 "Kronstadt Atrocity":("mercedes_ml55","2001 Mercedes-Benz ML55 AMG"),
 "Schroder Prince":("vw_passat_w8","2001 VW Passat W8"),
 "Zenith Horizon":("nissan_350z","2003 Nissan 350Z"),
-"Brutus Dragster":("buick_lacrosse_super","2008 Pontiac Grand Prix GXP body, 2007 LaCrosse Super drivetrain"),
+"Brutus Dragster":("pontiac_grand_prix_gxp","2005 Pontiac Grand Prix GXP"),
 "Kestrel Seabird":("lotus_exige_s","2005 Lotus Exige"),
 "Kuro Serenity":("lexus_sc400","1999 Lexus SC400"),
 "Kestrel Speedster":("morgan_aero_8","2001 Morgan Aero 8"),

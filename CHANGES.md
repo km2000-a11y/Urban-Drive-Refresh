@@ -148,3 +148,11 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Brutus Mammoth, Kronstadt Atrocity and Zenith Panther moved there from Urban Performance Cars, and no longer enter that championship.
 - New Amateur championship for the class, Brute Force; its prize car is the Brutus Kudu. The new cars also race in the other championships they fit.
 - The car generator can build an open pickup bed (`bed_depth`).
+
+## Urban Performance, Sport Coupe and Sports Roadsters redone
+- Six cars in each class. Urban Performance: Berkshire Greyhound, Berkshire Ocelot, Zenith Centerback, Berkshire Blunt, Brutus Matador II, Brutus Dragster. Sport Coupe: Zenith Horizon, Kuro Serenity, Schroder Touring, Schroder Comet, Kronstadt Bogeyman, Eisenach Lynx. Sports Roadsters: Brutus Sunstrike, Kestrel Speedster, Brutus Roadstar, Kronstadt Regent, Brutus Fighter, Berkshire Falcon.
+- Three new cars, each with its own body, six colours and two body kits: Schroder Touring (1993 Porsche 928 GTS, 5.4 L V8, 345 hp, 0-100 5.7 s), Kronstadt Bogeyman (2001 Mercedes CLK55 AMG, 5.4 L V8, 342 hp, 0-100 5.4 s) and Brutus Fighter (2004 Cadillac XLR, 4.6 L V8, 320 hp, 0-100 6.1 s).
+- Eisenach Lynx has a new body: a 2007 BMW 635d Coupe (was the convertible, so it leaves the Drop Top Challenge). Zenith Centerback takes 2003 Infiniti M45 figures and keeps its Q45 body; its scene is now `infiniti_m45_2003.tscn`. Brutus Dragster uses 2005 Pontiac Grand Prix GXP figures.
+- Brutus Stormbird is now Brutus Roadstar; owned cars and upgrades carry over.
+- Championship car lists follow the new classes, and the Sport Coupe Masters prize is the Kronstadt Bogeyman.
+- Kuro Serenity's figures in the car select table were a copy of the Kestrel Speedster's; they now match the car.

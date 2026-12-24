@@ -1,26 +1,26 @@
 extends CarController
 
-# 2003 Infiniti Q45 (F50): 4.5 L V8, 5-speed automatic, rear-wheel drive.
+# 2003 Infiniti M45 (Y34): 4.5 L V8, 5-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Zenith Centerback"
 var country := "Japan"
 var engine := "V8 4.5L"
-var weight_kg := 1800
-var zero_to_hundred_display := 6.0
+var weight_kg := 1747
+var zero_to_hundred_display := 6.2
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1800.0
+	mass = 1747.0
 	horsepower = 340
 	max_rpm = 6600.0
 	idle_rpm = 650.0
 	zero_to_hundred = 6.2
-	top_speed_kmh = 261
+	top_speed_kmh = 250
 
 	transmission = "Rear wheel drive"
 
-	# Big luxury sedan, a little sharper than the '97 Diplomat
+	# M45 figures under the Q45-shaped body: quick and eager
 	turn_speed = 2.45
 	brake_strength = 12.5
 	lateral_friction = 1.08

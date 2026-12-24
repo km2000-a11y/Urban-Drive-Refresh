@@ -1,6 +1,6 @@
 [gd_scene load_steps=24 format=3 uid="uid://fsr6s3kfxcsb"]
 
-[ext_resource type="Script" uid="uid://dbtvwdcmu5y2f" path="res://Cars/brutus_stormbird.gd" id="1_8csix"]
+[ext_resource type="Script" uid="uid://dbtvwdcmu5y2f" path="res://Cars/brutus_roadstar.gd" id="1_8csix"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_8csix"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_8csix"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_hckqp"]
