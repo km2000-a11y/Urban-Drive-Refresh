@@ -69,6 +69,17 @@ const SAFE_RADIUS := 2.4             # closest approach that counts as a near mi
 const THREAT_HORIZON := 2.6          # seconds ahead that are checked
 const DODGE_GAIN := 0.9
 
+## Traffic planner (see _plan_traffic()): picks a clear gap along the road early
+const PLAN_RANGE := 160.0            # metres of road searched for slower traffic
+const PLAN_TIME := 3.5               # react to cars we'd reach within this many seconds
+const PLAN_LANES := [0.0, -0.8, 0.8, -1.6, 1.6, -2.4, 2.4, -3.2, 3.2, -4.0, 4.0, -4.8, 4.8]
+const PLAN_CLEARANCE := 2.9          # metres wanted between car centres when passing
+const PLAN_TOUCH := 2.2              # closer than this would scrape
+const PLAN_RATE := 12.0              # m/s the aimed-at line moves across the road
+const PLAN_CAR_RATE := 3.2           # m/s the car itself really manages, after PLAN_LAG
+const PLAN_LAG := 0.25
+const PLAN_STOP_GAP := 5.0           # metres kept behind a car that blocks every gap
+
 const STUCK_SPEED_KMH := 4.0
 const STUCK_TIME := 1.2
 
@@ -120,6 +131,12 @@ var _hold_timer := 0.0
 var _extend_budget := 0.0
 var _follow_cap_ms := INF
 var _emergency := false
+
+# Traffic planner
+var _plan_on := false
+var _plan_lat := 0.0                 # chosen distance right of the road's centre line
+var _plan_cap_ms := INF
+var _my_lat := 0.0                   # where the car is now, right of the centre line
 
 # Speed & steering control
 var _corner_dist := INF
@@ -237,10 +254,14 @@ func update(delta: float) -> void:
 	# 2. Traffic: follow or overtake
 	var blocker := _find_blocker(forward, right)
 	_threat_check(forward, right)
+	_plan_cap_ms = _traffic_cap()
 	_update_lane(delta, forward, right, blocker)
 
 	# 3. Steering (pure pursuit with room-clamped lateral line)
 	var look := clampf(speed_ms * LOOKAHEAD_TIME + LOOKAHEAD_MIN, LOOKAHEAD_MIN, LOOKAHEAD_MAX)
+	if _plan_on:
+		# Aim closer when we still have to move over: the car crosses the road faster.
+		look = maxf(look * lerpf(1.0, 0.6, clampf(absf(_plan_lat - _my_lat) / 2.0, 0.0, 1.0)), LOOKAHEAD_MIN)
 	var target := _lookahead_point(look)
 	# Only aim at a point we can actually drive to in a straight line: in a
 	# hairpin the lookahead point can sit behind the inside wall (Paris's last
@@ -258,6 +279,9 @@ func update(delta: float) -> void:
 	var max_left := maxf(_room_left - ROOM_CLEARANCE, 0.0)
 	var max_right := maxf(_room_right - ROOM_CLEARANCE, 0.0)
 	var lateral := clampf(raw_lat, -max_left, max_right)
+	if _plan_on:
+		# Same limits, measured from the centre line like the plan itself.
+		lateral = clampf(_offset, _my_lat - max_left, _my_lat + max_right)
 	target += seg_right * lateral
 
 	var to_t := target - car.global_position
@@ -308,6 +332,7 @@ func update(delta: float) -> void:
 	var target_kmh := minf(env_ms * 3.6 * diff_mult * (1.0 + rubber), cap_kmh)
 	target_kmh = minf(target_kmh, _follow_cap_ms * 3.6)
 	target_kmh = minf(target_kmh, _threat_cap_ms * 3.6)
+	target_kmh = minf(target_kmh, _plan_cap_ms * 3.6)
 	target_kmh = minf(target_kmh, _wall_cap_ms() * 3.6)
 	if absf(err) > 1.7:
 		# Only happens after a real spin: turn round calmly at walking pace.
@@ -354,6 +379,7 @@ func update(delta: float) -> void:
 		and not _emergency
 		and _follow_cap_ms > 1.0e8
 		and _threat_cap_ms > 1.0e8
+		and _plan_cap_ms > 1.0e8
 		and _wall_ahead > 80.0
 	)
 	if straight and not _was_straight:
@@ -677,6 +703,7 @@ func _scan(dt: float) -> void:
 
 	_prev_pos = new_prev
 	_probe_room()
+	_plan_traffic(tree)
 
 
 func _probe_room() -> void:
@@ -904,6 +931,8 @@ func _find_blocker(forward: Vector3, right: Vector3) -> Dictionary:
 		var ahead := rel.dot(forward)
 		if ahead < 1.0 or ahead > BLOCK_RANGE or not _gives_way_to(other):
 			continue
+		if (other as Node).is_in_group("traffic"):
+			continue                       # _plan_traffic() deals with those
 		var lat := rel.dot(right)
 		if absf(lat) > BLOCK_WIDTH:
 			# In a corner the car ahead sits off our nose but on our line: check that too.
@@ -948,6 +977,134 @@ func _lane_free(side: float, forward: Vector3, right: Vector3) -> bool:
 		if absf(rel.dot(right) - lane_lat) < LANE_HALF_WIDTH:
 			return false
 	return true
+
+
+# ----------------------------------------------------------------------------
+# TRAFFIC PLANNER
+# ----------------------------------------------------------------------------
+var _obstacles: Array[Dictionary] = []   # {s, lat, side_v, speed}: s = metres ahead along the road
+
+## Commuters drive at 40-60 km/h, so a racer doing 200 closes on them at 40 m/s.
+## This looks a few seconds down the road (following its bends, not the car's
+## nose), works out where each commuter will be when we get there, and picks the
+## part of the road with the most room, early enough to move over smoothly.
+func _plan_traffic(tree: SceneTree) -> void:
+	_plan_on = false
+	_obstacles.clear()
+	var n := _pos.size()
+	if n < 3:
+		return
+	var my := car.global_position
+	var first := (car.current_wp - 1 + n) % n
+	var my_s := (my - _pos[first]).dot(_dir[first])
+	_my_lat = (my - _pos[first]).dot(_right_of(first))
+	var speed := maxf(car.velocity.length(), 1.0)
+	var reach := clampf(speed * PLAN_TIME, 30.0, PLAN_RANGE)
+
+	for node in tree.get_nodes_in_group("traffic"):
+		var other := node as CharacterBody3D
+		if other == null or other == car or other.global_position.distance_squared_to(my) > reach * reach:
+			continue
+		# Which stretch of road ahead is it on?
+		var best_d := INF
+		var hit := {}
+		var walked := -my_s
+		var i := first
+		while walked < reach:
+			var rel := other.global_position - _pos[i]
+			rel.y = 0.0
+			var along := rel.dot(_dir[i])
+			var lat := rel.dot(_right_of(i))
+			var over := maxf(maxf(-along, along - _seg_len[i]), 0.0)
+			var d := over + absf(lat)
+			if over < 3.0 and d < best_d:
+				best_d = d
+				var v := other.velocity
+				hit = {"s": walked + along, "lat": lat, "side_v": v.dot(_right_of(i)), "speed": maxf(v.dot(_dir[i]), 0.0)}
+			walked += _seg_len[i]
+			i = (i + 1) % n
+			if i == first:
+				break
+		if best_d > 9.0 or float(hit["s"]) < -CAR_LENGTH:
+			continue
+		var closing := maxf(speed - float(hit["speed"]), 0.5)
+		hit["t"] = maxf(float(hit["s"]) - CAR_LENGTH, 0.0) / closing
+		if float(hit["t"]) < PLAN_TIME:
+			_obstacles.append(hit)
+	if _obstacles.is_empty():
+		return
+
+	# Racers right beside us: don't move over into them.
+	var beside := PackedFloat32Array()
+	var fwd := _dir[first]
+	for other in _neigh:
+		if not is_instance_valid(other) or not (other is CarController):
+			continue
+		var rel: Vector3 = (other as Node3D).global_position - my
+		if absf(rel.dot(fwd)) < CAR_LENGTH + 2.0:
+			beside.append(_my_lat + rel.dot(_right_of(first)))
+
+	var lo := _my_lat - maxf(_room_left - ROOM_CLEARANCE, 0.0)
+	var hi := _my_lat + maxf(_room_right - ROOM_CLEARANCE, 0.0)
+	var best_cost := INF
+	for lane: float in PLAN_LANES:
+		var x := clampf(lane, lo, hi)
+		var cost := absf(x) * 0.05 + absf(x - _offset) * 0.12
+		for o in _obstacles:
+			var t: float = o["t"]
+			var gap := absf(x - _lat_at(o))
+			var weight := 1.0 / (0.4 + t)
+			if gap < PLAN_CLEARANCE:
+				cost += (PLAN_CLEARANCE - gap) * 2.0 * weight
+			if gap < PLAN_TOUCH:
+				cost += 12.0 * weight
+			# Can't get there before we reach it.
+			if absf(x - _my_lat) > _sideways_reach(t) + 0.5:
+				cost += 4.0 * weight
+			# Don't cut across its nose to get to the far side.
+			if t < 1.5 and (_lat_at(o) - _my_lat) * (x - _lat_at(o)) > 0.0:
+				cost += 8.0 * weight
+		for b in beside:
+			if absf(x - b) < PLAN_TOUCH + 0.2 or (b - _my_lat) * (x - b) > 0.0:
+				cost += 15.0
+		if cost < best_cost:
+			best_cost = cost
+			_plan_lat = x
+	_plan_on = true
+
+
+func _right_of(i: int) -> Vector3:
+	return Vector3(-_dir[i].z, 0.0, _dir[i].x)
+
+
+## How far across the road the car can get in t seconds.
+func _sideways_reach(t: float) -> float:
+	return PLAN_CAR_RATE * maxf(t - PLAN_LAG, 0.0)
+
+
+## Where across the road a commuter will be when we reach it (they swerve for a moment only).
+func _lat_at(o: Dictionary) -> float:
+	return clampf(float(o["lat"]) + float(o["side_v"]) * minf(float(o["t"]), 0.6), -5.5, 5.5)
+
+
+## Speed limit for a commuter we can't get clear of in time: match it, don't hit it.
+func _traffic_cap() -> float:
+	if not _plan_on:
+		return INF
+	var decel := maxf(car.brake_strength * 1.4 * BRAKE_MARGIN, 1.0)
+	var cap := INF
+	for o in _obstacles:
+		if float(o["s"]) < CAR_LENGTH * 0.5:
+			continue                           # already level with it
+		var there := _lat_at(o)
+		# Where we'll be across the road by then, on the way to the chosen gap.
+		var mine := move_toward(_my_lat, _plan_lat, _sideways_reach(float(o["t"])))
+		if absf(mine - there) >= PLAN_TOUCH:
+			continue
+		var gap := maxf(float(o["s"]) - CAR_LENGTH - PLAN_STOP_GAP, 0.0)
+		var u: float = o["speed"]
+		cap = minf(cap, sqrt(u * u + 2.0 * decel * gap))
+	return cap
 
 
 # ----------------------------------------------------------------------------
@@ -998,6 +1155,9 @@ func _update_lane(delta: float, forward: Vector3, right: Vector3, blocker: Dicti
 	else:
 		_side = 0.0
 
+	if _plan_on:
+		_offset = move_toward(_offset, _plan_lat, PLAN_RATE * delta)
+		return
 	_offset = move_toward(_offset, desired, OFFSET_RATE * delta)
 
 
