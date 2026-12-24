@@ -139,12 +139,17 @@ class Car:
         cr = p.get("crown", 0.01) * self.H
         sh = p.get("shoulder", 0.70)
         wi = p.get("well_in", 0.50)
-        return [(0.0, ybc), (wi * hw, ybc), ((wi + 0.05) * hw, ybo), (0.80 * hw, ybo),
+        ring = [(0.0, ybc), (wi * hw, ybc), ((wi + 0.05) * hw, ybo), (0.80 * hw, ybo),
                 (0.955 * hw, ybo + 0.09 * hh), (1.0 * hw, ybo + 0.42 * hh), (0.985 * hw, ybo + sh * hh),
                 ((0.965 - 0.07 * rho) * hw, yt + fen - (0.03 + 0.07 * rho) * hh),
                 ((0.84 - 0.10 * rho) * hw, yt + fen),
                 (0.42 * hw, yt + 0.5 * (fen + cr) + self._ridge(u) * 0.5),
                 (0.0, yt + cr + self._ridge(u))]
+        bed, depth = p.get("bed"), p.get("bed_depth", 0.0) * self.H
+        if bed and depth and bed[0] * self.L + 1e-6 < u < bed[1] * self.L - 1e-6:   # open load bed: rails, then straight down
+            xr, yr = ring[8]
+            ring[9], ring[10] = (xr - 0.02 * hw, yr - depth), (0.0, yr - depth)
+        return ring
 
     def _ridge(self, u):
         """power bulge along the middle of the bonnet only"""
@@ -179,6 +184,10 @@ class Car:
             c.append(p[k] * L)
         if p.get("cockpit"):
             c += [p["cockpit"][0] * L, p["cockpit"][1] * L]
+        if p.get("bed") and p.get("bed_depth"):      # near-upright front and tail walls
+            b0, b1 = p["bed"][0] * L, p["bed"][1] * L
+            c = [x for x in c if min(abs(x - b0), abs(x - b1)) > 0.017 * L]
+            c += [b0, b0 + 0.0081 * L, b1 - 0.0081 * L, b1]
         self.st = merge_stations(c, L, 0.008 * L)
         self.rings = [self.section(u) for u in self.st]
         return self.st
@@ -315,7 +324,7 @@ class Car:
         ctr = (0.0, cy, u)
         for k in range(len(ring) - 1):
             a, b = ring[k], ring[k + 1]
-            tag = (self.p.get("chin", "trim") if front else "under") if k <= 3 else "paint"
+            tag = (self.p.get("chin", "trim") if front else self.p.get("rear_chin", "under")) if k <= 3 else "paint"
             if front: mb.tri(ctr, b, a, tag, island=12)
             else: mb.tri(ctr, a, b, tag, island=13)
 
@@ -434,6 +443,7 @@ class Car:
             ctr = (0.0, cy, u)
             s = 0.82
             inner = [(q[0] * s, cy + (q[1] - cy) * s, u) for q in last]
+            mb.tri(ctr, (0.0, cy + (yb - cy) * s, u), inner[0], "glass", island=22)
             for k in range(len(last) - 1):
                 a, b, c2, d = last[k], last[k + 1], inner[k + 1], inner[k]
                 mb.quad(a, b, c2, d, "paint", island=21)

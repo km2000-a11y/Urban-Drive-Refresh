@@ -22,6 +22,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "4x4 SUV"
 
+[node name="BodyOnFrame" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Body-on-Frame Brutes"
+
 [node name="MuscleCars" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
@@ -266,6 +271,7 @@ offset_right = 1252.0
 offset_bottom = 614.0
 
 [connection signal="pressed" from="Control/ClassList/SUV" to="." method="_on_4x4suv_pressed"]
+[connection signal="pressed" from="Control/ClassList/BodyOnFrame" to="." method="_on_body_on_frame_pressed"]
 [connection signal="pressed" from="Control/ClassList/MuscleCars" to="." method="_on_muscle_cars_pressed"]
 [connection signal="pressed" from="Control/ClassList/CompactCars" to="." method="_on_compact_cars_pressed"]
 [connection signal="pressed" from="Control/ClassList/LightweightScouts" to="." method="_on_lightweight_scouts_pressed"]

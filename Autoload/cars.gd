@@ -51,12 +51,18 @@ var class_lists: Dictionary = {
 	],
 
 	"urban": [
-		"Brutus Mammoth",
 		"Berkshire Greyhound",
-		"Zenith Panther",
 		"Zenith Centerback",
-		"Kronstadt Atrocity",
 		"Brutus Dragster"
+	],
+
+	"body_on_frame": [
+		"Brutus Mammoth",
+		"Kronstadt Atrocity",
+		"Zenith Panther",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"sport": [
@@ -244,15 +250,13 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Blitz",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Brutus Haymaker"
 	],
 
 	"urban_performance_cars": [
-		"Brutus Mammoth",
-		"Kronstadt Atrocity",
 		"Zenith Centerback",
 		"Brutus Dragster",
-		"Zenith Panther",
 		"Berkshire Greyhound"
 	],
 
@@ -288,7 +292,10 @@ var class_lists: Dictionary = {
 		"Zenith Panther",
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"berkshire_cup": [
@@ -372,7 +379,10 @@ var class_lists: Dictionary = {
 		"Kronstadt Regent",
 		"Eisenach Margay",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"low_displacement_challenge": [
@@ -428,7 +438,10 @@ var class_lists: Dictionary = {
 		"Mir Cars Raptor",
 		"Brutus Widowmaker",
 		"Mir Cars Meridian",
-		"Brutus Picador"
+		"Brutus Picador",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"british_invasion": [
@@ -626,7 +639,8 @@ var class_lists: Dictionary = {
 		"Kuro Kitsune",
 		"Schroder Blitz",
 		"Kronstadt Regent",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Brutus Kudu"
 	],
 
 	"sleeper_showdown": [
@@ -648,7 +662,9 @@ var class_lists: Dictionary = {
 		"Strandberg Slipstream",
 		"Brutus Picador",
 		"Schroder Blitz",
-		"Kronstadt Viscount"
+		"Kronstadt Viscount",
+		"Brutus Kudu",
+		"Mir Cars Pillager"
 	],
 
 	"transatlantic": [
@@ -745,6 +761,9 @@ var car_scene_paths = {
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Schroder Chancellor":"res://Cars/audi_a8_d2.tscn",
 	"Strandberg Admiral":"res://Cars/volvo_s80_t6.tscn",
+	"Brutus Kudu":"res://Cars/chevrolet_impala_ss.tscn",
+	"Mir Cars Pillager":"res://Cars/mercury_marauder.tscn",
+	"Brutus Haymaker":"res://Cars/ford_f150.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_qx56.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
@@ -766,6 +785,7 @@ var radar_target_speeds := {
 	"track_cars": 280,   # 300 was out of reach for four of the seven without nitro
 	"muscle": 200,
 	"urban": 200,
+	"body_on_frame": 160,   # the pickup is limited to 177
 	"sedans": 195,
 	"sport": 210,
 	"sport_racing": 250,
@@ -1447,6 +1467,30 @@ var car_colors = {
 		Color8(26,36,72),     # Santorin Blue
 		Color8(96,22,34),     # Ruby Red
 		Color8(236,236,232)   # Casablanca White
+	],
+	"Brutus Kudu":[
+		Color8(62,12,22),     # Dark Cherry (default)
+		Color8(16,16,18),     # Black
+		Color8(66,78,74),     # Dark Grey Green
+		Color8(168,172,176),  # Silver
+		Color8(232,232,228),  # Arctic White
+		Color8(26,44,86)      # Deep Blue
+	],
+	"Mir Cars Pillager":[
+		Color8(17,17,19),     # Black (default)
+		Color8(30,38,62),     # Dark Blue Pearl
+		Color8(78,18,30),     # Dark Toreador Red
+		Color8(170,173,177),  # Silver Birch
+		Color8(92,95,98),     # Dark Shadow Grey
+		Color8(232,232,228)   # Vibrant White
+	],
+	"Brutus Haymaker":[
+		Color8(150,18,24),    # Bright Red (default)
+		Color8(17,17,19),     # Black
+		Color8(236,236,232),  # Oxford White
+		Color8(30,52,104),    # True Blue
+		Color8(44,66,50),     # Aspen Green
+		Color8(156,136,104)   # Arizona Beige
 	],
 	"Strandberg Admiral":[
 		Color8(70,58,50),     # Oyster Brown (default)

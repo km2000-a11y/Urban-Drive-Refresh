@@ -23,6 +23,7 @@ var cash_rewards := {
 	"boost_club": 6500,
 	"rally_legends": 7000,
 	"all_wheel_grip": 7500,
+	"brute_force": 8000,
 	"urban_performance_cars": 8500,
 	"luxury_liners": 9000,
 	"eisenach_cup": 9500,
@@ -97,12 +98,18 @@ var class_lists: Dictionary = {
 	],
 
 	"urban": [
-		"Brutus Mammoth",
 		"Berkshire Greyhound",
-		"Zenith Panther",
 		"Zenith Centerback",
-		"Kronstadt Atrocity",
 		"Brutus Dragster"
+	],
+
+	"body_on_frame": [
+		"Brutus Mammoth",
+		"Kronstadt Atrocity",
+		"Zenith Panther",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"sport": [
@@ -290,15 +297,13 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Blitz",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Brutus Haymaker"
 	],
 
 	"urban_performance_cars": [
-		"Brutus Mammoth",
-		"Kronstadt Atrocity",
 		"Brutus Dragster",
 		"Zenith Centerback",
-		"Zenith Panther",
 		"Berkshire Greyhound"
 	],
 
@@ -334,7 +339,10 @@ var class_lists: Dictionary = {
 		"Zenith Panther",
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"berkshire_cup": [
@@ -418,7 +426,10 @@ var class_lists: Dictionary = {
 		"Kronstadt Regent",
 		"Eisenach Margay",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"low_displacement_challenge": [
@@ -474,7 +485,10 @@ var class_lists: Dictionary = {
 		"Mir Cars Raptor",
 		"Brutus Widowmaker",
 		"Mir Cars Meridian",
-		"Brutus Picador"
+		"Brutus Picador",
+		"Brutus Kudu",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"british_invasion": [
@@ -672,7 +686,8 @@ var class_lists: Dictionary = {
 		"Kuro Kitsune",
 		"Schroder Blitz",
 		"Kronstadt Regent",
-		"Schroder Chancellor"
+		"Schroder Chancellor",
+		"Brutus Kudu"
 	],
 
 	"sleeper_showdown": [
@@ -694,7 +709,9 @@ var class_lists: Dictionary = {
 		"Strandberg Slipstream",
 		"Brutus Picador",
 		"Schroder Blitz",
-		"Kronstadt Viscount"
+		"Kronstadt Viscount",
+		"Brutus Kudu",
+		"Mir Cars Pillager"
 	],
 
 	"transatlantic": [
@@ -755,7 +772,9 @@ var class_lists: Dictionary = {
 		"Berkshire Falcon",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Mir Cars Pillager",
+		"Brutus Haymaker"
 	],
 
 	"five_hundred_club": [
@@ -783,7 +802,7 @@ var cup_rewards: Dictionary = {
 	"diesel_masters": "Strandberg Predator",  # -> Boost Club
 	"boost_club": "Schroder Rally",                      # -> Rally Legends
 	"rally_legends": "Schroder Prince",       # -> Four-Wheel Grip
-	"all_wheel_grip": "Kronstadt Atrocity",   # -> Urban Performance Cars
+	"all_wheel_grip": "Kronstadt Atrocity",   # -> Brute Force
 	"urban_performance_cars": "Eisenach Bengal",  # -> Eisenach Cup
 	"eisenach_cup": "Kestrel Seabird",        # -> Low Displacement / Colin Tribute
 	"low_displacement_challenge": "Brutus Mammoth",  # -> Sleeper Showdown
@@ -812,6 +831,7 @@ var cup_rewards: Dictionary = {
 
 	# Championships added with the career classes.
 	"everyman_open": "Kaze Sprite",
+	"brute_force": "Brutus Kudu",
 	"wagon_wars": "Strandberg Slipstream",
 	"goblin_grand_prix": "Kuro Kitsune",
 	"luxury_liners": "Kronstadt Baron",
@@ -854,6 +874,7 @@ const TIERS := {
 	],
 	"amateur": [
 		"all_wheel_grip",
+		"brute_force",
 		"urban_performance_cars",
 		"luxury_liners",
 		"eisenach_cup",
@@ -924,6 +945,7 @@ const EVENTS := {
 	"boost_club": [["Normal Race", "Paris"], ["Duel", "LasVegas"], ["Elimination", "AbuDhabi"]],
 	"rally_legends": [["Normal Race", "USASpeedway"], ["Radar Race", "NewYork"], ["Cop Chase", "BogotaAirport"]],
 	"all_wheel_grip": [["Normal Race", "Split"], ["Duel", "Miami"], ["Elimination", "Chernobyl"], ["Radar Race", "NewYork"]],
+	"brute_force": [["Normal Race", "Miami"], ["Radar Race", "NewYork"], ["Cop Chase", "Paris"], ["Elimination", "BogotaAirport"]],
 	"urban_performance_cars": [["Normal Race", "Paris"], ["Cop Chase", "LasVegas"], ["Duel", "AbuDhabi"], ["Elimination", "USASpeedway"]],
 	"luxury_liners": [["Normal Race", "BogotaAirport"], ["Radar Race", "NewYork"], ["Cop Chase", "Split"], ["Duel", "Miami"]],
 	"eisenach_cup": [["Normal Race", "Chernobyl"], ["Elimination", "Paris"], ["Radar Race", "NewYork"], ["Cop Chase", "LasVegas"]],
@@ -1176,6 +1198,7 @@ var cups: Dictionary = {
 	"goblin_grand_prix": {"eligible_classes": ["lightweight_scouts"]},
 	"executive_express": {"eligible_classes": ["sedans"]},
 	"luxury_liners": {"eligible_classes": ["luxury_boat"]},
+	"brute_force": {"eligible_classes": ["body_on_frame"]},
 	"wagon_wars": {"eligible_classes": ["sports_wagon"]},
 	"roadster_rally": {"eligible_classes": ["sports_roadster"]},
 	"sport_coupe_masters": {"eligible_classes": ["sport"]},

@@ -209,6 +209,7 @@ var TEXT := {
 		"fwd_frenzy": "Front-Drive Frenzy",
 		"luxury_liners": "Luxury Liners",
 		"wagon_wars": "Wagon Wars",
+		"brute_force": "Brute Force",
 		"strandberg_cup": "Strandberg Cup",
 		"roadster_rally": "Roadster Rally",
 		"sport_coupe_masters": "Sport Coupe Masters",
@@ -223,6 +224,7 @@ var TEXT := {
 		"everyman_performance_cars": "Everyman Performance Cars",
 		"luxury_boats": "Luxury Boats",
 		"sports_wagons": "Sports Wagons",
+		"body_on_frame_brutes": "Body-on-Frame Brutes",
 		"sports_roadsters": "Sports Roadsters",
 	},
 	# ---------------------------------------------------------------- French
@@ -429,6 +431,7 @@ var TEXT := {
 		"fwd_frenzy": "Frénésie Traction",
 		"luxury_liners": "Paquebots de Luxe",
 		"wagon_wars": "Guerre des Breaks",
+		"brute_force": "Force Brute",
 		"strandberg_cup": "Coupe Strandberg",
 		"roadster_rally": "Rallye des Roadsters",
 		"sport_coupe_masters": "Maîtres du Coupé Sport",
@@ -443,6 +446,7 @@ var TEXT := {
 		"everyman_performance_cars": "Sportives Populaires",
 		"luxury_boats": "Paquebots de Luxe",
 		"sports_wagons": "Breaks Sportifs",
+		"body_on_frame_brutes": "Brutes à Châssis Séparé",
 		"sports_roadsters": "Roadsters Sportifs",
 	},
 	# ---------------------------------------------------------------- German
@@ -649,6 +653,7 @@ var TEXT := {
 		"fwd_frenzy": "Frontantrieb-Fieber",
 		"luxury_liners": "Luxusliner",
 		"wagon_wars": "Krieg der Kombis",
+		"brute_force": "Rohe Gewalt",
 		"strandberg_cup": "Strandberg-Cup",
 		"roadster_rally": "Roadster-Rallye",
 		"sport_coupe_masters": "Sportcoupé-Masters",
@@ -663,6 +668,7 @@ var TEXT := {
 		"everyman_performance_cars": "Sportwagen für Jedermann",
 		"luxury_boats": "Luxusschiffe",
 		"sports_wagons": "Sportkombis",
+		"body_on_frame_brutes": "Leiterrahmen-Brocken",
 		"sports_roadsters": "Sport-Roadster",
 	},
 	# ---------------------------------------------------------------- Russian
@@ -869,6 +875,7 @@ var TEXT := {
 		"fwd_frenzy": "Переднеприводное безумие",
 		"luxury_liners": "Роскошные лайнеры",
 		"wagon_wars": "Война универсалов",
+		"brute_force": "Грубая сила",
 		"strandberg_cup": "Кубок Strandberg",
 		"roadster_rally": "Ралли родстеров",
 		"sport_coupe_masters": "Мастера спорткупе",
@@ -883,6 +890,7 @@ var TEXT := {
 		"everyman_performance_cars": "Народные спорткары",
 		"luxury_boats": "Роскошные лайнеры",
 		"sports_wagons": "Спорт-универсалы",
+		"body_on_frame_brutes": "Рамные громилы",
 		"sports_roadsters": "Спортивные родстеры",
 	},
 	# ---------------------------------------------------------------- Serbo-Croatian
@@ -1089,6 +1097,7 @@ var TEXT := {
 		"fwd_frenzy": "Ludilo prednjeg pogona",
 		"luxury_liners": "Luksuzni brodovi",
 		"wagon_wars": "Rat karavana",
+		"brute_force": "Gruba sila",
 		"strandberg_cup": "Kup Strandberg",
 		"roadster_rally": "Reli roudstera",
 		"sport_coupe_masters": "Majstori sportskih kupea",
@@ -1103,6 +1112,7 @@ var TEXT := {
 		"everyman_performance_cars": "Narodni sportski auti",
 		"luxury_boats": "Luksuzni brodovi",
 		"sports_wagons": "Sportski karavani",
+		"body_on_frame_brutes": "Grdosije na šasiji",
 		"sports_roadsters": "Sportski roudsteri",
 	},
 	# ---------------------------------------------------------------- Spanish
@@ -1309,6 +1319,7 @@ var TEXT := {
 		"fwd_frenzy": "Locura Tracción Delantera",
 		"luxury_liners": "Transatlánticos de Lujo",
 		"wagon_wars": "Guerra de Familiares",
+		"brute_force": "Fuerza Bruta",
 		"strandberg_cup": "Copa Strandberg",
 		"roadster_rally": "Rally de Roadsters",
 		"sport_coupe_masters": "Maestros del Coupé",
@@ -1323,6 +1334,7 @@ var TEXT := {
 		"everyman_performance_cars": "Deportivos Populares",
 		"luxury_boats": "Barcos de Lujo",
 		"sports_wagons": "Familiares Deportivos",
+		"body_on_frame_brutes": "Bestias con Bastidor",
 		"sports_roadsters": "Roadsters Deportivos",
 	},
 	# ---------------------------------------------------------------- Arabic
@@ -1529,6 +1541,7 @@ var TEXT := {
 		"fwd_frenzy": "جنون الدفع الأمامي",
 		"luxury_liners": "سفن الفخامة",
 		"wagon_wars": "حرب سيارات الستيشن",
+		"brute_force": "القوة الغاشمة",
 		"strandberg_cup": "كأس ستراندبرغ",
 		"roadster_rally": "رالي الرودستر",
 		"sport_coupe_masters": "أساتذة الكوبيه الرياضية",
@@ -1543,6 +1556,7 @@ var TEXT := {
 		"everyman_performance_cars": "سيارات أداء للجميع",
 		"luxury_boats": "سفن فاخرة",
 		"sports_wagons": "ستيشن رياضية",
+		"body_on_frame_brutes": "وحوش الهيكل المنفصل",
 		"sports_roadsters": "رودستر رياضية",
 	},
 	# ---------------------------------------------------------------- Turkish
@@ -1749,6 +1763,7 @@ var TEXT := {
 		"fwd_frenzy": "Önden Çekiş Çılgınlığı",
 		"luxury_liners": "Lüks Gemiler",
 		"wagon_wars": "Station Savaşları",
+		"brute_force": "Kaba Kuvvet",
 		"strandberg_cup": "Strandberg Kupası",
 		"roadster_rally": "Roadster Rallisi",
 		"sport_coupe_masters": "Spor Coupe Ustaları",
@@ -1763,6 +1778,7 @@ var TEXT := {
 		"everyman_performance_cars": "Herkes İçin Performans",
 		"luxury_boats": "Lüks Gemiler",
 		"sports_wagons": "Spor Station Vagonlar",
+		"body_on_frame_brutes": "Şasili Canavarlar",
 		"sports_roadsters": "Spor Roadsterlar",
 	},
 	# ---------------------------------------------------------------- Swahili
@@ -1969,6 +1985,7 @@ var TEXT := {
 		"fwd_frenzy": "Wazimu wa Magurudumu ya Mbele",
 		"luxury_liners": "Meli za Kifahari",
 		"wagon_wars": "Vita vya Stesheni",
+		"brute_force": "Nguvu za Kikatili",
 		"strandberg_cup": "Kombe la Strandberg",
 		"roadster_rally": "Mbio za Roadster",
 		"sport_coupe_masters": "Mabingwa wa Coupe",
@@ -1983,6 +2000,7 @@ var TEXT := {
 		"everyman_performance_cars": "Magari ya Kasi ya Wote",
 		"luxury_boats": "Meli za Kifahari",
 		"sports_wagons": "Stesheni za Michezo",
+		"body_on_frame_brutes": "Majitu ya Fremu",
 		"sports_roadsters": "Roadster za Michezo",
 	}
 }
