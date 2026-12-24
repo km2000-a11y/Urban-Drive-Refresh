@@ -1,16 +1,26 @@
 [gd_scene load_steps=19 format=3 uid="uid://bhp0r80mo08y"]
 
 [ext_resource type="Script" uid="uid://c53l0pnmmeftp" path="res://Cars/zenith_centerback.gd" id="1_vrity"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_8b1ay"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/kit2.res" id="ud_kit2"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://dqetdqr7jpg4r" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_q45_2003/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
@@ -112,11 +122,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.220623, -0.133009, -0.190651)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.220623, -0.13301, -0.190651)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.208612, -0.133009, -0.190651)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.208612, -0.13301, -0.190651)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

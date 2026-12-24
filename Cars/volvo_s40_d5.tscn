@@ -112,11 +112,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.212459, -0.114314, -0.281275)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.212459, -0.114315, -0.281275)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.200447, -0.114314, -0.281275)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.200447, -0.114315, -0.281275)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

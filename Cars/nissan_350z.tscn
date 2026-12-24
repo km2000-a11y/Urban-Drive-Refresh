@@ -1,16 +1,26 @@
 [gd_scene load_steps=26 format=3 uid="uid://cl3tdjoybhwnw"]
 
 [ext_resource type="Script" uid="uid://c78vxo6ksjklv" path="res://Cars/nissan_350z_2005.gd" id="1_ayexn"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_ayexn"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_1j0v3"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_ayexn"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_jqp17"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_cmkhj"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/kit2.res" id="ud_kit2"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(1, 0.454902, 0.192157, 1)
@@ -146,36 +156,36 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, -0.
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(0, -0.09936, 0, 0.1188, 0, 0, 0, 0, 0.1188, 0.000437118, 0.224879, 0.085479)
+transform = Transform3D(0, -0.1242, 0, 0.1188, 0, 0, 0, 0, 0.1188, 0.0128571, 0.224879, 0.085479)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(0, 0.09936, 0, 0.1188, 0, 0, 0, 0, -0.1188, 0.0492811, 0.386309, 0.0926391)
+transform = Transform3D(0, 0.1242, 0, 0.1188, 0, 0, 0, 0, -0.1188, 0.0368611, 0.386309, 0.0926391)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0, -0.09936, 0, 0.1188, 0, 0, 0, 0, 0.1188, 0.286562, 0.267635, 0.623687)
+transform = Transform3D(0, -0.1242, 0, 0.1188, 0, 0, 0, 0, 0.1188, 0.298982, 0.267635, 0.623687)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(0, 0.09936, 0, 0.1188, 0, 0, 0, 0, -0.1188, 0.236043, 0.34368, 0.154559)
+transform = Transform3D(0, 0.1242, 0, 0.1188, 0, 0, 0, 0, -0.1188, 0.223623, 0.34368, 0.154559)
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.337742, 0.18175, 0.930852)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.337742, 0.181433, 0.930852)
 script = ExtResource("3_1j0v3")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.171742, 0.18175, 0.930852)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.171742, 0.181433, 0.930852)
 script = ExtResource("3_1j0v3")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
@@ -200,37 +210,37 @@ visible = false
 mesh = ExtResource("ud_kit2")
 
 [node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.594, 0, 0.594, 0, -0.594, 0, 0, 0.268895, 0.164791, 0.179916)
+transform = Transform3D(0, 0, 0.594, 0, 0.594, 0, -0.594, 0, 0, 0.268899, 0.164702, 0.179916)
 material_override = SubResource("StandardMaterial3D_8j0r7")
 mesh = SubResource("TextMesh_1f3ku")
 
 [node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.594, 0, 0.594, 0, 0.594, 0, 0, -0.434895, 0.164791, 0.179916)
+transform = Transform3D(0, 0, -0.594, 0, 0.594, 0, 0.594, 0, 0, -0.434899, 0.164702, 0.179916)
 material_override = SubResource("StandardMaterial3D_8j0r7")
 mesh = SubResource("TextMesh_1f3ku")
 
 [node name="Decal3" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(1.60498, 2.42345e-07, 0, 0, 0, 1.60498, 2.42345e-07, -1.60498, 0, -0.083, 0.438415, 0.062988)
+transform = Transform3D(1.60498, 2.42345e-07, 0, 0, 0, 1.60498, 2.42345e-07, -1.60498, 0, -0.083, 0.441979, 0.09402)
 material_override = SubResource("StandardMaterial3D_8j0r7")
 mesh = SubResource("TextMesh_1f3ku")
 
 [node name="Decal4" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.594, 0, 0.594, 0, -0.594, 0, 0, 0.266919, 0.0888345, 0.148884)
+transform = Transform3D(0, 0, 0.594, 0, 0.594, 0, -0.594, 0, 0, 0.266919, 0.0887912, 0.148884)
 material_override = SubResource("StandardMaterial3D_y7ljk")
 mesh = SubResource("TextMesh_pkoa7")
 
 [node name="Decal5" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.594, 0, 0.594, 0, 0.594, 0, 0, -0.432919, 0.0888345, 0.148884)
+transform = Transform3D(0, 0, -0.594, 0, 0.594, 0, 0.594, 0, 0, -0.432919, 0.0887912, 0.148884)
 material_override = SubResource("StandardMaterial3D_y7ljk")
 mesh = SubResource("TextMesh_pkoa7")
 
 [node name="Decal6" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.297, 0, 0.297, 0, -0.297, 0, 0, 0.278407, 0.240969, 0.599273)
+transform = Transform3D(0, 0, 0.297, 0, 0.297, 0, -0.297, 0, 0, 0.289233, 0.240969, 0.599273)
 material_override = SubResource("StandardMaterial3D_rx4aj")
 mesh = SubResource("TextMesh_aa2tk")
 
 [node name="Decal7" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.297, 0, 0.297, 0, 0.297, 0, 0, -0.444407, 0.240969, 0.599273)
+transform = Transform3D(0, 0, -0.297, 0, 0.297, 0, 0.297, 0, 0, -0.455233, 0.240969, 0.599273)
 material_override = SubResource("StandardMaterial3D_rx4aj")
 mesh = SubResource("TextMesh_aa2tk")
 

@@ -190,6 +190,7 @@ class Car:
         if k == 3: return "under" if (p.get("dark_rocker") or any(abs(um - uw) < self.Ra * 1.3 for uw in (self.uf, self.ur))) else "paint"
         ck = p.get("cockpit")
         if ck and ck[0] <= u <= ck[1] and k >= 8: return "interior"
+        if k == 4 and p.get("lower_tag"): return p["lower_tag"]      # two-tone lower doors / cladding
         bed = p.get("bed")
         if bed and bed[0] <= u <= bed[1] and k >= 8: return "bedliner"
         return "paint"
@@ -295,6 +296,7 @@ class Car:
             elif name == "flares": features.fender_flares(self, mb, *args)
             elif name == "grille_bars": features.grille_bars(self, mb, *args)
             elif name == "ducktail": features.ducktail(self, mb, "paint")
+            elif name == "roof_wing": features.roof_wing(self, mb, *args)
             elif name == "exhaust": features.exhausts(self, mb, *args)
             elif name == "side_exhaust": features.side_exhaust(self, mb)
             elif name == "scoop": features.hood_scoop(self, mb, "paint", *args)
@@ -313,7 +315,7 @@ class Car:
         ctr = (0.0, cy, u)
         for k in range(len(ring) - 1):
             a, b = ring[k], ring[k + 1]
-            tag = ("trim" if front else "under") if k <= 3 else "paint"
+            tag = (self.p.get("chin", "trim") if front else "under") if k <= 3 else "paint"
             if front: mb.tri(ctr, b, a, tag, island=12)
             else: mb.tri(ctr, a, b, tag, island=13)
 
@@ -328,7 +330,7 @@ class Car:
                 def sf(t, s0=s0, s1=s1, ease=ease):
                     tt = t ** ease
                     return (s0[0] + (s1[0] - s0[0]) * tt, s0[1] + (s1[1] - s0[1]) * tt)
-                self.patch(mb, u0, u1, sf, tag)
+                self.patch(mb, u0, u1, sf, tag, eps=0.011 if tag.startswith("lit:") else 0.006)   # bulbs sit on their housing
             elif kind in ("fvent", "rvent"):   # ("fvent", tag, du, length, s0, s1)
                 _, tag, du, ln, s0, s1 = d[:6]
                 if kind == "fvent":
@@ -374,6 +376,8 @@ class Car:
         if bp: c += [bp * L - 0.012 * L, bp * L + 0.012 * L]
         sgs = p.get("side_glass_start")
         if sgs: c += [sgs * L]
+        pillars = p.get("pillars", [])          # extra side pillars: (u, half width, tag)
+        for pu, pw, _ in pillars: c += [(pu - pw) * L, (pu + pw) * L]
         st = merge_stations(c, L, 0.004 * L)
         st = [u for u in st if ws < u <= bw + 1e-9]
         if st[0] > ws + 0.01 * L: st.insert(0, ws + 0.004 * L)   # merge_stations drops it: closes the gap under the screen
@@ -407,13 +411,21 @@ class Car:
                     if um > sge_u: tag = "paint"
                     if sgs and um < sgs * L: tag = "paint"
                     if bp and abs(um - bp * L) < 0.012 * L: tag = "paint" if p.get("bpillar_paint", False) else "trim"
+                    for pu, pw, pt in pillars:
+                        if abs(um - pu * L) < pw * L: tag = pt
                 elif k == 2:
-                    tag = "paint"
+                    tag = p.get("frame_tag", "paint") if rf * 0.9 <= um <= max(sge_u, rr) else "paint"
                 else:
                     tag = p.get("roof_tag", "paint") if roofs <= um <= roofe else "glass"
                 a, b = rings[i][k], rings[i][k + 1]
                 c2, d = rings[i + 1][k + 1], rings[i + 1][k]
                 mb.quad(a, b, c2, d, tag, island=20)
+        if p.get("belt_strip"):                  # bright or black moulding along the window sill
+            import features
+            for i in range(len(st) - 1):
+                if st[i] < ws + 0.03 * L or st[i + 1] > sge_u + 1e-6: continue
+                a, b = rings[i][0], rings[i + 1][0]
+                features.beam(mb, (a[0], a[1] + 0.012 * H, a[2]), (b[0], b[1] + 0.012 * H, b[2]), 0.014 * self.W, 0.024 * H, p["belt_strip"], 23)
         last = rings[-1]
         if last[-1][1] - last[0][1] > 0.03 * H:
             u = last[0][2]

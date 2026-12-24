@@ -6,10 +6,10 @@
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="9_yftpp"]
-[ext_resource type="ArrayMesh" uid="uid://c2ykkyie4bjrq" path="res://Models/Cars/peugeot_607/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" uid="uid://4q10hkom8le1" path="res://Models/Cars/peugeot_607/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" uid="uid://c36ep7r24prsn" path="res://Models/Cars/peugeot_607/kit2.res" id="ud_kit2"]
-[ext_resource type="ArrayMesh" uid="uid://n7yklw8imvl0" path="res://Models/Cars/peugeot_607/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
@@ -112,11 +112,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.220623, -0.116357, -0.216763)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.220623, -0.116361, -0.216763)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.208612, -0.116357, -0.216763)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.208612, -0.116361, -0.216763)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

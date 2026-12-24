@@ -1,14 +1,22 @@
 [gd_scene load_steps=18 format=3 uid="uid://igmi87l80e4c"]
 
 [ext_resource type="Script" uid="uid://cikjntu0khfsj" path="res://Cars/granturismo_s_2009.gd" id="1_pgbem"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_3bwa2"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_3bwa2"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_lnxes"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_xx64w"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_b42kc"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/maserati_4200_gt/details.res" id="ud_details"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/maserati_4200_gt/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/maserati_4200_gt/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0.615686, 0.752941, 1)
@@ -146,11 +154,11 @@ transform = Transform3D(0, 0.10764, 0, 0.1188, 0, 0, 0, 0, -0.1188, 0.149903, 0.
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255742, 0.150598, 1.39237)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255742, 0.142945, 1.39237)
 script = ExtResource("3_3bwa2")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.253742, 0.150598, 1.39237)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.253742, 0.142945, 1.39237)
 script = ExtResource("3_3bwa2")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]

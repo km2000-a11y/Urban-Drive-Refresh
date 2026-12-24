@@ -99,6 +99,7 @@ var TEXT := {
 		"kuro_cup": "Kuro Cup",
 		"torque_monsters": "Torque Monsters",
 		"sports_roadster": "Sports Roadster",
+		"sports_wagon": "Sports Wagons",
 		# Championship screens
 		"reward_car": "Reward Car",
 		"cash_reward": "Cash Reward",
@@ -277,6 +278,7 @@ var TEXT := {
 		"kuro_cup": "Coupe Kuro",
 		"torque_monsters": "Monstres du Couple",
 		"sports_roadster": "Roadster Sportif",
+		"sports_wagon": "Breaks Sportifs",
 		# Championship screens
 		"reward_car": "Voiture récompense",
 		"cash_reward": "Récompense en argent",
@@ -455,6 +457,7 @@ var TEXT := {
 		"kuro_cup": "Kuro-Pokal",
 		"torque_monsters": "Drehmoment-Monster",
 		"sports_roadster": "Sport-Roadster",
+		"sports_wagon": "Sportkombis",
 		# Championship screens
 		"reward_car": "Belohnungsfahrzeug",
 		"cash_reward": "Geldbelohnung",
@@ -633,6 +636,7 @@ var TEXT := {
 		"kuro_cup": "Кубок Kuro",
 		"torque_monsters": "Монстры Крутящего Момента",
 		"sports_roadster": "Спортивные Родстеры",
+		"sports_wagon": "Спортивные Универсалы",
 		# Championship screens
 		"reward_car": "Призовой автомобиль",
 		"cash_reward": "Денежная награда",
@@ -811,6 +815,7 @@ var TEXT := {
 		"kuro_cup": "Kuro Kup",
 		"torque_monsters": "Čudovišta Obrtnog Momenta",
 		"sports_roadster": "Sportski Roadsteri",
+		"sports_wagon": "Sportski Karavani",
 		# Championship screens
 		"reward_car": "Nagradno vozilo",
 		"cash_reward": "Novčana nagrada",
@@ -989,6 +994,7 @@ var TEXT := {
 		"kuro_cup": "Copa Kuro",
 		"torque_monsters": "Monstruos del Par",
 		"sports_roadster": "Roadsters Deportivos",
+		"sports_wagon": "Familiares Deportivos",
 		# Championship screens
 		"reward_car": "Coche de Recompensa",
 		"cash_reward": "Recompensa en Efectivo",
@@ -1167,6 +1173,7 @@ var TEXT := {
 		"kuro_cup": "كأس كورو",
 		"torque_monsters": "وحوش العزم",
 		"sports_roadster": "رودستر رياضي",
+		"sports_wagon": "ستيشن رياضية",
 		# Championship screens
 		"reward_car": "سيارة الجائزة",
 		"cash_reward": "مكافأة نقدية",
@@ -1345,6 +1352,7 @@ var TEXT := {
 		"kuro_cup": "Kuro Kupası",
 		"torque_monsters": "Tork Canavarları",
 		"sports_roadster": "Spor Roadsterlar",
+		"sports_wagon": "Spor Station Wagonlar",
 		# Championship screens
 		"reward_car": "Ödül Aracı",
 		"cash_reward": "Nakit Ödülü",
@@ -1523,6 +1531,7 @@ var TEXT := {
 		"kuro_cup": "Kombe la Kuro",
 		"torque_monsters": "Wanyama wa Torque",
 		"sports_roadster": "Roadster za Michezo",
+		"sports_wagon": "Wagoni za Michezo",
 		# Championship screens
 		"reward_car": "Gari la Tuzo",
 		"cash_reward": "Tuzo ya Fedha",

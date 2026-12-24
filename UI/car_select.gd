@@ -47,6 +47,11 @@ var car_prices := {
 	# Urban Performance
 	"Schroder Prince": 95000,
 	"Sochaux Mistral": 58000,
+	"Strandberg Slipstream": 48000,
+	"Brutus Picador": 45000,
+	"Schroder Blitz": 62000,
+	"Eisenach Caracal": 56000,
+	"Kronstadt Viscount": 72000,
 	"Berkshire Ocelot": 88000,
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
@@ -82,9 +87,10 @@ var car_prices := {
 	"Mir Cars Athletic C70": 700000,
 	"Brutus Stormbird": 90000,
 	"Brutus Matador II": 120000,
-	"Kronstadt Vesper": 95000,
 	"Brutus Ambassador": 48000,
 	"Kronstadt Baron": 85000,
+	"Schroder Chancellor": 62000,
+	"Strandberg Admiral": 82000,
 	"Strandberg Jetstream": 40000,
 	"Zenith Panther": 85000,
 	"Berkshire Greyhound": 45000,
@@ -96,8 +102,10 @@ var car_prices := {
 	"Brutus Sunstrike": 52000,
 	"Eisenach Lynx": 92000,
 	"Berkshire Falcon": 84000,
+	"Kronstadt Regent": 90000,
 	"Kaze Sprite": 22000,
 	"Kuro Kitsune": 48000,
+	"Eisenach Margay": 52000,
 	"Tsubasa Raiden": 30000
 }
 var car_sell_prices := {
@@ -130,6 +138,11 @@ var car_sell_prices := {
 	# Urban Performance
 	"Schroder Prince": 71250,
 	"Sochaux Mistral": 43500,
+	"Strandberg Slipstream": 36000,
+	"Brutus Picador": 33750,
+	"Schroder Blitz": 46500,
+	"Eisenach Caracal": 42000,
+	"Kronstadt Viscount": 54000,
 	"Berkshire Ocelot": 66000,
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
@@ -165,9 +178,10 @@ var car_sell_prices := {
 	"Mir Cars Athletic C70": 525000,
 	"Brutus Stormbird": 67500,
 	"Brutus Matador II": 73500,
-	"Kronstadt Vesper": 71250,
 	"Brutus Ambassador": 36000,
 	"Kronstadt Baron": 63750,
+	"Schroder Chancellor": 46500,
+	"Strandberg Admiral": 61500,
 	"Strandberg Jetstream": 30000,
 	"Zenith Panther": 63750,
 	"Berkshire Greyhound": 33750,
@@ -179,8 +193,10 @@ var car_sell_prices := {
 	"Brutus Sunstrike": 39000,
 	"Eisenach Lynx": 69000,
 	"Berkshire Falcon": 63000,
+	"Kronstadt Regent": 67500,
 	"Kaze Sprite": 16500,
 	"Kuro Kitsune": 36000,
+	"Eisenach Margay": 39000,
 	"Tsubasa Raiden": 22500
 }
 
@@ -496,6 +512,46 @@ var car_colors = {
 	Color8(236,234,226),  # Porcelain White
 	Color8(120,140,152)   # Frost Blue
 ],
+"Strandberg Slipstream":[
+	Color8(120,124,128),  # Titan Grey (default)
+	Color8(16,16,18),  # Black
+	Color8(206,208,208),  # Silver
+	Color8(28,40,72),  # Nocturne Blue
+	Color8(120,18,26),  # Laser Red
+	Color8(200,196,180)  # Parchment Silver
+],
+"Brutus Picador":[
+	Color8(16,52,140),  # Performance Blue (default)
+	Color8(150,14,24),  # Infra Red
+	Color8(18,18,20),  # Panther Black
+	Color8(190,194,198),  # Moondust Silver
+	Color8(84,90,96),  # Machine Grey
+	Color8(238,238,234)  # Diamond White
+],
+"Schroder Blitz":[
+	Color8(232,190,20),  # Imola Yellow (default)
+	Color8(20,48,148),  # Nogaro Blue
+	Color8(16,16,18),  # Brilliant Black
+	Color8(188,190,192),  # Avus Silver
+	Color8(150,16,24),  # Laser Red
+	Color8(30,62,48)  # Cactus Green
+],
+"Eisenach Caracal":[
+	Color8(44,58,84),  # Orient Blue (default)
+	Color8(18,18,20),  # Black Sapphire
+	Color8(176,178,180),  # Titanium Silver
+	Color8(82,86,90),  # Titanium Grey
+	Color8(236,236,232),  # Alpine White
+	Color8(92,34,40)  # Chiaretto Red
+],
+"Kronstadt Viscount":[
+	Color8(172,176,180),  # Brilliant Silver (default)
+	Color8(14,14,16),  # Obsidian Black
+	Color8(34,44,70),  # Tansanite Blue
+	Color8(92,96,98),  # Tectite Grey
+	Color8(58,72,66),  # Vanadium Green
+	Color8(238,238,234)  # Alabaster White
+],
 "Sochaux Mistral":[
 	Color8(150,152,156),  # Aluminium Grey (default)
 	Color8(16,16,18),     # Obsidian Black
@@ -665,6 +721,14 @@ var car_colors = {
 	Color8(0,90,180),
 	Color8(200,40,40)
 ],
+"Kronstadt Regent":[
+	Color8(176,180,184),  # Brilliant Silver (default)
+	Color8(14,14,16),     # Black
+	Color8(146,16,26),    # Imperial Red
+	Color8(26,36,66),     # Azurite Blue
+	Color8(240,240,236),  # Polar White
+	Color8(28,62,52)      # Brilliant Emerald
+],
 "Berkshire Falcon":[
 	Color8(12,52,32),     # British Racing Green (default)
 	Color8(185,186,182),  # Platinum Silver
@@ -820,15 +884,6 @@ var car_colors = {
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
 	],
-	"Kronstadt Vesper":[
-		Color8(172,175,180),   # Brilliant Silver (default)
-		Color8(18,18,20),      # Obsidian Black
-		Color8(236,236,232),   # Alabaster White
-		Color8(150,15,20),     # Mars Red
-		Color8(92,96,102),     # Tectite Grey
-		Color8(30,50,110),     # Capri Blue
-		Color8(190,180,160)    # Desert Silver
-	],
 	"Brutus Ambassador":[
 		Color8(18,18,20),      # Black Clearcoat (default)
 		Color8(180,182,186),   # Silver Frost
@@ -837,6 +892,22 @@ var car_colors = {
 		Color8(205,195,170),   # Light Parchment
 		Color8(60,62,66),      # Deep Charcoal
 		Color8(20,30,60)       # Midnight Blue
+	],
+	"Schroder Chancellor":[
+		Color8(24,58,50),     # Cactus Green (default)
+		Color8(178,182,186),  # Polished Aluminium
+		Color8(18,18,20),     # Brilliant Black
+		Color8(26,36,72),     # Santorin Blue
+		Color8(96,22,34),     # Ruby Red
+		Color8(236,236,232)   # Casablanca White
+	],
+	"Strandberg Admiral":[
+		Color8(70,58,50),     # Oyster Brown (default)
+		Color8(18,18,20),     # Black Sapphire
+		Color8(182,186,190),  # Electric Silver
+		Color8(34,46,70),     # Caspian Blue
+		Color8(236,236,232),  # Ice White
+		Color8(196,182,156)   # Seashell
 	],
 	"Kronstadt Baron":[
 		Color8(18,18,20),      # Obsidian Black (default)
@@ -930,6 +1001,14 @@ var car_colors = {
 		Color8(30,60,130),     # Crystal Blue
 		Color8(95,98,102)      # Titanium Gray
 	],
+	"Eisenach Margay":[
+		Color8(196,30,34),    # Henna Red (default)
+		Color8(238,238,234),  # Alpine White
+		Color8(18,18,20),     # Diamond Black
+		Color8(176,180,184),  # Salmon Silver
+		Color8(38,58,104),    # Royal Blue
+		Color8(236,196,40)    # Dakar Yellow
+	],
 	"Kuro Kitsune":[
 		Color8(185,18,24),     # Super Red (default)
 		Color8(15,15,17),      # Black
@@ -978,7 +1057,6 @@ var compact_list = [
 var urban_list = [
 	"Brutus Mammoth",
 	"Berkshire Greyhound",
-	"Strandberg Predator",
 	"Zenith Panther",
 	"Zenith Centerback",
 	"Kronstadt Atrocity",
@@ -1010,14 +1088,26 @@ var luxury_boat_list = [
 	"Zenith Diplomat",
 	"Brutus Miami",
 	"Brutus Ambassador",
-	"Kronstadt Baron"
+	"Kronstadt Baron",
+	"Schroder Chancellor",
+	"Strandberg Admiral"
+]
+
+var sports_wagon_list = [
+	"Strandberg Predator",
+	"Strandberg Slipstream",
+	"Brutus Picador",
+	"Schroder Blitz",
+	"Eisenach Caracal",
+	"Kronstadt Viscount"
 ]
 
 var lightweight_scouts_list = [
 	"Tsubasa Raiden",
 	"Kestrel Seabird",
 	"Kaze Sprite",
-	"Kuro Kitsune"
+	"Kuro Kitsune",
+	"Eisenach Margay"
 ]
 
 var sports_roadster_list = [
@@ -1025,7 +1115,8 @@ var sports_roadster_list = [
 	"Kestrel Speedster",
 	"Brutus Stormbird",
 	"Eisenach Lynx",
-	"Berkshire Falcon"
+	"Berkshire Falcon",
+	"Kronstadt Regent"
 ]
 
 var sport_list = [
@@ -1034,7 +1125,6 @@ var sport_list = [
 	"Brutus Matador II",
 	"Schroder Comet",
 	"Berkshire Blunt",
-	"Kronstadt Vesper",
 	"Berkshire Ocelot"
 ]
 
@@ -1267,14 +1357,6 @@ var urban_racers = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
-	"Strandberg Predator":[
-		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
-		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
-		"ENGINE: L5 2.3L", "ASPIRATION: Turbo",
-		"TORQUE: 350 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
 	"Zenith Panther":[
 		"", "Country: Japan", "HP: 400", "WEIGHT: 2650 KG",
 		"0-100 KM/H: 6.2s", "TOP SPEED: 243 KM/H",
@@ -1307,6 +1389,51 @@ var urban_racers = {
 		"0-100 KM/H: 6.2s", "TOP SPEED: 240 KM/H",
 		"ENGINE: V8 5.3L", "ASPIRATION: NA", "TORQUE: 438 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
+}
+
+var sports_wagon = {
+	"Strandberg Predator":[
+		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
+		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
+		"ENGINE: L5 2.3L", "ASPIRATION: Turbo",
+		"TORQUE: 350 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Strandberg Slipstream":[
+		"", "Country: Sweden", "HP: 260", "WEIGHT: 1655 KG",
+		"0-100 KM/H: 7.2s", "TOP SPEED: 245 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Brutus Picador":[
+		"", "Country: USA", "HP: 226", "WEIGHT: 1540 KG",
+		"0-100 KM/H: 7.7s", "TOP SPEED: 241 KM/H",
+		"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 280 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Schroder Blitz":[
+		"", "Country: Germany", "HP: 265", "WEIGHT: 1540 KG",
+		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 2.7L", "ASPIRATION: Twin-Turbo", "TORQUE: 400 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Eisenach Caracal":[
+		"", "Country: Germany", "HP: 218", "WEIGHT: 1760 KG",
+		"0-100 KM/H: 7.4s", "TOP SPEED: 241 KM/H",
+		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kronstadt Viscount":[
+		"", "Country: Germany", "HP: 306", "WEIGHT: 1790 KG",
+		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1343,6 +1470,20 @@ var luxury_boat = {
 		"0-100 KM/H: 7.9s", "TOP SPEED: 235 KM/H",
 		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Schroder Chancellor":[
+		"", "Country: Germany", "HP: 300", "WEIGHT: 1750 KG",
+		"0-100 KM/H: 7.3s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 400 NM",
+		"TRANSMISSION: ALL-WHEEL DRIVE"
+	],
+
+	"Strandberg Admiral":[
+		"", "Country: Sweden", "HP: 304", "WEIGHT: 1817 KG",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L6 3.0L", "ASPIRATION: Turbo", "TORQUE: 440 NM",
+		"TRANSMISSION: ALL-WHEEL DRIVE"
 	]
 }
 
@@ -1365,6 +1506,13 @@ var lightweight_scouts = {
 		"", "Country: Japan", "HP: 142", "WEIGHT: 1100 KG",
 		"0-100 KM/H: 8.5s", "TOP SPEED: 205 KM/H",
 		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 168 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Eisenach Margay":[
+		"", "Country: Germany", "HP: 200", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 235 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: NA", "TORQUE: 240 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1402,6 +1550,13 @@ var sports_roadster = {
 		"", "Country: Germany", "HP: 286", "WEIGHT: 1860 KG",
 		"0-100 KM/H: 6.7s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 580 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kronstadt Regent":[
+		"", "Country: Germany", "HP: 320", "WEIGHT: 1835 KG",
+		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 470 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1446,13 +1601,6 @@ var sport = {
 		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
 		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kronstadt Vesper":[
-		"", "Country: Germany", "HP: 306", "WEIGHT: 1570 KG",
-		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1669,6 +1817,9 @@ func _ready():
 		$Control/ClassList/LuxuryBoats.disabled = \
 			not _class_has_eligible(luxury_boat_list)
 
+		$Control/ClassList/SportsWagons.disabled = \
+			not _class_has_eligible(sports_wagon_list)
+
 		$Control/ClassList/TorqueMonsters.disabled = \
 			not _class_has_eligible(
 				torque_monsters_list
@@ -1728,6 +1879,11 @@ var car_scene_paths = {
 	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
 	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
 	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
+	"Strandberg Slipstream":"res://Cars/saab_95_sportcombi.tscn",
+	"Brutus Picador":"res://Cars/ford_mondeo_st220_estate.tscn",
+	"Schroder Blitz":"res://Cars/audi_s4_avant_b5.tscn",
+	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
+	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
 	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
@@ -1741,6 +1897,7 @@ var car_scene_paths = {
 	"Kronstadt Atrocity":"res://Cars/mercedes_ml55.tscn",
 
 	"Berkshire Falcon":"res://Cars/jaguar_xk8_convertible.tscn",
+	"Kronstadt Regent":"res://Cars/mercedes_sl500_r129.tscn",
 	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
@@ -1776,20 +1933,22 @@ var car_scene_paths = {
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
 	"Brutus Stormbird":"res://Cars/ford_thunderbird.tscn",
 	"Brutus Matador II":"res://Cars/ford_taurus_sho_2011.tscn",
-	"Kronstadt Vesper":"res://Cars/mercedes_clk500.tscn",
 	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
+	"Schroder Chancellor":"res://Cars/audi_a8_d2.tscn",
+	"Strandberg Admiral":"res://Cars/volvo_s80_t6.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
 	"Zenith Panther":"res://Cars/infiniti_qx56.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
 	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
-	"Schroder Smokescreen":"res://Cars/audi_a4_tdi.tscn",
+	"Schroder Smokescreen":"res://Cars/vw_golf_mk5.tscn",
 	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
 	"Eisenach Lynx":"res://Cars/bmw_635d_cab.tscn",
 	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
 	"Kuro Kitsune":"res://Cars/toyota_mr2_sw20.tscn",
+	"Eisenach Margay":"res://Cars/bmw_m3_e30.tscn",
 	"Tsubasa Raiden":"res://Cars/honda_civic_type_r.tscn"
 
 }
@@ -1838,9 +1997,10 @@ func _get_filtered_list(raw_list: Array) -> Array:
 	# Road Challenge
 	if GameMode.game_mode == "Road Challenge":
 		var filtered := []
+		var unlock_class: String = "urban" if car_class == "sports_wagon" else car_class
 
 		for car_name in raw_list:
-			if RoadChallengeSave.unlocked.get(car_class, false):
+			if RoadChallengeSave.unlocked.get(unlock_class, false):
 				filtered.append(car_name)
 
 		return filtered
@@ -1879,6 +2039,8 @@ func get_base_stats_for(name: String) -> Array:
 		return sports_roadster[name]
 	if lightweight_scouts.has(name):
 		return lightweight_scouts[name]
+	if sports_wagon.has(name):
+		return sports_wagon[name]
 	if luxury_boat.has(name):
 		return luxury_boat[name]
 	if sedans.has(name):
@@ -2514,6 +2676,7 @@ func _update_class_locks():
 		$Control/ClassList/CompactCars.disabled = not RoadChallengeSave.unlocked["compact"]
 		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
+		$Control/ClassList/SportsWagons.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
 		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
 		$Control/ClassList/SportsRoadsters.disabled = not RoadChallengeSave.unlocked.get("sports_roadster", false)
 		$Control/ClassList/LightweightScouts.disabled = not RoadChallengeSave.unlocked.get("lightweight_scouts", false)
@@ -2618,6 +2781,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return lightweight_scouts_list
 		"luxury_boat":
 			return luxury_boat_list
+		"sports_wagon":
+			return sports_wagon_list
 		"torque_monsters":
 			return torque_monsters_list
 		"everyman":
@@ -2931,6 +3096,18 @@ func _on_luxury_boats_pressed() -> void:
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
+func _on_sports_wagons_pressed() -> void:
+	car_class = "sports_wagon"
+
+	var list = _get_filtered_list(sports_wagon_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(get_base_stats_for(car_name), car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
 func _on_lightweight_scouts_pressed() -> void:
 	car_class = "lightweight_scouts"
 
@@ -3054,7 +3231,6 @@ func car_has_bodykits() -> bool:
 		"Brutus Matador",
 		"Brutus Stormbird",
 		"Brutus Matador II",
-		"Kronstadt Vesper",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
@@ -3068,9 +3244,18 @@ func car_has_bodykits() -> bool:
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Berkshire Falcon",
+		"Kronstadt Regent",
 		"Sochaux Mistral",
 		"Mir Cars Meridian",
 		"Kuro Kitsune",
 		"Schroder Smokescreen",
-		"Berkshire Ocelot"
+		"Berkshire Ocelot",
+		"Strandberg Slipstream",
+		"Brutus Picador",
+		"Schroder Blitz",
+		"Eisenach Caracal",
+		"Kronstadt Viscount",
+		"Eisenach Margay",
+		"Schroder Chancellor",
+		"Strandberg Admiral"
 	]

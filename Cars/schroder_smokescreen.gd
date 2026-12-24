@@ -1,6 +1,6 @@
 extends CarController
 
-# 1998 Audi A4 (B5) 1.9 TDI, chipped to 250 hp: every bit of it through the front wheels.
+# 2004 Volkswagen Golf (Mk5) 1.9 TDI, chipped to 250 hp: every bit of it through the front wheels.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Schroder Smokescreen"

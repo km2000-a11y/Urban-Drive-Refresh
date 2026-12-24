@@ -1,14 +1,22 @@
 [gd_scene load_steps=18 format=3 uid="uid://bh6i0v8m5aont"]
 
 [ext_resource type="Script" uid="uid://c7j4r626feeqh" path="res://Cars/aston_db9_2007.gd" id="1_mmf8n"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_mmf8n"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_ati5w"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_mmf8n"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_tf7do"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_q8w4g"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/aston_martin_db9/details.res" id="ud_details"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/aston_martin_db9/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://dqetdqr7jpg4r" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/aston_martin_db9/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.180392, 0.211765, 0.25098, 1)
@@ -146,11 +154,11 @@ transform = Transform3D(0, 0.10764, 0, 0.1224, 0, 0, 0, 0, -0.1224, 0.160039, 0.
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26344, 0.1507, 1.4252)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26344, 0.150768, 1.4252)
 script = ExtResource("3_tf7do")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26144, 0.1507, 1.42521)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26144, 0.150768, 1.42521)
 script = ExtResource("3_tf7do")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]

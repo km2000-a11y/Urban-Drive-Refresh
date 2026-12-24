@@ -19,73 +19,78 @@ offset_bottom = 374.0
 
 [node name="SUV" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "4x4 SUV"
 
 [node name="MuscleCars" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Muscle Cars"
 
 [node name="CompactCars" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Compact Cars"
 
 [node name="LightweightScouts" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Lightweight Goblins"
 
 [node name="Everyman" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Everyman Performance Cars"
 
 [node name="LuxuryBoats" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Luxury Boats"
 
 [node name="Sedans" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Executive Cars"
 
 [node name="UrbanRacers" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Urban Performance Cars"
+
+[node name="SportsWagons" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Sports Wagons"
 
 [node name="SportCoupe" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Sport Coupe"
 
 [node name="SportsRoadsters" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Sports Roadsters"
 
 [node name="SportRacing" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Sport Racing"
 
 [node name="Supercars" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Supercars"
 
 [node name="TrackCars" type="Button" parent="Control/ClassList"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Track Cars"
 
 [node name="TorqueMonsters" type="Button" parent="Control/ClassList"]
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "Torque Monsters
 "
 
@@ -368,6 +373,7 @@ offset_bottom = 614.0
 [connection signal="pressed" from="Control/ClassList/LuxuryBoats" to="." method="_on_luxury_boats_pressed"]
 [connection signal="pressed" from="Control/ClassList/Sedans" to="." method="_on_sedans_pressed"]
 [connection signal="pressed" from="Control/ClassList/UrbanRacers" to="." method="_on_urban_racers_pressed"]
+[connection signal="pressed" from="Control/ClassList/SportsWagons" to="." method="_on_sports_wagons_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportCoupe" to="." method="_on_sport_coupe_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportsRoadsters" to="." method="_on_sports_roadsters_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportRacing" to="." method="_on_sport_racing_pressed"]

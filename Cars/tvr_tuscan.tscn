@@ -16,7 +16,7 @@
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/tvr_tuscan/details.res" id="ud_details"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.470588, 0, 0.313726, 1)
@@ -154,27 +154,27 @@ transform = Transform3D(0, 0.10764, 0, 0.1152, 0, 0, 0, 0, -0.1152, 0.17106, 0.3
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277342, 0.138016, 1.34399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277342, 0.138325, 1.34399)
 script = ExtResource("3_o4kfk")
 
 [node name="MeshInstance3D21" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229342, 0.138016, 1.34399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229342, 0.138325, 1.34399)
 script = ExtResource("3_o4kfk")
 
 [node name="MeshInstance3D22" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229342, 0.138016, 1.34399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229342, 0.138325, 1.34399)
 script = ExtResource("3_o4kfk")
 
 [node name="MeshInstance3D24" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229342, 0.138016, 1.34399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229342, 0.138325, 1.34399)
 script = ExtResource("3_o4kfk")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277342, 0.138016, 1.34399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277342, 0.138325, 1.34399)
 script = ExtResource("3_o4kfk")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277342, 0.138016, 1.34399)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277342, 0.138325, 1.34399)
 script = ExtResource("3_o4kfk")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]

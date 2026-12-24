@@ -124,12 +124,12 @@ visible = false
 mesh = ExtResource("ud_kit2")
 
 [node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.3861, 0, 0.3861, 0, -0.3861, 0, 0, 0.368044, 0.100774, 0.197484)
+transform = Transform3D(0, 0, 0.3861, 0, 0.3861, 0, -0.3861, 0, 0, 0.368044, 0.100655, 0.197484)
 material_override = SubResource("StandardMaterial3D_v7ldy")
 mesh = SubResource("TextMesh_1vobb")
 
 [node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.3861, 0, 0.3861, 0, 0.3861, 0, 0, -0.290044, 0.100774, 0.197484)
+transform = Transform3D(0, 0, -0.3861, 0, 0.3861, 0, 0.3861, 0, 0, -0.290044, 0.100655, 0.197484)
 material_override = SubResource("StandardMaterial3D_v7ldy")
 mesh = SubResource("TextMesh_1vobb")
 

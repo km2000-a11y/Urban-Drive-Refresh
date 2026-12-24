@@ -113,11 +113,11 @@ mesh = ExtResource("ud_shell")
 mesh = ExtResource("ud_details")
 
 [node name="MeshInstance3D14" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.234858, 0.258412, 0.996461)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.234858, 0.295535, 0.996461)
 script = ExtResource("3_57b4m")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21304, 0.258412, 0.996461)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21304, 0.295535, 0.996461)
 script = ExtResource("3_57b4m")
 
 [node name="BodyKit1" type="Node3D" parent="ModelRoot"]
@@ -127,12 +127,12 @@ visible = false
 mesh = ExtResource("ud_kit1")
 
 [node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
-transform = Transform3D(0, 0, 0.219375, 0, 0.32175, 0, -0.17875, 0, 0, 0.318731, 0.137159, 0.399359)
+transform = Transform3D(0, 0, 0.219375, 0, 0.32175, 0, -0.17875, 0, 0, 0.318731, 0.134511, 0.399359)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 
 [node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
-transform = Transform3D(0, 0, -0.219375, 0, 0.32175, 0, 0.17875, 0, 0, -0.296913, 0.137159, 0.399358)
+transform = Transform3D(0, 0, -0.219375, 0, 0.32175, 0, 0.17875, 0, 0, -0.296913, 0.134511, 0.399358)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 
@@ -143,12 +143,12 @@ visible = false
 mesh = ExtResource("ud_kit2")
 
 [node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.219375, 0, 0.32175, 0, -0.17875, 0, 0, 0.318731, 0.137159, 0.399359)
+transform = Transform3D(0, 0, 0.219375, 0, 0.32175, 0, -0.17875, 0, 0, 0.318731, 0.134511, 0.399359)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 
 [node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.219375, 0, 0.32175, 0, 0.17875, 0, 0, -0.296913, 0.137159, 0.399358)
+transform = Transform3D(0, 0, -0.219375, 0, 0.32175, 0, 0.17875, 0, 0, -0.296913, 0.134511, 0.399358)
 material_override = SubResource("StandardMaterial3D_p5ybw")
 mesh = SubResource("TextMesh_dva8b")
 

@@ -10,7 +10,7 @@
 [ext_resource type="ArrayMesh" path="res://Models/Cars/mazdaspeed_6/kit1.res" id="ud_kit1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/mazdaspeed_6/kit2.res" id="ud_kit2"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/mazdaspeed_6/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://dqetdqr7jpg4r" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
@@ -112,11 +112,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.213625, -0.118328, -0.239803)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.213625, -0.141688, -0.239803)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.201613, -0.118328, -0.239803)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.201613, -0.141688, -0.239803)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

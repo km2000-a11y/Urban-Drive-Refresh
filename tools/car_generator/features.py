@@ -245,12 +245,12 @@ def wing(car, mb, u, h, chord, span, tag="trim", plate_tag=None):
     ys = car.top_y_at(u0 + chord * 0.4 * L, xs)
     box(mb, (xs - 0.01 * W, ys - 0.01 * H, u0 + chord * 0.25 * L), (xs + 0.01 * W, y0, u0 + chord * 0.65 * L), tag, 842)
 
-def roof_wing(car, mb, tag="trim"):
-    """roof-edge spoiler for estates/hatches."""
+def roof_wing(car, mb, tag="trim", at="bw", span=0.8):
+    """roof-edge spoiler for estates/hatches (at="rr" when one raked window fills the tailgate)."""
     p, L, H, W = car.p, car.L, car.H, car.W
-    u = p["bw"] * L
+    u = p[at] * L
     y = car._gh_roof(u - 0.01 * L) + p.get("roof_crown", .025) * H * 0.5
-    box(mb, (0.0, y - 0.01 * H, u - 0.045 * L), (car.half_w(u) * 0.8, y + 0.02 * H, u + 0.02 * L), tag, 850, open_x0=True)
+    box(mb, (0.0, y - 0.01 * H, u - 0.045 * L), (car.half_w(u) * span, y + 0.02 * H, u + 0.02 * L), tag, 850, open_x0=True)
 
 def hood_scoop(car, mb, tag="trim", big=False):
     p, L, H, W = car.p, car.L, car.H, car.W

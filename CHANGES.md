@@ -116,7 +116,13 @@ Changes on top of the original commit (`3rtr`).
 - New car: Berkshire Ocelot (2009 Jaguar XF 3.0 V6 Diesel S, 275 hp, 600 Nm, rear-wheel drive, 1820 kg, 0-100 6.4 s) in Sport Coupe, with a new body, seven colours and two body kits.
 - Zenith Panther is now a 2012 Infiniti QX56 instead of an FX37: new full-size SUV body and kits, 5.6 L V8, 400 hp, 560 Nm, AWD, 2650 kg, 0-100 6.2 s, 243 km/h. It moves from the V6 cup to V8 Fury and leaves Under 400 HP.
 - Car select shows the real figures for the Zenith Panther (0-100 6.2 s, 243 km/h) and Eisenach Lynx (0-100 6.7 s).
-- Schroder Smokescreen is now a 1998 Audi A4 1.9 TDI instead of an A3: new saloon body and kits, 1240 kg; everything else about it is the same.
+- Schroder Smokescreen is now a 2004 VW Golf Mk5 1.9 TDI (first an Audi A3, then an A4): new hatchback body and kits, 1240 kg; everything else about it is the same.
+- Kronstadt Vesper (Mercedes CLK500) is gone. New in Sports Roadsters: Kronstadt Regent (1996 Mercedes-Benz SL 500 R129, 320 hp, 470 Nm, 1835 kg, 0-100 6.5 s). Anyone who owned the Vesper gets the Regent instead.
+- 31 saloons, coupes, GTs and the Strandberg Predator are easier to tell apart: each has its own roofline, window shape, trim (chrome or black window frames, side strips, two-tone sills) and, for most GTs, new headlights. Tail lamps no longer spill red onto the shoulders.
+- Two new Luxury Boats, each with its own body, six colours and two body kits: Schroder Chancellor (1997 Audi A8 4.2 quattro, 300 hp, 400 Nm, 1750 kg, 0-100 7.3 s) and Strandberg Admiral (2010 Volvo S80 T6 AWD Executive, 304 hp, 440 Nm, 1817 kg, 0-100 6.7 s).
+- New in Lightweight Goblins: Eisenach Margay (1988 BMW M3 E30, 200 hp, 240 Nm, rear-wheel drive, 1165 kg, 0-100 6.7 s), with its own boxy body, six colours and two body kits.
+- New car class: Sports Wagons, with its own button on car select. Strandberg Predator (Volvo 850R) moves there from Urban Performance. In Road Challenge it unlocks together with Urban Performance.
+- Five new Sports Wagons, each with its own body, six colours and two body kits: Strandberg Slipstream (2006 Saab 9-5 Aero SportCombi, 260 hp, 350 Nm, 1655 kg, 0-100 7.2 s); Brutus Picador (2004 Ford Mondeo ST220 Estate, 226 hp, 280 Nm, 1540 kg, 0-100 7.7 s); Schroder Blitz (1999 Audi S4 Avant (B5), 265 hp, 400 Nm, 1540 kg, 0-100 5.7 s); Eisenach Caracal (2004 BMW 530d Touring (E61), 218 hp, 500 Nm, 1760 kg, 0-100 7.4 s); Kronstadt Viscount (2004 Mercedes-Benz E 500 Estate (S211), 306 hp, 460 Nm, 1790 kg, 0-100 6.5 s).
 - Diesel cars belch black soot when floored, pulling away and after gear changes.
 - Strandberg Courier (Volvo S40 D5) moved from Everyman Performance to Compact, and into Street Tuners.
 
