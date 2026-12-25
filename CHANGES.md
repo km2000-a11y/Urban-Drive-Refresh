@@ -159,15 +159,17 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## AI and traffic
 - AI racers see slower traffic about 3.5 seconds ahead along the road (it was 45 m in front of the nose), pick the part of the road with a clear gap early, and brake only when there is none. In test races they hit traffic about half as often per km, and about 70% less often at speed.
-- Opponents start much farther apart in Normal Race and Elimination: 40 m between them and 70 m from you to the nearest (both were 18 m), so the leader starts 310 m ahead. Duel opponents start 70 m ahead. The first Elimination knockout comes after 40 s instead of 20 s, so you have time to catch someone.
-- An AI racer that gets more than 340 m ahead of the player eases off, more the bigger the lead (up to 50% on Easy, 42% on Normal, 28% on Hard), and saves its nitro. The spread on the starting grid doesn't trigger it.
-- An AI racer that hits a civilian car knocks it aside and drives on with 70% (Easy), 80% (Normal) or 88% (Hard) of its speed, less lost in a glancing hit. It used to stop dead behind the car and hand the player the place. Police are still stopped by traffic.
+- Opponents start much farther apart in Normal Race and Elimination: 75 m between them and 130 m from you to the nearest (both were 18 m), so the leader starts 580 m ahead. Duel opponents start 130 m ahead. The first Elimination knockout comes after 60 s and the rest every 25 s (all were 20 s), so you have time to catch someone.
+- Opponents fight back. One you are about to pass speeds up (up to 35% more acceleration, 10% more top speed, faster cornering); each gives way at its own point in the race, the leader only near the end. Ones you have passed chase you down. Easy softens both, Hard sharpens them.
+- The field stays strung out around you: the nearest opponent ahead eases off beyond 160 m, each one further up 75 m later (up to 50% on Easy, 42% on Normal, 28% on Hard), so there is always someone to catch and the leaders don't vanish.
+- An AI racer that hits a civilian car knocks it aside and drives on with 70% (Easy), 80% (Normal) or 88% (Hard) of its speed, less lost in a glancing hit. It used to stop dead behind the car and hand the player the place.
 - AI racers drive round a racer that has stopped in front of them instead of queueing behind it.
 
 ## Heavy cars bully light ones
 - Car-to-car hits are split by weight, tilted toward the heavier car: a car twice as heavy gives the other about 80% of the hit. Light cars get shoved aside and turned; heavy cars barely notice and keep their speed. Cars of similar weight trade evenly.
 - The shove now lasts (it was wiped out within a few frames), and hitting another car no longer throws a light car backwards or stops the hitter dead.
 - The Weight Reduction upgrade makes a car easier to push around.
+- Cars from about 1,550 kg shove civilian traffic aside instead of stopping dead, for you and the police too; at 2,400 kg and up a square hit costs only about 10% of your speed. Lighter cars are still stopped by it.
 
 ## Two new cars, and a new Haymaker
 - Haechi Exodus (2010 Hyundai Genesis Coupe 3.8, V6, 306 hp, 0-100 5.9 s, 240 km/h) in Sport Coupe, and Kuro Zephyr (2007 Lexus IS350, V6, 306 hp, 0-100 5.6 s, 229 km/h) in Urban Performance, replacing the unused IS250 of that name. Each has its own body, six colours and two body kits.
