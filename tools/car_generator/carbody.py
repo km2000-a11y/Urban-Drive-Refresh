@@ -309,10 +309,12 @@ class Car:
             elif name == "exhaust": features.exhausts(self, mb, *args)
             elif name == "side_exhaust": features.side_exhaust(self, mb)
             elif name == "scoop": features.hood_scoop(self, mb, "paint", *args)
+            elif name == "push_bumper": features.push_bumper(self, mb)
         full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
         self._plate(full)
         for ex in p.get("extras", []):
             if ex == "spare": features.spare_on_tailgate(self, full)
+            if ex[0] == "lightbar": features.lightbar(self, full, *ex[1:])
         if p["kind"] == "roadster" and p.get("driver", True):
             features.driver(self, full)
         return full

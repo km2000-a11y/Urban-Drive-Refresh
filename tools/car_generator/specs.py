@@ -876,3 +876,84 @@ for _n, _o in LOOK.items():
     _dec = spec_decals(_c[1], _c[8]) if "decals" not in _c[8] else _c[8]["decals"]
     _new["decals"] = [_low_lamp(d) for d in _dec if not (d[0] == "patch" and d[1] in _drop)] + _o.get("+decals", [])
     CARS[_n] = _c[:8] + (_new,)
+
+# ---------------------------------------------------------------- police cars (Cop Chase, one per country)
+# Plain lettering and colour bands only: no maker's badges, no real force's crest.
+def _band(tag, lo, hi, a=.325, b=.665): return P(tag, a, b, (lo, hi), (lo, hi))
+def _checks(cols, lo, hi, n, a=.325, b=.665):
+    """two rows of alternating blocks"""
+    out, m, d = [], (lo + hi) / 2, (b - a) / n
+    for i in range(n):
+        for row, (s0, s1) in enumerate(((lo, m), (m, hi))):
+            out.append(P(cols[(i + row) % 2], a + d * i, a + d * (i + 1), (s0, s1), (s0, s1)))
+    return out
+
+CARS.update({
+ # 1989 Lada 2107: small upright box, big plain bright grille between square lamps, tall glass.
+ "Volzhsky Patrol":  ("police_lada_2107", "box_sedan", 4.145, 1.62, 1.44, 2.424, 0.68, 0.59, dict(rho=.10, tumble=.20, ws=.33, rf=.435, rr=.72, bw=.80, ws_curve=.05, rear_curve=.0, roof_drop=.01,
+        side_glass_end=.10, bpillar=.545, pillars=[(.69, .010, "trim")], nose_top=.60, hood_f=.625, hood_u=.03, cowl=.66, belt_r=.665, deck=.67, tail_top=.655, nose_round=.05, tail_round=.04, nose_pinch=.03, tail_pinch=.02,
+        sill=.17, frame_tag="chrome", chin="paint", rear_chin="paint", wheel="dish", tire_w=.17, extras=[("lightbar", "2a6bff", "2a6bff"), ("exhaust", 1, .30, .06, .02)],
+        decals=[F("chrome", rrect(0, .70, 1.88, .36, .10), 1), F("grille", rrect(0, .70, .84, .30, .08), 2), F("headlight", rrect(.685, .70, .44, .29, .12), 2), F("lit:ffffff", rrect(.64, .70, .27, .22, .2), 3), F("lit:e0861c", rrect(.875, .70, .07, .26, .2), 3),
+                F("chrome", rrect(0, .30, 1.92, .13, .2), 1), F("trim", rrect(0, .30, 1.84, .05, .3), 2),
+                _band("col:1b3f9c", .16, .42),
+                R("taillight", rrect(.74, .68, .40, .24, .12), 1), R("lit:e0861c", rrect(.88, .68, .11, .20, .1), 2), R("lit:ffffff", rrect(.60, .63, .11, .11, .1), 2),
+                R("chrome", rrect(0, .29, 1.92, .13, .2), 1), R("trim", rrect(0, .29, 1.84, .05, .3), 2)])),
+ # 2005 Mitsubishi Lancer: neat small saloon with a short tail; plain two-slot face of our own.
+ "Hoshi Patrulla":   ("police_lancer", "sedan", 4.535, 1.695, 1.445, 2.60, 0.90, 0.62, dict(rho=.60, tumble=.30, ws=.315, rf=.45, rr=.715, bw=.845, ws_curve=.30, rear_curve=.12, roof_drop=.025, side_glass_end=.25, bpillar=.545,
+        pillars=[(.695, .011, "trim")], nose_top=.55, hood_f=.60, hood_u=.05, cowl=.655, belt_r=.68, deck=.705, tail_top=.68, nose_round=.11, tail_round=.07, nose_pinch=.09, tail_pinch=.04, frame_tag="trim", chin="paint", rear_chin="paint",
+        wheel="spoke7", tire_w=.20, extras=[("lightbar", "ff1a1a", "1a4dff"), ("exhaust", 1, .32, .06, .022)],
+        decals=[F("trim", [(.42, .60), (.93, .64), (.95, .86), (.50, .82)], 1), F("headlight", [(.45, .62), (.91, .66), (.925, .84), (.52, .80)], 2), F("lit:ffffff", ellipse(.66, .725, .18, .13, 14), 3), F("lit:e0861c", rrect(.86, .75, .06, .11, .3), 3),
+                F("grille", rrect(0, .76, .70, .07, .4), 1), F("grille", rrect(0, .64, .62, .07, .4), 1), F("trim", rrect(0, .27, 1.1, .17, .3), 1), F("trim", ellipse(.74, .27, .20, .16, 12), 1), F("lit:f2f5fa", ellipse(.74, .27, .12, .10, 12), 2),
+                _band("col:0f7a3c", .13, .40), _band("col:f4f4f0", .105, .125),
+                R("taillight", [(.52, .60), (.94, .60), (.95, .86), (.60, .84)], 1), R("lit:ffffff", rrect(.64, .68, .10, .09, .2), 2), R("lit:e0861c", rrect(.86, .79, .12, .07, .2), 2), R("trim", rrect(0, .20, 1.3, .12, .3), 1)])),
+ # Ford Crown Victoria (2005): long square-shouldered saloon, upright cabin, wide grille of fine bars.
+ "Mir Cars Marshal": ("police_crown_victoria", "box_sedan", 5.385, 1.99, 1.48, 2.913, 1.06, 0.71, dict(rho=.45, tumble=.25, ws=.335, rf=.445, rr=.70, bw=.795, ws_curve=.18, rear_curve=.02, roof_drop=.02, side_glass_end=.10, bpillar=.545,
+        pillars=[(.672, .011, "trim")], nose_top=.57, hood_f=.62, hood_u=.05, cowl=.66, belt_r=.68, deck=.72, tail_top=.69, nose_round=.10, tail_round=.06, nose_pinch=.08, tail_pinch=.04, sill=.14,
+        frame_tag="chrome", chin="paint", rear_chin="paint", wheel="dish", tire_w=.24, extras=["push_bumper", ("lightbar", "ff1a1a", "1a4dff"), ("exhaust", 1, .34, .07, .025)],
+        decals=[F("chrome", [(.40, .57), (.93, .59), (.96, .70), (.92, .83), (.42, .84)], 1), F("headlight", [(.42, .59), (.92, .61), (.94, .70), (.905, .81), (.44, .82)], 2), F("lit:ffffff", rrect(.60, .705, .28, .15, .4), 3), F("lit:e0861c", rrect(.88, .705, .055, .14, .3), 3),
+                F("chrome", rrect(0, .70, .72, .27, .25), 1), F("grille", rrect(0, .70, .67, .22, .22), 2), F("trim", rrect(0, .40, 1.86, .05, .3), 1), F("grille", rrect(0, .21, .90, .11, .3), 2),
+                _band("col:16306e", .12, .33, .345, .66), _band("col:c8252b", .345, .385, .345, .66),
+                R("taillight", rrect(.70, .70, .50, .24, .15), 1), R("lit:ff5a4a", rrect(.80, .70, .24, .09, .2), 2), R("lit:ffffff", rrect(.52, .70, .10, .16, .2), 2),
+                R("trim", rrect(0, .40, 1.86, .05, .3), 1), R("trim", rrect(0, .16, 1.4, .10, .3), 1)])),
+ # 1995 Chevrolet Caprice 9C1: the Kudu's long rounded body on steel wheels, black with white doors and roof.
+ "Brutus Sheriff":   ("police_caprice", "lux", 5.44, 1.97, 1.42, 2.944, 1.07, 0.69, dict(rho=.85, tumble=.34, ws=.325, rf=.46, rr=.675, bw=.815, ws_curve=.40, rear_curve=.18, roof_drop=.045, side_glass_end=.42, bpillar=.545,
+        pillars=[(.682, .012, "trim")], nose_top=.54, hood_f=.60, hood_u=.06, cowl=.66, belt_r=.68, deck=.70, tail_top=.64, nose_round=.15, tail_round=.13, nose_pinch=.10, tail_pinch=.09, sill=.14,
+        frame_tag="trim", chin="paint", rear_chin="paint", wheel="dish", tire_w=.24, roof_tag="col:f2f2ee", extras=["push_bumper", ("lightbar", "ff1a1a", "1a4dff"), ("exhaust", 1, .34, .07, .025)],
+        decals=[F("chrome", rrect(.69, .69, .50, .19, .3), 1), F("headlight", rrect(.69, .69, .46, .15, .3), 2), F("lit:ffffff", rrect(.60, .69, .20, .10, .4), 3), F("lit:e0861c", rrect(.885, .69, .06, .13, .3), 3),
+                F("chrome", rrect(0, .69, .80, .19, .25), 1), F("grille", rrect(0, .69, .75, .14, .25), 2), F("trim", rrect(0, .44, 1.86, .03, .3), 1), F("grille", rrect(0, .24, 1.0, .12, .4), 2),
+                _band("col:f2f2ee", .03, .47), P("taillight", .945, 1.0, (.30, .44), (.30, .44)),
+                R("taillight", rrect(.72, .68, .46, .20, .25), 1), R("lit:ff5a4a", rrect(.80, .68, .24, .07, .3), 2), R("lit:ffffff", rrect(.55, .68, .10, .12, .3), 2),
+                R("trim", rrect(0, .44, 1.86, .03, .3), 1), R("trim", rrect(0, .17, 1.4, .10, .4), 1)])),
+ # 2004 Chevrolet Impala SS 3.8: clean front-drive saloon; dark full-width tail panel with round lamps.
+ "Brutus Trooper":   ("police_impala", "sedan", 5.08, 1.854, 1.456, 2.807, 1.03, 0.67, dict(rho=.62, tumble=.31, ws=.32, rf=.455, rr=.70, bw=.83, ws_curve=.32, rear_curve=.14, roof_drop=.03, side_glass_end=.25, bpillar=.545,
+        pillars=[(.68, .012, "trim")], nose_top=.55, hood_f=.60, hood_u=.05, cowl=.65, belt_r=.68, deck=.725, tail_top=.70, nose_round=.13, tail_round=.07, nose_pinch=.11, tail_pinch=.04, frame_tag="trim", chin="paint", rear_chin="paint",
+        wheel="y5", tire_w=.23, extras=["push_bumper", ("lightbar", "ff1a1a", "1a4dff"), ("exhaust", 2, .34, .07, .024)],
+        decals=[F("trim", [(.34, .60), (.90, .58), (.95, .70), (.90, .82), (.36, .80)], 1), F("headlight", [(.37, .62), (.885, .60), (.93, .70), (.885, .80), (.39, .78)], 2), F("lit:ffffff", ellipse(.52, .70, .18, .13, 14), 3), F("lit:ffffff", ellipse(.73, .70, .18, .14, 14), 3), F("lit:e0861c", rrect(.88, .70, .05, .11, .3), 3),
+                F("grille", rrect(0, .71, .56, .13, .4), 1), F("grille", rrect(0, .28, .86, .15, .4), 1), F("trim", ellipse(.68, .28, .20, .15, 12), 1), F("lit:f2f5fa", ellipse(.68, .28, .13, .10, 12), 2),
+                _band("col:5b9bd5", .10, .17), _band("col:1c3f94", .19, .40),
+                R("trim", rrect(0, .70, 1.88, .30, .25), 1), R("taillight", ellipse(.56, .70, .22, .22, 18), 2), R("taillight", ellipse(.81, .70, .22, .22, 18), 2), R("lit:ff5a4a", ellipse(.81, .70, .11, .11, 14), 3), R("lit:ffffff", ellipse(.56, .70, .09, .09, 14), 3), R("trim", rrect(0, .18, 1.4, .12, .3), 1)])),
+ # Peugeot 406 (2001): low slim nose, long lamps swept back, very smooth flanks, crisp boot.
+ "Sochaux Gendarme": ("police_peugeot_406", "sedan", 4.555, 1.765, 1.396, 2.70, 0.91, 0.62, dict(rho=.75, tumble=.33, ws=.325, rf=.465, rr=.70, bw=.845, ws_curve=.38, rear_curve=.22, roof_drop=.035, side_glass_end=.35, bpillar=.55,
+        pillars=[(.70, .011, "trim")], nose_top=.50, hood_f=.57, hood_u=.05, cowl=.64, belt_r=.67, deck=.71, tail_top=.68, nose_round=.13, tail_round=.08, nose_pinch=.12, tail_pinch=.05, frame_tag="trim", chin="paint", rear_chin="paint",
+        wheel="spoke7", tire_w=.21, extras=[("lightbar", "1a4dff", "1a4dff"), ("exhaust", 1, .32, .06, .022)],
+        decals=[F("trim", [(.33, .64), (.95, .68), (.92, .90), (.36, .80)], 1), F("headlight", [(.36, .66), (.93, .70), (.905, .88), (.39, .785)], 2), F("lit:ffffff", ellipse(.52, .735, .13, .09, 14), 3), F("lit:ffffff", ellipse(.72, .77, .15, .11, 14), 3), F("lit:e0861c", rrect(.875, .79, .05, .11, .3), 3),
+                F("grille", rrect(0, .72, .50, .07, .5), 1), F("grille", rrect(0, .30, 1.0, .18, .4), 1), F("trim", ellipse(.75, .29, .19, .15, 12), 1), F("lit:f2f5fa", ellipse(.75, .29, .12, .10, 12), 2),
+                _band("col:1b45b0", .14, .36), _band("col:d42a2f", .375, .415),
+                R("taillight", [(.50, .62), (.94, .60), (.95, .88), (.56, .84)], 1), R("lit:ffffff", rrect(.62, .69, .13, .08, .2), 2), R("lit:e0861c", rrect(.85, .80, .14, .07, .2), 2), R("trim", rrect(0, .20, 1.3, .12, .4), 1)])),
+ # 2002 Skoda Octavia: solid upright liftback, tall short boot, square-cut lamps, plain dark grille.
+ "Bohemia Patrola":  ("police_octavia", "sedan", 4.507, 1.731, 1.431, 2.512, 0.90, 0.63, dict(rho=.50, tumble=.27, ws=.325, rf=.45, rr=.72, bw=.905, ws_curve=.28, rear_curve=.10, roof_drop=.03, side_glass_end=.18, bpillar=.545,
+        pillars=[(.70, .011, "trim")], nose_top=.57, hood_f=.615, hood_u=.045, cowl=.66, belt_r=.70, deck=.735, tail_top=.71, nose_round=.10, tail_round=.06, nose_pinch=.08, tail_pinch=.04, frame_tag="trim", chin="paint", rear_chin="paint",
+        wheel="multi", tire_w=.21, extras=[("lightbar", "1a4dff", "1a4dff"), ("exhaust", 1, .32, .06, .022)],
+        decals=[F("trim", [(.42, .60), (.94, .60), (.95, .84), (.44, .84)], 1), F("headlight", [(.445, .62), (.925, .62), (.93, .82), (.465, .82)], 2), F("lit:ffffff", ellipse(.61, .72, .20, .15, 14), 3), F("lit:e0861c", rrect(.85, .72, .09, .15, .2), 3),
+                F("chrome", rrect(0, .72, .76, .20, .15), 1), F("grille", rrect(0, .72, .71, .155, .12), 2), F("trim", rrect(0, .42, 1.88, .05, .3), 1), F("grille", rrect(0, .24, 1.2, .13, .3), 1), F("lit:f2f5fa", rrect(.72, .24, .16, .08, .4), 2),
+                _band("col:1f4fb5", .17, .40), P("trim", .325, .665, (.11, .135), (.11, .135)),
+                R("taillight", [(.58, .56), (.95, .56), (.95, .88), (.64, .88)], 1), R("lit:ffffff", rrect(.76, .70, .22, .06, .2), 2), R("lit:e0861c", rrect(.80, .81, .22, .07, .2), 2), R("trim", rrect(0, .40, 1.88, .05, .3), 1), R("trim", rrect(0, .19, 1.3, .10, .3), 1)])),
+ # 2003 Volvo S60 T5: broad shoulders, arched coupe-like roof, tall lamps down the rear corners.
+ "Strandberg Constable": ("police_volvo_s60", "sedan", 4.576, 1.804, 1.428, 2.715, 0.89, 0.65, dict(rho=.62, tumble=.38, gh_inset=.86, ws=.315, rf=.46, rr=.70, bw=.885, ws_curve=.45, rear_curve=.30, roof_drop=.05, side_glass_end=.40, bpillar=.545,
+        pillars=[(.705, .011, "trim")], nose_top=.56, hood_f=.61, hood_u=.06, hood_ridge=.02, cowl=.66, belt_r=.70, deck=.735, tail_top=.71, nose_round=.14, tail_round=.10, nose_pinch=.11, tail_pinch=.07, flare=.020, frame_tag="trim", chin="paint", rear_chin="paint",
+        wheel="y5", tire_w=.25, extras=[("lightbar", "1a4dff", "1a4dff"), ("exhaust", 1, .34, .07, .028)],
+        decals=[F("trim", [(.40, .58), (.90, .58), (.95, .70), (.91, .83), (.46, .81)], 1), F("headlight", [(.43, .60), (.885, .60), (.93, .70), (.895, .81), (.48, .79)], 2), F("lit:ffffff", ellipse(.58, .695, .17, .14, 14), 3), F("lit:ffffff", ellipse(.77, .70, .15, .13, 14), 3), F("lit:e0861c", rrect(.895, .70, .04, .11, .3), 3),
+                F("chrome", [(-.24, .52), (.24, .52), (.29, .82), (-.29, .82)], 1), F("grille", [(-.21, .55), (.21, .55), (.255, .79), (-.255, .79)], 2), F("grille", rrect(0, .25, 1.0, .15, .4), 1), F("lit:f2f5fa", ellipse(.74, .26, .12, .10, 12), 2),
+                *_checks(("col:1d4fc4", "col:f0dc14"), .05, .23, 6),
+                R("taillight", [(.74, .42), (.95, .42), (.95, .95), (.78, .95)], 1), R("lit:ff5a4a", rrect(.865, .82, .10, .18, .3), 2), R("lit:ffffff", rrect(.85, .50, .12, .08, .3), 2), R("trim", rrect(0, .20, 1.4, .13, .4), 1)])),
+})

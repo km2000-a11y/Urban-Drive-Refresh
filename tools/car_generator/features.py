@@ -313,17 +313,27 @@ def side_band(car, mb, tag, s0=0.12, s1=0.40, u0=None, u1=None):
     b = (u1 if u1 is not None else (car.ur - car.Ra * 1.2) / L)
     car.patch(mb, a, b, lambda t: (s0, s1), tag, eps=0.006, nu=8)
 
-def lightbar(car, mb):
-    """police light bar on the roof (full mesh: red left, blue right)."""
+def lightbar(car, mb, left="ff1a1a", right="1a4dff"):
+    """police light bar on the roof (full mesh: one colour each side)."""
     p, L, H, W = car.p, car.L, car.H, car.W
     u = (p["rf"] + 0.30 * (p["rr"] - p["rf"])) * L
     y = car._gh_roof(u) + p.get("roof_crown", .025) * H + 0.01 * H
     box(mb, (-0.30 * W, y, u - 0.02 * L), (0.30 * W, y + 0.015 * H, u + 0.02 * L), "trim", 890)
-    box(mb, (-0.28 * W, y + 0.015 * H, u - 0.015 * L), (-0.02 * W, y + 0.06 * H, u + 0.015 * L), "lit:ff1a1a", 891)
-    box(mb, (0.02 * W, y + 0.015 * H, u - 0.015 * L), (0.28 * W, y + 0.06 * H, u + 0.015 * L), "lit:1a4dff", 892)
+    box(mb, (-0.28 * W, y + 0.015 * H, u - 0.015 * L), (-0.02 * W, y + 0.06 * H, u + 0.015 * L), "lit:" + left, 891)
+    box(mb, (0.02 * W, y + 0.015 * H, u - 0.015 * L), (0.28 * W, y + 0.06 * H, u + 0.015 * L), "lit:" + right, 892)
 
 def pushbar(car, mb):
     bullbar(car, mb, tag="trim", uprights=True)
+
+def push_bumper(car, mb, tag="trim"):
+    """slim police push bumper between the headlamps (right half; mirrored)."""
+    L, H, W = car.L, car.H, car.W
+    u, x = -0.018 * L, 0.15 * W
+    yb, yt = car.bottoms(0)[1] + 0.05 * H, car.top(0) - 0.02 * H
+    beam(mb, (x, yb, u), (x, yt, u), 0.028 * W, 0.016 * L, tag, 660)
+    for y in (yb + 0.25 * (yt - yb), yt - 0.012 * H):
+        beam(mb, (0.0, y, u), (x, y, u), 0.012 * L, 0.024 * H, tag, 662)
+    beam(mb, (x, yb + 0.03 * H, u), (x, yb + 0.03 * H, 0.02 * L), 0.02 * W, 0.024 * H, tag, 664)
 
 def roll_hoops(car, mb, tag="trim"):
     p, L, H, W = car.p, car.L, car.H, car.W
