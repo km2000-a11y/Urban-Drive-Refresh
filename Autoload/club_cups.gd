@@ -103,7 +103,7 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Berkshire Blunt",
 		"Brutus Matador II",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Kuro Zephyr",
 		"Strandberg Persian"
 	],
@@ -244,7 +244,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Siamese",
 		"Schroder Prince",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Berkshire Greyhound",
@@ -304,11 +304,12 @@ var class_lists: Dictionary = {
 		"Schroder Blitz",
 		"Schroder Chancellor",
 		"Strandberg Admiral",
-		"Strandberg Persian"
+		"Strandberg Persian",
+		"Schroder Habanero"
 	],
 
 	"urban_performance_cars": [
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Zenith Centerback",
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
@@ -339,7 +340,7 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Kestrel Speedster",
 		"Brutus Roadstar",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Brutus Ambassador",
 		"Berkshire Greyhound",
 		"Colossus Behemoth",
@@ -420,7 +421,7 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Berkshire Greyhound",
 		"Mir Cars Hutch",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Kronstadt Atrocity",
 		"Bartoli Cruiser",
 		"Brutus Widowmaker",
@@ -490,7 +491,6 @@ var class_lists: Dictionary = {
 
 	"american_thunder": [
 		"Mir Cars Hutch",
-		"Brutus Dragster",
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Goblin",
@@ -561,7 +561,8 @@ var class_lists: Dictionary = {
 		"Eisenach Margay",
 		"Schroder Chancellor",
 		"Schroder Touring",
-		"Kronstadt Bogeyman"
+		"Kronstadt Bogeyman",
+		"Schroder Habanero"
 	],
 
 	"kestrel_max": [
@@ -633,7 +634,8 @@ var class_lists: Dictionary = {
 		"Schroder Chancellor",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Schroder Habanero"
 	],
 
 	"colin_tribute": [
@@ -734,7 +736,7 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Hoshi Orion",
 		"Strandberg Jetstream",
 		"Berkshire Greyhound",
@@ -750,7 +752,7 @@ var class_lists: Dictionary = {
 
 	"transatlantic": [
 		"Mir Cars Hutch",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Brutus Venom",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
@@ -774,7 +776,6 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Sochaux Mistral",
 		"Strandberg Predator",
-		"Brutus Dragster",
 		"Brutus Matador",
 		"Strandberg Slipstream",
 		"Brutus Picador",
@@ -815,7 +816,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
 		"Kuro Zephyr",
-		"Strandberg Persian"
+		"Strandberg Persian",
+		"Schroder Habanero"
 	],
 
 	"five_hundred_club": [
@@ -851,7 +853,7 @@ var cup_rewards: Dictionary = {
 	"speedster_tournament": "Schroder Comet",            # -> Featherweights
 	"featherweights": "Zenith Stingray",      # -> Stingray Competition
 	"stingray_competition": "Brutus Roadstar", # -> Drop Top Challenge
-	"drop_top_challenge": "Brutus Dragster",  # -> Sleeper Showdown
+	"drop_top_challenge": "Schroder Habanero",  # -> Sleeper Showdown
 	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
 	"nineties_heroes": "Schroder Nomad",  # -> Swedish Cup
 	"sleeper_showdown": "Schroder Atrix Q32", # -> German Cup

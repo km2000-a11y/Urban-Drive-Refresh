@@ -56,7 +56,7 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Berkshire Blunt",
 		"Brutus Matador II",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Kuro Zephyr",
 		"Strandberg Persian"
 	],
@@ -197,7 +197,7 @@ var class_lists: Dictionary = {
 		"Berkshire Mocha",
 		"Berkshire Siamese",
 		"Schroder Prince",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Berkshire Greyhound",
@@ -257,12 +257,13 @@ var class_lists: Dictionary = {
 		"Schroder Blitz",
 		"Schroder Chancellor",
 		"Strandberg Admiral",
-		"Strandberg Persian"
+		"Strandberg Persian",
+		"Schroder Habanero"
 	],
 
 	"urban_performance_cars": [
 		"Zenith Centerback",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
 		"Brutus Matador II",
@@ -292,7 +293,7 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Kestrel Speedster",
 		"Brutus Roadstar",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Brutus Ambassador",
 		"Berkshire Greyhound",
 		"Colossus Behemoth",
@@ -373,7 +374,7 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Berkshire Greyhound",
 		"Mir Cars Hutch",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Kronstadt Atrocity",
 		"Bartoli Cruiser",
 		"Brutus Widowmaker",
@@ -443,7 +444,6 @@ var class_lists: Dictionary = {
 
 	"american_thunder": [
 		"Mir Cars Hutch",
-		"Brutus Dragster",
 		"Colossus Titan Max",
 		"Colossus Behemoth",
 		"Mir Cars Goblin",
@@ -514,7 +514,8 @@ var class_lists: Dictionary = {
 		"Eisenach Margay",
 		"Schroder Chancellor",
 		"Schroder Touring",
-		"Kronstadt Bogeyman"
+		"Kronstadt Bogeyman",
+		"Schroder Habanero"
 	],
 
 	"kestrel_max": [
@@ -586,7 +587,8 @@ var class_lists: Dictionary = {
 		"Schroder Chancellor",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Schroder Habanero"
 	],
 
 	"colin_tribute": [
@@ -687,7 +689,7 @@ var class_lists: Dictionary = {
 		"Brutus Matador",
 		"Brutus Matador II",
 		"Kaze Typhoon",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Hoshi Orion",
 		"Strandberg Jetstream",
 		"Berkshire Greyhound",
@@ -703,7 +705,7 @@ var class_lists: Dictionary = {
 
 	"transatlantic": [
 		"Mir Cars Hutch",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Brutus Venom",
 		"Berkshire Blunt",
 		"Berkshire V12-S",
@@ -772,7 +774,7 @@ var car_scene_paths = {
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
 	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
 	"Berkshire Tempest":"res://Cars/aston_martin_vanquish.tscn",
-	"Brutus Dragster":"res://Cars/pontiac_grand_prix_gxp.tscn",
+	"Schroder Habanero":"res://Cars/porsche_cayenne_s.tscn",
 	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
 	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
 	"Mir Cars Goblin":"res://Cars/lincoln_ls.tscn",
@@ -1452,15 +1454,15 @@ var car_colors = {
 	Color8(200,40,40),
 	Color8(20,20,20)
 ],
-"Brutus Dragster": [
-	Color8(115, 15, 25),  # Crimson Red Tintcoat (default)
-	Color8(15, 15, 17),  # Black Onyx
-	Color8(236, 236, 230),  # White Opal
-	Color8(180, 182, 185),  # Platinum Metallic
-	Color8(70, 74, 80),  # Dark Slate Metallic
-	Color8(40, 55, 90),  # Ming Blue Metallic
-	Color8(170, 150, 115),  # Gold Mist Metallic
-	Color8(95, 10, 20)   # Red Jewel Tintcoat
+"Schroder Habanero":[
+	Color8(166,170,174),  # Crystal Silver (default)
+	Color8(24,26,30),     # Basalt Black
+	Color8(92,96,100),    # Titanium Grey
+	Color8(236,236,230),  # Sand White
+	Color8(112,20,28),    # Carmon Red
+	Color8(34,48,88),     # Lapis Blue
+	Color8(150,136,108),  # Prosecco
+	Color8(60,68,54)      # Olive Green
 ],
 "Kronstadt Atrocity": [
 	Color8(190,192,195),  # Brilliant Silver (default)
@@ -1885,6 +1887,7 @@ const RENAMED_CARS := {
 	"Brutus Stormbird": "Brutus Roadstar",
 	"Zenith Panther": "Brutus Haymaker",      # QX56 dropped; owners get the pickup
 	"Brutus Grizzly": "Brutus Haymaker",      # Grand Cherokee dropped before release
+	"Brutus Dragster": "Schroder Habanero",  # Grand Prix GXP dropped; owners get the Cayenne S
 	"Kronstadt Vesper": "Kronstadt Regent",   # CLK500 dropped; owners get the SL500
 }
 

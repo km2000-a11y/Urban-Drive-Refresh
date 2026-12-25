@@ -66,7 +66,7 @@ var car_prices := {
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
-	"Brutus Dragster": 85000,
+	"Schroder Habanero": 95000,
 
 	# Sport Racing
 	"Berkshire V12-S": 220000,
@@ -165,7 +165,7 @@ var car_sell_prices := {
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
-	"Brutus Dragster": 63750,
+	"Schroder Habanero": 71250,
 
 	# Sport Racing
 	"Berkshire V12-S": 165000,
@@ -848,15 +848,15 @@ var car_colors = {
 	Color8(200,40,40),
 	Color8(20,20,20)
 ],
-"Brutus Dragster": [
-	Color8(115, 15, 25),  # Crimson Red Tintcoat (default)
-	Color8(15, 15, 17),  # Black Onyx
-	Color8(236, 236, 230),  # White Opal
-	Color8(180, 182, 185),  # Platinum Metallic
-	Color8(70, 74, 80),  # Dark Slate Metallic
-	Color8(40, 55, 90),  # Ming Blue Metallic
-	Color8(170, 150, 115),  # Gold Mist Metallic
-	Color8(95, 10, 20)   # Red Jewel Tintcoat
+"Schroder Habanero":[
+	Color8(166,170,174),  # Crystal Silver (default)
+	Color8(24,26,30),     # Basalt Black
+	Color8(92,96,100),    # Titanium Grey
+	Color8(236,236,230),  # Sand White
+	Color8(112,20,28),    # Carmon Red
+	Color8(34,48,88),     # Lapis Blue
+	Color8(150,136,108),  # Prosecco
+	Color8(60,68,54)      # Olive Green
 ],
 "Kronstadt Atrocity": [
 	Color8(190,192,195),  # Brilliant Silver (default)
@@ -1132,7 +1132,7 @@ var urban_list = [
 	"Zenith Centerback",
 	"Berkshire Blunt",
 	"Brutus Matador II",
-	"Brutus Dragster",
+	"Schroder Habanero",
 	"Kuro Zephyr",
 	"Strandberg Persian"
 ]
@@ -1462,11 +1462,11 @@ var urban_racers = {
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 
-	"Brutus Dragster":[
-		"", "Country: USA", "HP: 303", "WEIGHT: 1633 KG",
-		"0-100 KM/H: 6.2s", "TOP SPEED: 240 KM/H",
-		"ENGINE: V8 5.3L", "ASPIRATION: NA", "TORQUE: 438 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	"Schroder Habanero":[
+		"", "Country: Germany", "HP: 340", "WEIGHT: 2245 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 253 KM/H",
+		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 420 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 
 	"Kuro Zephyr":[
@@ -2076,7 +2076,7 @@ var car_scene_paths = {
 	"Brutus Mammoth":"res://Cars/chevrolet_trailblazer_ss.tscn",
 	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
 	"Berkshire Tempest":"res://Cars/aston_martin_vanquish.tscn",
-	"Brutus Dragster":"res://Cars/pontiac_grand_prix_gxp.tscn",
+	"Schroder Habanero":"res://Cars/porsche_cayenne_s.tscn",
 	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
 	"Schroder Rally":"res://Cars/audi_s2.tscn",
 	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
@@ -3486,7 +3486,7 @@ func car_has_bodykits() -> bool:
 		"Schroder Atrix Q32",
 		"Strandberg Predator",
 		"Schroder Comet",
-		"Brutus Dragster",
+		"Schroder Habanero",
 		"Schroder Rally",
 		"Brutus Mammoth",
 		"Straeda Volant",
