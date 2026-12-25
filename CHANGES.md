@@ -188,3 +188,7 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Cop Chase now sends the local police car after you: Lada 2107 in Chernobyl, Mitsubishi Lancer in Bogota, Crown Victoria in Abu Dhabi, Caprice 9C1 in Miami and Las Vegas, Impala SS 3.8 in New York, Peugeot 406 in Paris, Skoda Octavia in Split, Volvo S60 T5 in London. USA Speedway keeps the Caprice.
 - All eight are new models with their own weight and speed. The badges, faces and liveries are our own, not any maker's or police force's. The old block-built Caprice is gone.
 - One script (`Cars/police_car.gd`) runs them all, each car scene holds its numbers, and `TRACK_COPS` in `Modes/cop_chase_manager.gd` picks the car for each track.
+
+## New SUV in Urban, and the XF moves to Executive
+- New car: Strandberg Persian (2007 Volvo XC90 V8, 4.4 L, 315 hp, 440 Nm, four-wheel drive, 2180 kg, 0-100 6.5 s, 250 km/h) in Urban Performance, with its own body, seven colours and two body kits. It can enter the Swedish, V8, four-wheel drive, under 400 hp, Millennium and Urban Performance cups.
+- Berkshire Ocelot is now the normal Jaguar XF 3.0d (240 hp, 500 Nm, 0-100 7.1 s, 240 km/h; 76,000 to buy) and moved from Urban Performance to Executive Cars. It no longer enters the Urban Performance cup.

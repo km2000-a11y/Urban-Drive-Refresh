@@ -184,7 +184,7 @@ CARS = {
                 F("trim", rrect(0, .18, 1.3, .08, .5)),
                 R("taillight", rrect(.70, .70, .56, .24, .3), 1), R("lit:ffffff", rrect(.84, .70, .09, .09, .2), 2),
                 R("chrome", rrect(0, .70, .46, .035, .3), 1), R("trim", rrect(0, .26, 1.3, .10, .5))])),
- # 2009 Jaguar XF 3.0d S (X250): low nose, long bonnet with a centre bulge, coupe-like arched roof running
+ # 2009 Jaguar XF 3.0d (X250): low nose, long bonnet with a centre bulge, coupe-like arched roof running
  # into a short high boot, lamps with a big inner and small outer round lens, plain barred grille (no
  # badge or mesh oval), chrome blade across the boot between slim lamps, twin pipes.
  "Berkshire Ocelot":     ("jaguar_xf_30d", "sedan", 4.96, 1.88, 1.44, 2.91, 0.91, 0.70, dict(rho=.90, nose_round=.13, tail_round=.11, nose_top=.51, hood_f=.56, hood_u=.05, hood_ridge=.025, cowl=.64, belt_r=.68,
@@ -506,6 +506,15 @@ CARS = {
                 P("chrome", .30, .69, (.115, .135), (.115, .135)), P("taillight", .955, 1.0, (.27, .44), (.27, .44)),
                 R("taillight", [(.70, .44), (.96, .44), (.96, .94), (.80, .94), (.80, .66), (.70, .62)], 1), R("lit:ff5a4a", rrect(.885, .80, .09, .20, .3), 2), R("lit:ffffff", rrect(.84, .53, .16, .07, .3), 2),
                 R("chrome", rrect(0, .70, .80, .035, .3), 2), R("trim", rrect(0, .20, 1.5, .14, .4), 1), R("chrome", rrect(0, .285, 1.5, .018, .3), 2)])),
+ # 2007 Volvo XC90 V8: tall soft-shouldered SUV in an urban body; short sloping nose, tall narrow lamps climbing
+ # the rear pillars, dark lower cladding. Own face: a plain dark grille with thin level bars, no badge or slash.
+ "Strandberg Persian":   ("volvo_xc90", "suv", 4.807, 1.898, 1.74, 2.857, 0.92, 0.76, dict(rho=.62, tumble=.24, ws=.315, rf=.45, rr=.905, bw=.975, rear_end=.80, rear_curve=.02, ws_curve=.35, roof_drop=.03, side_glass_end=.55, bpillar=.525,
+        pillars=[(.70, .012, "trim"), (.86, .012, "paint")], sill=.19, nose_bot=.17, tail_bot=.21, nose_top=.565, hood_f=.605, hood_u=.07, cowl=.655, belt_r=.675, deck=.67, tail_top=.655, nose_round=.14, tail_round=.09, nose_pinch=.12, tail_pinch=.05, flare=.018,
+        frame_tag="trim", chin="paint", rear_chin="paint", dark_rocker=True, lower_tag="trim", wheel="spoke5", tire_w=.28, extras=["roof_rails", ("grille_bars", 3, .60, .80, .27, "chrome"), ("exhaust", 1, .34, .07, .03)],
+        decals=[F("trim", [(.42, .58), (.90, .60), (.95, .72), (.91, .86), (.48, .82)], 1), F("headlight", [(.45, .60), (.885, .62), (.93, .72), (.895, .84), (.50, .80)], 2), F("lit:ffffff", ellipse(.60, .71, .18, .13, 14), 3), F("lit:ffffff", ellipse(.77, .73, .15, .13, 14), 3), F("lit:e0861c", rrect(.895, .74, .04, .11, .3), 3),
+                F("chrome", rrect(0, .70, .64, .27, .3), 1), F("grille", rrect(0, .70, .58, .22, .28), 2), F("grille", rrect(0, .30, .90, .15, .3), 2), F("trim", rrect(0, .09, 1.9, .16, .3), 1), F("chrome", ellipse(.70, .31, .19, .14, 14), 2), F("lit:f2f5fa", ellipse(.70, .31, .13, .10, 14), 3),
+                P("chrome", .33, .67, (.125, .145), (.125, .145)),
+                R("taillight", [(.74, .50), (.95, .50), (.95, .97), (.80, .97)], 1), R("lit:ff5a4a", rrect(.875, .84, .10, .18, .3), 2), R("lit:ffffff", rrect(.86, .59, .12, .08, .3), 2), R("trim", rrect(0, .14, 1.9, .24, .2), 1), R("chrome", rrect(0, .72, .80, .03, .3), 1)])),
  # 1995 Chevrolet Impala SS: long, low, soft-edged full-size saloon in one colour; slim wide lamps either side of
  # a thin dark grille, kinked rear quarter glass, tail lamps wrapped round the corners, 17-inch five-spokes.
  "Brutus Kudu":          ("chevrolet_impala_ss", "lux", 5.44, 1.97, 1.41, 2.944, 1.07, 0.69, dict(rho=.85, tumble=.34, ws=.325, rf=.46, rr=.675, bw=.815, ws_curve=.40, rear_curve=.18, roof_drop=.045, side_glass_end=.42, bpillar=.545,
@@ -727,6 +736,8 @@ KITS = {
         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("1a1a1a"), .05, .03)]},
  "Schroder Chancellor": {1: [("splitter",), ("skirts",), ("diffuser",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("ducktail",), ("stripes", C("8a8f96"), .05, .03)]},
+ "Strandberg Persian":  {1: [("splitter",), ("skirts",)],
+                         2: [("splitter",), ("skirts",), ("roof_wing",), ("stripes", C("1a1a1a"), .05, .03)]},
  "Strandberg Admiral":  {1: [("splitter",), ("skirts",), ("diffuser",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .06, .05, .82), ("stripes", C("1a1a1a"), .05, .03)]},
  "Brutus Kudu":         {1: [("splitter",), ("skirts",), ("diffuser",)],
