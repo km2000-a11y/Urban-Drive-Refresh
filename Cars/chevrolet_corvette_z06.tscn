@@ -6,8 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_rk1ch"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_go18t"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_adrfc"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/chevrolet_corvette_z06/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/chevrolet_corvette_z06/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://b7a8lur6l0cic" path="res://Models/Cars/chevrolet_corvette_z06/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://bsu2t1t0flhjy" path="res://Models/Cars/chevrolet_corvette_z06/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://dqetdqr7jpg4r" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]

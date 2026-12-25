@@ -6,8 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="4_7eu8g"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_hrmk4"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_l5aut"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xj8_2006/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/jaguar_xj8_2006/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://cq7jtdjmr8ry1" path="res://Models/Cars/jaguar_xj8_2006/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://b4ueggnmdg6t6" path="res://Models/Cars/jaguar_xj8_2006/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]

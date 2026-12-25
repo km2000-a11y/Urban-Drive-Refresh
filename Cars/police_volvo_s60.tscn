@@ -1,35 +1,27 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=19 format=3 uid="uid://bfiekfiefj3c0"]
 
-[ext_resource type="Script" path="res://Cars/police_car.gd" id="1_vrity"]
-
+[ext_resource type="Script" uid="uid://8voxjgbyrxnw" path="res://Cars/police_car.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="9_yftpp"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/police_volvo_s60/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/police_volvo_s60/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
-
-[sub_resource type="TextMesh" id="TextMesh_livery"]
-text = "POLICE"
-depth = 0.004
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_livery"]
-albedo_color = Color(0.05, 0.07, 0.16, 1)
+[ext_resource type="ArrayMesh" path="res://Models/Cars/police_volvo_s60/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://daxi48c43bja8" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.9, 0.91, 0.92, 1)
 metallic = 0.12
 metallic_specular = 0.6
 roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_livery"]
+albedo_color = Color(0.05, 0.07, 0.16, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_livery"]
+text = "POLICE"
+depth = 0.004
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)

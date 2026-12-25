@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://dmmut34w0mjf4"]
 
-[ext_resource type="Script" path="res://Cars/police_car.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://8voxjgbyrxnw" path="res://Cars/police_car.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]

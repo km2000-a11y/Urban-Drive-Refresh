@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://dupp4voiah6g7"]
 
-[ext_resource type="Script" path="res://Cars/police_car.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://8voxjgbyrxnw" path="res://Cars/police_car.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
@@ -8,7 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="9_yftpp"]
 [ext_resource type="ArrayMesh" uid="uid://c18fmr06wsasw" path="res://Models/Cars/police_caprice/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" uid="uid://b0opj7jaccg04" path="res://Models/Cars/police_caprice/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://df438ruwbc2g" path="res://Models/Cars/Wheels/wheel_dish.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://dyld22kyvioeu" path="res://Models/Cars/Wheels/wheel_dish.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.03, 0.03, 0.035, 1)

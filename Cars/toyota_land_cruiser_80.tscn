@@ -6,8 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="3_6hled"]
 [ext_resource type="AudioStream" uid="uid://cpontoff1o0wi" path="res://Audio/SFX/crash.mp3" id="4_s07to"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_idfgx"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/toyota_land_cruiser_80/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/toyota_land_cruiser_80/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://b4q25q30c1200" path="res://Models/Cars/toyota_land_cruiser_80/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://bubdoejd7aae4" path="res://Models/Cars/toyota_land_cruiser_80/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]

@@ -6,8 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_yqy1t"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_0oqth"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="6_gb32h"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/cadillac_seville_sts/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/cadillac_seville_sts/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://yvrxn2lfockf" path="res://Models/Cars/cadillac_seville_sts/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://daaamfchigyo4" path="res://Models/Cars/cadillac_seville_sts/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://bgtu5n3iu57p1" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]

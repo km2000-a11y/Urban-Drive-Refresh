@@ -5,8 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_7ny7l"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_o7eu7"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_1llxr"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/lexus_sc400/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/lexus_sc400/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://5cqq0jssi6l3" path="res://Models/Cars/lexus_sc400/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://dniohocyg6urp" path="res://Models/Cars/lexus_sc400/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
