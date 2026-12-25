@@ -1,6 +1,6 @@
 extends SceneTree
 ## Builds a complete, raceable track scene from a centre line.
-## godot --headless --path . -s build_track.gd -- <Miami|Paris|USASpeedway>
+## godot --headless --path . -s build_track.gd -- <Miami|Paris|USASpeedway|London|...>
 const OUT := "res://Tracks/"
 
 var cfg := {
@@ -19,6 +19,12 @@ var cfg := {
 	"LasVegas":      {"file": "las_vegas",      "width": 13.0, "wall_h": 1.1, "route": true, "theme": "vegas"},
 	"NewYork":       {"file": "new_york",       "width": 12.0, "wall_h": 1.0, "route": true, "theme": "newyork"},
 	"Split":         {"file": "split",          "width": 12.0, "wall_h": 1.0, "route": true, "theme": "split"},
+	# along the river, through the city, over the towered bridge, back past the wheel and over the clock tower bridge
+	"London":        {"file": "london",         "width": 13.0, "wall_h": 1.0, "route": true, "theme": "london", "corner_r": 42.0,
+		"pts": [[-620, 540], [-620, 380], [-545, 290], [-465, 90], [-255, -66], [40, -78], [40, -330], [180, -400], [420, -400], [540, -300], [540, -150],
+				[440, -90], [440, 190], [320, 190], [220, 98], [-185, 90], [-290, 200], [-290, 540]],
+		"river": [[-450, 2500], [-450, 1400], [-450, 700], [-450, 350], [-390, 130], [-220, 12], [100, 8], [450, 10], [900, 40], [2500, 40]],
+		"tower_bridge": [440, 10], "radar_at": [-20, -76]},
 }
 var props
 var rng := RandomNumberGenerator.new()
@@ -64,6 +70,8 @@ func _go():
 		bank.append(bk)
 	var W: float = c["width"]
 	_bank = bank; _W = W
+	_road_line = center
+	if c.has("river"): _make_river(c["river"])
 	var root := Node3D.new(); root.name = name
 	var dir := OUT + "gen_" + str(c["file"])
 	DirAccess.make_dir_recursive_absolute(dir)
@@ -96,6 +104,7 @@ func _go():
 			var up := Vector3.UP * h
 			var wc := Color(0.86, 0.86, 0.84) if (i / 6) % 2 == 0 or c["theme"] == "speedway" else Color(0.80, 0.16, 0.14)
 			if c["theme"] == "paris": wc = Color(0.82, 0.80, 0.74)
+			if c["theme"] == "london": wc = Color(0.70, 0.68, 0.62)
 			if sd == 1:
 				_quad(walls, a0, a1, a1 + up, a0 + up, wc)            # road-facing side
 				_quad(walls, a0 + up, a1 + up, b1 + up, b0 + up, wc)  # top
@@ -130,9 +139,12 @@ func _go():
 	var gm := PlaneMesh.new(); gm.size = Vector2(5000, 5000)
 	var gcol: Color = {"miami": Color(0.62, 0.58, 0.50), "paris": Color(0.42, 0.44, 0.40), "speedway": Color(0.22, 0.36, 0.16),
 		"abudhabi": Color(0.78, 0.68, 0.52), "airport": Color(0.40, 0.46, 0.34), "chernobyl": Color(0.34, 0.38, 0.28),
-		"vegas": Color(0.36, 0.30, 0.26), "newyork": Color(0.38, 0.38, 0.40), "split": Color(0.62, 0.60, 0.52)}[c["theme"]]
+		"vegas": Color(0.36, 0.30, 0.26), "newyork": Color(0.38, 0.38, 0.40), "split": Color(0.62, 0.60, 0.52), "london": Color(0.27, 0.28, 0.27)}[c["theme"]]
 	gm.material = _mat(gcol, 0.95)
-	var gmi := MeshInstance3D.new(); gmi.name = "GroundMesh"; gmi.mesh = gm; gmi.position.y = -0.06; gb.add_child(gmi)
+	if c.has("river"):
+		_river_ground(gb, dir, gcol)
+	else:
+		var gmi := MeshInstance3D.new(); gmi.name = "GroundMesh"; gmi.mesh = gm; gmi.position.y = -0.06; gb.add_child(gmi)
 	var gcs := CollisionShape3D.new(); var gbox := BoxShape3D.new(); gbox.size = Vector3(5000, 1, 5000); gcs.shape = gbox; gcs.position.y = -0.56; gb.add_child(gcs)
 
 	# ---------------- racing nodes
@@ -167,6 +179,7 @@ func _go():
 	var lap := Area3D.new(); lap.name = "LapLine"; root.add_child(lap)
 	lap.transform = Transform3D(_face(tang[li]), center[li] + Vector3.UP * 1.0)
 	lap.set_script(load("res://Tracks/lap_line.gd"))
+	lap.body_entered.connect(Callable(lap, "_on_body_entered"), CONNECT_PERSIST)   # saved with the scene
 	var lcs := CollisionShape3D.new(); lcs.name = "CollisionShape3D"; var lbox := BoxShape3D.new(); lbox.size = Vector3(W + 2.0, 3.0, 2.0); lcs.shape = lbox; lap.add_child(lcs)
 	# checkered start line (decoration)
 	var chk := SurfaceTool.new(); chk.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -180,6 +193,9 @@ func _go():
 	_save(chk_mesh, dir + "/start_line.res"); _mi(root, "StartLine", load(dir + "/start_line.res"))
 	# radar trap on the longest straight
 	var ri := n / 3
+	if c.has("radar_at"):
+		for i in n:
+			if Vector2(center[i].x - c["radar_at"][0], center[i].z - c["radar_at"][1]).length() < Vector2(center[ri].x - c["radar_at"][0], center[ri].z - c["radar_at"][1]).length(): ri = i
 	var radar := Area3D.new(); radar.name = "RadarTrap"; root.add_child(radar)
 	radar.transform = Transform3D(_face(tang[ri]), center[ri] + Vector3.UP * 1.0)
 	var rcs := CollisionShape3D.new(); var rbox := BoxShape3D.new(); rbox.size = Vector3(W + 2.0, 3.0, 2.0); rcs.shape = rbox; radar.add_child(rcs)
@@ -192,6 +208,9 @@ func _go():
 	var head_st := SurfaceTool.new(); head_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var mark_st := SurfaceTool.new(); mark_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var tree_st := SurfaceTool.new(); tree_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if c["theme"] == "london":      # flat shading for the new city
+		b_st.set_smooth_group(-1); tree_st.set_smooth_group(-1)
+		_reserve_london()
 	# centre / lane markings
 	for i in range(0, n, 5):
 		if (i / 5) % 2 == 1: continue
@@ -231,6 +250,9 @@ func _go():
 		_beach(b_st, center)
 	if c["theme"] == "speedway":
 		_speedway_extras(b_st, lit_st, center, right, tang, edges, W)
+	if c["theme"] == "london":
+		_london_landmarks(c, center, right, tang, W)
+		b_st.generate_normals()
 	_landmarks(c["theme"], center, W)
 	var meshes := {"buildings": [b_st, _vmat()], "lit": [lit_st, _unshaded()], "lamps": [lamp_st, _vmat()], "lamp_heads": [head_st, _emit(Color(1.0, 0.9, 0.65), 1.6)],
 		"marks": [mark_st, _vmat()], "trees": [tree_st, _vmat()]}
@@ -524,7 +546,7 @@ func _min_road_dist(center: Array, p: Vector3) -> float:
 
 func _place_building(c: Dictionary, center: Array, right: Array, i: int, sd: float, W: float, st: SurfaceTool, lit: SurfaceTool, trees: SurfaceTool):
 	var theme: String = c["theme"]
-	if theme in ["abudhabi", "airport", "chernobyl", "vegas", "newyork", "split"]:
+	if theme in ["abudhabi", "airport", "chernobyl", "vegas", "newyork", "split", "london"]:
 		_place_themed(theme, center, right, i, sd, W)
 		return
 	var r: Vector3 = right[i]
@@ -587,13 +609,15 @@ func _place_themed(theme: String, center: Array, right: Array, i: int, sd: float
 	var face := Basis.looking_at(-out, Vector3.UP)
 	# small roadside item behind the wall
 	var tp: Vector3 = p + out * (W * 0.5 + 3.0)
-	if _min_road_dist(center, tp) > W * 0.5 + 2.2:
+	if _min_road_dist(center, tp) > W * 0.5 + 2.2 and not (theme == "london" and _in_river(tp, 2.0)):
 		match theme:
 			"abudhabi", "vegas": props._palm(tp, rng.randf_range(7.0, 10.0))
 			"split": (props._palm(tp, rng.randf_range(6.0, 8.0)) if rng.randf() < 0.5 else props._cypress(tp))
 			"newyork": (props._street_tree(tp) if rng.randf() < 0.7 else props._hydrant(tp))
 			"chernobyl": props._dead_tree(tp)
 			"airport": props._runway_light(tp)
+			"london": props._london_tree(tp + r.cross(Vector3.UP) * 9.0 * (1.0 if _min_road_dist(center, tp + r.cross(Vector3.UP) * 9.0) > W * 0.5 + 2.2 and not _in_river(tp + r.cross(Vector3.UP) * 9.0, 2.0) else 0.0))
+	if theme == "london" and _in_river(p + out * (W * 0.5 + 14.0), 24.0): return      # keep the river view open
 	# the building
 	var bw := rng.randf_range(16.0, 24.0); var bd := rng.randf_range(12.0, 18.0)
 	if theme == "airport": bw *= 1.4; bd *= 1.4
@@ -602,6 +626,8 @@ func _place_themed(theme: String, center: Array, right: Array, i: int, sd: float
 	for cx in [-0.5, 0.5]:
 		for cz in [-0.5, 0.5]:
 			if _min_road_dist(center, bp + face * Vector3(cx * bw, 0, cz * bd)) < W * 0.5 + 4.0:
+				return
+			if theme == "london" and _in_river(bp + face * Vector3(cx * bw, 0, cz * bd), 2.0):
 				return
 	for o in _placed:
 		if Vector2(bp.x - o[0], bp.z - o[1]).length() < o[2] + maxf(bw, bd) * 0.55:
@@ -613,6 +639,9 @@ func _place_themed(theme: String, center: Array, right: Array, i: int, sd: float
 		"newyork":
 			if rng.randf() < 0.35: props._apartment(bp, face, bw, bd, rng.randf_range(40.0, 90.0))   # mid-rise towers between brownstones
 			else: props._brownstones(bp, face, bw, bd)
+		"london":
+			if rng.randf() < 0.3: props._office(bp, face, bw, bd, rng.randf_range(18.0, 34.0))
+			else: props._terrace(bp, face, bw, bd)
 		"split": props._med_house(bp, face, bw * 0.8, bd * 0.8)
 		"chernobyl": props._panel_block(bp, face, bw / 1.4, bd, rng.randf_range(15.0, 27.0))
 		"airport": (props._hangar(bp, face, bw, bd) if rng.randf() < 0.6 else props._terminal(bp, face, bw / 1.4, bd))
@@ -656,6 +685,136 @@ func _reactor(p: Vector3, face: Basis):
 	props._prism(props.st, xf * Vector3(-20, 28, 0), 4.5, 3.6, 46, 10, Color(0.70, 0.68, 0.64))
 	for k in 4:
 		props._prism(props.st, xf * Vector3(-20, 34 + k * 9.0, 0), 4.4 - k * 0.2, 4.4 - k * 0.2, 1.5, 10, Color(0.70, 0.24, 0.20) if k % 2 == 0 else Color(0.9, 0.9, 0.9))
+
+# ---------------------------------------------------------------- London
+const RIVER_HALF := 50.0
+const WATER_Y := -3.0
+var _river := PackedVector2Array()
+
+func _in_river(p: Vector3, margin := 0.0) -> bool:
+	var q := Vector2(p.x, p.z)
+	for i in range(1, _river.size()):
+		if Geometry2D.get_closest_point_to_segment(q, _river[i - 1], _river[i]).distance_to(q) < RIVER_HALF + margin:
+			return true
+	return false
+
+## smooth centre line of the river through the given points
+func _make_river(pts: Array):
+	var c := Curve2D.new()
+	for i in pts.size():
+		var a: Array = pts[maxi(i - 1, 0)]; var b: Array = pts[mini(i + 1, pts.size() - 1)]
+		var near := minf(Vector2(pts[i][0] - a[0], pts[i][1] - a[1]).length(), Vector2(b[0] - pts[i][0], b[1] - pts[i][1]).length())
+		var t := Vector2(b[0] - a[0], b[1] - a[1]).normalized() * near * 0.33
+		c.add_point(Vector2(pts[i][0], pts[i][1]), -t, t)
+	c.bake_interval = 12.0
+	_river = c.get_baked_points()
+
+## ground with the river cut out of it, bank walls and the water
+func _river_ground(gb: Node3D, dir: String, gcol: Color):
+	var left := PackedVector2Array(); var right_b := PackedVector2Array()
+	for i in _river.size():
+		var t := (_river[mini(i + 1, _river.size() - 1)] - _river[maxi(i - 1, 0)]).normalized()
+		var r := Vector2(-t.y, t.x)                  # right-hand bank, looking downstream
+		left.append(_river[i] - r * RIVER_HALF); right_b.append(_river[i] + r * RIVER_HALF)
+	var g := SurfaceTool.new(); g.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var north := left.duplicate(); north.append_array([Vector2(2500, -2500), Vector2(-2500, -2500), Vector2(-2500, 2500)])
+	var south := right_b.duplicate(); south.append(Vector2(2500, 2500))
+	for poly in [north, south]:
+		var tri := Geometry2D.triangulate_polygon(poly)
+		if tri.is_empty(): push_error("river ground did not triangulate")
+		for k in range(0, tri.size(), 3):
+			var a: Vector2 = poly[tri[k]]; var b: Vector2 = poly[tri[k + 1]]; var d: Vector2 = poly[tri[k + 2]]
+			if (b - a).cross(d - a) < 0.0:
+				var swap := b; b = d; d = swap
+			for v in [a, b, d]:
+				g.set_color(gcol); g.set_normal(Vector3.UP); g.add_vertex(Vector3(v.x, -0.06, v.y))
+	var gm := ArrayMesh.new(); g.commit(gm); gm.surface_set_material(0, _mat(gcol, 0.95))
+	_save(gm, dir + "/ground.res"); _mi(gb, "GroundMesh", load(dir + "/ground.res"))
+	# stone banks with a low parapet, open where a bridge lands
+	var bk := SurfaceTool.new(); bk.begin(Mesh.PRIMITIVE_TRIANGLES); bk.set_smooth_group(-1)
+	for bank in [left, right_b]:
+		for i in range(1, bank.size()):
+			var p0 := Vector3(bank[i - 1].x, 0, bank[i - 1].y); var p1 := Vector3(bank[i].x, 0, bank[i].y)
+			if p0.length() > 1400.0: continue
+			var mid := (p0 + p1) * 0.5
+			var b := Basis.looking_at((p1 - p0).normalized(), Vector3.UP)
+			_box(bk, Transform3D(b, mid + Vector3(0, -2.05, 0)), Vector3(1.2, 4.0, p0.distance_to(p1) + 0.6), Color(0.50, 0.48, 0.43))
+			if _min_road_dist(_road_line, mid) > 17.0:
+				_box(bk, Transform3D(b, mid + Vector3(0, 0.45, 0)), Vector3(0.6, 1.0, p0.distance_to(p1) + 0.3), Color(0.66, 0.64, 0.58))
+	var bm := ArrayMesh.new(); bk.commit(bm); bm.surface_set_material(0, _vmat())
+	_save(bm, dir + "/banks.res"); _mi(gb, "Banks", load(dir + "/banks.res"))
+	var wm := PlaneMesh.new(); wm.size = Vector2(5000, 5000)
+	var water := _mat(Color(0.20, 0.27, 0.28), 0.22); water.metallic_specular = 0.6
+	wm.material = water
+	var wmi := MeshInstance3D.new(); wmi.name = "Water"; wmi.mesh = wm; wmi.position.y = WATER_Y; gb.add_child(wmi)
+
+var _road_line := []
+
+## where the landmarks stand, so the ordinary buildings leave room for them
+func _reserve_london():
+	for r in [[-540, 577, 12], [-545, 620, 26], [-545, 670, 26], [-545, 715, 26], [-352, 372, 34], [270, -315, 72], [270, -250, 45], [-20, -205, 48], [-78, -205, 32], [45, -380, 34]]:
+		_placed.append(r)
+
+func _london_landmarks(c: Dictionary, center: Array, right: Array, tang: Array, W: float):
+	props._clock_tower(Vector3(-540, 0, 577))
+	props._palace(Vector3(-545, 0, 650), 120.0)
+	props._wheel(Vector3(-388, 0, 372), Basis(Vector3.UP, -PI * 0.5), 44.0)
+	props._cathedral(Vector3(270, 0, -292), Basis())
+	props._column(Vector3(-12, 0, -205))
+	props._office(Vector3(-78, 0, -205), Basis(Vector3.UP, -PI * 0.5), 62.0, 20.0, 19.0)
+	props._circus_screens(Vector3(45, 0, -380), Basis(Vector3.UP, PI + 0.1))
+	# bridge decks and piers under the road wherever it crosses the water
+	var n := center.size()
+	var run := 0
+	for i in n:
+		if not _in_river(center[i], 1.5):
+			run = 0; continue
+		run += 1
+		var xf := Transform3D(_face(tang[i]), center[i])
+		props._box(props.st, xf * Transform3D(Basis(), Vector3(0, -0.72, 0)), Vector3(W + 8.0, 1.3, 2.3), Color(0.40, 0.46, 0.42))
+		for sx in [-1.0, 1.0]:
+			props._box(props.st, xf * Transform3D(Basis(), Vector3(sx * (W * 0.5 + 3.9), 0.5, 0)), Vector3(0.4, 1.2, 2.3), Color(0.34, 0.50, 0.42))
+		if run % 11 == 6 and center[i].x < 0.0:
+			props._box(props.st, xf * Transform3D(Basis(), Vector3(0, -2.6, 0)), Vector3(W + 10.0, 3.0, 4.0), Color(0.56, 0.54, 0.48))
+	var tb: Array = c["tower_bridge"]
+	props._tower_bridge(Transform3D(Basis(), Vector3(tb[0], 0, tb[1])), W, 44.0)
+	# buses and taxis waiting behind the wall, phone boxes on the pavement
+	for i in range(12, n, 46):
+		var sd := 1.0 if (i / 46) % 2 == 0 else -1.0
+		var out: Vector3 = right[i] * sd
+		var p: Vector3 = center[i] + out * (W * 0.5 + 3.2)
+		if _in_river(p, 4.0) or not _clear_run(center, tang, i, p, W): continue
+		if (i / 46) % 3 == 2: props._taxi(p, _face(tang[i]))
+		else: props._bus(p, _face(tang[i]))
+		var q: Vector3 = p + tang[i] * 8.0
+		if _min_road_dist(center, q) > W * 0.5 + 2.4 and not _in_river(q, 3.0): props._phone_box(q, _face(-out))
+	# a second row of plain buildings, so gaps between the terraces show more city
+	for i in range(0, n, 13):
+		for sd in [-1.0, 1.0]:
+			var out: Vector3 = right[i] * sd
+			var size := Vector3(rng.randf_range(20, 34), rng.randf_range(13, 27), rng.randf_range(16, 26))
+			var p: Vector3 = center[i] + out * (W * 0.5 + rng.randf_range(48.0, 78.0))
+			if _min_road_dist(center, p) < W * 0.5 + 34.0 or _in_river(p, 48.0): continue
+			var clash := false
+			for o in _placed:
+				if Vector2(p.x - o[0], p.z - o[1]).length() < o[2] + 17.0: clash = true; break
+			if clash: continue
+			_placed.append([p.x, p.z, 17.0])
+			var xf := Transform3D(Basis.looking_at(-out, Vector3.UP), p)
+			var col: Color = [Color(0.42, 0.32, 0.25), Color(0.50, 0.48, 0.44), Color(0.36, 0.25, 0.21), Color(0.40, 0.44, 0.48)][rng.randi() % 4]
+			props._box(props.st, xf * Transform3D(Basis(), Vector3(0, size.y * 0.5, 0)), size, col)
+			props._box(props.st, xf * Transform3D(Basis(), Vector3(0, size.y + 1.0, 0)), Vector3(size.x - 2.0, 2.0, size.z - 3.0), Color(0.24, 0.26, 0.30))
+	# city behind the streets
+	for t in [[640, -330, 0, 120], [720, -210, 2, 105], [610, -470, 2, 130], [760, -400, 2, 90], [450, 330, 1, 190], [560, 250, 2, 70],
+			[330, 300, 2, 60], [-90, 300, 2, 55], [80, 330, 2, 75], [-740, 380, 2, 50], [-720, 180, 2, 45], [-420, -260, 2, 40]]:
+		var tp := Vector3(t[0], 0, t[1])
+		if _min_road_dist(center, tp) < 40.0 or _in_river(tp, 20.0): push_error("tower in the way: %s" % [t])
+		props._city_skyline(tp, t[2], t[3])
+
+func _clear_run(center: Array, tang: Array, i: int, p: Vector3, W: float) -> bool:
+	for d in [-5.5, 0.0, 5.5]:
+		if _min_road_dist(center, p + tang[i] * d) < W * 0.5 + 2.4: return false
+	return true
 
 func _palm(st: SurfaceTool, p: Vector3):
 	var h := rng.randf_range(7.0, 10.0)

@@ -5,7 +5,7 @@ const TrafficDirectorScript := preload("res://Race/traffic_director.gd")
 const SolidWalls := preload("res://Race/solid_walls.gd")
 const StartGrid := preload("res://Race/start_grid.gd")
 
-var lan_laps := -1   # completed laps; the start crossing makes it 0
+var lan_laps := 0   # completed laps
 var lan_finished := false
 var lan_winner_id := 0
 var lan_lap_cooldown := false
@@ -55,6 +55,12 @@ var track_traffic := {
 		"res://Cars/Traffic/es350.tscn",
 		"res://Cars/Traffic/toyota_camry.tscn",
 		"res://Cars/Traffic/lincoln_town_car.tscn"
+	],
+	"London": [
+		"res://Cars/Traffic/nissan_micra.tscn",
+		"res://Cars/Traffic/volvo_940.tscn",
+		"res://Cars/Traffic/c250_turbodiesel.tscn",
+		"res://Cars/Traffic/corolla.tscn"
 	]
 }
 
@@ -112,8 +118,8 @@ func _ready():
 		track_instance.name = track_name
 		SolidWalls.solidify(track_instance)   # hollow wall mesh -> solid blocks
 		add_child(track_instance)
-		# Start grid along the road, everyone behind the lap line (crossing it at
-		# the start begins lap 1). Radar Race and free drive keep the track's spot.
+		# Start grid along the road: the player just past the lap line, already on
+		# lap 1, opponents further ahead. Radar Race and free drive keep the track's spot.
 		if is_lan:
 			StartGrid.arrange(track_instance, 0)
 		elif mode == "Duel":
@@ -964,8 +970,7 @@ func cop_chase_finish_lap(car: CarController) -> void:
 	if car != player_car:
 		return
 
-	# The chase needs a real lap, even for the first crossing.
-	if not car.try_register_lap(false):
+	if not car.try_register_lap():
 		return
 
 	CopChaseManager.player_completed_lap()

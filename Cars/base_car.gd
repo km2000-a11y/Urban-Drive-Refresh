@@ -2582,7 +2582,8 @@ func _update_race_progress() -> void:
 		# Cars that start behind the line sit near the last waypoints:
 		# count them as slightly negative progress, not almost a full lap.
 		progress_steps = progress_idx if progress_idx <= (n >> 1) else progress_idx - n
-		progress_at_last_lap = get_race_progress()
+		# Lap 1 is measured from the lap line, not from a grid slot far past it.
+		progress_at_last_lap = minf(get_race_progress(), 0.0)
 		return
 
 	# Only look at nearby waypoints so a track that loops close to
@@ -2636,20 +2637,14 @@ func get_race_progress() -> float:
 
 
 # Call when this car crosses the lap line. Returns true if the lap counts.
-# first_crossing_free: the first crossing after the start is always accepted.
-# Cars spawn behind the line, so it begins lap 1; the race managers start
-# their lap counts at -1 so it isn't counted as a finished lap.
-func try_register_lap(first_crossing_free: bool = true) -> bool:
+# Cars start past the line, already on lap 1, so even the first crossing has to
+# come after most of a lap.
+func try_register_lap() -> bool:
 	var n := waypoints.size()
 	var prog := get_race_progress()
 
 	if n < 2:
 		lap_crossings += 1
-		return true
-
-	if lap_crossings == 0 and first_crossing_free:
-		lap_crossings += 1
-		progress_at_last_lap = prog
 		return true
 
 	if prog - progress_at_last_lap >= float(n) * LAP_MIN_FRACTION:

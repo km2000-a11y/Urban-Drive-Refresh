@@ -155,6 +155,302 @@ func _hydrant(p: Vector3):
 	_box(st, Transform3D(b, p + Vector3(0, 1.45, 2.5)), Vector3(1.6, 0.6, 2.4), Color(0.15, 0.17, 0.2))
 	_box(lit, Transform3D(b, p + Vector3(0, 1.85, 2.5)), Vector3(0.8, 0.25, 0.35), Color(1, 0.95, 0.7))
 
+# ---------------------------------------------------------------- London
+func _quad3(s: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color):
+	for v in [a, c, b, a, d, c]:
+		s.set_color(col); s.add_vertex(v)
+
+## four-sided roof or spire that follows xf (a _prism with 4 sides would sit at 45 degrees)
+func _spire(xf: Transform3D, half: float, h: float, col: Color):
+	var top := xf * Vector3(0, h, 0)
+	var c := [xf * Vector3(-half, 0, -half), xf * Vector3(half, 0, -half), xf * Vector3(half, 0, half), xf * Vector3(-half, 0, half)]
+	for k in 4:
+		for v in [c[k], c[(k + 1) % 4], top]:
+			st.set_color(col); st.add_vertex(v)
+
+## round disc facing -Z of xf
+func _disc(s: SurfaceTool, xf: Transform3D, rad: float, col: Color, sides := 20):
+	for k in sides:
+		var a0 := TAU * k / sides; var a1 := TAU * (k + 1) / sides
+		for v in [xf.origin, xf * Vector3(cos(a0) * rad, sin(a0) * rad, 0), xf * Vector3(cos(a1) * rad, sin(a1) * rad, 0)]:
+			s.set_color(col); s.add_vertex(v)
+
+func _terrace(p: Vector3, face: Basis, w: float, d: float):
+	var xf := Transform3D(face, p)
+	var units := maxi(int(w / 5.5), 2)
+	var uw := w / units
+	var stucco := rng.randf() < 0.35
+	var h := rng.randf_range(11.0, 15.0)
+	var brick := [Color(0.56, 0.42, 0.30), Color(0.50, 0.30, 0.23), Color(0.62, 0.49, 0.35), Color(0.44, 0.27, 0.21)][rng.randi() % 4] as Color
+	var white := Color(0.80, 0.79, 0.75)
+	var col := white if stucco else brick
+	var slate := Color(0.25, 0.27, 0.31)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, h * 0.5, 0)), Vector3(w, h, d), col)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 1.9, -d * 0.5 - 0.06)), Vector3(w, 3.8, 0.12), white)                 # white ground floor
+	_box(st, xf * Transform3D(Basis(), Vector3(0, h, -0.15)), Vector3(w + 0.3, 0.5, d + 0.3), white)                     # cornice
+	_box(st, xf * Transform3D(Basis(), Vector3(0, h + 1.3, 0.6)), Vector3(w - 0.3, 2.2, d - 2.4), slate)                 # slate attic
+	for u in units:
+		var x := (u - (units - 1) * 0.5) * uw
+		var ux := xf * Transform3D(Basis(), Vector3(x, 0, 0))
+		var door := [Color(0.06, 0.06, 0.07), Color(0.55, 0.08, 0.10), Color(0.08, 0.17, 0.34), Color(0.07, 0.25, 0.17)][rng.randi() % 4] as Color
+		_box(st, ux * Transform3D(Basis(), Vector3(-uw * 0.25, 1.35, -d * 0.5 - 0.14)), Vector3(1.2, 2.5, 0.12), door)
+		_box(lit, ux * Transform3D(Basis(), Vector3(-uw * 0.25, 2.85, -d * 0.5 - 0.14)), Vector3(1.2, 0.4, 0.12), Color(1.0, 0.85, 0.58))
+		for fl in int((h - 1.0) / 3.4):
+			for cx in [-0.25, 0.25]:
+				if fl == 0 and cx < 0.0: continue
+				var on := rng.randf() < 0.22
+				var wp := Vector3(cx * uw, 2.0 + fl * 3.4, -d * 0.5 - 0.1)
+				_box(st, ux * Transform3D(Basis(), wp), Vector3(1.6, 2.3, 0.12), white)
+				_box(lit if on else st, ux * Transform3D(Basis(), wp), Vector3(1.25, 1.95, 0.2), Color(1.0, 0.84, 0.56) if on else Color(0.13, 0.16, 0.20))
+		# chimney stack with pots between the houses
+		var ch := ux * Transform3D(Basis(), Vector3(uw * 0.5 - 0.5, h + 2.6, 0.6))
+		_box(st, ch, Vector3(0.9, 3.4, 2.4), brick.darkened(0.1))
+		for z in [-0.7, 0.0, 0.7]:
+			_box(st, ch * Transform3D(Basis(), Vector3(0, 2.0, z)), Vector3(0.35, 0.8, 0.35), Color(0.70, 0.40, 0.26))
+
+func _office(p: Vector3, face: Basis, w: float, d: float, h: float):
+	var xf := Transform3D(face, p)
+	var stone := [Color(0.66, 0.64, 0.58), Color(0.58, 0.57, 0.54), Color(0.44, 0.50, 0.56)][rng.randi() % 3] as Color
+	_box(st, xf * Transform3D(Basis(), Vector3(0, h * 0.5, 0)), Vector3(w, h, d), stone)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, h + 0.4, 0)), Vector3(w + 0.6, 0.8, d + 0.6), stone.darkened(0.15))
+	_windows(st, xf, w, h, d, 1.0, 0.28, Color(0.16, 0.21, 0.27), Color(1.0, 0.88, 0.66))
+
+func _bus(p: Vector3, b: Basis):
+	var red := Color(0.80, 0.07, 0.08); var glass := Color(0.12, 0.14, 0.17)
+	var xf := Transform3D(b, p)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 2.35, 0)), Vector3(2.5, 4.0, 10.0), red)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 4.4, 0)), Vector3(2.3, 0.15, 9.8), Color(0.90, 0.90, 0.88))
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 1.75, 0)), Vector3(2.56, 0.9, 9.0), glass)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 3.45, 0)), Vector3(2.56, 0.85, 9.4), glass)
+	for z in [-5.0, 5.0]:
+		_box(st, xf * Transform3D(Basis(), Vector3(0, 1.75, z)), Vector3(2.2, 1.2, 0.1), glass)
+		_box(st, xf * Transform3D(Basis(), Vector3(0, 3.45, z)), Vector3(2.2, 0.85, 0.1), glass)
+	_box(lit, xf * Transform3D(Basis(), Vector3(0, 2.65, -5.05)), Vector3(1.6, 0.4, 0.1), Color(1.0, 0.72, 0.25))
+	for z in [-3.2, 3.0]:
+		_box(st, xf * Transform3D(Basis(), Vector3(0, 0.5, z)), Vector3(2.54, 1.0, 1.0), Color(0.05, 0.05, 0.06))
+
+func _taxi(p: Vector3, b: Basis):
+	var black := Color(0.05, 0.05, 0.06)
+	var xf := Transform3D(b, p)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 0.75, 0)), Vector3(1.8, 0.8, 4.5), black)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 1.45, 0.3)), Vector3(1.55, 0.7, 2.6), Color(0.16, 0.19, 0.22))
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 1.84, 0.3)), Vector3(1.6, 0.1, 2.5), black)
+	_box(lit, xf * Transform3D(Basis(), Vector3(0, 2.0, -0.6)), Vector3(0.7, 0.22, 0.25), Color(1.0, 0.70, 0.22))
+	for z in [-1.4, 1.4]:
+		_box(st, xf * Transform3D(Basis(), Vector3(0, 0.35, z)), Vector3(1.84, 0.7, 0.7), Color(0.10, 0.10, 0.11))
+
+func _phone_box(p: Vector3, face: Basis):
+	var red := Color(0.78, 0.06, 0.08)
+	var xf := Transform3D(face, p)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 1.25, 0)), Vector3(1.0, 2.5, 1.0), red)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 2.6, 0)), Vector3(0.8, 0.25, 0.8), red)
+	for k in 4:
+		var side := xf * Transform3D(Basis(Vector3.UP, PI * 0.5 * k), Vector3(0, 0, 0))
+		_box(lit, side * Transform3D(Basis(), Vector3(0, 1.2, -0.5)), Vector3(0.7, 1.7, 0.04), Color(0.80, 0.80, 0.70))
+		_box(st, side * Transform3D(Basis(), Vector3(0, 1.2, -0.53)), Vector3(0.05, 1.7, 0.04), red)
+		for j in 4:
+			_box(st, side * Transform3D(Basis(), Vector3(0, 0.62 + j * 0.4, -0.53)), Vector3(0.7, 0.05, 0.04), red)
+
+func _london_tree(p: Vector3):
+	_box(st, Transform3D(Basis(), p + Vector3(0, 2.2, 0)), Vector3(0.4, 4.4, 0.4), Color(0.50, 0.46, 0.38))
+	for k in 3:
+		_box(st, Transform3D(Basis(Vector3.UP, rng.randf() * PI), p + Vector3(0, 5.0 + k * 1.5, 0)), Vector3(4.0 - k * 0.8, 1.9, 4.0 - k * 0.8), Color(0.25, 0.38, 0.18).lightened(k * 0.04))
+
+func _clock_tower(p: Vector3):
+	var stone := Color(0.62, 0.52, 0.34); var dark := stone.darkened(0.3); var roof := Color(0.22, 0.26, 0.28); var gold := Color(0.82, 0.66, 0.28)
+	_box(st, Transform3D(Basis(), p + Vector3(0, 24, 0)), Vector3(11, 48, 11), stone)
+	for k in 4:
+		var side := Transform3D(Basis(Vector3.UP, PI * 0.5 * k), p)
+		for x in [-5.2, -2.6, 0.0, 2.6, 5.2]:
+			_box(st, side * Transform3D(Basis(), Vector3(x, 24, -5.6)), Vector3(0.6, 48, 0.4), stone.lightened(0.08))
+		for x in [-3.9, -1.3, 1.3, 3.9]:
+			for y in 5:
+				_box(st, side * Transform3D(Basis(), Vector3(x, 8.0 + y * 8.4, -5.55)), Vector3(0.9, 5.5, 0.2), dark)
+		# the clock
+		_box(st, side * Transform3D(Basis(), Vector3(0, 53.5, -6.35)), Vector3(10.4, 10.4, 0.3), gold)
+		_disc(lit, side * Transform3D(Basis(), Vector3(0, 53.5, -6.56)), 4.5, Color(1.0, 0.95, 0.78))
+		_disc(st, side * Transform3D(Basis(), Vector3(0, 53.5, -6.60)), 0.5, Color(0.08, 0.08, 0.10))
+		for m in 12:
+			var a := TAU * m / 12.0
+			_box(st, side * Transform3D(Basis(Vector3.BACK, a), Vector3(-sin(a) * 3.9, 53.5 + cos(a) * 3.9, -6.6)), Vector3(0.25, 0.9, 0.06), Color(0.08, 0.08, 0.10))
+		for hand in [[-0.9, 2.4, 0.45], [2.1, 3.6, 0.3]]:   # ten to two
+			var a2: float = hand[0]
+			_box(st, side * Transform3D(Basis(Vector3.BACK, a2), Vector3(-sin(a2), cos(a2), 0) * hand[1] * 0.5 + Vector3(0, 53.5, -6.64)), Vector3(hand[2], hand[1], 0.06), Color(0.08, 0.08, 0.10))
+		for x in [-3.0, 0.0, 3.0]:                           # belfry openings
+			_box(st, side * Transform3D(Basis(), Vector3(x, 62.8, -5.4)), Vector3(1.7, 5.0, 0.3), Color(0.10, 0.10, 0.11))
+	_box(st, Transform3D(Basis(), p + Vector3(0, 53.5, 0)), Vector3(12.4, 12, 12.4), stone)
+	_box(st, Transform3D(Basis(), p + Vector3(0, 62.8, 0)), Vector3(10.6, 7, 10.6), stone)
+	_spire(Transform3D(Basis(), p + Vector3(0, 66.3, 0)), 6.0, 10.0, roof)
+	_box(st, Transform3D(Basis(), p + Vector3(0, 73.0, 0)), Vector3(4.2, 4.0, 4.2), gold)
+	_spire(Transform3D(Basis(), p + Vector3(0, 75.0, 0)), 2.6, 14.0, roof)
+	for c in [Vector3(-5.6, 59, -5.6), Vector3(5.6, 59, -5.6), Vector3(-5.6, 59, 5.6), Vector3(5.6, 59, 5.6)]:
+		_spire(Transform3D(Basis(), p + c), 0.8, 7.0, gold)
+
+## long gothic riverside building; its long side runs along Z
+func _palace(p: Vector3, length: float):
+	var stone := Color(0.60, 0.51, 0.35)
+	_box(st, Transform3D(Basis(), p + Vector3(0, 10, 0)), Vector3(34, 20, length), stone)
+	_box(st, Transform3D(Basis(), p + Vector3(0, 22, 0)), Vector3(26, 5, length - 6), Color(0.30, 0.33, 0.36))
+	for sx in [-1.0, 1.0]:
+		for k in int(length / 6.0) + 1:
+			var z := -length * 0.5 + k * 6.0
+			_box(st, Transform3D(Basis(), p + Vector3(sx * 17.4, 11, z)), Vector3(1.2, 22, 1.2), stone.lightened(0.08))
+			_spire(Transform3D(Basis(), p + Vector3(sx * 17.4, 22, z)), 0.8, 4.0, stone)
+			for y in 3:
+				var on := rng.randf() < 0.3
+				_box(lit if on else st, Transform3D(Basis(), p + Vector3(sx * 17.1, 4.0 + y * 5.8, z + 3.0)), Vector3(0.3, 4.0, 2.2), Color(1.0, 0.82, 0.52) if on else Color(0.16, 0.16, 0.18))
+	# square tower at the far end
+	var t := p + Vector3(0, 0, length * 0.5 + 9)
+	_box(st, Transform3D(Basis(), t + Vector3(0, 32, 0)), Vector3(20, 64, 20), stone)
+	for c in [Vector3(-9.5, 0, -9.5), Vector3(9.5, 0, -9.5), Vector3(-9.5, 0, 9.5), Vector3(9.5, 0, 9.5)]:
+		_prism(st, t + c, 2.2, 2.2, 68, 8, stone.lightened(0.06))
+		_prism(st, t + c + Vector3(0, 68, 0), 2.4, 0.0, 9, 8, Color(0.30, 0.33, 0.36))
+
+## big observation wheel; it turns in the plane of xf's X axis
+func _wheel(p: Vector3, face: Basis, rad: float):
+	var xf := Transform3D(face, p)
+	var white := Color(0.90, 0.92, 0.95)
+	var hub := Vector3(0, rad + 6.0, 0)
+	var sides := 32
+	for k in sides:
+		var a0 := TAU * k / sides; var a1 := TAU * (k + 1) / sides
+		var d0 := Vector3(cos(a0), sin(a0), 0); var d1 := Vector3(cos(a1), sin(a1), 0)
+		for ring in [[rad, 1.4, 0.7], [rad - 3.0, -1.4, 0.45], [rad - 3.0, 1.4, 0.45]]:
+			var p0: Vector3 = hub + d0 * ring[0]; var p1: Vector3 = hub + d1 * ring[0]
+			var seg := p1 - p0
+			_box(st, xf * Transform3D(Basis(Vector3.BACK, atan2(seg.y, seg.x)), (p0 + p1) * 0.5 + Vector3(0, 0, ring[1] if ring[0] < rad else 0.0)), Vector3(seg.length() + 0.1, ring[2], ring[2]), white)
+		_box(st, xf * Transform3D(Basis(Vector3.BACK, a0), hub + d0 * (rad - 1.5)), Vector3(3.2, 0.25, 2.6), white)
+		if k % 2 == 0:
+			_box(st, xf * Transform3D(Basis(Vector3.BACK, a0), hub + d0 * rad * 0.5), Vector3(rad, 0.12, 0.12), white.darkened(0.2))
+		# glass cabins outside the rim
+		_box(st, xf * Transform3D(Basis(), hub + d0 * (rad + 2.0)), Vector3(3.0, 2.2, 4.4), Color(0.42, 0.55, 0.64))
+		_box(lit, xf * Transform3D(Basis(), hub + d0 * (rad + 2.0) + Vector3(0, -1.2, 0)), Vector3(3.0, 0.25, 4.4), Color(0.55, 0.80, 1.0))
+	_box(st, xf * Transform3D(Basis(), hub), Vector3(3.0, 3.0, 9.0), white)
+	for sx in [-1.0, 1.0]:      # A-frame on the bank side only
+		var foot := Vector3(sx * 16.0, 0, -15.0)
+		var top := hub + Vector3(0, 0, -4.0)
+		var leg := top - foot
+		_box(st, xf * Transform3D(Basis.looking_at(leg.normalized(), Vector3.RIGHT), (foot + top) * 0.5), Vector3(1.8, 1.8, leg.length()), white)
+
+func _cathedral(p: Vector3, face: Basis):
+	var stone := Color(0.68, 0.66, 0.60); var lead := Color(0.46, 0.51, 0.55); var gold := Color(0.86, 0.70, 0.30)
+	var xf := Transform3D(face, p)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 11, 8)), Vector3(28, 22, 78), stone)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 11, 14)), Vector3(62, 22, 24), stone)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 22.6, 8)), Vector3(29.5, 1.2, 79.5), stone.darkened(0.12))
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 22.6, 14)), Vector3(63.5, 1.2, 25.5), stone.darkened(0.12))
+	for sx in [-1.0, 1.0]:
+		for k in 9:
+			_box(st, xf * Transform3D(Basis(), Vector3(sx * 14.1, 12, -26 + k * 8.4)), Vector3(0.3, 9, 2.4), Color(0.20, 0.22, 0.25))
+		var t := xf * Vector3(sx * 12.0, 0, -30)            # west towers
+		_box(st, xf * Transform3D(Basis(), Vector3(sx * 12.0, 16, -30)), Vector3(9, 32, 9), stone)
+		_prism(st, t + Vector3(0, 32, 0), 3.8, 3.4, 8, 10, stone.lightened(0.05))
+		_dome(st, t + Vector3(0, 40, 0), 3.4, lead, 10, 4)
+		_prism(st, t + Vector3(0, 43.2, 0), 0.4, 0.0, 3.0, 6, gold)
+	for row in 2:                                           # two rows of columns over the steps
+		for k in 6:
+			_prism(st, xf * Vector3(-6.5 + k * 2.6, 1.0 + row * 10.5, -34.5), 0.65, 0.55, 9.5, 8, stone.lightened(0.08))
+		_box(st, xf * Transform3D(Basis(), Vector3(0, 11.0 + row * 10.5, -33.5)), Vector3(16, 1.0, 4.5), stone)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 0.5, -36)), Vector3(22, 1.0, 9), stone.darkened(0.08))
+	var c := xf * Vector3(0, 22, 14)
+	_prism(st, c, 16, 16, 7, 24, stone)
+	for k in 24:
+		var a := TAU * k / 24.0
+		_prism(st, c + Vector3(cos(a) * 14.5, 7, sin(a) * 14.5), 0.7, 0.7, 11, 6, stone.lightened(0.08))
+	_prism(st, c + Vector3(0, 7, 0), 12.5, 12.5, 11, 24, stone.darkened(0.1))
+	_prism(st, c + Vector3(0, 18, 0), 15.4, 15.4, 1.4, 24, stone)
+	_prism(st, c + Vector3(0, 19.4, 0), 12.8, 12.8, 5, 24, stone)
+	_dome(st, c + Vector3(0, 24.4, 0), 13.0, lead, 24, 8)
+	_prism(st, c + Vector3(0, 37, 0), 2.6, 2.3, 7, 10, stone)
+	_dome(st, c + Vector3(0, 44, 0), 2.4, lead, 10, 3)
+	_prism(st, c + Vector3(0, 46.2, 0), 0.4, 0.0, 5.0, 6, gold)
+
+func _column(p: Vector3):
+	var stone := Color(0.72, 0.70, 0.64); var bronze := Color(0.20, 0.22, 0.20)
+	_box(st, Transform3D(Basis(), p + Vector3(0, 0.3, 0)), Vector3(26, 0.6, 26), stone.lightened(0.1))
+	_box(st, Transform3D(Basis(), p + Vector3(0, 4, 0)), Vector3(8, 8, 8), stone)
+	_prism(st, p + Vector3(0, 8, 0), 2.0, 1.6, 36, 14, stone.lightened(0.06))
+	_box(st, Transform3D(Basis(), p + Vector3(0, 45, 0)), Vector3(5, 2, 5), stone)
+	_prism(st, p + Vector3(0, 46, 0), 0.9, 0.7, 4.6, 8, stone.darkened(0.15))
+	_box(st, Transform3D(Basis(), p + Vector3(0, 51.2, 0)), Vector3(1.1, 1.3, 1.1), stone.darkened(0.15))
+	for c in [Vector3(-9, 0, -9), Vector3(9, 0, -9), Vector3(-9, 0, 9), Vector3(9, 0, 9)]:   # bronze lions
+		_box(st, Transform3D(Basis(), p + c + Vector3(0, 1.4, 0)), Vector3(3, 2.2, 5.4), stone)
+		_box(st, Transform3D(Basis(), p + c + Vector3(0, 3.2, 0.3)), Vector3(1.7, 1.5, 4.0), bronze)
+		_box(st, Transform3D(Basis(), p + c + Vector3(0, 4.4, -1.6)), Vector3(1.7, 1.9, 1.6), bronze)
+
+## corner building wrapped in big colour screens
+func _circus_screens(p: Vector3, face: Basis):
+	var xf := Transform3D(face, p)
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 12, 0)), Vector3(46, 24, 18), Color(0.76, 0.73, 0.66))
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 25.5, 0)), Vector3(42, 3, 15), Color(0.28, 0.30, 0.34))
+	_box(st, xf * Transform3D(Basis(), Vector3(0, 14, -9.2)), Vector3(42, 17, 0.6), Color(0.06, 0.06, 0.08))
+	var cols := [Color(0.95, 0.15, 0.25), Color(0.15, 0.55, 1.0), Color(1.0, 0.75, 0.15), Color(0.65, 0.25, 0.95), Color(0.15, 0.85, 0.60), Color(0.95, 0.95, 1.0)]
+	var k := 0
+	for x in [-13.6, 0.0, 13.6]:
+		for y in [9.8, 18.2]:
+			var c: Color = cols[k]; k += 1
+			_box(lit, xf * Transform3D(Basis(), Vector3(x, y, -9.6)), Vector3(13.0, 7.8, 0.3), c.darkened(0.25))
+			for b in 4:     # abstract bars, no real adverts
+				_box(lit, xf * Transform3D(Basis(), Vector3(x - 4.8 + b * 3.2, y - 1.0 + rng.randf() * 1.4, -9.8)), Vector3(1.6, 2.0 + rng.randf() * 3.0, 0.2), c.lightened(0.45))
+
+## bridge with two gothic towers the road drives through. xf: middle of the bridge, -Z along the road
+func _tower_bridge(xf: Transform3D, road_w: float, span: float):
+	var stone := Color(0.60, 0.56, 0.47); var slate := Color(0.13, 0.16, 0.20); var blue := Color(0.22, 0.50, 0.70); var white := Color(0.90, 0.93, 0.95)
+	var inner := road_w * 0.5 + 1.8                         # clear of the walls and lamps
+	var pier := 5.0
+	var full := (inner + pier) * 2.0
+	for sz in [-1.0, 1.0]:
+		var t := xf * Transform3D(Basis(), Vector3(0, 0, sz * span * 0.5))
+		_box(st, t * Transform3D(Basis(), Vector3(0, -2.4, 0)), Vector3(full + 8, 3.4, 20), stone.darkened(0.25))
+		for sx in [-1.0, 1.0]:
+			_box(st, t * Transform3D(Basis(), Vector3(sx * (inner + pier * 0.5), 5, 0)), Vector3(pier, 10, 12), stone)
+			for y in 4:
+				_box(st if y % 2 == 0 else lit, t * Transform3D(Basis(), Vector3(sx * (inner + pier * 0.5), 14.0 + y * 6.0, 0)), Vector3(1.8, 3.6, 12.4), Color(0.16, 0.18, 0.22) if y % 2 == 0 else Color(1.0, 0.82, 0.52))
+			for z in [-6.0, 6.0]:
+				var c := t * Vector3(sx * (inner + pier), 0, z)
+				_prism(st, c, 1.8, 1.6, 42, 8, stone.lightened(0.07))
+				_prism(st, c + Vector3(0, 42, 0), 2.0, 0.0, 9, 8, slate)
+		_box(st, t * Transform3D(Basis(), Vector3(0, 23.5, 0)), Vector3(full, 27, 12), stone)       # above the arch
+		for k in 5:
+			_box(st if k % 2 == 0 else lit, t * Transform3D(Basis(), Vector3((k - 2) * 3.0, 22, 0)), Vector3(1.6, 9.0, 12.3), Color(0.16, 0.18, 0.22) if k % 2 == 0 else Color(1.0, 0.82, 0.52))
+		_box(st, t * Transform3D(Basis(), Vector3(0, 37.4, 0)), Vector3(full + 1, 0.9, 13), stone.darkened(0.12))
+		_spire(t * Transform3D(Basis.from_scale(Vector3(full / 14.0, 1, 1)), Vector3(0, 37.8, 0)), 5.6, 15, slate)
+	# high walkways between the towers
+	for sx in [-1.0, 1.0]:
+		for y in [31.0, 34.5]:
+			_box(st, xf * Transform3D(Basis(), Vector3(sx * (inner + 1.5), y, 0)), Vector3(2.6, 0.6, span - 12), blue)
+		var bays := int((span - 12) / 5.0)
+		for k in bays + 1:
+			_box(st, xf * Transform3D(Basis(), Vector3(sx * (inner + 1.5), 32.7, -(span - 12) * 0.5 + k * (span - 12) / bays)), Vector3(2.4, 3.2, 0.4), white)
+		# chains sweeping down from the towers to the banks
+		for sz in [-1.0, 1.0]:
+			var prev := Vector3.ZERO
+			for k in 13:
+				var u := k / 12.0
+				var q := Vector3(sx * (inner + 0.6), 2.0 + 27.0 * pow(1.0 - u, 2.0), sz * (span * 0.5 + 6.0 + u * 44.0))
+				if k > 0:
+					var seg := q - prev
+					_box(st, xf * Transform3D(Basis.looking_at(seg.normalized(), Vector3.UP), (q + prev) * 0.5), Vector3(0.7, 1.0, seg.length() + 0.2), blue)
+					_box(st, xf * Transform3D(Basis(), Vector3(q.x, q.y * 0.5, q.z)), Vector3(0.2, q.y, 0.2), white)
+				prev = q
+
+func _city_skyline(p: Vector3, kind: int, h: float):
+	var glass := Color(0.36, 0.46, 0.54)
+	match kind:
+		0:      # bullet
+			var prev := 13.0
+			for k in 8:
+				var r := 15.0 * sqrt(maxf(1.0 - pow(absf(k + 1 - 3.0) / 5.4, 2.0), 0.0))
+				_prism(st, p + Vector3(0, h * k / 8.0, 0), prev, r, h / 8.0, 16, glass.darkened(0.12) if k % 2 == 0 else glass)
+				prev = r
+		1:      # tapering glass spike
+			_spire(Transform3D(Basis(Vector3.UP, 0.4), p), 20.0, h, glass.lightened(0.12))
+		_:      # plain slab with a lit crown
+			_box(st, Transform3D(Basis(), p + Vector3(0, h * 0.5, 0)), Vector3(28, h, 24), glass.darkened(rng.randf() * 0.25))
+			for k in int(h / 8.0):
+				_box(st, Transform3D(Basis(), p + Vector3(0, 6 + k * 8.0, 0)), Vector3(28.3, 1.2, 24.3), Color(0.62, 0.66, 0.70))
+			_box(lit, Transform3D(Basis(), p + Vector3(0, h + 0.5, 0)), Vector3(20, 1.0, 16), Color(0.75, 0.88, 1.0))
+
 # ---------------------------------------------------------------- Split
 func _cypress(p: Vector3):
 	_prism(st, p, 0.2, 0.2, 1.0, 6, Color(0.36, 0.28, 0.2))

@@ -404,5 +404,49 @@
   "lamp_glow": 0.6,
   "night": false,
   "exp": 0.92
+ },
+ "London": {
+  "scene": "london",
+  "mood": "silver dusk after rain",
+  "sky_top": [
+   0.3,
+   0.38,
+   0.5
+  ],
+  "sky_hor": [
+   0.8,
+   0.76,
+   0.72
+  ],
+  "gnd_hor": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "gnd_bot": [
+   0.18,
+   0.19,
+   0.2
+  ],
+  "sun_elev": 28,
+  "sun_az": -140,
+  "sun_col": [
+   1.0,
+   0.92,
+   0.82
+  ],
+  "sun_e": 0.7,
+  "amb_e": 0.55,
+  "fog_col": [
+   0.66,
+   0.68,
+   0.7
+  ],
+  "fog": 0.0011,
+  "skyline": "low_city",
+  "scenery": "none",
+  "lamp_glow": 1.2,
+  "night": false,
+  "exp": 0.9
  }
 }

@@ -94,7 +94,7 @@ Changes on top of the original commit (`3rtr`).
 - New car: Berkshire Falcon (2003 Jaguar XK8 Convertible, 4.2 L V8, 294 hp, 6-speed auto, 1760 kg, 0-100 6.6 s, 250 km/h) in Sports Roadsters, with a new generated body (no oval chrome grille), seven period colours and two body kits. It joins V8 Fury, Berkshire Cup, Drop Top Challenge, Under 400 HP, Gentleman Racers, British Invasion, Grand Touring and England vs Italy. The old block model is gone.
 - New car and first French brand: Sochaux Mistral (2006 Peugeot 607 2.7 HDi, twin-turbo V6 diesel, 204 hp, 440 Nm, 6-speed auto, front-wheel drive, 1795 kg) in Executive Cars, with a new generated body (no lion badge or brand grille), seven period colours and two body kits. It joins V6 Engines, Diesel Masters, Boost Club, Under 400 HP and Businessman Racers.
 - France is translated in all nine languages (it showed as "france" on the Sochaux Mistral's Country line).
-- Laps start at 0: the grid now sits behind the lap line in Normal Race, Elimination, Cop Chase, Duel and LAN, the HUD reads LAP 0 on the grid, and the first crossing after the start begins lap 1 instead of counting as a lap. Duel cars also face along their spawn points.
+- Races start on lap 1: you start just past the lap line and every opponent starts further ahead (Normal Race, Elimination, Cop Chase, Duel and LAN), so no car crosses the line at the start and the first crossing finishes lap 1. Duel cars also face along their spawn points.
 - Traffic no longer spawns among the start grid (it only kept clear of the player's slot, so cars further up could start stuck behind a civilian car).
 - Opponents are harder: an AI that leads you now eases off by at most 4% on Normal (was up to 25%) and not at all on Hard; Hard's cornering and nitro settings now actually apply (they were never read); Normal corners 5% faster; and the AI passes traffic more readily (any bend used to count as too close to a corner to overtake, and the lane check counted the car being passed).
 - Police drive the road like the racing AI (braking for corners, steering round walls and traffic, recovering when stuck) and only go straight for you when within 45 m with a clear line; before, they aimed through walls whenever they were close.
@@ -177,3 +177,8 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Zenith Panther (the QX56) is gone; owners get the Brutus Haymaker, with their upgrades. The Haymaker is the new 500 Club prize.
 - The new cars have their own grilles and lamps instead of the makers' (no slotted, spindle or trapezoid grille, no badges).
 - Brutus Haymaker is now a 2003 Dodge Ram SRT-10 Quad Cab instead of a Ford F-150: new body, 8.3 L V10, 500 hp, 712 Nm, rear-wheel drive, 2548 kg, 0-100 5.6 s, 237 km/h, six new colours, $95,000. It leaves the Four-Wheel Grip, V8 Fury and Under 400 HP championships.
+
+## New track: London
+- London, 3.7 km: along the river embankment, through the city, over a bridge with two towers the road drives through, back past the big wheel and over a second bridge by the clock tower. It has its own domed cathedral, column square, lit screens, brick terraces, parked red buses, taxis and phone boxes, under a grey evening sky.
+- It is in Select Track with its own map outline and traffic, and hosts the Normal Race of British Invasion, Berkshire Cup and England vs Italy.
+- The river is a real cut in the ground with stone banks. The track generator can now build rivers and bridges, and connects the lap line itself (it used to need doing by hand in the editor).

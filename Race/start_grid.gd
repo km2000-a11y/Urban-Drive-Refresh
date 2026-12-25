@@ -1,22 +1,21 @@
 extends RefCounted
-## Lays out the race start: the AI cars in two staggered lanes along the road,
-## the player behind them, everyone behind the lap line.
+## Lays out the race start: the player just past the lap line, the AI cars ahead
+## in two staggered lanes along the road.
 ##
 ## The tracks' own grid has the cars 8 m apart, so the pack piled into each
-## other at the start, and it sits just past the lap line. Here the front car
-## starts just behind the LapLine trigger; every car after it is CAR_GAP metres
-## further back along the waypoint path, alternating lanes, and the player
-## starts PLAYER_GAP behind the last one. So every car crosses the line once at
-## the start, which begins lap 1 (the race managers start lap counts at -1).
-## Going along the path (rather than straight back from the spawn point)
-## keeps the grid on the road if it reaches back into a bend.
+## other at the start. Here the player starts just past the LapLine trigger, the
+## last AI car is PLAYER_GAP metres ahead along the waypoint path, and every car
+## in front of it is another CAR_GAP further on, alternating lanes. Everyone is
+## already on lap 1, so the first time a car reaches the line it has finished it.
+## Going along the path (rather than straight ahead from the spawn point) keeps
+## the grid on the road when it reaches into a bend.
 
 const CAR_GAP := 75.0     # metres along the road between one opponent and the next
 const PLAYER_GAP := 130.0  # metres from the player to the nearest opponent
 const COP_CHASE_GAP := 18.0   # Cop Chase has no opponents, only the empty slots
 const LANE := 3.2         # metres either side of the road's centre line
 const LIFT := 0.3         # start a little above the road; the cars settle onto it
-const LINE_CLEARANCE := 3.5   # metres between the trigger's back edge and the front car's centre
+const LINE_CLEARANCE := 3.5   # metres between the trigger's front edge and the player's centre
 
 ## ai_count: how many AISpawnPoints the mode uses (7 for a full race, 1 for a
 ## duel, 0 when only the player starts, as in LAN). Unused ones are left alone.
@@ -39,38 +38,32 @@ static func arrange(track: Node3D, ai_count: int = 7, car_gap: float = CAR_GAP, 
 	var cum := PackedFloat32Array([0.0])
 	for i in n:
 		cum.append(cum[i] + _flat(pts[(i + 1) % n] - pts[i]).length())
-	var loop_len := cum[n]
 
 	var s_player := _project(pts, cum, spawn.global_position)
-	var front := 0.0
+	var s_start := s_player    # without a lap line the player keeps the track's spot
+	# The player is last; the front car starts this far ahead of them.
+	var lead := (ai.size() - 1) * car_gap + player_gap if not ai.is_empty() else 0.0
 	var line := track.find_child("LapLine", true, false) as Node3D
 	if line:
-		# Front of the grid: just behind the lap line's trigger.
-		front = _project(pts, cum, line.global_position) - _line_half_depth(line) - LINE_CLEARANCE
-	else:
-		# No lap line: keep the front where the track's own grid has it.
-		for p in ai:
-			var ahead := fposmod(_project(pts, cum, p.global_position) - s_player, loop_len)
-			if ahead < loop_len * 0.5:
-				front = maxf(front, ahead)
-		front += s_player
+		s_start = _project(pts, cum, line.global_position)
+		s_start += _line_half_depth(line, _at(pts, cum, s_start)[1]) + LINE_CLEARANCE
 	# Height of the road relative to the path, taken at the player's spawn.
 	var road_y: float = _at(pts, cum, s_player)[0].y
 	var lift := spawn.global_position.y - road_y + LIFT
 
 	for k in ai.size():
-		ai[k].global_transform = _slot(pts, cum, front - k * car_gap, LANE if k % 2 == 0 else -LANE, lift)
+		ai[k].global_transform = _slot(pts, cum, s_start + lead - k * car_gap, LANE if k % 2 == 0 else -LANE, lift)
 	# The player takes the next slot, in the other lane from the last AI car.
-	var behind := (ai.size() - 1) * car_gap + player_gap if not ai.is_empty() else 0.0
-	spawn.global_transform = _slot(pts, cum, front - behind, LANE if ai.size() % 2 == 0 else -LANE, lift)
+	spawn.global_transform = _slot(pts, cum, s_start, LANE if ai.size() % 2 == 0 else -LANE, lift)
 
-## Half the lap-line trigger's depth (its largest box extent, to be safe).
-static func _line_half_depth(line: Node3D) -> float:
+## Half the lap-line trigger's depth, measured along the road.
+static func _line_half_depth(line: Node3D, dir: Vector3) -> float:
 	var half := 0.0
 	for c in line.get_children():
 		if c is CollisionShape3D and c.shape is BoxShape3D:
-			var size: Vector3 = (c.shape as BoxShape3D).size * c.global_basis.get_scale()
-			half = maxf(half, maxf(size.x, size.z) * 0.5)
+			var size: Vector3 = (c.shape as BoxShape3D).size
+			var b: Basis = c.global_basis
+			half = maxf(half, (absf(b.x.dot(dir)) * size.x + absf(b.z.dot(dir)) * size.z) * 0.5)
 	return half
 
 static func _slot(pts: PackedVector3Array, cum: PackedFloat32Array, s: float, lane: float, lift: float) -> Transform3D:

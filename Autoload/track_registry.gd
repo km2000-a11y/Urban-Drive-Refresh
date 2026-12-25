@@ -9,5 +9,6 @@ var tracks := {
 	"LasVegas":"res://Tracks/las_vegas.tscn",
 	"Miami":"res://Tracks/miami.tscn",
 	"Paris":"res://Tracks/paris.tscn",
-	"USASpeedway":"res://Tracks/usa_speedway.tscn"
+	"USASpeedway":"res://Tracks/usa_speedway.tscn",
+	"London":"res://Tracks/london.tscn"
 }

@@ -77,8 +77,7 @@ static func remaining_distance(car: CarController, lapline: Node3D, laps_done: i
 
 ## Call once when the countdown ends, for every car in the race.
 static func mark_start(car: CarController, lapline: Node3D, total_laps: int) -> void:
-	# -1: the car is behind the line and still has to cross it to begin lap 1.
-	car.set_meta("rt_start_remaining", remaining_distance(car, lapline, -1, total_laps))
+	car.set_meta("rt_start_remaining", remaining_distance(car, lapline, 0, total_laps))
 
 
 ## Estimated finishing time in ms for a car that hasn't finished yet.

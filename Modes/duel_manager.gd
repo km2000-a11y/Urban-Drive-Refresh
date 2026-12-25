@@ -15,8 +15,8 @@ var ai_car: CarController = null
 var duel_active: bool = false
 var winner: String = ""
 
-var player_laps: int = -1   # completed laps; -1 until the start crossing
-var ai_laps: int = -1
+var player_laps: int = 0   # completed laps
+var ai_laps: int = 0
 var total_laps: int = 2
 
 var lap_cooldown := {}   # per car, so two cars crossing together both count
@@ -49,7 +49,7 @@ func spawn_duel(main_scene: Node) -> void:
 		return
 
 	hud = main_scene.get_node("HUD")
-	hud.update_lap(0, total_laps)
+	hud.update_lap(1, total_laps)
 	hud.update_position(2, 2)
 
 	# PLAYER
@@ -100,9 +100,9 @@ func spawn_duel(main_scene: Node) -> void:
 	ai_car.ai_hold_laps = float(total_laps) * 0.7   # no walkover on lap 1
 
 	# RESET RACE STATE
-	# Both cars start behind the line: crossing it at the start begins lap 1.
-	player_laps = -1
-	ai_laps = -1
+	# Both cars start past the line, already on lap 1.
+	player_laps = 0
+	ai_laps = 0
 	player_crossed_start = false
 	ai_crossed_start = false
 	player_finished = false
@@ -114,7 +114,7 @@ func spawn_duel(main_scene: Node) -> void:
 
 	duel_active = true
 
-	hud.update_lap(0, total_laps)
+	hud.update_lap(1, total_laps)
 	hud.update_position(2, 2)
 
 	# START COUNTDOWN AFTER BOTH CARS EXIST
@@ -218,7 +218,7 @@ func update_duel() -> void:
 			
 		hud.update_stopwatch(player_car.total_race_time)
 			
-	hud.update_lap(clampi(player_laps + 1, 0, total_laps), total_laps)
+	hud.update_lap(clampi(player_laps + 1, 1, total_laps), total_laps)
 	var player_pos := _calculate_position()
 
 	player_car.race_position = player_pos

@@ -1,0 +1,754 @@
+[gd_scene load_steps=26 format=3 uid="uid://d1t8c5fokdntq"]
+
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/road.res" id="1_3tsi7"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/walls.res" id="2_0jupo"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/kerbs.res" id="3_7312v"]
+[ext_resource type="Shape3D" path="res://Tracks/gen_london/road_shape.res" id="4_0slab"]
+[ext_resource type="Shape3D" path="res://Tracks/gen_london/walls_shape.res" id="5_lokie"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/ground.res" id="6_50bsu"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/banks.res" id="7_yvsfk"]
+[ext_resource type="Script" uid="uid://dthur0h1nvj6s" path="res://Tracks/lap_line.gd" id="8_qlai5"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/start_line.res" id="9_tgt4g"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/buildings.res" id="10_4go8i"]
+[ext_resource type="Shape3D" path="res://Tracks/gen_london/buildings_shape.res" id="11_eovco"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/lit.res" id="12_1o1xr"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/lamps.res" id="13_akxvc"]
+[ext_resource type="Shape3D" path="res://Tracks/gen_london/lamps_shape.res" id="14_gewmn"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/lamp_heads.res" id="15_3doe5"]
+[ext_resource type="ArrayMesh" path="res://Tracks/gen_london/marks.res" id="16_jfqj0"]
+[ext_resource type="Script" uid="uid://cnwfvhlahe8co" path="res://Tracks/glowup/track_sun.gd" id="17_qqrrt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76vqd"]
+albedo_color = Color(0.2, 0.27, 0.28, 1)
+metallic_specular = 0.6
+roughness = 0.22
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_brcvk"]
+material = SubResource("StandardMaterial3D_76vqd")
+size = Vector2(5000, 5000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i66mr"]
+size = Vector3(5000, 1, 5000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wvuty"]
+size = Vector3(15, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2i5w0"]
+size = Vector3(15, 3, 2)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mqv21"]
+sky_top_color = Color(0.3, 0.38, 0.5, 1)
+sky_horizon_color = Color(0.8, 0.76, 0.72, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.18, 0.19, 0.2, 1)
+ground_horizon_color = Color(0.5, 0.5, 0.5, 1)
+sun_angle_max = 20.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_53v4e"]
+sky_material = SubResource("ProceduralSkyMaterial_mqv21")
+
+[sub_resource type="Environment" id="Environment_c7p1o"]
+background_mode = 2
+sky = SubResource("Sky_53v4e")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 2
+tonemap_exposure = 0.9
+glow_enabled = true
+glow_intensity = 0.55
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.66, 0.68, 0.7, 1)
+fog_density = 0.0011
+fog_sky_affect = 0.25
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.12
+
+[node name="London" type="Node3D"]
+
+[node name="TrackSurface" type="StaticBody3D" parent="."]
+
+[node name="Road" type="MeshInstance3D" parent="TrackSurface"]
+mesh = ExtResource("1_3tsi7")
+
+[node name="Walls" type="MeshInstance3D" parent="TrackSurface"]
+mesh = ExtResource("2_0jupo")
+
+[node name="Kerbs" type="MeshInstance3D" parent="TrackSurface"]
+mesh = ExtResource("3_7312v")
+
+[node name="RoadCollision" type="CollisionShape3D" parent="TrackSurface"]
+shape = ExtResource("4_0slab")
+
+[node name="WallCollision" type="CollisionShape3D" parent="TrackSurface"]
+shape = ExtResource("5_lokie")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = ExtResource("6_50bsu")
+
+[node name="Banks" type="MeshInstance3D" parent="Ground"]
+mesh = ExtResource("7_yvsfk")
+
+[node name="Water" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+mesh = SubResource("PlaneMesh_brcvk")
+
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.56, 0)
+shape = SubResource("BoxShape3D_i66mr")
+
+[node name="Waypoints" type="Node3D" parent="."]
+
+[node name="WP1" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197489, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197489, 1.75029, 0, 93.6889)
+
+[node name="WP2" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, -18.2842, 0, 93.2932)
+
+[node name="WP3" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197508, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197508, -38.3186, 0, 92.8974)
+
+[node name="WP4" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197491, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197491, -58.353, 0, 92.5017)
+
+[node name="WP5" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197491, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197491, -78.3875, 0, 92.1059)
+
+[node name="WP6" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197491, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197491, -98.4219, 0, 91.7102)
+
+[node name="WP7" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197489, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197489, -118.456, 0, 91.3144)
+
+[node name="WP8" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197489, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197489, -138.491, 0, 90.9187)
+
+[node name="WP9" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197491, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197491, -158.525, 0, 90.523)
+
+[node name="WP10" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.269261, 0, 0.963067, 0, 1, 0, -0.963067, 0, -0.269261, -178.677, 0, 91.9077)
+
+[node name="WP11" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.688863, 0, 0.724891, 0, 1, 0, -0.724891, 0, -0.688863, -196.301, 0, 101.911)
+
+[node name="WP12" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.723356, 0, 0.690476, 0, 1, 0, -0.690476, 0, -0.723356, -210.261, 0, 116.464)
+
+[node name="WP13" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.723354, 0, 0.690478, 0, 1, 0, -0.690478, 0, -0.723354, -224.163, 0, 131.028)
+
+[node name="WP14" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.723354, 0, 0.690478, 0, 1, 0, -0.690478, 0, -0.723354, -238.065, 0, 145.592)
+
+[node name="WP15" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.723357, 0, 0.690474, 0, 1, 0, -0.690474, 0, -0.723357, -251.967, 0, 160.156)
+
+[node name="WP16" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.723357, 0, 0.690474, 0, 1, 0, -0.690474, 0, -0.723357, -265.869, 0, 174.72)
+
+[node name="WP17" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.755415, 0, 0.655246, 0, 1, 0, -0.655246, 0, -0.755415, -279.727, 0, 189.307)
+
+[node name="WP18" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.971772, 0, 0.235923, 0, 1, 0, -0.235923, 0, -0.971772, -288.814, 0, 206.919)
+
+[node name="WP19" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 226.869)
+
+[node name="WP20" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 246.953)
+
+[node name="WP21" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 267.037)
+
+[node name="WP22" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 287.121)
+
+[node name="WP23" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 307.204)
+
+[node name="WP24" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 327.288)
+
+[node name="WP25" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 347.372)
+
+[node name="WP26" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 367.456)
+
+[node name="WP27" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 387.539)
+
+[node name="WP28" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 407.623)
+
+[node name="WP29" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 427.707)
+
+[node name="WP30" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 447.791)
+
+[node name="WP31" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 467.874)
+
+[node name="WP32" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -290, 0, 487.958)
+
+[node name="WP33" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.970031, 0, 0.242982, 0, 1, 0, -0.242982, 0, -0.970031, -291.259, 0, 508.205)
+
+[node name="WP34" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.740951, 0, 0.671559, 0, 1, 0, -0.671559, 0, -0.740951, -300.88, 0, 526.206)
+
+[node name="WP35" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.33689, 0, 0.941544, 0, 1, 0, -0.941544, 0, -0.33689, -317.851, 0, 537.545)
+
+[node name="WP36" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -338, 0, 540)
+
+[node name="WP37" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -358, 0, 540)
+
+[node name="WP38" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -378, 0, 540)
+
+[node name="WP39" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -398, 0, 540)
+
+[node name="WP40" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -418, 0, 540)
+
+[node name="WP41" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -438, 0, 540)
+
+[node name="WP42" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -458, 0, 540)
+
+[node name="WP43" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -478, 0, 540)
+
+[node name="WP44" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -498, 0, 540)
+
+[node name="WP45" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -518, 0, 540)
+
+[node name="WP46" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -538, 0, 540)
+
+[node name="WP47" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -558, 0, 540)
+
+[node name="WP48" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.012459, 0, 0.999922, 0, 1, 0, -0.999922, 0, 0.012459, -578, 0, 540)
+
+[node name="WP49" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.471393, 0, 0.881923, 0, 1, 0, -0.881923, 0, 0.471393, -597.799, 0, 535.041)
+
+[node name="WP50" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.831473, 0, 0.555564, 0, 1, 0, -0.555564, 0, 0.831473, -612.922, 0, 521.334)
+
+[node name="WP51" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.995185, 0, 0.0980162, 0, 1, 0, -0.0980162, 0, 0.995185, -619.798, 0, 502.117)
+
+[node name="WP52" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 0, 481.875)
+
+[node name="WP53" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 0, 461.72)
+
+[node name="WP54" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 0, 441.564)
+
+[node name="WP55" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 0, 421.408)
+
+[node name="WP56" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -620, 0, 401.253)
+
+[node name="WP57" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.940271, 0, -0.340425, 0, 1, 0, 0.340425, 0, 0.940271, -617.491, 0, 380.908)
+
+[node name="WP58" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.768228, 0, -0.640176, 0, 1, 0, 0.640176, 0, 0.768228, -606.371, 0, 363.646)
+
+[node name="WP59" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.768221, 0, -0.640185, 0, 1, 0, 0.640185, 0, 0.768221, -593.391, 0, 348.07)
+
+[node name="WP60" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.768221, 0, -0.640185, 0, 1, 0, 0.640185, 0, 0.768221, -580.411, 0, 332.494)
+
+[node name="WP61" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.768218, 0, -0.640189, 0, 1, 0, 0.640189, 0, 0.768218, -567.432, 0, 316.918)
+
+[node name="WP62" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.768218, 0, -0.640189, 0, 1, 0, 0.640189, 0, 0.768218, -554.452, 0, 301.342)
+
+[node name="WP63" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.923307, 0, -0.384063, 0, 1, 0, 0.384063, 0, 0.923307, -542.529, 0, 283.822)
+
+[node name="WP64" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.92848, 0, -0.371383, 0, 1, 0, 0.371383, 0, 0.92848, -535.068, 0, 265.17)
+
+[node name="WP65" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928475, 0, -0.371395, 0, 1, 0, 0.371395, 0, 0.928475, -527.607, 0, 246.518)
+
+[node name="WP66" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928475, 0, -0.371396, 0, 1, 0, 0.371396, 0, 0.928475, -520.146, 0, 227.866)
+
+[node name="WP67" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928478, 0, -0.371388, 0, 1, 0, 0.371388, 0, 0.928478, -512.686, 0, 209.214)
+
+[node name="WP68" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928477, 0, -0.371389, 0, 1, 0, 0.371389, 0, 0.928477, -505.225, 0, 190.562)
+
+[node name="WP69" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928477, 0, -0.371389, 0, 1, 0, 0.371389, 0, 0.928477, -497.764, 0, 171.91)
+
+[node name="WP70" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928477, 0, -0.371389, 0, 1, 0, 0.371389, 0, 0.928477, -490.303, 0, 153.258)
+
+[node name="WP71" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928475, 0, -0.371395, 0, 1, 0, 0.371395, 0, 0.928475, -482.842, 0, 134.605)
+
+[node name="WP72" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.928477, 0, -0.371389, 0, 1, 0, 0.371389, 0, 0.928477, -475.381, 0, 115.953)
+
+[node name="WP73" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.886647, 0, -0.462447, 0, 1, 0, 0.462447, 0, 0.886647, -467.656, 0, 97.2071)
+
+[node name="WP74" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596325, 0, -0.802743, 0, 1, 0, 0.802743, 0, 0.596325, -453.852, 0, 81.7183)
+
+[node name="WP75" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596325, 0, -0.802743, 0, 1, 0, 0.802743, 0, 0.596325, -437.744, 0, 69.7529)
+
+[node name="WP76" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596325, 0, -0.802743, 0, 1, 0, 0.802743, 0, 0.596325, -421.637, 0, 57.7876)
+
+[node name="WP77" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596325, 0, -0.802743, 0, 1, 0, 0.802743, 0, 0.596325, -405.53, 0, 45.8222)
+
+[node name="WP78" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596325, 0, -0.802743, 0, 1, 0, 0.802743, 0, 0.596325, -389.423, 0, 33.8569)
+
+[node name="WP79" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596325, 0, -0.802743, 0, 1, 0, 0.802743, 0, 0.596325, -373.315, 0, 21.8915)
+
+[node name="WP80" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596323, 0, -0.802745, 0, 1, 0, 0.802745, 0, 0.596323, -357.208, 0, 9.92614)
+
+[node name="WP81" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596324, 0, -0.802744, 0, 1, 0, 0.802744, 0, 0.596324, -341.101, 0, -2.03922)
+
+[node name="WP82" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596324, 0, -0.802744, 0, 1, 0, 0.802744, 0, 0.596324, -324.994, 0, -14.0046)
+
+[node name="WP83" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596324, 0, -0.802744, 0, 1, 0, 0.802744, 0, 0.596324, -308.887, 0, -25.9699)
+
+[node name="WP84" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596324, 0, -0.802744, 0, 1, 0, 0.802744, 0, 0.596324, -292.779, 0, -37.9353)
+
+[node name="WP85" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.596324, 0, -0.802744, 0, 1, 0, 0.802744, 0, 0.596324, -276.672, 0, -49.9006)
+
+[node name="WP86" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.470051, 0, -0.882639, 0, 1, 0, 0.882639, 0, 0.470051, -260.094, 0, -61.632)
+
+[node name="WP87" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406445, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406445, -240.044, 0, -66.6084)
+
+[node name="WP88" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406445, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406445, -219.897, 0, -67.4279)
+
+[node name="WP89" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406445, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406445, -199.75, 0, -68.2475)
+
+[node name="WP90" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406445, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406445, -179.603, 0, -69.067)
+
+[node name="WP91" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406447, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406447, -159.455, 0, -69.8866)
+
+[node name="WP92" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406445, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406445, -139.308, 0, -70.7061)
+
+[node name="WP93" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406446, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406446, -119.161, 0, -71.5257)
+
+[node name="WP94" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406444, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406444, -99.0139, 0, -72.3452)
+
+[node name="WP95" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406447, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406447, -78.8668, 0, -73.1647)
+
+[node name="WP96" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406447, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406447, -58.7197, 0, -73.9843)
+
+[node name="WP97" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406445, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406445, -38.5725, 0, -74.8038)
+
+[node name="WP98" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0406426, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406426, -18.4254, 0, -75.6234)
+
+[node name="WP99" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0883584, 0, -0.996089, 0, 1, 0, 0.996089, 0, 0.0883584, 1.711, 0, -76.4905)
+
+[node name="WP100" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.536801, 0, -0.843709, 0, 1, 0, 0.843709, 0, 0.536801, 20.5457, 0, -82.8905)
+
+[node name="WP101" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.864829, 0, -0.502066, 0, 1, 0, 0.502066, 0, 0.864829, 34.3228, 0, -97.2395)
+
+[node name="WP102" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.998857, 0, -0.047798, 0, 1, 0, 0.047798, 0, 0.998857, 39.952, 0, -116.319)
+
+[node name="WP103" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -136.494)
+
+[node name="WP104" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -156.681)
+
+[node name="WP105" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -176.867)
+
+[node name="WP106" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -197.054)
+
+[node name="WP107" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -217.24)
+
+[node name="WP108" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -237.427)
+
+[node name="WP109" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -257.613)
+
+[node name="WP110" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -277.8)
+
+[node name="WP111" type="Node3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -297.987)
+
+[node name="WP112" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.943765, 0, -0.330618, 0, 1, 0, 0.330618, 0, 0.943765, 42.3619, 0, -317.929)
+
+[node name="WP113" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.683441, 0, -0.730006, 0, 1, 0, 0.730006, 0, 0.683441, 53.2954, 0, -334.703)
+
+[node name="WP114" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.447214, 0, -0.894427, 0, 1, 0, 0.894427, 0, 0.447214, 70.4114, 0, -345.206)
+
+[node name="WP115" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.447214, 0, -0.894427, 0, 1, 0, 0.894427, 0, 0.447214, 88.3972, 0, -354.199)
+
+[node name="WP116" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.447215, 0, -0.894426, 0, 1, 0, 0.894426, 0, 0.447215, 106.383, 0, -363.191)
+
+[node name="WP117" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.447215, 0, -0.894426, 0, 1, 0, 0.894426, 0, 0.447215, 124.369, 0, -372.184)
+
+[node name="WP118" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.447214, 0, -0.894427, 0, 1, 0, 0.894427, 0, 0.447214, 142.355, 0, -381.177)
+
+[node name="WP119" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.447214, 0, -0.894427, 0, 1, 0, 0.894427, 0, 0.447214, 160.34, 0, -390.17)
+
+[node name="WP120" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.25474, 0, -0.96701, 0, 1, 0, 0.96701, 0, 0.25474, 179.216, 0, -398.614)
+
+[node name="WP121" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 199.956, 0, -400)
+
+[node name="WP122" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 220.038, 0, -400)
+
+[node name="WP123" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 240.12, 0, -400)
+
+[node name="WP124" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 260.202, 0, -400)
+
+[node name="WP125" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 280.285, 0, -400)
+
+[node name="WP126" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 300.367, 0, -400)
+
+[node name="WP127" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 320.449, 0, -400)
+
+[node name="WP128" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 340.531, 0, -400)
+
+[node name="WP129" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 360.613, 0, -400)
+
+[node name="WP130" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 380.695, 0, -400)
+
+[node name="WP131" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 400.777, 0, -400)
+
+[node name="WP132" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.38664, 0, -0.922231, 0, 1, 0, 0.922231, 0, -0.38664, 421.033, 0, -396.734)
+
+[node name="WP133" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.640187, 0, -0.768219, 0, 1, 0, 0.768219, 0, -0.640187, 437.895, 0, -385.087)
+
+[node name="WP134" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.640187, 0, -0.768219, 0, 1, 0, 0.768219, 0, -0.640187, 453.43, 0, -372.142)
+
+[node name="WP135" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.640183, 0, -0.768223, 0, 1, 0, 0.768223, 0, -0.640183, 468.964, 0, -359.197)
+
+[node name="WP136" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.640187, 0, -0.768219, 0, 1, 0, 0.768219, 0, -0.640187, 484.498, 0, -346.251)
+
+[node name="WP137" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.640183, 0, -0.768223, 0, 1, 0, 0.768223, 0, -0.640183, 500.033, 0, -333.306)
+
+[node name="WP138" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.640187, 0, -0.768219, 0, 1, 0, 0.768219, 0, -0.640187, 515.567, 0, -320.361)
+
+[node name="WP139" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.776706, 0, -0.629863, 0, 1, 0, 0.629863, 0, -0.776706, 530.622, 0, -306.783)
+
+[node name="WP140" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.981109, 0, -0.193456, 0, 1, 0, 0.193456, 0, -0.981109, 539.207, 0, -288.453)
+
+[node name="WP141" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 540, 0, -268.266)
+
+[node name="WP142" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 540, 0, -248.163)
+
+[node name="WP143" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 540, 0, -228.059)
+
+[node name="WP144" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 540, 0, -207.956)
+
+[node name="WP145" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 540, 0, -187.852)
+
+[node name="WP146" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.989188, 0, 0.146653, 0, 1, 0, -0.146653, 0, -0.989188, 539.546, 0, -167.62)
+
+[node name="WP147" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.803378, 0, 0.59547, 0, 1, 0, -0.59547, 0, -0.803378, 531.742, 0, -148.77)
+
+[node name="WP148" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.514496, 0, 0.857493, 0, 1, 0, -0.857493, 0, -0.514496, 516.125, 0, -135.675)
+
+[node name="WP149" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.514497, 0, 0.857492, 0, 1, 0, -0.857492, 0, -0.514497, 498.708, 0, -125.225)
+
+[node name="WP150" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.5145, 0, 0.857491, 0, 1, 0, -0.857491, 0, -0.5145, 481.292, 0, -114.775)
+
+[node name="WP151" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.514494, 0, 0.857494, 0, 1, 0, -0.857494, 0, -0.514494, 463.875, 0, -104.325)
+
+[node name="WP152" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.803377, 0, 0.59547, 0, 1, 0, -0.59547, 0, -0.803377, 448.258, 0, -91.2298)
+
+[node name="WP153" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.989186, 0, 0.146667, 0, 1, 0, -0.146667, 0, -0.989186, 440.454, 0, -72.38)
+
+[node name="WP154" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, -52.2056)
+
+[node name="WP155" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, -32.185)
+
+[node name="WP156" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, -12.1645)
+
+[node name="WP157" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 7.85607)
+
+[node name="WP158" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 27.8766)
+
+[node name="WP159" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 47.8972)
+
+[node name="WP160" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 67.9178)
+
+[node name="WP161" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 87.9383)
+
+[node name="WP162" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 107.959)
+
+[node name="WP163" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 440, 0, 127.979)
+
+[node name="WP164" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.999922, 0, 0.0124528, 0, 1, 0, -0.0124528, 0, -0.999922, 440, 0, 148)
+
+[node name="WP165" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.88192, 0, 0.4714, 0, 1, 0, -0.4714, 0, -0.88192, 435.041, 0, 167.799)
+
+[node name="WP166" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.55557, 0, 0.83147, 0, 1, 0, -0.83147, 0, -0.55557, 421.334, 0, 182.922)
+
+[node name="WP167" type="Node3D" parent="Waypoints"]
+transform = Transform3D(-0.0980162, 0, 0.995185, 0, 1, 0, -0.995185, 0, -0.0980162, 402.117, 0, 189.798)
+
+[node name="WP168" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 381.568, 0, 190)
+
+[node name="WP169" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 361.029, 0, 190)
+
+[node name="WP170" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 340.489, 0, 190)
+
+[node name="WP171" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.386347, 0, 0.922353, 0, 1, 0, -0.922353, 0, 0.386347, 320.154, 0, 186.739)
+
+[node name="WP172" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.677055, 0, 0.735933, 0, 1, 0, -0.735933, 0, 0.677055, 303.46, 0, 174.783)
+
+[node name="WP173" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.677059, 0, 0.735929, 0, 1, 0, -0.735929, 0, 0.677059, 288.511, 0, 161.03)
+
+[node name="WP174" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.677053, 0, 0.735934, 0, 1, 0, -0.735934, 0, 0.677053, 273.562, 0, 147.277)
+
+[node name="WP175" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.677059, 0, 0.735929, 0, 1, 0, -0.735929, 0, 0.677059, 258.613, 0, 133.524)
+
+[node name="WP176" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.677057, 0, 0.735931, 0, 1, 0, -0.735931, 0, 0.677057, 243.664, 0, 119.771)
+
+[node name="WP177" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.602974, 0, 0.797761, 0, 1, 0, -0.797761, 0, 0.602974, 228.593, 0, 106.172)
+
+[node name="WP178" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.163809, 0, 0.986492, 0, 1, 0, -0.986492, 0, 0.163809, 210.149, 0, 98.245)
+
+[node name="WP179" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 190.074, 0, 97.4089)
+
+[node name="WP180" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, 170.04, 0, 97.0131)
+
+[node name="WP181" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, 150.005, 0, 96.6174)
+
+[node name="WP182" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, 129.971, 0, 96.2216)
+
+[node name="WP183" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, 109.936, 0, 95.8259)
+
+[node name="WP184" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197489, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197489, 89.9018, 0, 95.4302)
+
+[node name="WP185" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197489, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197489, 69.8674, 0, 95.0344)
+
+[node name="WP186" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.0197489, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197489, 49.8329, 0, 94.6387)
+
+[node name="WP187" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, 29.7985, 0, 94.2429)
+
+[node name="WP188" type="Node3D" parent="Waypoints"]
+transform = Transform3D(0.019749, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.019749, 9.76407, 0, 93.8472)
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 17.7146, 0.6, 97.2049)
+
+[node name="AISpawnPoint1" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 17.841, 0.6, 90.8061)
+
+[node name="AISpawnPoint2" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 25.8395, 0.6, 90.9641)
+
+[node name="AISpawnPoint3" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 25.7131, 0.6, 97.3629)
+
+[node name="AISpawnPoint4" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 33.8379, 0.6, 91.1221)
+
+[node name="AISpawnPoint5" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 33.7115, 0.6, 97.5209)
+
+[node name="AISpawnPoint6" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 41.8363, 0.6, 91.2801)
+
+[node name="AISpawnPoint7" type="Node3D" parent="."]
+transform = Transform3D(0.0197509, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197509, 41.7099, 0.6, 97.6789)
+
+[node name="LapLine" type="Area3D" parent="."]
+transform = Transform3D(0.0197491, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.0197491, 67.8639, 1, 94.9948)
+script = ExtResource("8_qlai5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LapLine"]
+shape = SubResource("BoxShape3D_wvuty")
+
+[node name="StartLine" type="MeshInstance3D" parent="."]
+mesh = ExtResource("9_tgt4g")
+
+[node name="RadarTrap" type="Area3D" parent="."]
+transform = Transform3D(0.0406447, 0, -0.999174, 0, 1, 0, 0.999174, 0, 0.0406447, -20.4401, 1, -75.5414)
+
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="RadarTrap"]
+shape = SubResource("BoxShape3D_2i5w0")
+
+[node name="Scenery" type="Node3D" parent="."]
+
+[node name="Buildings" type="MeshInstance3D" parent="Scenery"]
+mesh = ExtResource("10_4go8i")
+
+[node name="BuildingsCollision" type="StaticBody3D" parent="Scenery"]
+
+[node name="Shape" type="CollisionShape3D" parent="Scenery/BuildingsCollision"]
+shape = ExtResource("11_eovco")
+
+[node name="Lit" type="MeshInstance3D" parent="Scenery"]
+cast_shadow = 0
+mesh = ExtResource("12_1o1xr")
+
+[node name="Lamps" type="MeshInstance3D" parent="Scenery"]
+mesh = ExtResource("13_akxvc")
+
+[node name="LampsCollision" type="StaticBody3D" parent="Scenery"]
+
+[node name="Shape" type="CollisionShape3D" parent="Scenery/LampsCollision"]
+shape = ExtResource("14_gewmn")
+
+[node name="LampHeads" type="MeshInstance3D" parent="Scenery"]
+cast_shadow = 0
+mesh = ExtResource("15_3doe5")
+
+[node name="Marks" type="MeshInstance3D" parent="Scenery"]
+cast_shadow = 0
+mesh = ExtResource("16_jfqj0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_c7p1o")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.766044, 0.301771, -0.567548, 0, 0.882948, 0.469472, 0.642788, 0.359636, -0.676377, 0, 80, 0)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 0.7
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 140.0
+script = ExtResource("17_qqrrt")
+
+[connection signal="body_entered" from="LapLine" to="LapLine" method="_on_body_entered"]

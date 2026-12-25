@@ -163,7 +163,7 @@ func spawn_race(scene: Node) -> void:
 
 
 
-	hud.update_lap(0, total_laps)
+	hud.update_lap(1, total_laps)
 	hud.update_position(ai_cars.size() + 1, ai_cars.size() + 1)
 
 
@@ -211,14 +211,13 @@ func init_lap_system():
 	last_wp.clear()
 
 
-	# Cars start behind the line: -1 completed laps, so crossing it at the start
-	# begins lap 1 instead of counting as a finished lap.
-	car_laps[player_car] = -1
+	# Cars start past the line, already on lap 1.
+	car_laps[player_car] = 0
 	last_wp[player_car] = 0
 
 
 	for ai in ai_cars:
-		car_laps[ai] = -1
+		car_laps[ai] = 0
 		last_wp[ai] = 0
 
 
@@ -507,7 +506,7 @@ func update_race() -> void:
 
 
 	hud.update_stopwatch(player_car.total_race_time)
-	hud.update_lap(clampi(car_laps[player_car] + 1, 0, total_laps), total_laps)
+	hud.update_lap(clampi(car_laps[player_car] + 1, 1, total_laps), total_laps)
 	hud.update_position(player_pos, ai_cars.size() + 1)
 	
 
