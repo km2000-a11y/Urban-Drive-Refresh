@@ -56,13 +56,13 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Berkshire Blunt",
 		"Brutus Matador II",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Kuro Zephyr"
 	],
 
 	"body_on_frame": [
 		"Brutus Mammoth",
 		"Kronstadt Atrocity",
-		"Zenith Panther",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
 		"Brutus Haymaker"
@@ -74,7 +74,8 @@ var class_lists: Dictionary = {
 		"Schroder Touring",
 		"Schroder Comet",
 		"Kronstadt Bogeyman",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Haechi Exodus"
 	],
 
 	"sport_racing": [
@@ -173,15 +174,16 @@ var class_lists: Dictionary = {
 		"Mir Cars Meridian",
 		"Berkshire Ocelot",
 		"Brutus Picador",
-		"Schroder Blitz"
+		"Schroder Blitz",
+		"Haechi Exodus",
+		"Kuro Zephyr"
 	],
 
 	"zenith_competition": [
 		"Zenith Horizon",
 		"Zenith Diplomat",
 		"Zenith Centerback",
-		"Zenith Stingray",
-		"Zenith Panther"
+		"Zenith Stingray"
 	],
 
 	"businessman_racers": [
@@ -205,7 +207,8 @@ var class_lists: Dictionary = {
 		"Eisenach Caracal",
 		"Kronstadt Viscount",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Kuro Zephyr"
 	],
 
 	"japanese_cup": [
@@ -220,8 +223,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Zenith Panther",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Kuro Zephyr"
 	],
 
 	"diesel_masters": [
@@ -249,12 +252,10 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Zenith Panther",
 		"Kronstadt Atrocity",
 		"Schroder Blitz",
 		"Schroder Chancellor",
-		"Strandberg Admiral",
-		"Brutus Haymaker"
+		"Strandberg Admiral"
 	],
 
 	"urban_performance_cars": [
@@ -263,7 +264,8 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Ocelot",
 		"Berkshire Blunt",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kuro Zephyr"
 	],
 
 	"eisenach_cup": [
@@ -295,13 +297,11 @@ var class_lists: Dictionary = {
 		"Brutus Venom",
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
-		"Zenith Panther",
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
 		"Schroder Chancellor",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
 		"Brutus Fighter"
@@ -391,10 +391,11 @@ var class_lists: Dictionary = {
 		"Strandberg Admiral",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Haechi Exodus",
+		"Kuro Zephyr"
 	],
 
 	"low_displacement_challenge": [
@@ -564,7 +565,6 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Kronstadt Baron",
-		"Zenith Panther",
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Eisenach Lynx",
@@ -580,7 +580,8 @@ var class_lists: Dictionary = {
 		"Eisenach Margay",
 		"Schroder Chancellor",
 		"Schroder Touring",
-		"Kronstadt Bogeyman"
+		"Kronstadt Bogeyman",
+		"Kuro Zephyr"
 	],
 
 	"colin_tribute": [
@@ -649,7 +650,8 @@ var class_lists: Dictionary = {
 		"Eisenach Margay",
 		"Eisenach Lynx",
 		"Schroder Touring",
-		"Kronstadt Bogeyman"
+		"Kronstadt Bogeyman",
+		"Haechi Exodus"
 	],
 
 	"nineties_heroes": [
@@ -781,7 +783,7 @@ var car_scene_paths = {
 	"Linetti Firestorm":"res://Cars/lamborghini_diablo_roadster.tscn",
 	"Kestrel Guillotine":"res://Cars/tvr_tuscan.tscn",
 	"Mir Cars Raptor":"res://Cars/saleen_s7.tscn",
-	"Kuro Zephyr":"res://Cars/lexus_is250.tscn",
+	"Kuro Zephyr":"res://Cars/lexus_is350.tscn",
 	"Schroder Suppressor":"res://Cars/audi_a4.tscn",
 	"Mir Cars Blazer":"res://Cars/mercedes_sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
@@ -791,14 +793,14 @@ var car_scene_paths = {
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Schroder Chancellor":"res://Cars/audi_a8_d2.tscn",
 	"Strandberg Admiral":"res://Cars/volvo_s80_t6.tscn",
+	"Haechi Exodus":"res://Cars/hyundai_genesis_coupe.tscn",
 	"Schroder Touring":"res://Cars/porsche_928_gts.tscn",
 	"Kronstadt Bogeyman":"res://Cars/mercedes_clk55.tscn",
 	"Brutus Fighter":"res://Cars/cadillac_xlr.tscn",
 	"Brutus Kudu":"res://Cars/chevrolet_impala_ss.tscn",
 	"Mir Cars Pillager":"res://Cars/mercury_marauder.tscn",
-	"Brutus Haymaker":"res://Cars/ford_f150.tscn",
+	"Brutus Haymaker":"res://Cars/dodge_ram_srt10.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
-	"Zenith Panther":"res://Cars/infiniti_qx56.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
@@ -886,12 +888,12 @@ var car_colors = {
 # COMPACT
 
 "Kuro Zephyr":[
-	Color8(240,240,240),
-	Color8(120,20,20),
-	Color8(0,110,130),
-	Color8(70,70,70),
-	Color8(255,140,0),
-	Color8(255,255,255)
+	Color8(74,86,104),    # Blue Onyx (default)
+	Color8(16,16,18),     # Obsidian
+	Color8(196,198,200),  # Tungsten Pearl
+	Color8(116,20,32),    # Matador Red
+	Color8(236,236,232),  # Crystal White
+	Color8(92,94,98)      # Smoky Granite
 ],
 "Berkshire Siamese":[
 	Color8(0,0,0),        # Ebony Black (default)
@@ -1518,12 +1520,12 @@ var car_colors = {
 		Color8(232,232,228)   # Vibrant White
 	],
 	"Brutus Haymaker":[
-		Color8(150,18,24),    # Bright Red (default)
-		Color8(17,17,19),     # Black
-		Color8(236,236,232),  # Oxford White
-		Color8(30,52,104),    # True Blue
-		Color8(44,66,50),     # Aspen Green
-		Color8(156,136,104)   # Arizona Beige
+		Color8(178,20,24),    # Flame Red (default)
+		Color8(16,16,18),     # Black
+		Color8(178,181,185),  # Bright Silver
+		Color8(236,236,232),  # Bright White
+		Color8(226,182,24),   # Solar Yellow
+		Color8(30,54,112)     # Electric Blue
 	],
 	"Schroder Touring":[
 		Color8(20,40,34),     # Forest Green (default)
@@ -1549,6 +1551,14 @@ var car_colors = {
 		Color8(150,132,104),  # Bronze Mist
 		Color8(74,78,84)      # Thunder Grey
 	],
+	"Haechi Exodus":[
+		Color8(158,24,30),    # Tsukuba Red (default)
+		Color8(16,16,18),     # Bathurst Black
+		Color8(28,62,140),    # Mirabeau Blue
+		Color8(172,175,179),  # Silverstone
+		Color8(236,236,232),  # Karussell White
+		Color8(206,164,30)    # Lime Rock Gold
+	],
 	"Strandberg Admiral":[
 		Color8(70,58,50),     # Oyster Brown (default)
 		Color8(18,18,20),     # Black Sapphire
@@ -1572,14 +1582,6 @@ var car_colors = {
 		Color8(15,15,17),      # Black
 		Color8(175,178,182),   # Silver
 		Color8(95,98,104)      # Steel Grey
-	],
-	"Zenith Panther":[
-		Color8(176,178,180),   # Liquid Platinum (default)
-		Color8(15,15,18),      # Black Obsidian
-		Color8(84,76,70),      # Smoky Quartz
-		Color8(236,236,230),   # Moonlight White
-		Color8(78,20,30),      # Midnight Garnet
-		Color8(40,60,95)       # Twilight Blue
 	],
 	"Berkshire Greyhound":[
 		Color8(25,50,120),     # Trophy Blue (default)
@@ -1866,6 +1868,8 @@ const RENAMED_CARS := {
 	"Brutus Viper": "Brutus Widowmaker",
 	"Strandberg Colosso": "Schroder Nomad",
 	"Brutus Stormbird": "Brutus Roadstar",
+	"Zenith Panther": "Brutus Haymaker",      # QX56 dropped; owners get the pickup
+	"Brutus Grizzly": "Brutus Haymaker",      # Grand Cherokee dropped before release
 	"Kronstadt Vesper": "Kronstadt Regent",   # CLK500 dropped; owners get the SL500
 }
 
