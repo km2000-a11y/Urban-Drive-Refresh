@@ -397,6 +397,19 @@ var engine_time := 0.0
 var race_position: int = 1
 # --- ROLE FLAGS ---
 var is_ai: bool = false
+# Racing AI only. Until the player has driven ai_hold_laps laps this car defends
+# its place against them; ai_push (0..1) is how hard it is fighting the player
+# right now (see CarAI._fight_push()), which adds this much power and top speed.
+var ai_hold_laps := 0.0
+var ai_push := 0.0
+const AI_PUSH_ACCEL := 0.35
+const AI_PUSH_TOP_SPEED := 0.10
+
+## Spreads the overtaking over a race: the last car on the grid gives way early,
+## the front one only near the end. slot 0 = front of the grid.
+static func hold_laps_for(slot: int, slots: int, laps: int) -> float:
+	var from_back := 1.0 - float(slot) / maxf(float(slots - 1), 1.0)
+	return float(laps) * lerpf(0.08, 0.90, from_back)
 var waypoint_root: Node3D = null
 var waypoints: Array[Node] = []
 var current_wp: int = 0
@@ -1870,7 +1883,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			nitro.hide()
 			nitro_top_speed_multiplier = 1.0
 
-		var target_speed := top_speed_kmh
+		var target_speed := top_speed_kmh * (1.0 + AI_PUSH_TOP_SPEED * ai_push)
 
 		if nitro_active:
 			target_speed *= nitro_top_speed_multiplier
@@ -2032,6 +2045,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		# Nitro gives a real push, not just a higher speed cap.
 		if nitro_active and not reversing:
 			accel_ms *= NITRO_ACCEL_BOOST
+		accel_ms *= 1.0 + AI_PUSH_ACCEL * ai_push
 		if shifting:
 			accel_ms *= 0.15
 		accel_ms *= 1.0 - WHEELSPIN_ACCEL_LOSS * wheelspin
@@ -2120,7 +2134,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 
 	var flat2 := Vector3(velocity.x, 0, velocity.z)
-	var current_top_speed := top_speed
+	var current_top_speed := top_speed * (1.0 + AI_PUSH_TOP_SPEED * ai_push)
 	if nitro_active:
 		current_top_speed = top_speed * nitro_top_speed_multiplier
 
@@ -2176,8 +2190,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	if get_slide_collision_count() > 0 and Vector2(real.x, real.z).length() < intended_flat.length() * 0.5:
 		velocity.x = real.x
 		velocity.z = real.z
-	if is_ai:
-		_knock_traffic(intended_flat)
+	_knock_traffic(intended_flat)
 	_fade_shove(delta)
 
 	var touching_wall := wall_normal.length_squared() > 0.0001
@@ -2465,15 +2478,30 @@ func _fade_shove(delta: float) -> void:
 
 const KNOCK_CLEAR_DISTANCE := 5.5    # m between centres before the two can touch again
 const KNOCK_MAX_TIME := 3.0
+const KNOCK_MIN_SPEED := 8.0        # m/s: slower than this a civilian car just blocks you
+const TRAFFIC_MASS := 1400.0         # kg, every civilian car
+const TRAFFIC_SHOVE_SHARE := 0.55    # from about 1550 kg a car can shove traffic
+const TRAFFIC_KEPT_HEAVY := 0.90     # speed kept in a square hit from about 2400 kg up
 
 ## Civilian cars this AI has just hit and is driving past: instance id -> seconds left.
 var knocked := {}
 
-## An AI racer that hits a civilian car knocks it aside and drives on, minus
+## A heavy car shoves civilian cars out of its way, whoever drives it; a light
+## one still gets stopped by them, unless it is an AI racer:
+## an AI racer that hits a civilian car knocks it aside and drives on, minus
 ## some speed. Hitting one used to stop it dead behind the car, which then sat
-## there shaken, so the player passed for free. Police still get stopped.
+## there shaken, so the player passed for free.
 func _knock_traffic(before: Vector3) -> void:
-	if has_method("take_player_hit") or before.length() < 1.0:
+	var ai_racer := is_ai and not has_method("take_player_hit")
+	if before.length() < (1.0 if ai_racer else KNOCK_MIN_SPEED):
+		return
+	# Share of the hit the civilian car takes (0.5 at equal weight).
+	var mine := pow(maxf(mass, 1.0), BULLY_POWER)
+	var share := mine / (mine + pow(TRAFFIC_MASS, BULLY_POWER))
+	var kept := TRAFFIC_KEPT_HEAVY * clampf((share - 0.5) / 0.25, 0.0, 1.0)
+	if ai_racer:
+		kept = maxf(kept, Global.ai_traffic_hit_kept())
+	elif share < TRAFFIC_SHOVE_SHARE:
 		return
 	var along := before.normalized()
 	for i in get_slide_collision_count():
@@ -2486,12 +2514,15 @@ func _knock_traffic(before: Vector3) -> void:
 		knocked[other.get_instance_id()] = KNOCK_MAX_TIME
 		add_collision_exception_with(other)
 		other.add_collision_exception_with(self)
-		other.knock_aside(global_position, before)
+		other.knock_aside(global_position, before, share * 2.0)
 		# A glancing touch costs less than a square hit.
 		var square := clampf(-col.get_normal().dot(along), 0.0, 1.0)
-		var after := before * lerpf(1.0, Global.ai_traffic_hit_kept(), square)
+		var after := before * lerpf(1.0, kept, square)
 		velocity.x = after.x
 		velocity.z = after.z
+		camera_shake(clampf((1.0 - kept) * square + 0.15, 0.15, 0.8))
+		if not is_ai and CrashPlayer and not CrashPlayer.playing:
+			CrashPlayer.play()
 
 
 func _update_knocked(delta: float) -> void:
