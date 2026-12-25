@@ -1459,7 +1459,7 @@ var urban_racers = {
 
 	"Kuro Zephyr":[
 		"", "Country: Japan", "HP: 306", "WEIGHT: 1600 KG",
-		"0-100 KM/H: 5.6s", "TOP SPEED: 229 KM/H",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 375 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
