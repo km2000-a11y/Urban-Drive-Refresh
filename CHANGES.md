@@ -192,3 +192,8 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 ## New SUV in Urban, and the XF moves to Executive
 - New car: Strandberg Persian (2007 Volvo XC90 V8, 4.4 L, 315 hp, 440 Nm, four-wheel drive, 2180 kg, 0-100 6.5 s, 250 km/h) in Urban Performance, with its own body, seven colours and two body kits. It can enter the Swedish, V8, four-wheel drive, under 400 hp, Millennium and Urban Performance cups.
 - Berkshire Ocelot is now the normal Jaguar XF 3.0d (240 hp, 500 Nm, 0-100 7.1 s, 240 km/h; 76,000 to buy) and moved from Urban Performance to Executive Cars. It no longer enters the Urban Performance cup.
+
+## Grand Prix GXP out, Cayenne S in
+- Brutus Dragster (Pontiac Grand Prix GXP) removed. Schroder Habanero (2006 Porsche Cayenne S, 4.5 L V8, 340 hp, 420 Nm, four-wheel drive, 2245 kg, 0-100 6.9 s, 253 km/h) takes its place in Urban Performance, with its own body, eight colours and two body kits.
+- Anyone who owned the Dragster now owns the Habanero, with the same upgrades. It is also the new Drop Top Challenge prize.
+- Cups: it joins the four-wheel drive, German, Japan vs Germany and Millennium cups, and leaves American Thunder, FWD Frenzy and the Brutus cup.

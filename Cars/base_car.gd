@@ -55,7 +55,7 @@ var torque_character_values := {
 	"Kronstadt Atrocity": TorqueCharacter.TORQUEY,
 	"Strandberg Persian": TorqueCharacter.TORQUEY,
 	"Schroder Prince": TorqueCharacter.HIGH_REV,
-	"Brutus Dragster": TorqueCharacter.TORQUEY,
+	"Schroder Habanero": TorqueCharacter.TORQUEY,
 
 	# Sport Coupe
 	"Zenith Horizon": TorqueCharacter.HIGH_REV,
@@ -149,7 +149,7 @@ var stability_values := {
 	"Strandberg Persian": 3.00,
 	"Zenith Stingray": 3.50,
 	"Schroder Prince": 3.50,
-	"Brutus Dragster": 3.80,
+	"Schroder Habanero": 2.80,
 
 	# Executive
 	"Mir Cars Goblin": 4.00,
@@ -242,7 +242,7 @@ var oversteer_values := {
 	"Zenith Stingray": 3.00,
 	"Kronstadt Atrocity": 3.00,
 	"Strandberg Persian": 3.00,
-	"Brutus Dragster": 0.10,
+	"Schroder Habanero": 2.50,
 	"Brutus Mammoth": 6.00,
 
 	# Muscle
@@ -477,7 +477,7 @@ var engine_type_values = {
 	"Kronstadt Atrocity": EngineType.V8_MUSCLE,
 	"Strandberg Persian": EngineType.V8_LUXURY,
 	"Schroder Prince": EngineType.V8_EXOTIC,
-	"Brutus Dragster": EngineType.V8_MUSCLE,
+	"Schroder Habanero": EngineType.V8_LUXURY,
 
 	# Sport Coupe
 	"Zenith Horizon": EngineType.V6_NA,
@@ -630,7 +630,7 @@ var layout_values := {
 	"Kronstadt Atrocity": Layout.FAL,
 	"Strandberg Persian": Layout.FAT,
 	"Schroder Prince": Layout.FAL,
-	"Brutus Dragster": Layout.FFT,
+	"Schroder Habanero": Layout.FAL,
 
 	# Sport Coupe
 	"Zenith Horizon": Layout.FR,
