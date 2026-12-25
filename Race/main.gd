@@ -118,7 +118,9 @@ func _ready():
 			StartGrid.arrange(track_instance, 0)
 		elif mode == "Duel":
 			StartGrid.arrange(track_instance, 1)
-		elif mode.to_lower() == "normal race" or mode == "Elimination" or mode == "Cop Chase":
+		elif mode == "Cop Chase":
+			StartGrid.arrange(track_instance, 7, StartGrid.COP_CHASE_GAP, StartGrid.COP_CHASE_GAP)
+		elif mode.to_lower() == "normal race" or mode == "Elimination":
 			StartGrid.arrange(track_instance)
 
 		await get_tree().process_frame

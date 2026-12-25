@@ -44,6 +44,9 @@ const OVERTAKE_OFFSET := 3.4         # lateral metres to pull out
 const OVERTAKE_MIN_ROOM := 4.5       # side must have at least this much room to start
 const OFFSET_RATE := 3.5             # m/s the lane offset can change
 const OVERTAKE_MIN_CORNER_DIST := 45.0
+const QUEUE_SPEED := 3.0              # m/s: a racer ahead slower than this is stopped
+const QUEUE_WAIT := 0.8               # s behind a stopped racer before driving round it
+const QUEUE_CREEP := 6.0              # m/s while doing that
 const LANE_HALF_WIDTH := 2.3       # a car this close to the target lane's centre fills it
 const PASS_SPEED_MARGIN := 15.0     # m/s: a pass can add this much speed before a corner counts
 
@@ -84,9 +87,15 @@ const STUCK_SPEED_KMH := 4.0
 const STUCK_TIME := 1.2
 
 ## Up to +25% pace for an AI behind the player. An AI ahead eases off by
-## Global.ai_lead_ease() instead (25% easy, 4% normal, none on hard).
+## Global.ai_lead_ease() instead (25% easy, 4% normal, none on hard), and by up
+## to Global.ai_leash() once it is getting away.
 ## Set to 0.0 to disable rubber-banding.
 const RUBBER_BAND := 0.25
+
+## Metres ahead of the player where an AI starts to ease off more, and where it
+## does so fully. The start is beyond the front of the grid (310 m ahead).
+const LEASH_START := 340.0
+const LEASH_FULL := 600.0
 
 ## Physics mask for the wall probes. Set to your track/wall layers if you want it tighter.
 var wall_mask: int = 0xFFFFFFFF
@@ -110,6 +119,7 @@ var _path_first_id := 0
 var _pos := PackedVector3Array()
 var _dir := PackedVector3Array()        # direction waypoint i -> i+1 (flat, normalised)
 var _seg_len := PackedFloat32Array()    # length of segment i -> i+1
+var _loop_len := 0.0                    # length of the whole lap
 var _curv := PackedFloat32Array()       # smoothed curvature at waypoint i (1/m)
 var _turn := PackedFloat32Array()       # +1 left turn, -1 right turn
 var _corner_ms := PackedFloat32Array()  # max sensible speed through waypoint i
@@ -130,6 +140,7 @@ var _side := 0.0
 var _hold_timer := 0.0
 var _extend_budget := 0.0
 var _follow_cap_ms := INF
+var _queue_time := 0.0               # how long we've been stopped behind a stopped racer
 var _emergency := false
 
 # Traffic planner
@@ -388,6 +399,7 @@ func update(delta: float) -> void:
 
 	var nitro_mult := clampf(Global.ai_nitro_chance(), 0.0, 2.0)
 	var chance := clampf(lerpf(0.35, 0.9, aggression) * nitro_mult + maxf(rubber, 0.0) * 4.0, 0.0, 1.0)
+	chance *= clampf(1.0 + rubber * 8.0, 0.0, 1.0)      # no nitro while getting away
 	var reserve := 0 if aggression > 0.6 or nitro_mult > 1.0 else 1
 	car.ai_wants_nitro = (
 		straight
@@ -436,11 +448,13 @@ func _build_path() -> void:
 			last = node.global_position
 		_pos[i] = last
 
+	_loop_len = 0.0
 	for i in n:
 		var d := _pos[(i + 1) % n] - _pos[i]
 		d.y = 0.0
 		var l := d.length()
 		_seg_len[i] = l
+		_loop_len += l
 		_dir[i] = d / l if l > 0.001 else Vector3(0.0, 0.0, -1.0)
 
 	var raw := PackedFloat32Array()
@@ -678,7 +692,7 @@ func _scan(dt: float) -> void:
 	var r2 := SCAN_RADIUS * SCAN_RADIUS
 
 	for node in found:
-		if node == car or not is_instance_valid(node):
+		if node == car or not is_instance_valid(node) or car.knocked.has(node.get_instance_id()):
 			continue
 		if node is CarController and not (node as CarController).is_ai:
 			_player = node as CarController
@@ -1003,7 +1017,7 @@ func _plan_traffic(tree: SceneTree) -> void:
 
 	for node in tree.get_nodes_in_group("traffic"):
 		var other := node as CharacterBody3D
-		if other == null or other == car or other.global_position.distance_squared_to(my) > reach * reach:
+		if other == null or other == car or car.knocked.has(other.get_instance_id()) or other.global_position.distance_squared_to(my) > reach * reach:
 			continue
 		# Which stretch of road ahead is it on?
 		var best_d := INF
@@ -1116,6 +1130,7 @@ func _update_lane(delta: float, forward: Vector3, right: Vector3, blocker: Dicti
 	_hold_timer = maxf(_hold_timer - delta, 0.0)
 
 	var my_ms := maxf(car.velocity.dot(forward), 0.0)
+	var queued := false
 
 	if _side != 0.0 and _extend_budget > 0.0 and _car_alongside(forward, right):
 		_hold_timer = maxf(_hold_timer, 0.4)
@@ -1143,6 +1158,20 @@ func _update_lane(delta: float, forward: Vector3, right: Vector3, blocker: Dicti
 			_follow_cap_ms = maxf(b_ms + clampf((gap - desired_gap) * 0.6, -8.0, 6.0), 0.0)
 			if ttc < 1.1 or (gap < 3.0 and closing > 0.5):
 				_emergency = true
+
+		# Stuck in a queue behind a racer that crashed: go round it, slowly, even
+		# where a normal pass wouldn't start. Following it means stopping for good.
+		if b_ms < QUEUE_SPEED and gap < 10.0 and (my_ms < QUEUE_SPEED or _queue_time > QUEUE_WAIT):
+			queued = true
+			_queue_time += delta
+			if _queue_time > QUEUE_WAIT:
+				if _side == 0.0:
+					_side = 1.0 if _room_right >= _room_left else -1.0
+				_hold_timer = maxf(_hold_timer, 0.5)
+				_follow_cap_ms = QUEUE_CREEP
+				_emergency = false
+	if not queued:
+		_queue_time = 0.0
 
 	var desired := 0.0
 	if _hold_timer > 0.0 and _side != 0.0:
@@ -1189,7 +1218,10 @@ func _rubber_band() -> float:
 	var diff := car.get_race_progress() - _player.get_race_progress()
 	var r := -clampf(diff / span, -1.0, 1.0)
 	if r < 0.0:
-		return r * clampf(Global.ai_lead_ease(), 0.0, RUBBER_BAND)   # ahead of the player
+		var ease_off := -r * clampf(Global.ai_lead_ease(), 0.0, RUBBER_BAND)   # ahead of the player
+		var lead := diff / float(_pos.size()) * _loop_len
+		var away := clampf((lead - LEASH_START) / (LEASH_FULL - LEASH_START), 0.0, 1.0)
+		return -maxf(ease_off, away * Global.ai_leash())
 	return r * RUBBER_BAND
 
 

@@ -91,14 +91,15 @@ var car_prices := {
 	"Kronstadt Baron": 85000,
 	"Schroder Chancellor": 62000,
 	"Strandberg Admiral": 82000,
+	"Haechi Exodus": 78000,
+	"Kuro Zephyr": 80000,
 	"Schroder Touring": 120000,
 	"Kronstadt Bogeyman": 98000,
 	"Brutus Fighter": 105000,
 	"Brutus Kudu": 38000,
 	"Mir Cars Pillager": 42000,
-	"Brutus Haymaker": 36000,
+	"Brutus Haymaker": 95000,
 	"Strandberg Jetstream": 40000,
-	"Zenith Panther": 85000,
 	"Berkshire Greyhound": 45000,
 	"Kaze Typhoon": 65000,
 	"Hoshi Orion": 62000,
@@ -188,14 +189,15 @@ var car_sell_prices := {
 	"Kronstadt Baron": 63750,
 	"Schroder Chancellor": 46500,
 	"Strandberg Admiral": 61500,
+	"Haechi Exodus": 58500,
+	"Kuro Zephyr": 60000,
 	"Schroder Touring": 90000,
 	"Kronstadt Bogeyman": 73500,
 	"Brutus Fighter": 78750,
 	"Brutus Kudu": 28500,
 	"Mir Cars Pillager": 31500,
-	"Brutus Haymaker": 27000,
+	"Brutus Haymaker": 71250,
 	"Strandberg Jetstream": 30000,
-	"Zenith Panther": 63750,
 	"Berkshire Greyhound": 33750,
 	"Kaze Typhoon": 48750,
 	"Hoshi Orion": 46500,
@@ -278,12 +280,12 @@ var car_colors = {
 # COMPACT
 
 "Kuro Zephyr":[
-	Color8(240,240,240),
-	Color8(120,20,20),
-	Color8(0,110,130),
-	Color8(70,70,70),
-	Color8(255,140,0),
-	Color8(255,255,255)
+	Color8(74,86,104),    # Blue Onyx (default)
+	Color8(16,16,18),     # Obsidian
+	Color8(196,198,200),  # Tungsten Pearl
+	Color8(116,20,32),    # Matador Red
+	Color8(236,236,232),  # Crystal White
+	Color8(92,94,98)      # Smoky Granite
 ],
 "Schroder Rally":[
 	Color8(220,220,220), # Silver
@@ -930,12 +932,12 @@ var car_colors = {
 		Color8(232,232,228)   # Vibrant White
 	],
 	"Brutus Haymaker":[
-		Color8(150,18,24),    # Bright Red (default)
-		Color8(17,17,19),     # Black
-		Color8(236,236,232),  # Oxford White
-		Color8(30,52,104),    # True Blue
-		Color8(44,66,50),     # Aspen Green
-		Color8(156,136,104)   # Arizona Beige
+		Color8(178,20,24),    # Flame Red (default)
+		Color8(16,16,18),     # Black
+		Color8(178,181,185),  # Bright Silver
+		Color8(236,236,232),  # Bright White
+		Color8(226,182,24),   # Solar Yellow
+		Color8(30,54,112)     # Electric Blue
 	],
 	"Schroder Touring":[
 		Color8(20,40,34),     # Forest Green (default)
@@ -961,6 +963,14 @@ var car_colors = {
 		Color8(150,132,104),  # Bronze Mist
 		Color8(74,78,84)      # Thunder Grey
 	],
+	"Haechi Exodus":[
+		Color8(158,24,30),    # Tsukuba Red (default)
+		Color8(16,16,18),     # Bathurst Black
+		Color8(28,62,140),    # Mirabeau Blue
+		Color8(172,175,179),  # Silverstone
+		Color8(236,236,232),  # Karussell White
+		Color8(206,164,30)    # Lime Rock Gold
+	],
 	"Strandberg Admiral":[
 		Color8(70,58,50),     # Oyster Brown (default)
 		Color8(18,18,20),     # Black Sapphire
@@ -984,14 +994,6 @@ var car_colors = {
 		Color8(15,15,17),      # Black
 		Color8(175,178,182),   # Silver
 		Color8(95,98,104)      # Steel Grey
-	],
-	"Zenith Panther":[
-		Color8(176,178,180),   # Liquid Platinum (default)
-		Color8(15,15,18),      # Black Obsidian
-		Color8(84,76,70),      # Smoky Quartz
-		Color8(236,236,230),   # Moonlight White
-		Color8(78,20,30),      # Midnight Garnet
-		Color8(40,60,95)       # Twilight Blue
 	],
 	"Berkshire Greyhound":[
 		Color8(25,50,120),     # Trophy Blue (default)
@@ -1120,13 +1122,13 @@ var urban_list = [
 	"Zenith Centerback",
 	"Berkshire Blunt",
 	"Brutus Matador II",
-	"Brutus Dragster"
+	"Brutus Dragster",
+	"Kuro Zephyr"
 ]
 
 var body_on_frame_list = [
 	"Brutus Mammoth",
 	"Kronstadt Atrocity",
-	"Zenith Panther",
 	"Brutus Kudu",
 	"Mir Cars Pillager",
 	"Brutus Haymaker"
@@ -1194,7 +1196,8 @@ var sport_list = [
 	"Schroder Touring",
 	"Schroder Comet",
 	"Kronstadt Bogeyman",
-	"Eisenach Lynx"
+	"Eisenach Lynx",
+	"Haechi Exodus"
 ]
 
 var sport_racing_list = [
@@ -1452,6 +1455,13 @@ var urban_racers = {
 		"0-100 KM/H: 6.2s", "TOP SPEED: 240 KM/H",
 		"ENGINE: V8 5.3L", "ASPIRATION: NA", "TORQUE: 438 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Kuro Zephyr":[
+		"", "Country: Japan", "HP: 306", "WEIGHT: 1600 KG",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 229 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 375 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1476,13 +1486,6 @@ var body_on_frame = {
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 
-	"Zenith Panther":[
-		"", "Country: Japan", "HP: 400", "WEIGHT: 2650 KG",
-		"0-100 KM/H: 6.2s", "TOP SPEED: 243 KM/H",
-		"ENGINE: V8 5.6L", "ASPIRATION: NA", "TORQUE: 560 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
 	"Brutus Kudu":[
 		"", "Country: USA", "HP: 260", "WEIGHT: 1832 KG",
 		"0-100 KM/H: 7.3s", "TOP SPEED: 230 KM/H",
@@ -1498,10 +1501,10 @@ var body_on_frame = {
 	],
 
 	"Brutus Haymaker":[
-		"", "Country: USA", "HP: 300", "WEIGHT: 2530 KG",
-		"0-100 KM/H: 9.4s", "TOP SPEED: 177 KM/H",
-		"ENGINE: V8 5.4L", "ASPIRATION: NA", "TORQUE: 495 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
+		"", "Country: USA", "HP: 500", "WEIGHT: 2548 KG",
+		"0-100 KM/H: 5.6s", "TOP SPEED: 237 KM/H",
+		"ENGINE: V10 8.3L", "ASPIRATION: NA", "TORQUE: 712 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1721,6 +1724,13 @@ var sport = {
 		"", "Country: Germany", "HP: 286", "WEIGHT: 1725 KG",
 		"0-100 KM/H: 6.3s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 580 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Haechi Exodus":[
+		"", "Country: South Korea", "HP: 306", "WEIGHT: 1537 KG",
+		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
+		"ENGINE: V6 3.8L", "ASPIRATION: NA", "TORQUE: 361 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -2066,7 +2076,7 @@ var car_scene_paths = {
 	"Schroder Comet":"res://Cars/porsche_993.tscn",
 	"Kestrel Guillotine":"res://Cars/tvr_tuscan.tscn",
 	"Mir Cars Raptor":"res://Cars/saleen_s7.tscn",
-	"Kuro Zephyr":"res://Cars/lexus_is250.tscn",
+	"Kuro Zephyr":"res://Cars/lexus_is350.tscn",
 	"Schroder Suppressor":"res://Cars/audi_a4.tscn",
 	"Mir Cars Blazer":"res://Cars/mercedes_sl500.tscn",
 	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
@@ -2076,14 +2086,14 @@ var car_scene_paths = {
 	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
 	"Schroder Chancellor":"res://Cars/audi_a8_d2.tscn",
 	"Strandberg Admiral":"res://Cars/volvo_s80_t6.tscn",
+	"Haechi Exodus":"res://Cars/hyundai_genesis_coupe.tscn",
 	"Schroder Touring":"res://Cars/porsche_928_gts.tscn",
 	"Kronstadt Bogeyman":"res://Cars/mercedes_clk55.tscn",
 	"Brutus Fighter":"res://Cars/cadillac_xlr.tscn",
 	"Brutus Kudu":"res://Cars/chevrolet_impala_ss.tscn",
 	"Mir Cars Pillager":"res://Cars/mercury_marauder.tscn",
-	"Brutus Haymaker":"res://Cars/ford_f150.tscn",
+	"Brutus Haymaker":"res://Cars/dodge_ram_srt10.tscn",
 	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
-	"Zenith Panther":"res://Cars/infiniti_qx56.tscn",
 	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
 	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
@@ -3467,7 +3477,6 @@ func car_has_bodykits() -> bool:
 		"Brutus Ambassador",
 		"Kronstadt Baron",
 		"Strandberg Jetstream",
-		"Zenith Panther",
 		"Berkshire Greyhound",
 		"Kaze Typhoon",
 		"Hoshi Orion",
@@ -3496,5 +3505,7 @@ func car_has_bodykits() -> bool:
 		"Brutus Haymaker",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Haechi Exodus",
+		"Kuro Zephyr"
 	]

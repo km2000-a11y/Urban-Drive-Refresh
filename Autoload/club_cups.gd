@@ -103,13 +103,13 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Berkshire Blunt",
 		"Brutus Matador II",
-		"Brutus Dragster"
+		"Brutus Dragster",
+		"Kuro Zephyr"
 	],
 
 	"body_on_frame": [
 		"Brutus Mammoth",
 		"Kronstadt Atrocity",
-		"Zenith Panther",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
 		"Brutus Haymaker"
@@ -121,7 +121,8 @@ var class_lists: Dictionary = {
 		"Schroder Touring",
 		"Schroder Comet",
 		"Kronstadt Bogeyman",
-		"Eisenach Lynx"
+		"Eisenach Lynx",
+		"Haechi Exodus"
 	],
 
 	"sport_racing": [
@@ -220,15 +221,16 @@ var class_lists: Dictionary = {
 		"Mir Cars Meridian",
 		"Berkshire Ocelot",
 		"Brutus Picador",
-		"Schroder Blitz"
+		"Schroder Blitz",
+		"Haechi Exodus",
+		"Kuro Zephyr"
 	],
 
 	"zenith_competition": [
 		"Zenith Horizon",
 		"Zenith Diplomat",
 		"Zenith Centerback",
-		"Zenith Stingray",
-		"Zenith Panther"
+		"Zenith Stingray"
 	],
 
 	"businessman_racers": [
@@ -252,7 +254,8 @@ var class_lists: Dictionary = {
 		"Eisenach Caracal",
 		"Kronstadt Viscount",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Kuro Zephyr"
 	],
 
 	"japanese_cup": [
@@ -267,8 +270,8 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Sprite",
 		"Tsubasa Raiden",
-		"Zenith Panther",
-		"Kuro Kitsune"
+		"Kuro Kitsune",
+		"Kuro Zephyr"
 	],
 
 	"diesel_masters": [
@@ -296,12 +299,10 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Kaze Typhoon",
 		"Hoshi Orion",
-		"Zenith Panther",
 		"Kronstadt Atrocity",
 		"Schroder Blitz",
 		"Schroder Chancellor",
-		"Strandberg Admiral",
-		"Brutus Haymaker"
+		"Strandberg Admiral"
 	],
 
 	"urban_performance_cars": [
@@ -310,7 +311,8 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Ocelot",
 		"Berkshire Blunt",
-		"Brutus Matador II"
+		"Brutus Matador II",
+		"Kuro Zephyr"
 	],
 
 	"eisenach_cup": [
@@ -342,13 +344,11 @@ var class_lists: Dictionary = {
 		"Brutus Venom",
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
-		"Zenith Panther",
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
 		"Schroder Chancellor",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
 		"Brutus Fighter"
@@ -438,10 +438,11 @@ var class_lists: Dictionary = {
 		"Strandberg Admiral",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Brutus Haymaker",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Haechi Exodus",
+		"Kuro Zephyr"
 	],
 
 	"low_displacement_challenge": [
@@ -611,7 +612,6 @@ var class_lists: Dictionary = {
 		"Schroder Comet",
 		"Schroder Rally",
 		"Kronstadt Baron",
-		"Zenith Panther",
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Eisenach Lynx",
@@ -627,7 +627,8 @@ var class_lists: Dictionary = {
 		"Eisenach Margay",
 		"Schroder Chancellor",
 		"Schroder Touring",
-		"Kronstadt Bogeyman"
+		"Kronstadt Bogeyman",
+		"Kuro Zephyr"
 	],
 
 	"colin_tribute": [
@@ -696,7 +697,8 @@ var class_lists: Dictionary = {
 		"Eisenach Margay",
 		"Eisenach Lynx",
 		"Schroder Touring",
-		"Kronstadt Bogeyman"
+		"Kronstadt Bogeyman",
+		"Haechi Exodus"
 	],
 
 	"nineties_heroes": [
@@ -806,7 +808,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Pillager",
 		"Brutus Haymaker",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Kuro Zephyr"
 	],
 
 	"five_hundred_club": [
@@ -879,7 +882,7 @@ var cup_rewards: Dictionary = {
 	"kronstadt_cup": "Kronstadt Viscount",
 	"fwd_frenzy": "Schroder Smokescreen",
 	"millennium_cup": "Berkshire Ocelot",
-	"five_hundred_club": "Zenith Panther"
+	"five_hundred_club": "Brutus Haymaker"
 }
 # ============================================================
 #  CAREER CLASSES

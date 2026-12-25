@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 218
 	max_rpm = 4600.0
 	idle_rpm = 700.0
-	zero_to_hundred = 8.6   # tuned so the measured sprint matches the display figure
-	top_speed_kmh = 241
+	zero_to_hundred = 7.5   # tuned so the measured sprint matches the display figure
+	top_speed_kmh = 250
 
 	transmission = "Rear wheel drive"
 	has_turbo = true
