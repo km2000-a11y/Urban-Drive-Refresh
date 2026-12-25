@@ -164,6 +164,11 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - An AI racer that hits a civilian car knocks it aside and drives on with 70% (Easy), 80% (Normal) or 88% (Hard) of its speed, less lost in a glancing hit. It used to stop dead behind the car and hand the player the place. Police are still stopped by traffic.
 - AI racers drive round a racer that has stopped in front of them instead of queueing behind it.
 
+## Heavy cars bully light ones
+- Car-to-car hits are split by weight, tilted toward the heavier car: a car twice as heavy gives the other about 80% of the hit. Light cars get shoved aside and turned; heavy cars barely notice and keep their speed. Cars of similar weight trade evenly.
+- The shove now lasts (it was wiped out within a few frames), and hitting another car no longer throws a light car backwards or stops the hitter dead.
+- The Weight Reduction upgrade makes a car easier to push around.
+
 ## Two new cars, and a new Haymaker
 - Haechi Exodus (2010 Hyundai Genesis Coupe 3.8, V6, 306 hp, 0-100 5.9 s, 240 km/h) in Sport Coupe, and Kuro Zephyr (2007 Lexus IS350, V6, 306 hp, 0-100 5.6 s, 229 km/h) in Urban Performance, replacing the unused IS250 of that name. Each has its own body, six colours and two body kits.
 - Zenith Panther (the QX56) is gone; owners get the Brutus Haymaker, with their upgrades. The Haymaker is the new 500 Club prize.
