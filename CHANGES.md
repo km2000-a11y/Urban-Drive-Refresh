@@ -175,6 +175,7 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 ## Two new cars, and a new Haymaker
 - Haechi Exodus (2010 Hyundai Genesis Coupe 3.8, V6, 306 hp, 0-100 5.9 s, 240 km/h) in Sport Coupe, and Kuro Zephyr (2007 Lexus IS350, V6, 306 hp, 0-100 5.6 s, 250 km/h) in Urban Performance, replacing the unused IS250 of that name. Each has its own body, six colours and two body kits.
 - Zenith Panther (the QX56) is gone; owners get the Brutus Haymaker, with their upgrades. The Haymaker is the new 500 Club prize.
+- "South Korea", the Haechi's country in car select, is translated in every language.
 - The new cars have their own grilles and lamps instead of the makers' (no slotted, spindle or trapezoid grille, no badges).
 - Brutus Haymaker is now a 2003 Dodge Ram SRT-10 Quad Cab instead of a Ford F-150: new body, 8.3 L V10, 500 hp, 712 Nm, rear-wheel drive, 2548 kg, 0-100 5.6 s, 237 km/h, six new colours, $95,000. It leaves the Four-Wheel Grip, V8 Fury and Under 400 HP championships.
 

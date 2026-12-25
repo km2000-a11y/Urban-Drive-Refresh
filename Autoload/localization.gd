@@ -156,6 +156,7 @@ var TEXT := {
 		"uk": "UK",
 		"sweden": "Sweden",
 		"france": "France",
+		"south_korea": "South Korea",
 		"uae": "UAE",
 		# HUD and settings
 		"elimination_in": "Elimination in",
@@ -378,6 +379,7 @@ var TEXT := {
 		"uk": "Royaume-Uni",
 		"sweden": "Suède",
 		"france": "France",
+		"south_korea": "Corée du Sud",
 		"uae": "EAU",
 		# HUD and settings
 		"elimination_in": "Élimination dans",
@@ -600,6 +602,7 @@ var TEXT := {
 		"uk": "Vereinigtes Königreich",
 		"sweden": "Schweden",
 		"france": "Frankreich",
+		"south_korea": "Südkorea",
 		"uae": "VAE",
 		# HUD and settings
 		"elimination_in": "Ausscheidung in",
@@ -822,6 +825,7 @@ var TEXT := {
 		"uk": "Великобритания",
 		"sweden": "Швеция",
 		"france": "Франция",
+		"south_korea": "Южная Корея",
 		"uae": "ОАЭ",
 		# HUD and settings
 		"elimination_in": "Выбывание через",
@@ -1044,6 +1048,7 @@ var TEXT := {
 		"uk": "Ujedinjeno Kraljevstvo",
 		"sweden": "Švedska",
 		"france": "Francuska",
+		"south_korea": "Južna Koreja",
 		"uae": "UAE",
 		# HUD and settings
 		"elimination_in": "Eliminacija za",
@@ -1266,6 +1271,7 @@ var TEXT := {
 		"uk": "Reino Unido",
 		"sweden": "Suecia",
 		"france": "Francia",
+		"south_korea": "Corea del Sur",
 		"uae": "EAU",
 		# HUD and settings
 		"elimination_in": "Eliminación en",
@@ -1488,6 +1494,7 @@ var TEXT := {
 		"uk": "المملكة المتحدة",
 		"sweden": "السويد",
 		"france": "فرنسا",
+		"south_korea": "كوريا الجنوبية",
 		"uae": "الإمارات",
 		# HUD and settings
 		"elimination_in": "الإقصاء خلال",
@@ -1710,6 +1717,7 @@ var TEXT := {
 		"uk": "Birleşik Krallık",
 		"sweden": "İsveç",
 		"france": "Fransa",
+		"south_korea": "Güney Kore",
 		"uae": "BAE",
 		# HUD and settings
 		"elimination_in": "Elemeye kalan",
@@ -1932,6 +1940,7 @@ var TEXT := {
 		"uk": "Uingereza",
 		"sweden": "Uswidi",
 		"france": "Ufaransa",
+		"south_korea": "Korea Kusini",
 		"uae": "Falme za Kiarabu",
 		# HUD and settings
 		"elimination_in": "Kuondolewa baada ya",
