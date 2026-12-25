@@ -409,7 +409,7 @@ const AI_PUSH_TOP_SPEED := 0.10
 ## the front one only near the end. slot 0 = front of the grid.
 static func hold_laps_for(slot: int, slots: int, laps: int) -> float:
 	var from_back := 1.0 - float(slot) / maxf(float(slots - 1), 1.0)
-	return float(laps) * lerpf(0.08, 0.90, from_back)
+	return float(laps) * lerpf(0.18, 0.92, from_back)
 var waypoint_root: Node3D = null
 var waypoints: Array[Node] = []
 var current_wp: int = 0

@@ -103,11 +103,16 @@ const FIELD_GAP := 75.0
 const LEASH_LENGTH := 200.0
 const CHASE_RAMP := 60.0             # metres too far back at which a chase is flat out
 
-## Defending a place: starts when the player is this close behind, is flat out
-## at HOLD_FULL metres, and stops once they are HOLD_LOST ahead.
-const HOLD_START := 100.0
-const HOLD_FULL := 35.0
+## Catching an opponent takes a while: each one plans to lose its starting lead
+## slowly, down to HOLD_LEAD metres at its own point in the race
+## (car.ai_hold_laps). When the player closes in faster than that it speeds up,
+## flat out from HOLD_RAMP metres short of the plan; it stops once they are
+## HOLD_LOST ahead. PLAN_SLACK metres over the plan it starts to ease off.
+const HOLD_LEAD := 35.0
+const HOLD_RAMP := 60.0
+const PLAN_SLACK := 100.0
 const HOLD_LOST := 20.0
+const DUEL_PUSH := 2.0                # a lone opponent has nobody to back it up, so it pushes harder
 const PUSH_CORNER := 0.20            # extra cornering speed at full push
 
 ## Physics mask for the wall probes. Set to your track/wall layers if you want it tighter.
@@ -133,6 +138,8 @@ var _pos := PackedVector3Array()
 var _dir := PackedVector3Array()        # direction waypoint i -> i+1 (flat, normalised)
 var _seg_len := PackedFloat32Array()    # length of segment i -> i+1
 var _loop_len := 0.0                    # length of the whole lap
+var _start_lead := -1.0                 # metres ahead of the player at the start (-1 = not known yet)
+var _start_laps := 0.0                  # the player's progress then
 var _between := 0                       # racers on the road between us and the player
 var _curv := PackedFloat32Array()       # smoothed curvature at waypoint i (1/m)
 var _turn := PackedFloat32Array()       # +1 left turn, -1 right turn
@@ -275,7 +282,7 @@ func update(delta: float) -> void:
 	var diff_mult := clampf(Global.ai_throttle_mult(), 0.5, 1.1)
 	var rubber := _rubber_band()
 	var push := _fight_push()
-	car.ai_push = push
+	car.ai_push = push * (DUEL_PUSH if Modes.mode == "Duel" else 1.0)
 	if push > 0.0:
 		rubber = maxf(rubber, PUSH_CORNER * push)
 	var env_ms := _speed_envelope()
@@ -353,7 +360,7 @@ func update(delta: float) -> void:
 	_smooth_steer = lerpf(_smooth_steer, steer_target, clampf(delta * rate, 0.0, 1.0))
 
 	# 4. Target speed
-	var cap_kmh := car.top_speed_kmh * (1.0 + CarController.AI_PUSH_TOP_SPEED * push)
+	var cap_kmh := car.top_speed_kmh * (1.0 + CarController.AI_PUSH_TOP_SPEED * car.ai_push)
 	if car.nitro_active:
 		cap_kmh *= car.nitro_top_speed_multiplier
 	cap_kmh *= minf(diff_mult, 1.0) * minf(1.0 + rubber, 1.0)
@@ -1239,9 +1246,24 @@ func _rubber_band() -> float:
 	if r < 0.0:
 		var ease_off := -r * clampf(Global.ai_lead_ease(), 0.0, RUBBER_BAND)   # ahead of the player
 		var lead := diff / float(_pos.size()) * _loop_len
-		var away := clampf((lead - AHEAD_GAP - FIELD_GAP * _between) / LEASH_LENGTH, 0.0, 1.0)
+		var allowed := maxf(AHEAD_GAP + FIELD_GAP * _between, _planned_lead() + PLAN_SLACK)
+		var away := clampf((lead - allowed) / LEASH_LENGTH, 0.0, 1.0)
 		return -maxf(ease_off, away * Global.ai_leash())
 	return r * RUBBER_BAND
+
+
+## Metres this car means to be ahead of the player by now (0 once it gives way).
+func _planned_lead() -> float:
+	var until := car.ai_hold_laps * Global.ai_hold()
+	if until <= 0.0 or _pos.is_empty():
+		return 0.0
+	var player_laps := _player.get_race_progress() / float(_pos.size())
+	if _start_lead < 0.0:
+		_start_laps = player_laps
+		_start_lead = maxf((car.get_race_progress() / float(_pos.size()) - player_laps) * _loop_len, HOLD_LEAD)
+	if player_laps >= until:
+		return 0.0
+	return lerpf(_start_lead, HOLD_LEAD, clampf((player_laps - _start_laps) / maxf(until - _start_laps, 0.05), 0.0, 1.0))
 
 
 ## How hard to fight the player right now (0..1): defending a place they are
@@ -1257,10 +1279,10 @@ func _fight_push() -> float:
 	var player_laps := _player.get_race_progress() / n
 	var lead := (car.get_race_progress() / n - player_laps) * _loop_len
 	var hold := 0.0
-	if lead > -HOLD_LOST:
+	if lead > -HOLD_LOST or Modes.mode == "Duel":     # a lone opponent fights to get back past you
 		# The cars give way one by one, each at its own point in the race.
 		var fade := clampf((car.ai_hold_laps * Global.ai_hold() - player_laps) / 0.08, 0.0, 1.0)
-		hold = fade * clampf((HOLD_START - lead) / (HOLD_START - HOLD_FULL), 0.0, 1.0)
+		hold = fade * clampf((_planned_lead() + HOLD_RAMP * 0.5 - lead) / HOLD_RAMP, 0.0, 1.0)
 	var too_far := -lead - BEHIND_GAP - FIELD_GAP * _between
 	return maxf(hold, Global.ai_chase() * clampf(too_far / CHASE_RAMP, 0.0, 1.0))
 
