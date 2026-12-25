@@ -1,0 +1,160 @@
+[gd_scene load_steps=19 format=3 uid="uid://dys6vhmf1sfog"]
+
+[ext_resource type="Script" path="res://Cars/police_car.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
+[ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
+[ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
+[ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
+[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="9_yftpp"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/police_crown_victoria/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/police_crown_victoria/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://df438ruwbc2g" path="res://Models/Cars/Wheels/wheel_dish.res" id="ud_wheel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
+albedo_color = Color(0.93, 0.93, 0.92, 1)
+metallic = 0.12
+metallic_specular = 0.6
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_livery"]
+
+[sub_resource type="TextMesh" id="TextMesh_livery"]
+text = "POLICE"
+depth = 0.004
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
+size = Vector3(1, 1, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0kf0"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_08euy"]
+offsets = PackedFloat32Array(0, 0.542553, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.766792, 0.989237, 1, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nfu50"]
+gradient = SubResource("Gradient_08euy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sibdw"]
+spread = 10.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.6
+scale_min = 0.25
+scale_max = 0.5
+color = Color(0, 0, 1, 1)
+color_ramp = SubResource("GradientTexture1D_nfu50")
+
+[sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
+size = Vector2(0.5, 0.5)
+
+[node name="Marshal" type="CharacterBody3D"]
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_vrity")
+police_car_name = "Mir Cars Marshal"
+police_top_speed = 260.0
+police_zero_to_hundred = 5.1
+police_mass = 2030.0
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179, 2, 8)
+current = true
+fov = 55.0
+script = ExtResource("2_e4t44")
+target = NodePath("..")
+
+[node name="ModelRoot" type="Node3D" parent="."]
+transform = Transform3D(-1.2, 0, -1.88745e-07, 0, 1, 0, 1.81195e-07, 0, -1.25, 0, -0.315375, 0)
+
+[node name="WheelHolder" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
+transform = Transform3D(0, -0.0828, 0, 0.1278, 0, 0, 0, 0, 0.10224, -0.0560491, 0.233879, 0.116336)
+mesh = ExtResource("ud_wheel")
+
+[node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
+transform = Transform3D(0, 0.0828, 0, 0.1278, 0, 0, 0, 0, -0.10224, -0.0502327, 0.395309, 0.123496)
+mesh = ExtResource("ud_wheel")
+
+[node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
+transform = Transform3D(0, -0.0828, 0, 0.1278, 0, 0, 0, 0, 0.10224, 0.230076, 0.276635, 0.539488)
+mesh = ExtResource("ud_wheel")
+
+[node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
+transform = Transform3D(0, 0.0828, 0, 0.1278, 0, 0, 0, 0, -0.10224, 0.136529, 0.35268, 0.0703598)
+mesh = ExtResource("ud_wheel")
+
+[node name="Body" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9, 0, 0, 0)
+
+[node name="Shell" type="MeshInstance3D" parent="ModelRoot/Body"]
+material_override = SubResource("StandardMaterial3D_udpaint")
+mesh = ExtResource("ud_shell")
+
+[node name="Details" type="MeshInstance3D" parent="ModelRoot"]
+mesh = ExtResource("ud_details")
+
+[node name="Livery" type="Node3D" parent="ModelRoot"]
+
+[node name="TextR" type="MeshInstance3D" parent="ModelRoot/Livery"]
+transform = Transform3D(0, 0.0406778, -0.499388, 0, 0.599265, 0.0488134, 0.481, 0, 0, -0.329469, 0.191039, 0.12099)
+material_override = SubResource("StandardMaterial3D_livery")
+mesh = SubResource("TextMesh_livery")
+
+[node name="TextL" type="MeshInstance3D" parent="ModelRoot/Livery"]
+transform = Transform3D(0, -0.0406778, 0.499388, 0, 0.599265, 0.0488134, -0.481, 0, 0, 0.319469, 0.191039, 0.12099)
+material_override = SubResource("StandardMaterial3D_livery")
+mesh = SubResource("TextMesh_livery")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.238119, -0.0932277, -0.142267)
+script = ExtResource("3_e4t44")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.226108, -0.0932277, -0.142267)
+script = ExtResource("3_e4t44")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0383226, 0.144474, -0.156084)
+shape = SubResource("BoxShape3D_08euy")
+
+[node name="ForwardRef" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00341237, 0.00285846, -0.00810623)
+
+[node name="Exhaust" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.142345, -0.236664, 0.501985)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Exhaust"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.195621, 0.142489, 0.277716)
+material_override = SubResource("StandardMaterial3D_v0kf0")
+amount = 50
+lifetime = 0.25
+preprocess = 0.1
+explosiveness = 0.2
+process_material = SubResource("ParticleProcessMaterial_sibdw")
+draw_pass_1 = SubResource("QuadMesh_twcfh")
+
+[node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("9_yftpp")
+max_polyphony = 4
+
+[node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_ki686")
+
+[node name="CrashPlayer" type="AudioStreamPlayer3D" parent="."]
+
+[node name="SkidPlayer" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_bgsmp")

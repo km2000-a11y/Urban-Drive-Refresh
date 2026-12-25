@@ -183,3 +183,8 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - London, 3.7 km: along the river embankment, through the city, over a bridge with two towers the road drives through, back past the big wheel and over a second bridge by the clock tower. It has its own domed cathedral, column square, lit screens, brick terraces, parked red buses, taxis and phone boxes, under a grey evening sky.
 - It is in Select Track with its own map outline and traffic, and hosts the Normal Race of British Invasion, Berkshire Cup and England vs Italy.
 - The river is a real cut in the ground with stone banks. The track generator can now build rivers and bridges, and connects the lap line itself (it used to need doing by hand in the editor).
+
+## Local police cars
+- Cop Chase now sends the local police car after you: Lada 2107 in Chernobyl, Mitsubishi Lancer in Bogota, Crown Victoria in Abu Dhabi, Caprice 9C1 in Miami and Las Vegas, Impala SS 3.8 in New York, Peugeot 406 in Paris, Skoda Octavia in Split, Volvo S60 T5 in London. USA Speedway keeps the Caprice.
+- All eight are new models with their own weight and speed. The badges, faces and liveries are our own, not any maker's or police force's. The old block-built Caprice is gone.
+- One script (`Cars/police_car.gd`) runs them all, each car scene holds its numbers, and `TRACK_COPS` in `Modes/cop_chase_manager.gd` picks the car for each track.

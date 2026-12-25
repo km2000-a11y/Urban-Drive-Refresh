@@ -14,7 +14,7 @@ def fmt_xf(M):
     return "Transform3D(" + ", ".join(f(v) for v in vals) + ")"
 
 def rewrite(scene_path, info, uids, repo_res="res://Models/Cars"):
-    text = open(scene_path).read()
+    text = open(scene_path, encoding="utf-8").read()
     secs = tscn.parse(text)
     N = nodes(secs)
     byp = {n["path"]: n for n in N}
@@ -23,6 +23,7 @@ def rewrite(scene_path, info, uids, repo_res="res://Models/Cars"):
     keep = {"ModelRoot", "ModelRoot/Body"}
     for n in N:
         pth = n["path"]
+        if re.match(r"ModelRoot/Livery(/|$)", pth): keep.add(pth)      # police lettering
         if re.fullmatch(r"ModelRoot/WheelHolder\d*", pth) or pth in info["wheels"]:
             keep.add(pth)
         if re.match(r"ModelRoot/BodyKit\d*(/|$)", pth):
@@ -164,7 +165,7 @@ def rewrite(scene_path, info, uids, repo_res="res://Models/Cars"):
     out = [s for s in out if not (s["kind"] == "ext_resource" and tscn.hattr(s["hdr"], "id") not in refs)]
     nres = sum(1 for s in out if s["kind"] in ("ext_resource", "sub_resource"))
     out[0] = dict(out[0], hdr=re.sub(r"load_steps=\d+", f"load_steps={nres + 1}", out[0]["hdr"]))
-    open(scene_path, "w").write(tscn.serialize(out))
+    open(scene_path, "w", encoding="utf-8").write(tscn.serialize(out))
 
 
 def collect_kit_texts(N, SR):

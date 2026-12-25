@@ -25,7 +25,19 @@ signal time_left_updated(time_left)
 signal heat_changed(level)
 signal busted()
 
-const COP_SCENE := preload("res://Cars/police_caprice.tscn")
+# Each track is patrolled by its local police car. Anything not listed gets the Caprice.
+const DEFAULT_COP := "res://Cars/police_caprice.tscn"
+const TRACK_COPS := {
+	"Chernobyl": "res://Cars/police_lada_2107.tscn",
+	"BogotaAirport": "res://Cars/police_lancer.tscn",
+	"AbuDhabi": "res://Cars/police_crown_victoria.tscn",
+	"Miami": "res://Cars/police_caprice.tscn",
+	"LasVegas": "res://Cars/police_caprice.tscn",
+	"NewYork": "res://Cars/police_impala.tscn",
+	"Paris": "res://Cars/police_peugeot_406.tscn",
+	"Split": "res://Cars/police_octavia.tscn",
+	"London": "res://Cars/police_volvo_s60.tscn",
+}
 
 # --- Heat ---
 const HEAT_CAPS := [3, 4, 5, 6, 6]      # max cops chasing at heat 1..5
@@ -80,6 +92,7 @@ var _recycle_cooldown := 0.0
 var _roadblock_cooldown := 0.0
 var _no_pressure_time := 0.0
 var _tick := 0.0
+var _cop_scene: PackedScene = null
 var _flank_counter := 0
 var _bust_bar: ProgressBar = null
 var _bust_label: Label = null
@@ -119,6 +132,7 @@ func spawn_chase(scene: Node) -> void:
 
 	main_scene = scene
 	var root := scene.get_node(TrackName.track_name)
+	_cop_scene = load(TRACK_COPS.get(TrackName.track_name, DEFAULT_COP))   # before the start, so no hitch later
 	var wp_root := scene.find_child("Waypoints", true, false)
 
 	# PLAYER
@@ -465,7 +479,7 @@ func _place_roadblock() -> bool:
 
 
 func _make_cop(role: int, pos: Vector3, facing: Vector3) -> PoliceController:
-	var cop := COP_SCENE.instantiate() as PoliceController
+	var cop := _cop_scene.instantiate() as PoliceController
 	cop.match_player_direction_on_spawn = false   # we set the heading here
 	main_scene.add_child(cop)
 	if cop.has_node("Camera3D"):
@@ -475,7 +489,6 @@ func _make_cop(role: int, pos: Vector3, facing: Vector3) -> PoliceController:
 	cop.is_ai = true
 	cop.controls_enabled = chase_active
 	cop.driver_name = "Police"
-	cop.car_name = "Brutus Sheriff"
 	cop.police_role = role
 	cop.aggression = _aggression()
 	_flank_counter += 1
@@ -607,7 +620,7 @@ func get_all_race_cars() -> Array:
 
 
 func _apply_player_color(car: CarController) -> void:
-	if car.car_name == "Brutus Sheriff":
+	if car is PoliceController:
 		return
 	var color := Cars.selected_color
 	if car.has_node("ModelRoot/Body"):
