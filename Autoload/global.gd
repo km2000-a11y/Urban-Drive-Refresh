@@ -23,6 +23,10 @@ const AI_NITRO_CHANCE := [0.3, 1.0, 1.5]    # nitro-use multiplier
 # How much an AI that leads the player eases off (catch-up help for the player).
 # AI behind the player still speed up the same on every level.
 const AI_LEAD_EASE := [0.25, 0.04, 0.0]
+# The same for an AI that is getting away (see CarAI.LEASH_START).
+const AI_LEASH := [0.50, 0.42, 0.28]
+# Share of its speed an AI racer keeps when it runs straight into a civilian car.
+const AI_TRAFFIC_HIT_KEPT := [0.70, 0.80, 0.88]
 
 func _ready() -> void:
 	load_settings()
@@ -43,6 +47,12 @@ func ai_nitro_chance() -> float:
 
 func ai_lead_ease() -> float:
 	return AI_LEAD_EASE[ai_difficulty]
+
+func ai_leash() -> float:
+	return AI_LEASH[ai_difficulty]
+
+func ai_traffic_hit_kept() -> float:
+	return AI_TRAFFIC_HIT_KEPT[ai_difficulty]
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()

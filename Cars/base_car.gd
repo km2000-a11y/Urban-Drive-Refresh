@@ -89,6 +89,8 @@ var torque_character_values := {
 	"Kronstadt Baron": TorqueCharacter.DIESEL,
 	"Schroder Chancellor": TorqueCharacter.NORMAL,
 	"Strandberg Admiral": TorqueCharacter.TORQUEY,
+	"Haechi Exodus": TorqueCharacter.SPORTS,
+	"Kuro Zephyr": TorqueCharacter.SPORTS,
 	"Schroder Touring": TorqueCharacter.SPORTS,
 	"Kronstadt Bogeyman": TorqueCharacter.TORQUEY,
 	"Brutus Fighter": TorqueCharacter.NORMAL,
@@ -96,7 +98,6 @@ var torque_character_values := {
 	"Mir Cars Pillager": TorqueCharacter.NORMAL,
 	"Brutus Haymaker": TorqueCharacter.TORQUEY,
 	"Strandberg Jetstream": TorqueCharacter.SPORTS,
-	"Zenith Panther": TorqueCharacter.TORQUEY,
 	"Berkshire Greyhound": TorqueCharacter.TORQUEY,
 	"Kaze Typhoon": TorqueCharacter.SPORTS,
 	"Hoshi Orion": TorqueCharacter.SPORTS,
@@ -180,14 +181,15 @@ var stability_values := {
 	"Kronstadt Baron": 3.60,
 	"Schroder Chancellor": 3.40,
 	"Strandberg Admiral": 3.60,
+	"Haechi Exodus": 2.70,
+	"Kuro Zephyr": 2.40,
 	"Schroder Touring": 3.10,
 	"Kronstadt Bogeyman": 2.90,
 	"Brutus Fighter": 3.10,
 	"Brutus Kudu": 2.90,
 	"Mir Cars Pillager": 3.10,
-	"Brutus Haymaker": 2.40,
+	"Brutus Haymaker": 2.20,
 	"Strandberg Jetstream": 2.80,
-	"Zenith Panther": 2.60,
 	"Berkshire Greyhound": 3.00,
 	"Kaze Typhoon": 2.60,
 	"Hoshi Orion": 2.80,
@@ -277,14 +279,15 @@ var oversteer_values := {
 	"Kronstadt Baron": 1.20,
 	"Schroder Chancellor": 2.30,
 	"Strandberg Admiral": 2.20,
+	"Haechi Exodus": 2.80,
+	"Kuro Zephyr": 2.20,
 	"Schroder Touring": 3.00,
 	"Kronstadt Bogeyman": 4.60,
 	"Brutus Fighter": 3.20,
 	"Brutus Kudu": 5.00,
 	"Mir Cars Pillager": 4.40,
-	"Brutus Haymaker": 1.20,
+	"Brutus Haymaker": 2.40,
 	"Strandberg Jetstream": 0.50,
-	"Zenith Panther": 0.80,
 	"Berkshire Greyhound": 1.80,
 	"Kaze Typhoon": 0.80,
 	"Hoshi Orion": 1.00,
@@ -493,14 +496,15 @@ var engine_type_values = {
 	"Kronstadt Baron": EngineType.DIESEL_I6,
 	"Schroder Chancellor": EngineType.V8_LUXURY,
 	"Strandberg Admiral": EngineType.I6_TURBO,
+	"Haechi Exodus": EngineType.V6_NA,
+	"Kuro Zephyr": EngineType.V6_NA,
 	"Schroder Touring": EngineType.V8_MUSCLE,
 	"Kronstadt Bogeyman": EngineType.V8_MUSCLE,
 	"Brutus Fighter": EngineType.V8_LUXURY,
 	"Brutus Kudu": EngineType.V8_MUSCLE,
 	"Mir Cars Pillager": EngineType.V8_MUSCLE,
-	"Brutus Haymaker": EngineType.V8_MUSCLE,
+	"Brutus Haymaker": EngineType.V10_MUSCLE,
 	"Strandberg Jetstream": EngineType.I4_TURBO,
-	"Zenith Panther": EngineType.V8_LUXURY,
 	"Berkshire Greyhound": EngineType.V8_MUSCLE,
 	"Kaze Typhoon": EngineType.I4_TURBO,
 	"Hoshi Orion": EngineType.I4_TURBO,
@@ -644,14 +648,15 @@ var layout_values := {
 	"Kronstadt Baron": Layout.FR,
 	"Schroder Chancellor": Layout.FAL,
 	"Strandberg Admiral": Layout.FAT,
+	"Haechi Exodus": Layout.FR,
+	"Kuro Zephyr": Layout.FR,
 	"Schroder Touring": Layout.FR,
 	"Kronstadt Bogeyman": Layout.FR,
 	"Brutus Fighter": Layout.FR,
 	"Brutus Kudu": Layout.FR,
 	"Mir Cars Pillager": Layout.FR,
-	"Brutus Haymaker": Layout.FAL,
+	"Brutus Haymaker": Layout.FR,
 	"Strandberg Jetstream": Layout.FFT,
-	"Zenith Panther": Layout.FAL,
 	"Berkshire Greyhound": Layout.FR,
 	"Kaze Typhoon": Layout.FAT,
 	"Hoshi Orion": Layout.FAL,
@@ -2214,6 +2219,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 
 	_keep_out_of_walls()
+	_update_knocked(delta)
 	var intended_flat := Vector3(velocity.x, 0.0, velocity.z)
 	move_and_slide()
 	# If something stopped us, our speed is what we actually moved, not what
@@ -2224,6 +2230,8 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	if get_slide_collision_count() > 0 and Vector2(real.x, real.z).length() < intended_flat.length() * 0.5:
 		velocity.x = real.x
 		velocity.z = real.z
+	if is_ai:
+		_knock_traffic(intended_flat)
 
 	var touching_wall := wall_normal.length_squared() > 0.0001
 	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
@@ -2413,6 +2421,49 @@ func apply_impact(spin: float, speed_kept: float) -> void:
 	velocity.x *= speed_kept
 	velocity.z *= speed_kept
 	camera_shake(clampf(absf(spin) * 0.25 + (1.0 - speed_kept), 0.15, 1.0))
+
+
+const KNOCK_CLEAR_DISTANCE := 5.5    # m between centres before the two can touch again
+const KNOCK_MAX_TIME := 3.0
+
+## Civilian cars this AI has just hit and is driving past: instance id -> seconds left.
+var knocked := {}
+
+## An AI racer that hits a civilian car knocks it aside and drives on, minus
+## some speed. Hitting one used to stop it dead behind the car, which then sat
+## there shaken, so the player passed for free. Police still get stopped.
+func _knock_traffic(before: Vector3) -> void:
+	if has_method("take_player_hit") or before.length() < 1.0:
+		return
+	var along := before.normalized()
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var other := col.get_collider() as CharacterBody3D
+		if other == null or not other.has_method("knock_aside") or knocked.has(other.get_instance_id()):
+			continue
+		if (other.global_position - global_position).dot(along) < 0.0:
+			continue                       # it ran into our tail
+		knocked[other.get_instance_id()] = KNOCK_MAX_TIME
+		add_collision_exception_with(other)
+		other.add_collision_exception_with(self)
+		other.knock_aside(global_position, before)
+		# A glancing touch costs less than a square hit.
+		var square := clampf(-col.get_normal().dot(along), 0.0, 1.0)
+		var after := before * lerpf(1.0, Global.ai_traffic_hit_kept(), square)
+		velocity.x = after.x
+		velocity.z = after.z
+
+
+func _update_knocked(delta: float) -> void:
+	for id: int in knocked.keys():
+		knocked[id] -= delta
+		var other := instance_from_id(id) as CharacterBody3D
+		if other == null:
+			knocked.erase(id)
+		elif knocked[id] <= 0.0 or other.global_position.distance_to(global_position) > KNOCK_CLEAR_DISTANCE:
+			remove_collision_exception_with(other)
+			other.remove_collision_exception_with(self)
+			knocked.erase(id)
 
 
 ## Called for every car this car collides with. Police override it.
