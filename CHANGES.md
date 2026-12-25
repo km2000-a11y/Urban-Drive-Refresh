@@ -159,3 +159,13 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## AI and traffic
 - AI racers see slower traffic about 3.5 seconds ahead along the road (it was 45 m in front of the nose), pick the part of the road with a clear gap early, and brake only when there is none. In test races they hit traffic about half as often per km, and about 70% less often at speed.
+- Opponents start much farther apart in Normal Race and Elimination: 40 m between them and 70 m from you to the nearest (both were 18 m), so the leader starts 310 m ahead. Duel opponents start 70 m ahead. The first Elimination knockout comes after 40 s instead of 20 s, so you have time to catch someone.
+- An AI racer that gets more than 340 m ahead of the player eases off, more the bigger the lead (up to 50% on Easy, 42% on Normal, 28% on Hard), and saves its nitro. The spread on the starting grid doesn't trigger it.
+- An AI racer that hits a civilian car knocks it aside and drives on with 70% (Easy), 80% (Normal) or 88% (Hard) of its speed, less lost in a glancing hit. It used to stop dead behind the car and hand the player the place. Police are still stopped by traffic.
+- AI racers drive round a racer that has stopped in front of them instead of queueing behind it.
+
+## Two new cars, and a new Haymaker
+- Haechi Exodus (2010 Hyundai Genesis Coupe 3.8, V6, 306 hp, 0-100 5.9 s, 240 km/h) in Sport Coupe, and Kuro Zephyr (2007 Lexus IS350, V6, 306 hp, 0-100 5.6 s, 229 km/h) in Urban Performance, replacing the unused IS250 of that name. Each has its own body, six colours and two body kits.
+- Zenith Panther (the QX56) is gone; owners get the Brutus Haymaker, with their upgrades. The Haymaker is the new 500 Club prize.
+- The new cars have their own grilles and lamps instead of the makers' (no slotted, spindle or trapezoid grille, no badges).
+- Brutus Haymaker is now a 2003 Dodge Ram SRT-10 Quad Cab instead of a Ford F-150: new body, 8.3 L V10, 500 hp, 712 Nm, rear-wheel drive, 2548 kg, 0-100 5.6 s, 237 km/h, six new colours, $95,000. It leaves the Four-Wheel Grip, V8 Fury and Under 400 HP championships.
