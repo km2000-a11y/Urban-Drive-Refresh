@@ -6,19 +6,21 @@ extends RefCounted
 ## other at the start, and it sits just past the lap line. Here the front car
 ## starts just behind the LapLine trigger; every car after it is CAR_GAP metres
 ## further back along the waypoint path, alternating lanes, and the player
-## starts CAR_GAP behind the last one. So every car crosses the line once at
+## starts PLAYER_GAP behind the last one. So every car crosses the line once at
 ## the start, which begins lap 1 (the race managers start lap counts at -1).
 ## Going along the path (rather than straight back from the spawn point)
 ## keeps the grid on the road if it reaches back into a bend.
 
-const CAR_GAP := 18.0     # metres along the road between one car and the next
+const CAR_GAP := 40.0     # metres along the road between one opponent and the next
+const PLAYER_GAP := 70.0  # metres from the player to the nearest opponent
+const COP_CHASE_GAP := 18.0   # Cop Chase has no opponents, only the empty slots
 const LANE := 3.2         # metres either side of the road's centre line
 const LIFT := 0.3         # start a little above the road; the cars settle onto it
 const LINE_CLEARANCE := 3.5   # metres between the trigger's back edge and the front car's centre
 
 ## ai_count: how many AISpawnPoints the mode uses (7 for a full race, 1 for a
 ## duel, 0 when only the player starts, as in LAN). Unused ones are left alone.
-static func arrange(track: Node3D, ai_count: int = 7) -> void:
+static func arrange(track: Node3D, ai_count: int = 7, car_gap: float = CAR_GAP, player_gap: float = PLAYER_GAP) -> void:
 	var spawn := track.get_node_or_null("SpawnPoint") as Node3D
 	var wp_root := track.find_child("Waypoints", true, false) as Node3D
 	if spawn == null or wp_root == null or wp_root.get_child_count() < 3:
@@ -57,9 +59,10 @@ static func arrange(track: Node3D, ai_count: int = 7) -> void:
 	var lift := spawn.global_position.y - road_y + LIFT
 
 	for k in ai.size():
-		ai[k].global_transform = _slot(pts, cum, front - k * CAR_GAP, LANE if k % 2 == 0 else -LANE, lift)
+		ai[k].global_transform = _slot(pts, cum, front - k * car_gap, LANE if k % 2 == 0 else -LANE, lift)
 	# The player takes the next slot, in the other lane from the last AI car.
-	spawn.global_transform = _slot(pts, cum, front - ai.size() * CAR_GAP, LANE if ai.size() % 2 == 0 else -LANE, lift)
+	var behind := (ai.size() - 1) * car_gap + player_gap if not ai.is_empty() else 0.0
+	spawn.global_transform = _slot(pts, cum, front - behind, LANE if ai.size() % 2 == 0 else -LANE, lift)
 
 ## Half the lap-line trigger's depth (its largest box extent, to be safe).
 static func _line_half_depth(line: Node3D) -> float:

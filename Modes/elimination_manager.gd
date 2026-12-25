@@ -12,6 +12,8 @@ var ai_spawns: Array = []
 var race_active: bool = false
 
 var elimination_interval: float = 20.0
+# The player starts 70 m behind the nearest opponent, so the first cut waits longer.
+const FIRST_ELIMINATION := 40.0
 var elimination_timer: float = 20.0
 
 var hud: Node = null
@@ -151,7 +153,7 @@ func spawn_race(scene: Node) -> void:
 		last_wp[ai] = 0
 
 
-	elimination_timer = elimination_interval
+	elimination_timer = FIRST_ELIMINATION
 
 
 	hud.update_position(1, ai_cars.size() + 1)
