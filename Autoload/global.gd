@@ -26,7 +26,7 @@ const AI_LEAD_EASE := [0.25, 0.04, 0.0]
 # The same for an AI that is getting away (see CarAI.AHEAD_GAP).
 const AI_LEASH := [0.50, 0.42, 0.28]
 # How long opponents defend their place, as a share of CarController.ai_hold_laps.
-const AI_HOLD := [0.45, 1.0, 1.15]
+const AI_HOLD := [0.55, 1.0, 1.06]
 # How hard opponents behind the player chase (0..1, see CarAI._fight_push()).
 const AI_CHASE := [0.35, 0.8, 1.0]
 # Share of its speed an AI racer keeps when it runs straight into a civilian car.
