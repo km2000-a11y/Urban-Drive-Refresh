@@ -97,6 +97,7 @@ func spawn_duel(main_scene: Node) -> void:
 	var wp_root := main_scene.find_child("Waypoints", true, false)
 	player_car.set_waypoints(wp_root)
 	ai_car.set_waypoints(wp_root)
+	ai_car.ai_hold_laps = float(total_laps) * 0.7   # no walkover on lap 1
 
 	# RESET RACE STATE
 	# Both cars start behind the line: crossing it at the start begins lap 1.

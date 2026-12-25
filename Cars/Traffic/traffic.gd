@@ -43,9 +43,9 @@ const SWERVE_RATE := 7.0            # m/s sideways while swerving
 const MAX_LATERAL := 5.0            # never further than this from the centre line
 const SIDE_RAY_LENGTH := 3.5
 
-# --- Being hit by an AI racer ---
+# --- Being knocked aside (AI racers, and any heavy car) ---
 const KNOCK_MIN := 4.0              # m/s sideways (dies away over about a quarter second)
-const KNOCK_MAX := 11.0
+const KNOCK_MAX := 14.0
 
 # --- Police ---
 const YIELD_RADIUS := 70.0
@@ -343,7 +343,8 @@ func _side_blocked(dir: Vector3) -> bool:
 
 
 ## A racer drove into us: get shoved out of its way, then stop, shaken.
-func knock_aside(from: Vector3, hit_velocity: Vector3) -> void:
+## force: 1 = a car of our own weight; heavier ones shove harder.
+func knock_aside(from: Vector3, hit_velocity: Vector3, force: float = 1.0) -> void:
 	var along := _flat(hit_velocity)
 	var right := along.cross(Vector3.UP)
 	var side := signf((global_position - from).dot(right))
@@ -352,7 +353,7 @@ func knock_aside(from: Vector3, hit_velocity: Vector3) -> void:
 	if _side_blocked(right * side) and not _side_blocked(-right * side):
 		side = -side
 	var speed := hit_velocity.length()
-	velocity += right * side * clampf(speed * 0.35, KNOCK_MIN, KNOCK_MAX) + along * speed * 0.2
+	velocity += right * side * clampf(speed * 0.35 * force, KNOCK_MIN, KNOCK_MAX) + along * speed * 0.2
 	_shaken_time = randf_range(1.5, 2.5)
 	_panic_time = 0.0
 

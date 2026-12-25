@@ -152,8 +152,9 @@ func spawn_race(scene: Node) -> void:
 	player_car.set_waypoints(wp_root)
 
 
-	for ai in ai_cars:
-		ai.set_waypoints(wp_root)
+	for i in ai_cars.size():
+		ai_cars[i].set_waypoints(wp_root)
+		ai_cars[i].ai_hold_laps = CarController.hold_laps_for(i, ai_cars.size(), total_laps)
 
 
 	# INIT lap dictionaries

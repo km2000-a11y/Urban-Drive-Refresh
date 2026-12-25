@@ -11,8 +11,8 @@ extends RefCounted
 ## Going along the path (rather than straight back from the spawn point)
 ## keeps the grid on the road if it reaches back into a bend.
 
-const CAR_GAP := 40.0     # metres along the road between one opponent and the next
-const PLAYER_GAP := 70.0  # metres from the player to the nearest opponent
+const CAR_GAP := 75.0     # metres along the road between one opponent and the next
+const PLAYER_GAP := 130.0  # metres from the player to the nearest opponent
 const COP_CHASE_GAP := 18.0   # Cop Chase has no opponents, only the empty slots
 const LANE := 3.2         # metres either side of the road's centre line
 const LIFT := 0.3         # start a little above the road; the cars settle onto it

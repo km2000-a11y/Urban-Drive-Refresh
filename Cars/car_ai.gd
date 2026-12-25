@@ -92,10 +92,23 @@ const STUCK_TIME := 1.2
 ## Set to 0.0 to disable rubber-banding.
 const RUBBER_BAND := 0.25
 
-## Metres ahead of the player where an AI starts to ease off more, and where it
-## does so fully. The start is beyond the front of the grid (310 m ahead).
-const LEASH_START := 340.0
-const LEASH_FULL := 600.0
+## The field stays strung out around the player instead of bunching up or
+## vanishing: the nearest opponent ahead eases off when it gets further than
+## AHEAD_GAP away, the next one FIELD_GAP further on, and so on; LEASH_LENGTH
+## metres beyond that it eases off fully. Behind the player it is the same with
+## BEHIND_GAP: further back than that, a car chases.
+const AHEAD_GAP := 160.0
+const BEHIND_GAP := 15.0
+const FIELD_GAP := 75.0
+const LEASH_LENGTH := 200.0
+const CHASE_RAMP := 60.0             # metres too far back at which a chase is flat out
+
+## Defending a place: starts when the player is this close behind, is flat out
+## at HOLD_FULL metres, and stops once they are HOLD_LOST ahead.
+const HOLD_START := 100.0
+const HOLD_FULL := 35.0
+const HOLD_LOST := 20.0
+const PUSH_CORNER := 0.20            # extra cornering speed at full push
 
 ## Physics mask for the wall probes. Set to your track/wall layers if you want it tighter.
 var wall_mask: int = 0xFFFFFFFF
@@ -120,6 +133,7 @@ var _pos := PackedVector3Array()
 var _dir := PackedVector3Array()        # direction waypoint i -> i+1 (flat, normalised)
 var _seg_len := PackedFloat32Array()    # length of segment i -> i+1
 var _loop_len := 0.0                    # length of the whole lap
+var _between := 0                       # racers on the road between us and the player
 var _curv := PackedFloat32Array()       # smoothed curvature at waypoint i (1/m)
 var _turn := PackedFloat32Array()       # +1 left turn, -1 right turn
 var _corner_ms := PackedFloat32Array()  # max sensible speed through waypoint i
@@ -260,6 +274,10 @@ func update(delta: float) -> void:
 	# 1. Speed envelope from upcoming corners
 	var diff_mult := clampf(Global.ai_throttle_mult(), 0.5, 1.1)
 	var rubber := _rubber_band()
+	var push := _fight_push()
+	car.ai_push = push
+	if push > 0.0:
+		rubber = maxf(rubber, PUSH_CORNER * push)
 	var env_ms := _speed_envelope()
 
 	# 2. Traffic: follow or overtake
@@ -335,7 +353,7 @@ func update(delta: float) -> void:
 	_smooth_steer = lerpf(_smooth_steer, steer_target, clampf(delta * rate, 0.0, 1.0))
 
 	# 4. Target speed
-	var cap_kmh := car.top_speed_kmh
+	var cap_kmh := car.top_speed_kmh * (1.0 + CarController.AI_PUSH_TOP_SPEED * push)
 	if car.nitro_active:
 		cap_kmh *= car.nitro_top_speed_multiplier
 	cap_kmh *= minf(diff_mult, 1.0) * minf(1.0 + rubber, 1.0)
@@ -716,6 +734,7 @@ func _scan(dt: float) -> void:
 		_neigh_vel.append(v)
 
 	_prev_pos = new_prev
+	_count_between(tree.get_nodes_in_group("cars"))
 	_probe_room()
 	_plan_traffic(tree)
 
@@ -1220,9 +1239,46 @@ func _rubber_band() -> float:
 	if r < 0.0:
 		var ease_off := -r * clampf(Global.ai_lead_ease(), 0.0, RUBBER_BAND)   # ahead of the player
 		var lead := diff / float(_pos.size()) * _loop_len
-		var away := clampf((lead - LEASH_START) / (LEASH_FULL - LEASH_START), 0.0, 1.0)
+		var away := clampf((lead - AHEAD_GAP - FIELD_GAP * _between) / LEASH_LENGTH, 0.0, 1.0)
 		return -maxf(ease_off, away * Global.ai_leash())
 	return r * RUBBER_BAND
+
+
+## How hard to fight the player right now (0..1): defending a place they are
+## about to take, or chasing them down from behind.
+func _fight_push() -> float:
+	if _loop_len <= 0.0 or not (Modes.mode == "Normal Race" or Modes.mode == "Duel" or Modes.mode == "Elimination"):
+		return 0.0
+	if _player == null or not is_instance_valid(_player) or _player.race_finished:
+		return 0.0
+	if _player.progress_idx < 0 or car.progress_idx < 0:
+		return 0.0
+	var n := float(_pos.size())
+	var player_laps := _player.get_race_progress() / n
+	var lead := (car.get_race_progress() / n - player_laps) * _loop_len
+	var hold := 0.0
+	if lead > -HOLD_LOST:
+		# The cars give way one by one, each at its own point in the race.
+		var fade := clampf((car.ai_hold_laps * Global.ai_hold() - player_laps) / 0.08, 0.0, 1.0)
+		hold = fade * clampf((HOLD_START - lead) / (HOLD_START - HOLD_FULL), 0.0, 1.0)
+	var too_far := -lead - BEHIND_GAP - FIELD_GAP * _between
+	return maxf(hold, Global.ai_chase() * clampf(too_far / CHASE_RAMP, 0.0, 1.0))
+
+
+## Counts the racers between us and the player, for our place in the queue.
+func _count_between(racers: Array) -> void:
+	_between = 0
+	if _player == null or not is_instance_valid(_player):
+		return
+	var mine := car.get_race_progress()
+	var theirs := _player.get_race_progress()
+	for node in racers:
+		var o := node as CarController
+		if o == null or o == car or o == _player or o.waypoints.size() != car.waypoints.size():
+			continue
+		var p := o.get_race_progress()
+		if p > minf(mine, theirs) and p < maxf(mine, theirs):
+			_between += 1
 
 
 # ----------------------------------------------------------------------------
