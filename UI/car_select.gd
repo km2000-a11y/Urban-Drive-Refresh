@@ -52,7 +52,8 @@ var car_prices := {
 	"Schroder Blitz": 62000,
 	"Eisenach Caracal": 56000,
 	"Kronstadt Viscount": 72000,
-	"Berkshire Ocelot": 88000,
+	"Berkshire Ocelot": 76000,
+	"Strandberg Persian": 88000,
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
 	"Strandberg Predator": 165000,
@@ -150,7 +151,8 @@ var car_sell_prices := {
 	"Schroder Blitz": 46500,
 	"Eisenach Caracal": 42000,
 	"Kronstadt Viscount": 54000,
-	"Berkshire Ocelot": 66000,
+	"Berkshire Ocelot": 57000,
+	"Strandberg Persian": 66000,
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
 	"Strandberg Predator": 123750,
@@ -516,6 +518,15 @@ var car_colors = {
 	Color8(150,16,22),    # Vivid Red
 	Color8(150,156,136),  # Light Sage
 	Color8(88,88,90)      # Tungsten Grey
+],
+"Strandberg Persian":[
+	Color8(74,28,34),     # Ruby Red (default)
+	Color8(16,16,18),     # Black Sapphire
+	Color8(176,180,182),  # Silver
+	Color8(58,64,70),     # Titanium Grey
+	Color8(34,52,84),     # Barents Blue
+	Color8(236,236,232),  # Ice White
+	Color8(150,136,112)   # Ash Gold
 ],
 "Berkshire Ocelot":[
 	Color8(88,92,98),     # Lunar Grey (default)
@@ -1118,12 +1129,12 @@ var compact_list = [
 
 var urban_list = [
 	"Berkshire Greyhound",
-	"Berkshire Ocelot",
 	"Zenith Centerback",
 	"Berkshire Blunt",
 	"Brutus Matador II",
 	"Brutus Dragster",
-	"Kuro Zephyr"
+	"Kuro Zephyr",
+	"Strandberg Persian"
 ]
 
 var body_on_frame_list = [
@@ -1140,7 +1151,8 @@ var sedans_list = [
 	"Strandberg Jetstream",
 	"Schroder Prince",
 	"Berkshire Mocha",
-	"Sochaux Mistral"
+	"Sochaux Mistral",
+	"Berkshire Ocelot"
 ]
 
 var everyman_list = [
@@ -1411,6 +1423,13 @@ var sedans = {
 		"0-100 KM/H: 8.7s", "TOP SPEED: 230 KM/H",
 		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 440 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Berkshire Ocelot":[
+		"", "Country: UK", "HP: 240", "WEIGHT: 1820 KG",
+		"0-100 KM/H: 7.1s", "TOP SPEED: 240 KM/H",
+		"ENGINE: V6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 500 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
@@ -1419,13 +1438,6 @@ var urban_racers = {
 		"", "Country: UK", "HP: 256", "WEIGHT: 1640 KG",
 		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Berkshire Ocelot":[
-		"", "Country: UK", "HP: 275", "WEIGHT: 1820 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 600 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1462,6 +1474,13 @@ var urban_racers = {
 		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 375 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Strandberg Persian":[
+		"", "Country: Sweden", "HP: 315", "WEIGHT: 2180 KG",
+		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 440 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
 
@@ -2034,6 +2053,7 @@ var car_scene_paths = {
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
 	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
+	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
@@ -3507,5 +3527,6 @@ func car_has_bodykits() -> bool:
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
 		"Haechi Exodus",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Strandberg Persian"
 	]

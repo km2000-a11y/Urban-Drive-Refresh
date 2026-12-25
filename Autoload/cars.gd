@@ -47,17 +47,18 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Schroder Prince",
 		"Berkshire Mocha",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Berkshire Ocelot"
 	],
 
 	"urban": [
 		"Berkshire Greyhound",
-		"Berkshire Ocelot",
 		"Zenith Centerback",
 		"Berkshire Blunt",
 		"Brutus Matador II",
 		"Brutus Dragster",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Strandberg Persian"
 	],
 
 	"body_on_frame": [
@@ -255,17 +256,18 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Schroder Blitz",
 		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Strandberg Persian"
 	],
 
 	"urban_performance_cars": [
 		"Zenith Centerback",
 		"Brutus Dragster",
 		"Berkshire Greyhound",
-		"Berkshire Ocelot",
 		"Berkshire Blunt",
 		"Brutus Matador II",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Strandberg Persian"
 	],
 
 	"eisenach_cup": [
@@ -304,7 +306,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Pillager",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Strandberg Persian"
 	],
 
 	"berkshire_cup": [
@@ -395,7 +398,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
 		"Haechi Exodus",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Strandberg Persian"
 	],
 
 	"low_displacement_challenge": [
@@ -414,7 +418,8 @@ var class_lists: Dictionary = {
 		"Strandberg Courier",
 		"Strandberg Jetstream",
 		"Strandberg Slipstream",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Strandberg Persian"
 	],
 
 	"gentleman_racers": [
@@ -744,6 +749,7 @@ var car_scene_paths = {
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
 	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
+	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
 	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
@@ -1126,6 +1132,15 @@ var car_colors = {
 	Color8(150,16,22),    # Vivid Red
 	Color8(150,156,136),  # Light Sage
 	Color8(88,88,90)      # Tungsten Grey
+],
+"Strandberg Persian":[
+	Color8(74,28,34),     # Ruby Red (default)
+	Color8(16,16,18),     # Black Sapphire
+	Color8(176,180,182),  # Silver
+	Color8(58,64,70),     # Titanium Grey
+	Color8(34,52,84),     # Barents Blue
+	Color8(236,236,232),  # Ice White
+	Color8(150,136,112)   # Ash Gold
 ],
 "Berkshire Ocelot":[
 	Color8(88,92,98),     # Lunar Grey (default)
