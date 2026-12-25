@@ -381,7 +381,6 @@ enum EngineType {
 const NITRO_CHARGE_TIME := 5.0    # 5 sec drift = 1 bottle
 const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
 const DRIFT_MIN_SPEED_KMH := 35.0
-const REAR_END_SPEED_KEPT := 0.85  # hitter keeps 85% of speed (was 65%)
 const WALL_HIT_SPEED_KEPT := 0.55  # head-on wall hit keeps 55% of speed
 const WALL_SCRAPE_SPEED_KEPT := 0.8   # share of speed kept per SECOND of scraping
 const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-on hit
@@ -1516,64 +1515,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			var other_car := other as CarController
 			_on_car_contact(other_car)
 
-			var my_forward := -transform.basis.z
-			my_forward.y = 0.0
-			my_forward = my_forward.normalized()
-
-			var other_forward := -other_car.transform.basis.z
-			other_forward.y = 0.0
-			other_forward = other_forward.normalized()
-
-			var to_other := (other_car.global_position - global_position).normalized()
-
-			var behind_them := other_forward.dot(-to_other) > 0.5
-			var same_direction := my_forward.dot(other_forward) > 0.7
-			var rear_end := behind_them and same_direction
-
-			if rear_end:
-				# 1. Hitter keeps REAR_END_SPEED_KEPT of its speed (was 65%, very harsh in a pack)
-				var flat := Vector3(velocity.x, 0.0, velocity.z)
-				if flat.length() > 0.0:
-					flat *= REAR_END_SPEED_KEPT
-					velocity.x = flat.x
-					velocity.z = flat.z
-					sync_velocity = velocity
-
-				# 2. Dynamically ignore the blocking collision for a split second 
-				#    so Godot doesn't dead-stop your 65% velocity, then reset it.
-				add_collision_exception_with(other_car)
-				other_car.add_collision_exception_with(self)
-				
-				get_tree().create_timer(0.2).timeout.connect(func():
-					if is_instance_valid(self) and is_instance_valid(other_car):
-						remove_collision_exception_with(other_car)
-						other_car.remove_collision_exception_with(self)
-				)
-
-				# Car being rear-ended gets a small push forward instead of nothing.
-				other_car.velocity += other_forward * minf(velocity.length() * 0.05, 1.5)
-				continue
-			else:
-				# Side-swipes / head-ons (normal collision physics & bouncing)
-				var hit_dir := (other_car.global_position - global_position).normalized()
-				hit_dir.y = 0.0
-				var mass_ratio :float= mass / max(other_car.mass, 1.0)
-
-				if mass_ratio < 0.8:
-					var bounce_dir := (global_position - other_car.global_position).normalized()
-					bounce_dir.y = 0.0
-					velocity = bounce_dir * (velocity.length() * 0.5)
-				else:
-					var speed_retention :float = clamp(
-	0.85 + (mass_ratio - 1.0) * 0.08,
-	0.75,
-	0.98
-)
-					velocity *= speed_retention
-					var shove_force := velocity.length() * mass_ratio * 0.2
-					other_car.velocity += hit_dir * shove_force
-				
-				continue
+			_trade_blows(other_car, col, delta)
 	for i in range(get_slide_collision_count()):
 		var col := get_slide_collision(i)
 		var other := col.get_collider()
@@ -2220,7 +2162,11 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	_keep_out_of_walls()
 	_update_knocked(delta)
+	_own_velocity = Vector3(velocity.x, 0.0, velocity.z)
+	velocity.x += shove.x
+	velocity.z += shove.z
 	var intended_flat := Vector3(velocity.x, 0.0, velocity.z)
+	_hit_velocity = intended_flat
 	move_and_slide()
 	# If something stopped us, our speed is what we actually moved, not what
 	# we wanted. Otherwise a car held by a wall or a road seam keeps "doing"
@@ -2232,6 +2178,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		velocity.z = real.z
 	if is_ai:
 		_knock_traffic(intended_flat)
+	_fade_shove(delta)
 
 	var touching_wall := wall_normal.length_squared() > 0.0001
 	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
@@ -2421,6 +2368,99 @@ func apply_impact(spin: float, speed_kept: float) -> void:
 	velocity.x *= speed_kept
 	velocity.z *= speed_kept
 	camera_shake(clampf(absf(spin) * 0.25 + (1.0 - speed_kept), 0.15, 1.0))
+
+
+# --- Car against car: the heavier one wins ---
+const BULLY_POWER := 2.0       # 1 = real momentum; higher favours the heavier car more
+const SHOVE_FADE := 3.5        # per second; a shove moves a car about shove / this metres
+const SHOVE_MAX := 12.0        # m/s
+const SHOVE_LEAN := 1.5        # m/s: least closing speed, so a heavy car can lean on a light one
+const SHOVE_SPIN := 0.12       # rad/s of spin per m/s, for a hit away from the middle
+const SHOVE_SPIN_MAX := 1.5
+const BUMP_INTERVAL := 0.2     # s before the same two cars trade blows again
+const RUB_KEPT_LIGHT := 0.90   # speed along the other car kept per blow, against a far heavier car
+const RUB_KEPT_HEAVY := 0.99   # ... and against a far lighter one
+
+var shove := Vector3.ZERO           # sideways push from other cars, on top of the car's own speed
+var _hit_velocity := Vector3.ZERO   # speed going into the last move; contact cancels it afterwards
+var _own_velocity := Vector3.ZERO   # the same without the shove
+var _next_bump := {}                # other car's instance id -> time of the next blow (ms)
+
+
+## How much of a hit the other car takes: 0.5 at equal weight, about 0.8 when
+## this car is twice as heavy, 0.2 when it is half as heavy.
+func _hit_share(other: CarController) -> float:
+	var mine := pow(maxf(mass, 1.0), BULLY_POWER)
+	return mine / (mine + pow(maxf(other.mass, 1.0), BULLY_POWER))
+
+
+## Any contact between two cars: split the closing speed by weight.
+func _trade_blows(other: CarController, col: KinematicCollision3D, delta: float) -> void:
+	var into := -col.get_normal()
+	into.y = 0.0
+	if into.length_squared() < 0.1:
+		return
+	into = into.normalized()
+	var own := _own_velocity.dot(into)
+	var along := _own_velocity - into * own
+	var now := int(Engine.get_physics_frames() * 1000.0 / Engine.physics_ticks_per_second)
+	if now >= int(_next_bump.get(other.get_instance_id(), 0)):
+		# One blow for the pair, whichever of them noticed the contact first.
+		_next_bump[other.get_instance_id()] = now + int(BUMP_INTERVAL * 1000.0)
+		other._next_bump[get_instance_id()] = _next_bump[other.get_instance_id()]
+
+		var closing := maxf((_hit_velocity - other._hit_velocity).dot(into), SHOVE_LEAN)
+		var share := _hit_share(other)
+		var at := col.get_position()
+		var other_forward := -other.global_basis.z
+		if absf(into.dot(other_forward)) > 0.7:
+			# Nose to tail (or head-on): the car in front is pushed along the road ...
+			other.velocity += into * closing * share
+			other.camera_shake(clampf(closing * share * 0.05, 0.0, 0.6))
+			# ... and a clearly heavier car also muscles it aside.
+			if share > 0.6:
+				var right := into.cross(Vector3.UP)
+				var side := signf((other.global_position - global_position).dot(right))
+				other.take_shove(right * side * minf(closing * (share - 0.5) * 2.0, 6.0), other.global_position)
+		else:
+			other.take_shove(into * closing * share, at)
+		own -= closing * (1.0 - share)
+		along *= lerpf(RUB_KEPT_LIGHT, RUB_KEPT_HEAVY, share)
+		camera_shake(clampf(closing * (1.0 - share) * 0.05, 0.0, 0.6))
+	else:
+		own = minf(own, maxf(other._hit_velocity.dot(into), 0.0))
+		along *= pow(WALL_SCRAPE_SPEED_KEPT, delta)
+	# The contact cancelled our speed; carry on with what our weight earns. Not
+	# when also against a wall: then we really are stopped.
+	if not was_wall_touching:
+		velocity.x = along.x + into.x * own
+		velocity.z = along.z + into.z * own
+		sync_velocity = velocity
+
+
+## push: m/s. at: where the hit landed; away from the middle it turns the car too.
+func take_shove(push: Vector3, at: Vector3) -> void:
+	shove = (shove + push).limit_length(SHOVE_MAX)
+	var arm := at - global_position
+	arm.y = 0.0
+	if arm.length_squared() > 0.25:
+		var turn := arm.normalized().cross(push).y * SHOVE_SPIN
+		impact_spin = clampf(impact_spin + clampf(turn, -SHOVE_SPIN_MAX, SHOVE_SPIN_MAX), -IMPACT_SPIN_MAX, IMPACT_SPIN_MAX)
+	camera_shake(clampf(push.length() * 0.05, 0.0, 0.6))
+
+
+## Takes the shove back out of the car's own speed after the move, and lets it die away.
+func _fade_shove(delta: float) -> void:
+	if shove == Vector3.ZERO:
+		return
+	if is_on_wall():
+		shove = Vector3.ZERO               # pushed up against something: that's as far as it goes
+		return
+	velocity.x -= shove.x
+	velocity.z -= shove.z
+	shove *= exp(-SHOVE_FADE * delta)
+	if shove.length() < 0.1:
+		shove = Vector3.ZERO
 
 
 const KNOCK_CLEAR_DISTANCE := 5.5    # m between centres before the two can touch again

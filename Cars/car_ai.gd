@@ -1287,6 +1287,7 @@ func _reset_to_track() -> void:
 	car.look_at(spot + _dir[idx], Vector3.UP)
 	car.velocity = Vector3.ZERO
 	car.impact_spin = 0.0
+	car.shove = Vector3.ZERO
 	car.reversing = false
 	car.current_gear = 1
 	car.current_wp = (idx + 1) % n
