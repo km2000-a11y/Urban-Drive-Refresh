@@ -1,26 +1,26 @@
 extends CarController
 
-# 2006 Infiniti M45 (Y50): 4.5 L V8, 5-speed automatic, rear-wheel drive.
+# 2006 Infiniti M35 (Y50): 3.5 L V6, 5-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Zenith Centerback"
 var country := "Japan"
-var engine := "V8 4.5L"
-var weight_kg := 1790
-var zero_to_hundred_display := 6.2
+var engine := "V6 3.5L"
+var weight_kg := 1745
+var zero_to_hundred_display := 6.4
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1790.0
-	horsepower = 335
+	mass = 1745.0
+	horsepower = 280
 	max_rpm = 6600.0
 	idle_rpm = 650.0
-	zero_to_hundred = 5.7
-	top_speed_kmh = 256
+	zero_to_hundred = 6.4
+	top_speed_kmh = 246
 
 	transmission = "Rear wheel drive"
 
-	# M45 figures under the Q45-shaped body: quick and eager
+	# M35 figures under the Q45-shaped body: smooth and balanced
 	turn_speed = 2.45
 	brake_strength = 12.5
 	lateral_friction = 1.08

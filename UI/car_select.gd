@@ -41,7 +41,8 @@ var car_prices := {
 	"Berkshire Mocha": 80000,
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
-	"Zenith Centerback": 104000,
+	"Zenith Centerback": 72000,
+	"Bartoli Serpent": 64000,
 	"Brutus Matador": 78000,
 
 	# Urban Performance
@@ -141,7 +142,8 @@ var car_sell_prices := {
 	"Berkshire Mocha": 60000,
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
-	"Zenith Centerback": 78000,
+	"Zenith Centerback": 54000,
+	"Bartoli Serpent": 48000,
 	"Brutus Matador": 58500,
 
 	# Urban Performance
@@ -495,6 +497,16 @@ var car_colors = {
 	Color8(20,40,60)
 ],
 
+"Bartoli Serpent":[
+	Color8(140,14,24),    # Rosso (default)
+	Color8(16,16,18),     # Carbon Black
+	Color8(170,174,178),  # Techno Grey
+	Color8(236,236,230),  # Ice White
+	Color8(30,46,84),     # Lightning Blue
+	Color8(78,82,88),     # Stromboli Grey
+	Color8(44,58,50),     # Boreal Green
+	Color8(150,128,100)   # Bronze
+],
 "Zenith Centerback":[
 	Color8(15,15,18),     # Black Obsidian (default)
 	Color8(235,232,220),  # Ivory Pearl
@@ -1141,8 +1153,8 @@ var compact_list = [
 var urban_list = [
 	"Berkshire Greyhound",
 	"Strandberg Persian",
-	"Zenith Centerback",
 	"Mir Cars Goblin",
+	"Bartoli Serpent",
 	"Brutus Matador II",
 	"Kuro Zephyr",
 	"Schroder Habanero"
@@ -1160,7 +1172,7 @@ var sedans_list = [
 	"Kuro Vault",
 	"Berkshire Blunt",
 	"Schroder Prince",
-	"Schroder Chancellor",
+	"Zenith Centerback",
 	"Zenith Stingray",
 	"Hoshi Orion",
 	"Sochaux Mistral"
@@ -1183,7 +1195,8 @@ var luxury_boat_list = [
 	"Brutus Ambassador",
 	"Berkshire Mocha",
 	"Strandberg Admiral",
-	"Kronstadt Baron"
+	"Kronstadt Baron",
+	"Schroder Chancellor"
 ]
 
 var sports_wagon_list = [
@@ -1453,10 +1466,17 @@ var urban_racers = {
 	],
 
 	"Zenith Centerback":[
-		"", "Country: Japan", "HP: 335", "WEIGHT: 1790 KG",
-		"0-100 KM/H: 5.7s", "TOP SPEED: 256 KM/H",
-		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 461 NM",
+		"", "Country: Japan", "HP: 280", "WEIGHT: 1745 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 246 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 363 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Bartoli Serpent":[
+		"", "Country: Italy", "HP: 240", "WEIGHT: 1410 KG",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 243 KM/H",
+		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 300 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
 	"Berkshire Blunt":[
@@ -2090,6 +2110,7 @@ var car_scene_paths = {
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
 	"Zenith Centerback":"res://Cars/infiniti_m45_2003.tscn",
+	"Bartoli Serpent":"res://Cars/alfa_romeo_gt.tscn",
 	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
 	"Brutus Mammoth":"res://Cars/chevrolet_trailblazer_ss.tscn",
@@ -3511,6 +3532,7 @@ func car_has_bodykits() -> bool:
 		"Brutus Mammoth",
 		"Straeda Volant",
 		"Zenith Centerback",
+		"Bartoli Serpent",
 		"Brutus Matador",
 		"Brutus Roadstar",
 		"Brutus Matador II",

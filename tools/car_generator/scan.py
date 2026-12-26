@@ -31,6 +31,7 @@ CARS = {
 "Berkshire V12-S":("aston_martin_db9","2004 Aston DB9"),
 "Berkshire Mark E":("jaguar_xkr_2008","2008 Jaguar XKR"),
 "Bartoli Cruiser":("maserati_4200_gt","2003 Maserati 4200"),
+"Bartoli Serpent":("alfa_romeo_gt","2006 Alfa Romeo GT 3.2"),
 "Berkshire Tempest":("aston_martin_vanquish","2002 Aston Vanquish"),
 "Brutus Venom":("chevrolet_corvette_z06","2005 Corvette C6"),
 "Kestrel Battleaxe":("tvr_sagaris","2005 TVR Sagaris"),

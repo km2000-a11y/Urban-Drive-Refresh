@@ -44,7 +44,7 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Berkshire Blunt",
 		"Schroder Prince",
-		"Schroder Chancellor",
+		"Zenith Centerback",
 		"Zenith Stingray",
 		"Hoshi Orion",
 		"Sochaux Mistral"
@@ -53,8 +53,8 @@ var class_lists: Dictionary = {
 	"urban": [
 		"Berkshire Greyhound",
 		"Strandberg Persian",
-		"Zenith Centerback",
 		"Mir Cars Goblin",
+		"Bartoli Serpent",
 		"Brutus Matador II",
 		"Kuro Zephyr",
 		"Schroder Habanero"
@@ -134,7 +134,8 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Berkshire Mocha",
 		"Strandberg Admiral",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Schroder Chancellor"
 	],
 	"sports_wagon": [
 		"Strandberg Predator",
@@ -175,7 +176,9 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Berkshire Siamese",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Zenith Centerback",
+		"Bartoli Serpent"
 	],
 
 	"zenith_competition": [
@@ -260,8 +263,8 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Berkshire Greyhound",
 		"Strandberg Persian",
-		"Zenith Centerback",
 		"Mir Cars Goblin",
+		"Bartoli Serpent",
 		"Brutus Matador II",
 		"Kuro Zephyr",
 		"Schroder Habanero"
@@ -279,7 +282,6 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
-		"Zenith Centerback",
 		"Bartoli Cruiser",
 		"Kuro Serenity",
 		"Brutus Mammoth",
@@ -395,7 +397,8 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Strandberg Persian",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Bartoli Serpent"
 	],
 
 	"low_displacement_challenge": [
@@ -548,7 +551,8 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Mir Cars Athletic C70",
 		"Berkshire Falcon",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Bartoli Serpent"
 	],
 
 	"japan_vs_germany": [
@@ -652,7 +656,8 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Haechi Exodus"
+		"Haechi Exodus",
+		"Bartoli Serpent"
 	],
 
 	"nineties_heroes": [
@@ -765,6 +770,7 @@ var car_scene_paths = {
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
 	"Zenith Centerback":"res://Cars/infiniti_m45_2003.tscn",
+	"Bartoli Serpent":"res://Cars/alfa_romeo_gt.tscn",
 	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
 	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
@@ -1104,6 +1110,16 @@ var car_colors = {
 	Color8(20,40,60)
 ],
 
+"Bartoli Serpent":[
+	Color8(140,14,24),    # Rosso (default)
+	Color8(16,16,18),     # Carbon Black
+	Color8(170,174,178),  # Techno Grey
+	Color8(236,236,230),  # Ice White
+	Color8(30,46,84),     # Lightning Blue
+	Color8(78,82,88),     # Stromboli Grey
+	Color8(44,58,50),     # Boreal Green
+	Color8(150,128,100)   # Bronze
+],
 "Zenith Centerback":[
 	Color8(15,15,18),     # Black Obsidian (default)
 	Color8(235,232,220),  # Ivory Pearl
