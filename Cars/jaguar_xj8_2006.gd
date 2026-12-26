@@ -1,23 +1,27 @@
 extends CarController
 
+# 2005 Jaguar XJ6 2.7 diesel (X350): 2.7 L twin-turbo V6 diesel, 6-speed automatic, rear-wheel drive.
+
 # COSMETIC INFO (UI only)
 var def_car_name := "Berkshire Mocha"
 var country := "UK"
-var engine := "V8 4.2L"
-var weight_kg := 1750
-var zero_to_hundred_display := 6.00
+var engine := "V6 2.7L Turbodiesel"
+var weight_kg := 1659
+var zero_to_hundred_display := 8.2
 
 func _ready():
 	# GAMEPLAY STATS — Refined British executive sedan
-	mass = 1752.0
-	horsepower = 300
-	max_rpm = 6200.0
-	zero_to_hundred = 6.2
-	top_speed_kmh = 250
+	mass = 1659.0
+	horsepower = 207
+	max_rpm = 4600.0
+	idle_rpm = 700.0
+	zero_to_hundred = 8.0
+	top_speed_kmh = 236
 	turn_speed = 2.40
 	brake_strength = 11.2
 	lateral_friction = 1.05
 	transmission = "Rear wheel drive"
+	has_turbo = true
 
 	# Smooth luxury-sedan handling
 	handling_type = "executive_sedan"
@@ -34,8 +38,8 @@ func _ready():
 		0.72   # 6th
 	]
 
-	shift_up_rpm = 5600
-	shift_down_rpm = 2200
+	shift_up_rpm = 4300
+	shift_down_rpm = 1500
 
 	apply_stats()
 	print("Child READY loaded:", def_car_name)

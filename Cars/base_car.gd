@@ -47,7 +47,7 @@ var torque_character_values := {
 	"Zenith Centerback": TorqueCharacter.NORMAL,
 	"Bartoli Serpent": TorqueCharacter.SPORTS,
 	"Brutus Matador": TorqueCharacter.HIGH_REV,
-	"Berkshire Mocha": TorqueCharacter.NORMAL,
+	"Berkshire Mocha": TorqueCharacter.DIESEL,
 
 	# Urban Performance
 	"Brutus Mammoth": TorqueCharacter.TORQUEY,
@@ -64,7 +64,7 @@ var torque_character_values := {
 	"Kuro Serenity": TorqueCharacter.TORQUEY,
 	"Schroder Comet": TorqueCharacter.HIGH_REV,
 	"Kestrel Speedster": TorqueCharacter.SPORTS,
-	"Berkshire Blunt": TorqueCharacter.DIESEL,
+	"Berkshire Blunt": TorqueCharacter.SUPERCHARGED,
 	"Berkshire Mark E": TorqueCharacter.SUPERCHARGED,
 
 	# Sport Racing
@@ -141,7 +141,7 @@ var stability_values := {
 	"Bartoli Cruiser": 1.00,
 	"Berkshire V12-S": 1.40,
 	"Berkshire Tempest": 1.60,
-	"Berkshire Blunt": 3.20,
+	"Berkshire Blunt": 1.80,
 	"Berkshire Mark E": 1.50,
 	"Kuro Serenity": 2.20,
 
@@ -258,7 +258,7 @@ var oversteer_values := {
 	"Kuro Serenity": 0.50,
 	"Schroder Comet": 1.50,
 	"Zenith Horizon": 2.00,
-	"Berkshire Blunt": 1.60,
+	"Berkshire Blunt": 3.50,
 	"Berkshire Mark E": 2.40,
 	"Kestrel Seabird": 10.00,
 	"Kestrel Speedster": 18.00,
@@ -475,7 +475,7 @@ var engine_type_values = {
 	"Zenith Centerback": EngineType.V6_NA,
 	"Bartoli Serpent": EngineType.V6_NA,
 	"Brutus Matador": EngineType.V6_NA,
-	"Berkshire Mocha": EngineType.V8_LUXURY,
+	"Berkshire Mocha": EngineType.DIESEL_V6,
 
 	# Urban Performance
 	"Brutus Mammoth": EngineType.V8_MUSCLE,
@@ -492,7 +492,7 @@ var engine_type_values = {
 	"Kuro Serenity": EngineType.V8_LUXURY,
 	"Schroder Comet": EngineType.I6_NA,
 	"Kestrel Speedster": EngineType.V8_MUSCLE,
-	"Berkshire Blunt": EngineType.DIESEL_V6,
+	"Berkshire Blunt": EngineType.V8_SUPERCHARGED,
 	"Berkshire Mark E": EngineType.V8_SUPERCHARGED,
 
 	# Sport Racing
