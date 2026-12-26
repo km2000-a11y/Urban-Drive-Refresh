@@ -29,7 +29,7 @@ var car_prices := {
 
 	# Compact
 	"Straeda Volant": 35000,
-	"Berkshire Siamese": 43000,
+	"Berkshire Siamese": 52000,
 	"Eisenach Bengal": 45000,
 	"Schroder Rally": 60000,
 
@@ -65,7 +65,8 @@ var car_prices := {
 	"Schroder Comet": 190000,
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
-	"Berkshire Blunt": 155000,
+	"Berkshire Blunt": 60000,
+	"Berkshire Mark E": 205000,
 	"Schroder Habanero": 95000,
 
 	# Sport Racing
@@ -130,7 +131,7 @@ var car_sell_prices := {
 	# Compact
 	"Straeda Volant": 26250,
 	"Schroder Rally": 37500,
-	"Berkshire Siamese": 32250,
+	"Berkshire Siamese": 39000,
 	"Eisenach Bengal": 33750,
 	"Schroder Atrix Q32": 41250,
 
@@ -164,7 +165,8 @@ var car_sell_prices := {
 	"Schroder Comet": 108750,
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
-	"Berkshire Blunt": 116250,
+	"Berkshire Blunt": 45000,
+	"Berkshire Mark E": 153750,
 	"Schroder Habanero": 71250,
 
 	# Sport Racing
@@ -417,6 +419,16 @@ var car_colors = {
 ],
 
 
+"Berkshire Mark E":[
+	Color8(28,58,92),     # Indigo Blue (default)
+	Color8(14,15,17),     # Ebony
+	Color8(172,176,180),  # Liquid Silver
+	Color8(236,236,232),  # Porcelain
+	Color8(16,58,42),     # Emerald Green
+	Color8(118,16,26),    # Salsa Red
+	Color8(84,88,94),     # Lunar Grey
+	Color8(156,140,112)   # Winter Gold
+],
 "Berkshire Blunt":[
 	Color8(0,66,37),
 	Color8(173,69,67),
@@ -1121,20 +1133,19 @@ var muscle_list = [
 var compact_list = [
 	"Straeda Volant",
 	"Eisenach Bengal",
-	"Schroder Atrix Q32",
-	"Berkshire Siamese",
-	"Schroder Rally",
-	"Strandberg Courier"
+	"Strandberg Courier",
+	"Strandberg Jetstream",
+	"Schroder Atrix Q32"
 ]
 
 var urban_list = [
 	"Berkshire Greyhound",
+	"Strandberg Persian",
 	"Zenith Centerback",
-	"Berkshire Blunt",
+	"Mir Cars Goblin",
 	"Brutus Matador II",
-	"Schroder Habanero",
 	"Kuro Zephyr",
-	"Strandberg Persian"
+	"Schroder Habanero"
 ]
 
 var body_on_frame_list = [
@@ -1146,11 +1157,10 @@ var body_on_frame_list = [
 ]
 
 var sedans_list = [
-	"Mir Cars Goblin",
 	"Kuro Vault",
-	"Strandberg Jetstream",
+	"Berkshire Blunt",
 	"Schroder Prince",
-	"Berkshire Mocha",
+	"Schroder Chancellor",
 	"Sochaux Mistral",
 	"Berkshire Ocelot"
 ]
@@ -1159,9 +1169,10 @@ var everyman_list = [
 	"Hoshi Orion",
 	"Kaze Typhoon",
 	"Zenith Stingray",
+	"Schroder Rally",
 	"Brutus Matador",
-	"Mir Cars Meridian",
-	"Schroder Smokescreen"
+	"Schroder Smokescreen",
+	"Berkshire Siamese"
 ]
 
 var torque_monsters_list = [
@@ -1171,9 +1182,9 @@ var luxury_boat_list = [
 	"Zenith Diplomat",
 	"Brutus Miami",
 	"Brutus Ambassador",
-	"Kronstadt Baron",
-	"Schroder Chancellor",
-	"Strandberg Admiral"
+	"Berkshire Mocha",
+	"Strandberg Admiral",
+	"Kronstadt Baron"
 ]
 
 var sports_wagon_list = [
@@ -1215,6 +1226,7 @@ var sport_list = [
 var sport_racing_list = [
 	"Berkshire V12-S",
 	"Bartoli Cruiser",
+	"Berkshire Mark E",
 	"Berkshire Tempest",
 	"Brutus Venom",
 	"Kestrel Battleaxe"
@@ -1297,9 +1309,9 @@ var compact = {
 	],
 
 	"Berkshire Siamese":[
-		"", "Country: UK", "HP: 247", "WEIGHT: 1470 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: L4 2.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 360 NM",
+		"", "Country: UK", "HP: 231", "WEIGHT: 1595 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 240 KM/H",
+		"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 279 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 
@@ -1442,16 +1454,23 @@ var urban_racers = {
 	],
 
 	"Zenith Centerback":[
-		"", "Country: Japan", "HP: 340", "WEIGHT: 1747 KG",
-		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 452 NM",
+		"", "Country: Japan", "HP: 335", "WEIGHT: 1790 KG",
+		"0-100 KM/H: 5.7s", "TOP SPEED: 256 KM/H",
+		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 461 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
 	"Berkshire Blunt":[
-		"", "Country: UK", "HP: 400", "WEIGHT: 1785 KG",
-		"0-100 KM/H: 6.1s", "TOP SPEED: 263 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
+		"", "Country: UK", "HP: 207", "WEIGHT: 1722 KG",
+		"0-100 KM/H: 8.0s", "TOP SPEED: 235 KM/H",
+		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Turbo", "TORQUE: 435 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Berkshire Mark E":[
+		"", "Country: UK", "HP: 420", "WEIGHT: 1715 KG",
+		"0-100 KM/H: 5.0s", "TOP SPEED: 280 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 560 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1558,8 +1577,8 @@ var sports_wagon = {
 	],
 
 	"Eisenach Caracal":[
-		"", "Country: Germany", "HP: 218", "WEIGHT: 1760 KG",
-		"0-100 KM/H: 7.4s", "TOP SPEED: 241 KM/H",
+		"", "Country: Germany", "HP: 231", "WEIGHT: 1760 KG",
+		"0-100 KM/H: 7.3s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
@@ -1601,9 +1620,9 @@ var luxury_boat = {
 	],
 
 	"Kronstadt Baron":[
-		"", "Country: Germany", "HP: 204", "WEIGHT: 1850 KG",
+		"", "Country: Germany", "HP: 197", "WEIGHT: 1850 KG",
 		"0-100 KM/H: 7.9s", "TOP SPEED: 235 KM/H",
-		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
+		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 470 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -2041,6 +2060,7 @@ var car_scene_paths = {
 	"Zenith Stingray":"res://Cars/infiniti_i35.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
+	"Berkshire Mark E":"res://Cars/jaguar_xkr_2008.tscn",
 	"Brutus Widowmaker":"res://Cars/shelby_gt500_1967.tscn",
 	"Mir Cars Hutch":"res://Cars/chevrolet_chevelle_ss.tscn",
 	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
@@ -3478,6 +3498,7 @@ func car_has_bodykits() -> bool:
 	return car_name in [
 		"Zenith Horizon",
 		"Berkshire Blunt",
+		"Berkshire Mark E",
 		"Eisenach Bengal",
 		"Schroder Prince",
 		"Brutus Widowmaker",

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://csqwgm87qpw2c" path="res://Cars/jaguar_x_type.gd" id="1_m1qnj"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_em77k"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_ofu8w"]
-[ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="4_lamqj"]
+[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="4_lamqj"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="5_ajl57"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="6_4y71t"]
 [ext_resource type="ArrayMesh" uid="uid://chixtvwd1yhh7" path="res://Models/Cars/jaguar_x_type/details.res" id="ud_details"]

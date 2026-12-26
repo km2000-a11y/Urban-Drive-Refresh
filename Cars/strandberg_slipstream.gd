@@ -1,6 +1,6 @@
 extends CarController
 
-# 2006 Saab 9-5 Aero SportCombi: 2.3 L turbo four, 5-speed manual, front-wheel drive.
+# 2003 Saab 9-5 Aero SportCombi: 2.3 L turbo four, 5-speed manual, front-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Strandberg Slipstream"

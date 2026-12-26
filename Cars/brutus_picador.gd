@@ -1,6 +1,6 @@
 extends CarController
 
-# 2004 Ford Mondeo ST220 Estate: 3.0 L V6, 6-speed manual, front-wheel drive.
+# 2002 Ford Mondeo ST220 Estate: 3.0 L V6, 6-speed manual, front-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Picador"

@@ -1,6 +1,6 @@
 extends CarController
 
-# 2003 Dodge Ram SRT-10 Quad Cab: 8.3 L V10, 4-speed automatic, rear-wheel drive.
+# 2005 Dodge Ram SRT-10 Quad Cab: 8.3 L V10, 4-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Haymaker"

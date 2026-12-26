@@ -30,10 +30,9 @@ var class_lists: Dictionary = {
 	"compact": [
 		"Straeda Volant",
 		"Eisenach Bengal",
-		"Schroder Atrix Q32",
-		"Berkshire Siamese",
-		"Schroder Rally",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Strandberg Jetstream",
+		"Schroder Atrix Q32"
 	],
 
 	"muscle": [
@@ -42,23 +41,22 @@ var class_lists: Dictionary = {
 	],
 
 	"sedans": [
-		"Mir Cars Goblin",
 		"Kuro Vault",
-		"Strandberg Jetstream",
+		"Berkshire Blunt",
 		"Schroder Prince",
-		"Berkshire Mocha",
+		"Schroder Chancellor",
 		"Sochaux Mistral",
 		"Berkshire Ocelot"
 	],
 
 	"urban": [
 		"Berkshire Greyhound",
+		"Strandberg Persian",
 		"Zenith Centerback",
-		"Berkshire Blunt",
+		"Mir Cars Goblin",
 		"Brutus Matador II",
-		"Schroder Habanero",
 		"Kuro Zephyr",
-		"Strandberg Persian"
+		"Schroder Habanero"
 	],
 
 	"body_on_frame": [
@@ -82,6 +80,7 @@ var class_lists: Dictionary = {
 	"sport_racing": [
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
+		"Berkshire Mark E",
 		"Berkshire Tempest",
 		"Brutus Venom",
 		"Kestrel Battleaxe"
@@ -109,9 +108,10 @@ var class_lists: Dictionary = {
 		"Hoshi Orion",
 		"Kaze Typhoon",
 		"Zenith Stingray",
+		"Schroder Rally",
 		"Brutus Matador",
-		"Mir Cars Meridian",
-		"Schroder Smokescreen"
+		"Schroder Smokescreen",
+		"Berkshire Siamese"
 	],
 
 	"sports_roadster": [
@@ -133,9 +133,9 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Brutus Miami",
 		"Brutus Ambassador",
-		"Kronstadt Baron",
-		"Schroder Chancellor",
-		"Strandberg Admiral"
+		"Berkshire Mocha",
+		"Strandberg Admiral",
+		"Kronstadt Baron"
 	],
 	"sports_wagon": [
 		"Strandberg Predator",
@@ -155,10 +155,9 @@ var class_lists: Dictionary = {
 	"street_tuners": [
 		"Straeda Volant",
 		"Eisenach Bengal",
-		"Schroder Atrix Q32",
-		"Berkshire Siamese",
-		"Schroder Rally",
-		"Strandberg Courier"
+		"Strandberg Courier",
+		"Strandberg Jetstream",
+		"Schroder Atrix Q32"
 	],
 
 	"muscle_hustle": [
@@ -172,12 +171,13 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Brutus Matador",
 		"Sochaux Mistral",
-		"Mir Cars Meridian",
 		"Berkshire Ocelot",
 		"Brutus Picador",
 		"Schroder Blitz",
 		"Haechi Exodus",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Berkshire Siamese",
+		"Berkshire Blunt"
 	],
 
 	"zenith_competition": [
@@ -203,7 +203,6 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
 		"Sochaux Mistral",
-		"Mir Cars Meridian",
 		"Berkshire Ocelot",
 		"Eisenach Caracal",
 		"Kronstadt Viscount",
@@ -229,7 +228,6 @@ var class_lists: Dictionary = {
 	],
 
 	"diesel_masters": [
-		"Berkshire Siamese",
 		"Strandberg Courier",
 		"Colossus Titan Max",
 		"Schroder Nomad",
@@ -239,7 +237,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Schroder Smokescreen",
 		"Berkshire Ocelot",
-		"Eisenach Caracal"
+		"Eisenach Caracal",
+		"Berkshire Blunt"
 	],
 
 	"all_wheel_grip": [
@@ -258,17 +257,18 @@ var class_lists: Dictionary = {
 		"Schroder Chancellor",
 		"Strandberg Admiral",
 		"Strandberg Persian",
-		"Schroder Habanero"
+		"Schroder Habanero",
+		"Berkshire Siamese"
 	],
 
 	"urban_performance_cars": [
-		"Zenith Centerback",
-		"Schroder Habanero",
 		"Berkshire Greyhound",
-		"Berkshire Blunt",
+		"Strandberg Persian",
+		"Zenith Centerback",
+		"Mir Cars Goblin",
 		"Brutus Matador II",
 		"Kuro Zephyr",
-		"Strandberg Persian"
+		"Schroder Habanero"
 	],
 
 	"eisenach_cup": [
@@ -290,7 +290,6 @@ var class_lists: Dictionary = {
 		"Brutus Miami",
 		"Kronstadt Atrocity",
 		"Berkshire Mocha",
-		"Berkshire Blunt",
 		"Kestrel Speedster",
 		"Brutus Roadstar",
 		"Schroder Habanero",
@@ -308,7 +307,8 @@ var class_lists: Dictionary = {
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
-		"Strandberg Persian"
+		"Strandberg Persian",
+		"Berkshire Mark E"
 	],
 
 	"berkshire_cup": [
@@ -319,7 +319,8 @@ var class_lists: Dictionary = {
 		"Berkshire Tempest",
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
-		"Berkshire Ocelot"
+		"Berkshire Ocelot",
+		"Berkshire Mark E"
 	],
 
 	"drop_top_challenge": [
@@ -380,7 +381,6 @@ var class_lists: Dictionary = {
 		"Brutus Widowmaker",
 		"Berkshire Falcon",
 		"Sochaux Mistral",
-		"Mir Cars Meridian",
 		"Kuro Kitsune",
 		"Schroder Smokescreen",
 		"Berkshire Ocelot",
@@ -400,7 +400,8 @@ var class_lists: Dictionary = {
 		"Brutus Fighter",
 		"Haechi Exodus",
 		"Kuro Zephyr",
-		"Strandberg Persian"
+		"Strandberg Persian",
+		"Berkshire Blunt"
 	],
 
 	"low_displacement_challenge": [
@@ -439,7 +440,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Regent",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Berkshire Mark E"
 	],
 
 	"american_thunder": [
@@ -458,7 +460,6 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Mir Cars Raptor",
 		"Brutus Widowmaker",
-		"Mir Cars Meridian",
 		"Brutus Picador",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
@@ -479,7 +480,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
-		"Berkshire Ocelot"
+		"Berkshire Ocelot",
+		"Berkshire Mark E"
 	],
 
 	"grand_touring": [
@@ -493,7 +495,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Regent",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Berkshire Mark E"
 	],
 
 	"german_cup": [
@@ -553,7 +556,8 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Mir Cars Athletic C70",
 		"Berkshire Falcon",
-		"Berkshire Ocelot"
+		"Berkshire Ocelot",
+		"Berkshire Mark E"
 	],
 
 	"japan_vs_germany": [
@@ -602,7 +606,6 @@ var class_lists: Dictionary = {
 	"boost_club": [
 		"Straeda Volant",
 		"Strandberg Predator",
-		"Berkshire Siamese",
 		"Schroder Rally",
 		"Brutus Matador II",
 		"Kaze Typhoon",
@@ -623,7 +626,8 @@ var class_lists: Dictionary = {
 		"Strandberg Slipstream",
 		"Schroder Blitz",
 		"Eisenach Caracal",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Berkshire Mark E"
 	],
 
 	"rally_legends": [
@@ -707,14 +711,14 @@ var class_lists: Dictionary = {
 		"Mir Cars Hutch",
 		"Schroder Habanero",
 		"Brutus Venom",
-		"Berkshire Blunt",
 		"Berkshire V12-S",
 		"Bartoli Cruiser",
 		"Schroder Comet",
 		"Brutus Widowmaker",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Brutus Fighter"
+		"Brutus Fighter",
+		"Berkshire Mark E"
 	],
 
 	"stingray_competition": [
@@ -739,6 +743,7 @@ var car_scene_paths = {
 	"Zenith Stingray":"res://Cars/infiniti_i35.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
+	"Berkshire Mark E":"res://Cars/jaguar_xkr_2008.tscn",
 	"Brutus Widowmaker":"res://Cars/shelby_gt500_1967.tscn",
 	"Mir Cars Hutch":"res://Cars/chevrolet_chevelle_ss.tscn",
 	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
@@ -1033,6 +1038,16 @@ var car_colors = {
 ],
 
 
+"Berkshire Mark E":[
+	Color8(28,58,92),     # Indigo Blue (default)
+	Color8(14,15,17),     # Ebony
+	Color8(172,176,180),  # Liquid Silver
+	Color8(236,236,232),  # Porcelain
+	Color8(16,58,42),     # Emerald Green
+	Color8(118,16,26),    # Salsa Red
+	Color8(84,88,94),     # Lunar Grey
+	Color8(156,140,112)   # Winter Gold
+],
 "Berkshire Blunt":[
 	Color8(0,66,37),
 	Color8(173,69,67),

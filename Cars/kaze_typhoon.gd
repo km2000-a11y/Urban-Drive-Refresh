@@ -1,6 +1,6 @@
 extends CarController
 
-# 2006 Mazdaspeed 6: 2.3 L DISI turbo I4, 6-speed manual, four-wheel drive.
+# 2005 Mazdaspeed 6: 2.3 L DISI turbo I4, 6-speed manual, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Kaze Typhoon"

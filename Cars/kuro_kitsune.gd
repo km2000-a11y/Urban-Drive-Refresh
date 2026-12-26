@@ -1,6 +1,6 @@
 extends CarController
 
-# 1994 Toyota MR2 Turbo (SW20): 2.0 L turbo four, mid-engined, 5-speed manual, rear-wheel drive.
+# 1995 Toyota MR2 Turbo (SW20): 2.0 L turbo four, mid-engined, 5-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Kuro Kitsune"

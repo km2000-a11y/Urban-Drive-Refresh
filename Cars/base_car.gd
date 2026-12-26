@@ -36,7 +36,7 @@ var torque_character_values := {
 	"Straeda Volant": TorqueCharacter.TORQUEY,
 	"Eisenach Bengal": TorqueCharacter.HIGH_REV,
 	"Schroder Atrix Q32": TorqueCharacter.TORQUEY,
-	"Berkshire Siamese": TorqueCharacter.DIESEL,
+	"Berkshire Siamese": TorqueCharacter.NORMAL,
 	"Schroder Rally": TorqueCharacter.SPORTS,
 
 	# Executive
@@ -63,7 +63,8 @@ var torque_character_values := {
 	"Kuro Serenity": TorqueCharacter.TORQUEY,
 	"Schroder Comet": TorqueCharacter.HIGH_REV,
 	"Kestrel Speedster": TorqueCharacter.SPORTS,
-	"Berkshire Blunt": TorqueCharacter.SUPERCHARGED,
+	"Berkshire Blunt": TorqueCharacter.DIESEL,
+	"Berkshire Mark E": TorqueCharacter.SUPERCHARGED,
 
 	# Sport Racing
 	"Berkshire V12-S": TorqueCharacter.HIGH_REV,
@@ -139,7 +140,8 @@ var stability_values := {
 	"Bartoli Cruiser": 1.00,
 	"Berkshire V12-S": 1.40,
 	"Berkshire Tempest": 1.60,
-	"Berkshire Blunt": 1.80,
+	"Berkshire Blunt": 3.20,
+	"Berkshire Mark E": 1.50,
 	"Kuro Serenity": 2.20,
 
 	# Urban Performance
@@ -165,7 +167,7 @@ var stability_values := {
 	"Eisenach Bengal": 1.20,
 	"Schroder Atrix Q32": 2.00,
 	"Schroder Rally": 2.40,
-	"Berkshire Siamese": 4.50,
+	"Berkshire Siamese": 3.80,
 
 	# Muscle
 	"Brutus Widowmaker": 3.20,
@@ -253,7 +255,8 @@ var oversteer_values := {
 	"Kuro Serenity": 0.50,
 	"Schroder Comet": 1.50,
 	"Zenith Horizon": 2.00,
-	"Berkshire Blunt": 3.50,
+	"Berkshire Blunt": 1.60,
+	"Berkshire Mark E": 2.40,
 	"Kestrel Seabird": 10.00,
 	"Kestrel Speedster": 18.00,
 
@@ -458,7 +461,7 @@ var engine_type_values = {
 	"Straeda Volant": EngineType.I4_TURBO,
 	"Eisenach Bengal": EngineType.I6_NA,
 	"Schroder Atrix Q32": EngineType.V6_NA,
-	"Berkshire Siamese": EngineType.DIESEL_V6,
+	"Berkshire Siamese": EngineType.V6_NA,
 	"Schroder Rally": EngineType.I5_TURBO,
 
 	# Executive
@@ -485,7 +488,8 @@ var engine_type_values = {
 	"Kuro Serenity": EngineType.V8_LUXURY,
 	"Schroder Comet": EngineType.I6_NA,
 	"Kestrel Speedster": EngineType.V8_MUSCLE,
-	"Berkshire Blunt": EngineType.V8_SUPERCHARGED,
+	"Berkshire Blunt": EngineType.DIESEL_V6,
+	"Berkshire Mark E": EngineType.V8_SUPERCHARGED,
 
 	# Sport Racing
 	"Berkshire V12-S": EngineType.V12_GT,
@@ -639,6 +643,7 @@ var layout_values := {
 	"Schroder Comet": Layout.RR,
 	"Kestrel Speedster": Layout.FR,
 	"Berkshire Blunt": Layout.FR,
+	"Berkshire Mark E": Layout.FR,
 
 	# Sport Racing
 	"Berkshire V12-S": Layout.FR,

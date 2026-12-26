@@ -1,6 +1,6 @@
 extends CarController
 
-# 2003 Mercedes-Benz S320 CDI (W220): 3.2 L turbo-diesel straight six, 5-speed automatic, rear-wheel drive.
+# 2001 Mercedes-Benz S320 CDI (W220): 3.2 L turbo-diesel straight six, 5-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Kronstadt Baron"
@@ -12,7 +12,7 @@ var zero_to_hundred_display := 7.9
 func _ready():
 	# GAMEPLAY STATS
 	mass = 1850.0
-	horsepower = 204
+	horsepower = 197
 	max_rpm = 4800.0
 	idle_rpm = 650.0
 	zero_to_hundred = 7.9

@@ -1,6 +1,6 @@
 extends CarController
 
-# 2006 Chevrolet Trailblazer SS: 6.0 L LS2 V8, 4-speed automatic, rear-wheel drive.
+# 2007 Chevrolet Trailblazer SS: 6.0 L LS2 V8, 4-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Brutus Mammoth"

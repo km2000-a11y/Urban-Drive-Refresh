@@ -1,43 +1,44 @@
 extends CarController
 
+# 2004 Jaguar X-Type 3.0: 3.0 L V6, 5-speed manual, four-wheel drive.
+
 # COSMETIC INFO (UI only)
 var def_car_name := "Berkshire Siamese"
 var country := "UK"
-var engine := "I4 2.2L Turbo Diesel"
-var weight_kg := 1530
-var zero_to_hundred_display := 8.4
+var engine := "V6 3.0L"
+var weight_kg := 1595
+var zero_to_hundred_display := 6.9
 
 func _ready():
-	# GAMEPLAY STATS — Compact diesel sports sedan
+	# GAMEPLAY STATS — Compact V6 sports sedan
 
-	mass = 1535.0
-	horsepower = 155
-	max_rpm = 4500.0
-	zero_to_hundred = 8.4
-	top_speed_kmh = 236
+	mass = 1595.0
+	horsepower = 231
+	max_rpm = 6800.0
+	zero_to_hundred = 6.9
+	top_speed_kmh = 240
 	turn_speed = 2.65
-	brake_strength = 10.4
+	brake_strength = 11.6
 	lateral_friction = 1.08
 
 	transmission = "Four wheel drive"
 
-	# Stable 4WD diesel character
+	# Sure-footed four-wheel drive V6
 	handling_type = "compact"
 
-	# 6-speed manual
-	gear_count = 6
+	# 5-speed manual
+	gear_count = 5
 
 	gear_ratios = [
-		3.80, # 1st
-		2.10, # 2nd
-		1.40, # 3rd
-		1.05, # 4th
-		0.84, # 5th
-		0.68  # 6th
+		3.42, # 1st
+		2.14, # 2nd
+		1.45, # 3rd
+		1.03, # 4th
+		0.77  # 5th
 	]
 
-	shift_up_rpm = 4200
-	shift_down_rpm = 1600
+	shift_up_rpm = 6400
+	shift_down_rpm = 2300
 
 	apply_stats()
 

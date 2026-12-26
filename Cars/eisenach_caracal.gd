@@ -1,6 +1,6 @@
 extends CarController
 
-# 2004 BMW 530d Touring (E61): 3.0 L turbo-diesel straight six, 6-speed automatic, rear-wheel drive.
+# 2006 BMW 530d Touring (E61): 3.0 L turbo-diesel straight six, 6-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Eisenach Caracal"
@@ -12,7 +12,7 @@ var zero_to_hundred_display := 7.4
 func _ready():
 	# GAMEPLAY STATS
 	mass = 1760.0
-	horsepower = 218
+	horsepower = 231
 	max_rpm = 4600.0
 	idle_rpm = 700.0
 	zero_to_hundred = 7.5   # tuned so the measured sprint matches the display figure
