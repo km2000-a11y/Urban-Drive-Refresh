@@ -211,3 +211,6 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - New car: Bartoli Serpent (2006 Alfa Romeo GT 3.2, 3.2 L V6, 240 hp, 300 Nm, front-wheel drive, 0-100 6.7 s, 243 km/h; 64,000 to buy) in Urban Performance, with its own body, eight colours and two body kits.
 - Zenith Centerback is now a 2006 M35 (3.5 L V6, 280 hp, 0-100 6.4 s, 246 km/h; 72,000 to buy, was 104,000) in Executive Cars, with the same body. It leaves the V8 and Urban Performance cups and joins the V6 cup.
 - Schroder Chancellor moved back to Luxury Boats.
+
+## New cover
+- New cover image (`cover_2560x1920.png`, also the game icon and the README picture): a cream yellow Volvo 850R, a red Ram SRT-10 and a silver Lincoln LS racing through New York at dusk, rendered in-engine.
