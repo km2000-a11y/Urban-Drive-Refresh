@@ -498,7 +498,7 @@ func _make_cop(role: int, pos: Vector3, facing: Vector3) -> PoliceController:
 	cop.look_at(pos + facing, Vector3.UP)
 
 	# Quicker as heat rises (they also catch up harder when far away).
-	cop.top_speed_kmh *= 1.08 + 0.04 * (heat_level - 1)      # +8% → +24%
+	cop.top_speed_kmh *= 1.0 + 0.03 * (heat_level - 1)       # +0% → +12% (power fades near the top, so a little goes far)
 	cop.zero_to_hundred *= 0.8 - 0.03 * (heat_level - 1)     # 0.80x → 0.68x
 	cop.apply_stats()
 

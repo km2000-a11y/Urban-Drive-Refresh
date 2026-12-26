@@ -18,8 +18,8 @@ extends RefCounted
 # ----------------------------------------------------------------------------
 # TUNING
 # ----------------------------------------------------------------------------
-## Max lateral acceleration (m/s^2) at grip_multiplier 1.0. Lower = more cautious in corners.
-const BASE_LAT_ACCEL := 16.0
+## Share of the tyres' grip (CarController.corner_grip()) to plan corners with. Lower = more cautious.
+const CORNER_GRIP_SHARE := 0.85
 const MIN_CORNER_MS := 11.0          # never plan below ~40 km/h, even in hairpins
 const BRAKE_MARGIN := 0.85           # plan with 85% of the car's real braking power
 const ENVELOPE_RANGE := 400.0        # metres of track the braking planner looks at
@@ -517,7 +517,7 @@ func _corner_speed(k: float) -> float:
 		return top_ms * 1.2
 
 	var r := 1.0 / k
-	var lat_accel := BASE_LAT_ACCEL * car.grip_multiplier / (1.0 + car.oversteer_factor * 0.012)
+	var lat_accel := CORNER_GRIP_SHARE * car.corner_grip() / (1.0 + car.oversteer_factor * 0.012)
 	var v_grip := sqrt(maxf(lat_accel * r, 0.0))
 
 	var w0 := car.turn_speed * _agility() * 0.85

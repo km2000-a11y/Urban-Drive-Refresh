@@ -16,7 +16,7 @@ func _ready():
 	max_rpm = 4600.0
 	idle_rpm = 700.0
 	zero_to_hundred = 8.0
-	top_speed_kmh = 236
+	top_speed_kmh = 225
 	turn_speed = 2.40
 	brake_strength = 11.2
 	lateral_friction = 1.05

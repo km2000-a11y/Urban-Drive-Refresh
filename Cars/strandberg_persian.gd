@@ -7,7 +7,7 @@ var def_car_name := "Strandberg Persian"
 var country := "Sweden"
 var engine := "V8 4.4L"
 var weight_kg := 2180
-var zero_to_hundred_display := 6.5
+var zero_to_hundred_display := 6.9
 
 func _ready():
 	# GAMEPLAY STATS
@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 315
 	max_rpm = 6500.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.6
-	top_speed_kmh = 250
+	zero_to_hundred = 6.7
+	top_speed_kmh = 235
 
 	transmission = "Four wheel drive"
 

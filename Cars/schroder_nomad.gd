@@ -7,7 +7,7 @@ var def_car_name := "Schroder Nomad"
 var country := "Germany"
 var engine := "V10 5.0L TDI"
 var weight_kg := 2550
-var zero_to_hundred_display := 7.8
+var zero_to_hundred_display := 8.0
 
 func _ready():
 	# GAMEPLAY STATS
@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 313
 	max_rpm = 4500.0
 	idle_rpm = 700.0
-	zero_to_hundred = 7.8
-	top_speed_kmh = 225
+	zero_to_hundred = 8.0
+	top_speed_kmh = 216
 
 	transmission = "Four wheel drive"
 	has_turbo = true

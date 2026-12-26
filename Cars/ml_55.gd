@@ -5,7 +5,7 @@ var def_car_name := "Kronstadt Atrocity"
 var country := "Germany"
 var engine := "V8 5.4L"
 var weight_kg := 2115
-var zero_to_hundred_display := 6.3
+var zero_to_hundred_display := 6.6
 
 func _ready():
 	# GAMEPLAY STATS (2001 Mercedes-Benz ML55 AMG)
@@ -13,8 +13,8 @@ func _ready():
 	horsepower = 347
 	max_rpm = 6000.0
 
-	zero_to_hundred = 6.3
-	top_speed_kmh = 254
+	zero_to_hundred = 6.6
+	top_speed_kmh = 238
 
 	turn_speed = 2.0
 	brake_strength = 11.0
