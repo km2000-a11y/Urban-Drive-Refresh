@@ -206,3 +206,8 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Zenith Centerback takes 2006 M45 figures (335 hp, 1790 kg, same body), Eisenach Caracal the 2006 530d's 231 hp, and Kronstadt Baron the 2001 S320 CDI's 197 hp and 470 Nm.
 - Cups follow the new classes and engines. New prizes: Berkshire Blunt for the Japanese Cup and Mir Cars Goblin for the Mir Cars Cup.
 - Zenith Stingray and Hoshi Orion moved from Everyman Performance to Executive Cars. Berkshire Ocelot (Jaguar XF 3.0d) no longer appears in Car Select, races or cups, like the Lincoln MKZ; its files are still in the project. The Millennium Cup prize is now the Kuro Zephyr.
+
+## Bartoli Serpent and the final roster
+- New car: Bartoli Serpent (2006 Alfa Romeo GT 3.2, 3.2 L V6, 240 hp, 300 Nm, front-wheel drive, 0-100 6.7 s, 243 km/h; 64,000 to buy) in Urban Performance, with its own body, eight colours and two body kits.
+- Zenith Centerback is now a 2006 M35 (3.5 L V6, 280 hp, 0-100 6.4 s, 246 km/h; 72,000 to buy, was 104,000) in Executive Cars, with the same body. It leaves the V8 and Urban Performance cups and joins the V6 cup.
+- Schroder Chancellor moved back to Luxury Boats.

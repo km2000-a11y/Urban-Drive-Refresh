@@ -632,6 +632,15 @@ CARS = {
                 P("trim", .295, .325, (.36, .52), (.38, .52)),
                 P("taillight", .955, 1.0, (.36, .48), (.36, .50)),
                 R("taillight", [(.46, .74), (.94, .70), (.92, .84), (.54, .84)], 1), R("lit:ffffff", rrect(.60, .79, .10, .05, .4), 2), R("trim", rrect(0, .17, 1.3, .20, .4), 1)])),
+ # 2006 Alfa Romeo GT 3.2: compact wedge coupe with a high tail, arched roof and a fast hatch. Own face: slim lamps and
+ # two plain wide slots with an offset plate; no shield, no badge.
+ "Bartoli Serpent":      ("alfa_romeo_gt", "coupe", 4.49, 1.763, 1.39, 2.596, 0.93, 0.66, dict(rho=.90, tumble=.36, ws=.355, rf=.50, rr=.655, bw=.90, ws_curve=.42, rear_curve=.16, roof_drop=.05, side_glass_end=.55, hood_f=.575, hood_u=.05, hood_ridge=.03, cowl=.66, belt_r=.72,
+        nose_top=.50, nose_round=.13, tail_round=.10, nose_pinch=.12, tail_pinch=.10, deck=.80, tail_top=.74, flare=.022, flare_f=1.2, flare_r=1.2, waist=.02, sill=.13, frame_tag="trim", chin="paint", dark_rocker=True,
+        wheel="spoke7", tire_w=.27, plate_y=.34, extras=[("exhaust", 1, .34, .075, .03)],
+        decals=[F("trim", [(.46, .72), (.95, .66), (.96, .82), (.50, .82)], 1), F("headlight", [(.50, .735), (.92, .685), (.935, .80), (.53, .805)], 2), F("lit:ffffff", ellipse(.62, .765, .07, .06, 12), 3), F("lit:ffffff", ellipse(.78, .755, .08, .07, 12), 3), F("lit:e0861c", rrect(.90, .745, .04, .07, .4), 3),
+                F("grille", rrect(0, .50, .62, .08, .4), 1), F("grille", rrect(0, .24, 1.05, .16, .35), 1), F("trim", rrect(.82, .26, .18, .13, .5), 1), F("lit:f4f8ff", ellipse(.82, .26, .08, .08, 12), 2), F("trim", rrect(0, .10, 1.4, .07, .3), 1),
+                P("taillight", .955, 1.0, (.42, .54), (.42, .56)),
+                R("taillight", [(.42, .74), (.95, .70), (.95, .82), (.46, .82)], 1), R("lit:ffffff", rrect(.56, .78, .12, .05, .4), 2), R("trim", rrect(0, .17, 1.3, .20, .4), 1)])),
  "Berkshire V12-S":      ("aston_martin_db9", "gt", 4.71, 1.875, 1.27, 2.74, 0.93, 0.68, dict(
         decals=[P("headlight", .006, .075, (.30, .56), (.45, .55), .8), F("grille", rrect(0, .44, .80, .42, .7)), F("chrome", rrect(0, .44, .86, .48, .7), .5),
                 F("trim", rrect(.72, .18, .3, .1, .6)), ("fvent", "chrome", .005, .045, .30, .44),
@@ -721,6 +730,8 @@ KITS = {
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .92, .09, .06, .95), ("stripes", C("1a3fd1"), .05, .03)]},
  "Berkshire Mark E":    {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .88), ("stripes", C("c9ced4"), .05, .03)]},
+ "Bartoli Serpent":     {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("f0f0ea"), .05, .03)]},
  "Berkshire Blunt":     {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .9), ("stripes", C("c41e2a"), .05, .03)]},
  "Eisenach Bengal":     {1: [("splitter",), ("skirts",), ("roof_wing",)],

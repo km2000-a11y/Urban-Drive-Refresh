@@ -91,7 +91,7 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Berkshire Blunt",
 		"Schroder Prince",
-		"Schroder Chancellor",
+		"Zenith Centerback",
 		"Zenith Stingray",
 		"Hoshi Orion",
 		"Sochaux Mistral"
@@ -100,8 +100,8 @@ var class_lists: Dictionary = {
 	"urban": [
 		"Berkshire Greyhound",
 		"Strandberg Persian",
-		"Zenith Centerback",
 		"Mir Cars Goblin",
+		"Bartoli Serpent",
 		"Brutus Matador II",
 		"Kuro Zephyr",
 		"Schroder Habanero"
@@ -181,7 +181,8 @@ var class_lists: Dictionary = {
 		"Brutus Ambassador",
 		"Berkshire Mocha",
 		"Strandberg Admiral",
-		"Kronstadt Baron"
+		"Kronstadt Baron",
+		"Schroder Chancellor"
 	],
 	"sports_wagon": [
 		"Strandberg Predator",
@@ -222,7 +223,9 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Berkshire Siamese",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Zenith Centerback",
+		"Bartoli Serpent"
 	],
 
 	"zenith_competition": [
@@ -307,8 +310,8 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Berkshire Greyhound",
 		"Strandberg Persian",
-		"Zenith Centerback",
 		"Mir Cars Goblin",
+		"Bartoli Serpent",
 		"Brutus Matador II",
 		"Kuro Zephyr",
 		"Schroder Habanero"
@@ -326,7 +329,6 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Mir Cars Goblin",
 		"Zenith Diplomat",
-		"Zenith Centerback",
 		"Bartoli Cruiser",
 		"Kuro Serenity",
 		"Brutus Mammoth",
@@ -442,7 +444,8 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Strandberg Persian",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Bartoli Serpent"
 	],
 
 	"low_displacement_challenge": [
@@ -595,7 +598,8 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Mir Cars Athletic C70",
 		"Berkshire Falcon",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Bartoli Serpent"
 	],
 
 	"japan_vs_germany": [
@@ -699,7 +703,8 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
-		"Haechi Exodus"
+		"Haechi Exodus",
+		"Bartoli Serpent"
 	],
 
 	"nineties_heroes": [
@@ -775,7 +780,8 @@ var class_lists: Dictionary = {
 		"Schroder Smokescreen",
 		"Strandberg Courier",
 		"Tsubasa Raiden",
-		"Brutus Ambassador"
+		"Brutus Ambassador",
+		"Bartoli Serpent"
 	],
 
 	"millennium_cup": [
@@ -811,7 +817,8 @@ var class_lists: Dictionary = {
 		"Strandberg Persian",
 		"Schroder Habanero",
 		"Berkshire Mark E",
-		"Berkshire Siamese"
+		"Berkshire Siamese",
+		"Bartoli Serpent"
 	],
 
 	"five_hundred_club": [
