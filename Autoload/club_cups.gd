@@ -92,8 +92,9 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Schroder Prince",
 		"Schroder Chancellor",
-		"Sochaux Mistral",
-		"Berkshire Ocelot"
+		"Zenith Stingray",
+		"Hoshi Orion",
+		"Sochaux Mistral"
 	],
 
 	"urban": [
@@ -152,9 +153,7 @@ var class_lists: Dictionary = {
 	],
 
 	"everyman": [
-		"Hoshi Orion",
 		"Kaze Typhoon",
-		"Zenith Stingray",
 		"Schroder Rally",
 		"Brutus Matador",
 		"Schroder Smokescreen",
@@ -218,7 +217,6 @@ var class_lists: Dictionary = {
 		"Brutus Matador II",
 		"Brutus Matador",
 		"Sochaux Mistral",
-		"Berkshire Ocelot",
 		"Brutus Picador",
 		"Schroder Blitz",
 		"Haechi Exodus",
@@ -250,7 +248,6 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Blunt",
 		"Sochaux Mistral",
-		"Berkshire Ocelot",
 		"Eisenach Caracal",
 		"Kronstadt Viscount",
 		"Schroder Chancellor",
@@ -283,7 +280,6 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kronstadt Baron",
 		"Schroder Smokescreen",
-		"Berkshire Ocelot",
 		"Eisenach Caracal",
 		"Berkshire Blunt"
 	],
@@ -366,7 +362,6 @@ var class_lists: Dictionary = {
 		"Berkshire Tempest",
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
-		"Berkshire Ocelot",
 		"Berkshire Mark E"
 	],
 
@@ -430,7 +425,6 @@ var class_lists: Dictionary = {
 		"Sochaux Mistral",
 		"Kuro Kitsune",
 		"Schroder Smokescreen",
-		"Berkshire Ocelot",
 		"Strandberg Slipstream",
 		"Brutus Picador",
 		"Schroder Blitz",
@@ -483,7 +477,6 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Eisenach Lynx",
 		"Berkshire Falcon",
-		"Berkshire Ocelot",
 		"Kronstadt Regent",
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
@@ -527,7 +520,6 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
-		"Berkshire Ocelot",
 		"Berkshire Mark E"
 	],
 
@@ -603,7 +595,6 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Mir Cars Athletic C70",
 		"Berkshire Falcon",
-		"Berkshire Ocelot",
 		"Berkshire Mark E"
 	],
 
@@ -669,7 +660,6 @@ var class_lists: Dictionary = {
 		"Kuro Kitsune",
 		"Kronstadt Baron",
 		"Schroder Smokescreen",
-		"Berkshire Ocelot",
 		"Strandberg Slipstream",
 		"Schroder Blitz",
 		"Eisenach Caracal",
@@ -893,7 +883,7 @@ var cup_rewards: Dictionary = {
 	"strandberg_cup": "Strandberg Admiral",
 	"kronstadt_cup": "Kronstadt Viscount",
 	"fwd_frenzy": "Schroder Smokescreen",
-	"millennium_cup": "Berkshire Ocelot",
+	"millennium_cup": "Kuro Zephyr",
 	"five_hundred_club": "Brutus Haymaker"
 }
 # ============================================================

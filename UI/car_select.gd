@@ -1161,14 +1161,13 @@ var sedans_list = [
 	"Berkshire Blunt",
 	"Schroder Prince",
 	"Schroder Chancellor",
-	"Sochaux Mistral",
-	"Berkshire Ocelot"
+	"Zenith Stingray",
+	"Hoshi Orion",
+	"Sochaux Mistral"
 ]
 
 var everyman_list = [
-	"Hoshi Orion",
 	"Kaze Typhoon",
-	"Zenith Stingray",
 	"Schroder Rally",
 	"Brutus Matador",
 	"Schroder Smokescreen",
