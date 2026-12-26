@@ -7,7 +7,7 @@ var def_car_name := "Schroder Habanero"
 var country := "Germany"
 var engine := "V8 4.5L"
 var weight_kg := 2245
-var zero_to_hundred_display := 6.9
+var zero_to_hundred_display := 6.8
 
 func _ready():
 	# GAMEPLAY STATS
@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 340
 	max_rpm = 6700.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.9
-	top_speed_kmh = 253
+	zero_to_hundred = 6.8
+	top_speed_kmh = 242
 
 	transmission = "Four wheel drive"
 

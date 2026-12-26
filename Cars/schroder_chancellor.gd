@@ -16,7 +16,7 @@ func _ready():
 	max_rpm = 6500.0
 	idle_rpm = 650.0
 	zero_to_hundred = 6.9
-	top_speed_kmh = 253
+	top_speed_kmh = 250
 
 	transmission = "Four wheel drive"
 

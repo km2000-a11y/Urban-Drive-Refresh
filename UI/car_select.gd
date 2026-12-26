@@ -58,7 +58,7 @@ var car_prices := {
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
 	"Strandberg Predator": 165000,
-	"Kronstadt Atrocity": 145000,
+	"Kronstadt Atrocity": 92000,
 
 	# Sport Coupe
 	"Zenith Horizon": 65000,
@@ -159,7 +159,7 @@ var car_sell_prices := {
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
 	"Strandberg Predator": 123750,
-	"Kronstadt Atrocity": 108750,
+	"Kronstadt Atrocity": 69000,
 
 	# Sport Coupe
 	"Zenith Horizon": 48750,
@@ -1282,8 +1282,8 @@ var suv = {
 	"Country: Germany",
 	"HP: 313",
 	"WEIGHT: 2550 KG",
-	"0-100 KM/H: 7.8s",
-	"TOP SPEED: 225 KM/H",
+	"0-100 KM/H: 8.0s",
+	"TOP SPEED: 216 KM/H",
 	"ENGINE: V10 5.0L DIESEL",
 	"ASPIRATION: Twin-Turbo",
 	"TORQUE: 750 NM",
@@ -1322,7 +1322,7 @@ var compact = {
 
 	"Berkshire Siamese":[
 		"", "Country: UK", "HP: 231", "WEIGHT: 1595 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 240 KM/H",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 235 KM/H",
 		"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 279 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
@@ -1336,7 +1336,7 @@ var compact = {
 
 	"Strandberg Courier":[
 		"", "Country: Sweden", "HP: 177", "WEIGHT: 1450 KG",
-		"0-100 KM/H: 8.3s", "TOP SPEED: 225 KM/H",
+		"0-100 KM/H: 8.3s", "TOP SPEED: 218 KM/H",
 		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo", "TORQUE: 400 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
@@ -1396,7 +1396,7 @@ var everyman = {
 
 	"Schroder Smokescreen":[
 		"", "Country: Germany", "HP: 250", "WEIGHT: 1240 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 238 KM/H",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 230 KM/H",
 		"ENGINE: L4 1.9L DIESEL", "ASPIRATION: Turbo", "TORQUE: 520 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
@@ -1502,7 +1502,7 @@ var urban_racers = {
 
 	"Schroder Habanero":[
 		"", "Country: Germany", "HP: 340", "WEIGHT: 2245 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 253 KM/H",
+		"0-100 KM/H: 6.8s", "TOP SPEED: 242 KM/H",
 		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 420 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
@@ -1516,7 +1516,7 @@ var urban_racers = {
 
 	"Strandberg Persian":[
 		"", "Country: Sweden", "HP: 315", "WEIGHT: 2180 KG",
-		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 235 KM/H",
 		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 440 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
@@ -1525,7 +1525,7 @@ var urban_racers = {
 var body_on_frame = {
 	"Brutus Mammoth":[
 		"", "Country: USA", "HP: 395", "WEIGHT: 2040 KG",
-		"0-100 KM/H: 6.0s", "TOP SPEED: 245 KM/H",
+		"0-100 KM/H: 6.3s", "TOP SPEED: 230 KM/H",
 		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 542 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
@@ -1535,8 +1535,8 @@ var body_on_frame = {
 		"Country: Germany",
 		"HP: 347",
 		"WEIGHT: 2115 KG",
-		"0-100 KM/H: 6.3s",
-		"TOP SPEED: 254 KM/H",
+		"0-100 KM/H: 6.6s",
+		"TOP SPEED: 238 KM/H",
 		"ENGINE: V8 5.4L",
 		"ASPIRATION: NA",
 		"TORQUE: 510 NM",
@@ -1597,7 +1597,7 @@ var sports_wagon = {
 
 	"Eisenach Caracal":[
 		"", "Country: Germany", "HP: 231", "WEIGHT: 1760 KG",
-		"0-100 KM/H: 7.3s", "TOP SPEED: 250 KM/H",
+		"0-100 KM/H: 7.3s", "TOP SPEED: 240 KM/H",
 		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
@@ -1613,7 +1613,7 @@ var sports_wagon = {
 var luxury_boat = {
 	"Zenith Diplomat":[
 	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
-	"0-100 KM/H: 6.7s", "TOP SPEED: 259 KM/H",
+	"0-100 KM/H: 6.7s", "TOP SPEED: 240 KM/H",
 	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
 	"TRANSMISSION: REAR-WHEEL DRIVE"
 ],
@@ -1633,14 +1633,14 @@ var luxury_boat = {
 
 	"Brutus Ambassador":[
 		"", "Country: USA", "HP: 275", "WEIGHT: 1755 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 240 KM/H",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 225 KM/H",
 		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 373 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
 	"Kronstadt Baron":[
 		"", "Country: Germany", "HP: 197", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 7.9s", "TOP SPEED: 235 KM/H",
+		"0-100 KM/H: 7.9s", "TOP SPEED: 230 KM/H",
 		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 470 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],

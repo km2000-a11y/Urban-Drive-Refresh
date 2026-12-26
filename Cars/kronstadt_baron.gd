@@ -16,7 +16,7 @@ func _ready():
 	max_rpm = 4800.0
 	idle_rpm = 650.0
 	zero_to_hundred = 7.9
-	top_speed_kmh = 235
+	top_speed_kmh = 230
 
 	transmission = "Rear wheel drive"
 	has_turbo = true

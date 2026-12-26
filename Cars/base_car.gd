@@ -387,6 +387,14 @@ enum EngineType {
 	DIESEL_V6,
 	DIESEL_V8
 }
+# Racing speeds: power fades as a car nears its top speed (air drag), so the last
+# stretch takes a long clear straight, and tyres only hold so much cornering force.
+# Asking for more runs the car wide and scrubs speed off, drifting included.
+const POWER_FADE := [[0.55, 1.0], [0.75, 0.62], [0.85, 0.26], [0.92, 0.06], [1.0, 0.015]]
+const TYRE_GRIP := 38.0           # m/s2 of cornering a car with turn_speed 2.5 can hold
+const GRIP_OVERSHOOT := 0.30      # how much more the tyres give when pushed far past that
+const GRIP_SCRUB := 3.0           # m/s2 lost while cornering right at the limit
+const SLIDE_SCRUB := 11.0         # m/s2 lost on top when asking for twice the grip
 const NITRO_CHARGE_TIME := 5.0    # 5 sec drift = 1 bottle
 const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
 const DRIFT_MIN_SPEED_KMH := 35.0
@@ -825,6 +833,26 @@ func apply_stats() -> void:
 		+ (100.0 / zero_to_hundred)
 		+ ((horsepower / mass) * 700.0)
 	)
+## Share of full power left at this share of the car's top speed.
+static func power_left(ratio: float) -> float:
+	for i in range(1, POWER_FADE.size()):
+		if ratio <= POWER_FADE[i][0]:
+			var a: Array = POWER_FADE[i - 1]
+			var b: Array = POWER_FADE[i]
+			return lerpf(a[1], b[1], clampf((ratio - a[0]) / (b[0] - a[0]), 0.0, 1.0))
+	return POWER_FADE[-1][1]
+
+
+## Most cornering force (m/s2) the tyres hold. The racing AI plans its corners with it too.
+func corner_grip() -> float:
+	return TYRE_GRIP * grip_multiplier * clampf(turn_speed / 2.5, 0.80, 1.12)
+
+
+## Speed lost (m/s2) to a turn that asks for `grip_load` times the grip there is.
+func _corner_scrub(grip_load: float) -> float:
+	return GRIP_SCRUB * minf(grip_load * grip_load, 1.0) + SLIDE_SCRUB * clampf(grip_load - 1.0, 0.0, 1.0)
+
+
 func apply_handling_profile() -> void:
 	match handling_type:
 		"light_sport":
@@ -1425,12 +1453,12 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		# Spinning front tyres can't steer.
 		steering_factor *= 1.0 - 0.45 * wheelspin
 
-		rotate_y(
-			steering
-			* turn_speed
-			* steering_factor
-			* delta
-		)
+		var yaw_rate := steering * turn_speed * steering_factor
+		var grip_load := absf(yaw_rate) * speed / corner_grip()
+		if grip_load > 1.0:
+			yaw_rate *= (1.0 + GRIP_OVERSHOOT * (1.0 - 1.0 / grip_load)) / grip_load
+		rotate_y(yaw_rate * delta)
+		velocity = velocity.move_toward(Vector3.ZERO, _corner_scrub(grip_load) * delta)
 
 		# Base grip, scaled by the Steering upgrade (this used to erase it).
 		lateral_friction = 1.2 * grip_multiplier
@@ -1479,6 +1507,12 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				* 0.65
 				* delta
 			)
+
+		# A slide costs speed like any other turn past the grip limit.
+		velocity = velocity.move_toward(
+			Vector3.ZERO,
+			_corner_scrub(absf(steering) * turn_speed * drift_power * 1.4 * speed / corner_grip()) * delta
+		)
 
 		# Allow dramatic slip angles
 		lateral_friction = lerp(
@@ -2044,13 +2078,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	1.0
 )
 
-		if speed_ratio > 0.85:
-
-			accel_kmh_per_sec *= lerp(
-				1.0,
-				0.20,
-				(speed_ratio - 0.85) / 0.15
-			)
+		accel_kmh_per_sec *= power_left(speed_ratio)
 
 
 		# Convert kmh acceleration to m/s acceleration
