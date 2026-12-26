@@ -1,6 +1,6 @@
 extends CarController
 
-# 2010 Hyundai Genesis Coupe 3.8: 3.8 L V6, 6-speed manual, rear-wheel drive.
+# 2008 Hyundai Genesis Coupe 3.8: 3.8 L V6, 6-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Haechi Exodus"

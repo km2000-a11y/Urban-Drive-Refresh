@@ -1,6 +1,6 @@
 extends CarController
 
-# 2006 Porsche Cayenne S: 4.5 L V8, 6-speed automatic, four-wheel drive.
+# 2005 Porsche Cayenne S: 4.5 L V8, 6-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Schroder Habanero"

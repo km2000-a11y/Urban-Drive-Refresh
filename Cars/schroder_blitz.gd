@@ -1,6 +1,6 @@
 extends CarController
 
-# 1999 Audi S4 Avant (B5): 2.7 L twin-turbo V6, 6-speed manual, four-wheel drive.
+# 1998 Audi S4 Avant (B5): 2.7 L twin-turbo V6, 6-speed manual, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Schroder Blitz"

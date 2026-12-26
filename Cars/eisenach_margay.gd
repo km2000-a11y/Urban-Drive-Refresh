@@ -1,6 +1,6 @@
 extends CarController
 
-# 1988 BMW M3 (E30): 2.3 L four, 5-speed manual, rear-wheel drive.
+# 1987 BMW M3 (E30): 2.3 L four, 5-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Eisenach Margay"

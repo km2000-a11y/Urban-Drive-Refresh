@@ -622,6 +622,16 @@ CARS = {
                 F("chrome", ellipse(0, .46, .50, .48, 16), .5), F("grille", ellipse(0, .46, .45, .43, 16), 2),
                 F("grille", rrect(0, .17, .60, .12, .5), 2), F("grille", rrect(.68, .19, .24, .14, .5), 2), F("trim", rrect(0, .09, 1.5, .07, .4)),
                 R("taillight", rrect(.76, .60, .30, .24, .9)), R("chrome", rrect(0, .66, .9, .04, .2), 2), R("trim", rrect(0, .14, 1.5, .10, .3))])),
+ # 2008 Jaguar XKR (X150): long-bonnet fastback coupe with muscular rear hips and a short tail. Own face: slim swept
+ # lamps and one wide flat slot with two side ducts; no oval mouth, no mesh, no badge.
+ "Berkshire Mark E":     ("jaguar_xkr_2008", "gt", 4.79, 1.89, 1.32, 2.75, 0.94, 0.70, dict(rho=.95, tumble=.38, ws=.405, rf=.55, rr=.635, bw=.94, ws_curve=.42, rear_curve=.10, roof_drop=.03, hood_f=.595, hood_u=.06, hood_ridge=.03, cowl=.66, belt_r=.68,
+        nose_top=.50, nose_round=.17, tail_round=.14, nose_pinch=.12, tail_pinch=.12, deck=.72, tail_top=.65, flare=.035, flare_f=1.0, flare_r=1.6, waist=.02, side_glass_end=.40, sill=.12, frame_tag="trim", chin="paint", dark_rocker=True,
+        wheel="y5", tire_w=.31, plate_y=.30, extras=[("exhaust", 2, .34, .065, .03)],
+        decals=[F("trim", [(.50, .74), (.94, .66), (.96, .80), (.58, .88)], 1), F("headlight", [(.54, .755), (.92, .69), (.935, .785), (.60, .855)], 2), F("lit:ffffff", ellipse(.70, .775, .09, .09, 12), 3), F("lit:e0861c", rrect(.86, .73, .08, .05, .4), 3),
+                F("grille", rrect(0, .36, .98, .15, .4), 1), F("chrome", rrect(0, .36, .94, .018, .3), 2), F("grille", rrect(.80, .27, .24, .18, .4), 1), F("trim", rrect(0, .11, 1.5, .08, .3), 1),
+                P("trim", .295, .325, (.36, .52), (.38, .52)),
+                P("taillight", .955, 1.0, (.36, .48), (.36, .50)),
+                R("taillight", [(.46, .74), (.94, .70), (.92, .84), (.54, .84)], 1), R("lit:ffffff", rrect(.60, .79, .10, .05, .4), 2), R("trim", rrect(0, .17, 1.3, .20, .4), 1)])),
  "Berkshire V12-S":      ("aston_martin_db9", "gt", 4.71, 1.875, 1.27, 2.74, 0.93, 0.68, dict(
         decals=[P("headlight", .006, .075, (.30, .56), (.45, .55), .8), F("grille", rrect(0, .44, .80, .42, .7)), F("chrome", rrect(0, .44, .86, .48, .7), .5),
                 F("trim", rrect(.72, .18, .3, .1, .6)), ("fvent", "chrome", .005, .045, .30, .44),
@@ -709,6 +719,8 @@ def C(h): return "col:" + h
 KITS = {
  "Zenith Horizon":      {1: [("splitter",), ("skirts",), ("wing", .93, .05, .05, .85)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .92, .09, .06, .95), ("stripes", C("1a3fd1"), .05, .03)]},
+ "Berkshire Mark E":    {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .88), ("stripes", C("c9ced4"), .05, .03)]},
  "Berkshire Blunt":     {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .9), ("stripes", C("c41e2a"), .05, .03)]},
  "Eisenach Bengal":     {1: [("splitter",), ("skirts",), ("roof_wing",)],
@@ -853,7 +865,7 @@ LOOK = {
  "Brutus Matador II":    dict(rho=.35, tumble=.28, belt_r=.77, cowl=.71, deck=.78, tail_top=.73, ws=.355, rf=.49, rr=.70, bw=.89, rear_curve=.25, frame_tag="trim", dark_rocker=True, wheel="spoke10", tire_w=.30, flare=.022, **{"+extras": ["ducktail"]}),
  "Berkshire Mocha":      dict(ws=.38, rf=.50, rr=.70, bw=.82, rear_curve=.20, belt_strip="chrome", frame_tag="chrome", glass_top=.88, chin="paint", belt_r=.63, cowl=.60, tail_top=.46, **{"+decals": [RUB("chrome", hi=.19)]}),
  # --- sport coupes
- "Berkshire Blunt":      dict(ws=.355, rf=.50, rr=.65, bw=.86, rear_curve=.20, ws_curve=.45, roof_drop=.05, frame_tag="trim", chin="paint", sill=.10, dark_rocker=True, wheel="multi", tire_w=.30, **{"+extras": ["ducktail"]}),
+ "Berkshire Blunt":      dict(ws=.355, rf=.50, rr=.65, bw=.86, rear_curve=.20, ws_curve=.45, roof_drop=.05, frame_tag="chrome", chin="paint", sill=.10, wheel="spoke10", tire_w=.26),
  "Berkshire Ocelot":     dict(ws=.355, rf=.53, rr=.665, bw=.935, ws_curve=.45, rear_curve=.22, roof_drop=.05, belt_r=.71, deck=.75, tail_top=.70, frame_tag="chrome", glass_top=.90, side_glass_end=.62, chin="paint", dark_rocker=True),
  "Zenith Horizon":       dict(ws=.345, rf=.51, rr=.57, bw=.95, rear_curve=.10, roof_drop=.04, flare=.055, tail_round=.12, side_glass_end=.16, deck=.68, chin="paint", dark_rocker=True, wheel="y5", tire_w=.30),
  "Kuro Serenity":        dict(ws=.385, rf=.525, rr=.655, bw=.845, rear_curve=.35, ws_curve=.50, side_glass_end=.05, lower_tag=GOLD, belt_strip="chrome", chin="paint", tail_top=.50, deck=.60),

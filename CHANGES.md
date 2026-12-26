@@ -197,3 +197,11 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Brutus Dragster (Pontiac Grand Prix GXP) removed. Schroder Habanero (2006 Porsche Cayenne S, 4.5 L V8, 340 hp, 420 Nm, four-wheel drive, 2245 kg, 0-100 6.9 s, 253 km/h) takes its place in Urban Performance, with its own body, eight colours and two body kits.
 - Anyone who owned the Dragster now owns the Habanero, with the same upgrades. It is also the new Drop Top Challenge prize.
 - Cups: it joins the four-wheel drive, German, Japan vs Germany and Millennium cups, and leaves American Thunder, FWD Frenzy and the Brutus cup.
+
+## Roster redo
+- New car: Berkshire Mark E (2008 Jaguar XKR, 4.2 L supercharged V8, 420 hp, 560 Nm, 0-100 5.0 s, 280 km/h) in Sport Racing, with its own body, eight colours and two body kits.
+- Berkshire Blunt is now a 2005 S-Type 2.7d Executive (207 hp, 435 Nm, 0-100 8.0 s, 235 km/h; 60,000 to buy) in Executive Cars. Berkshire Siamese is now an X-Type 3.0 (231 hp, 0-100 6.9 s, 240 km/h, four-wheel drive; 52,000 to buy) in Everyman Performance.
+- Moved: Schroder Rally to Everyman Performance, Strandberg Jetstream to Compact, Berkshire Mocha to Luxury Boats, Schroder Chancellor to Executive, Mir Cars Goblin to Urban Performance.
+- Mir Cars Meridian (Lincoln MKZ) no longer appears in Car Select, races or cups. Its files are still in the project.
+- Zenith Centerback takes 2006 M45 figures (335 hp, 1790 kg, same body), Eisenach Caracal the 2006 530d's 231 hp, and Kronstadt Baron the 2001 S320 CDI's 197 hp and 470 Nm.
+- Cups follow the new classes and engines. New prizes: Berkshire Blunt for the Japanese Cup and Mir Cars Goblin for the Mir Cars Cup.

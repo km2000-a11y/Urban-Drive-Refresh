@@ -1,6 +1,6 @@
 extends CarController
 
-# 2003 Mercury Marauder: 4.6 L DOHC V8, 4-speed automatic, rear-wheel drive.
+# 2004 Mercury Marauder: 4.6 L DOHC V8, 4-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Mir Cars Pillager"

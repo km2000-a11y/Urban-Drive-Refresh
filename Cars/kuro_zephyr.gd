@@ -1,6 +1,6 @@
 extends CarController
 
-# 2007 Lexus IS 350: 3.5 L V6, 6-speed automatic, rear-wheel drive.
+# 2008 Lexus IS 350: 3.5 L V6, 6-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Kuro Zephyr"
