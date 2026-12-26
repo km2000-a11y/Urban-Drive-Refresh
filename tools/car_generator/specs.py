@@ -876,7 +876,7 @@ LOOK = {
  "Brutus Matador II":    dict(rho=.35, tumble=.28, belt_r=.77, cowl=.71, deck=.78, tail_top=.73, ws=.355, rf=.49, rr=.70, bw=.89, rear_curve=.25, frame_tag="trim", dark_rocker=True, wheel="spoke10", tire_w=.30, flare=.022, **{"+extras": ["ducktail"]}),
  "Berkshire Mocha":      dict(ws=.38, rf=.50, rr=.70, bw=.82, rear_curve=.20, belt_strip="chrome", frame_tag="chrome", glass_top=.88, chin="paint", belt_r=.63, cowl=.60, tail_top=.46, **{"+decals": [RUB("chrome", hi=.19)]}),
  # --- sport coupes
- "Berkshire Blunt":      dict(ws=.355, rf=.50, rr=.65, bw=.86, rear_curve=.20, ws_curve=.45, roof_drop=.05, frame_tag="chrome", chin="paint", sill=.10, wheel="spoke10", tire_w=.26),
+ "Berkshire Blunt":      dict(ws=.355, rf=.50, rr=.65, bw=.86, rear_curve=.20, ws_curve=.45, roof_drop=.05, frame_tag="trim", chin="paint", sill=.10, dark_rocker=True, wheel="multi", tire_w=.30, **{"+extras": ["ducktail"]}),
  "Berkshire Ocelot":     dict(ws=.355, rf=.53, rr=.665, bw=.935, ws_curve=.45, rear_curve=.22, roof_drop=.05, belt_r=.71, deck=.75, tail_top=.70, frame_tag="chrome", glass_top=.90, side_glass_end=.62, chin="paint", dark_rocker=True),
  "Zenith Horizon":       dict(ws=.345, rf=.51, rr=.57, bw=.95, rear_curve=.10, roof_drop=.04, flare=.055, tail_round=.12, side_glass_end=.16, deck=.68, chin="paint", dark_rocker=True, wheel="y5", tire_w=.30),
  "Kuro Serenity":        dict(ws=.385, rf=.525, rr=.655, bw=.845, rear_curve=.35, ws_curve=.50, side_glass_end=.05, lower_tag=GOLD, belt_strip="chrome", chin="paint", tail_top=.50, deck=.60),

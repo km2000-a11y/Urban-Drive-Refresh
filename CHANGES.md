@@ -214,3 +214,12 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## New cover
 - New cover image (`cover_2560x1920.png`, also the game icon and the README picture): a cream yellow Volvo 850R, a red Ram SRT-10 and a silver Lincoln LS racing through New York at dusk, rendered in-engine.
+
+## The S-Type R is back
+- Berkshire Blunt is the S-Type R again (4.2 L supercharged V8, 406 hp, 0-100 5.3 s, 250 km/h; 155,000 to buy), with its original body, sound and handling, and it is back in Urban Performance. It rejoins the V8 and Transatlantic cups and leaves the diesel, V6 and under 400 hp cups.
+- The Japanese Cup prize is now the Sochaux Mistral, a diesel that can enter the Diesel Masters cup it leads to.
+- The S-Type R joins the 850R, Ram SRT-10 and Lincoln LS on the cover.
+- Mir Cars Goblin (Lincoln LS) moved from Urban Performance to Executive Cars.
+
+## Berkshire Mocha becomes a diesel
+- Berkshire Mocha is now an XJ6 2.7 diesel (2.7 L twin-turbo V6, 207 hp, 435 Nm, 0-100 8.2 s, 225 km/h; 62,000 to buy, was 80,000) with diesel sound and soot. Same body, still in Luxury Boats. It joins the Diesel Masters, V6 and Boost cups and leaves the V8 and Sleeper Showdown cups.

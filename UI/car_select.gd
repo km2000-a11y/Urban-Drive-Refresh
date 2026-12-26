@@ -38,7 +38,7 @@ var car_prices := {
 	# Executive
 	"Mir Cars Goblin": 60000,
 	"Brutus Miami": 75000,
-	"Berkshire Mocha": 80000,
+	"Berkshire Mocha": 62000,
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
 	"Zenith Centerback": 72000,
@@ -66,7 +66,7 @@ var car_prices := {
 	"Schroder Comet": 190000,
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
-	"Berkshire Blunt": 60000,
+	"Berkshire Blunt": 155000,
 	"Berkshire Mark E": 205000,
 	"Schroder Habanero": 95000,
 
@@ -139,7 +139,7 @@ var car_sell_prices := {
 	# Executive
 	"Mir Cars Goblin": 45000,
 	"Brutus Miami": 56250,
-	"Berkshire Mocha": 60000,
+	"Berkshire Mocha": 46500,
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
 	"Zenith Centerback": 54000,
@@ -167,7 +167,7 @@ var car_sell_prices := {
 	"Schroder Comet": 108750,
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
-	"Berkshire Blunt": 45000,
+	"Berkshire Blunt": 116250,
 	"Berkshire Mark E": 153750,
 	"Schroder Habanero": 71250,
 
@@ -1153,8 +1153,8 @@ var compact_list = [
 var urban_list = [
 	"Berkshire Greyhound",
 	"Strandberg Persian",
-	"Mir Cars Goblin",
 	"Bartoli Serpent",
+	"Berkshire Blunt",
 	"Brutus Matador II",
 	"Kuro Zephyr",
 	"Schroder Habanero"
@@ -1170,12 +1170,12 @@ var body_on_frame_list = [
 
 var sedans_list = [
 	"Kuro Vault",
-	"Berkshire Blunt",
 	"Schroder Prince",
 	"Zenith Centerback",
 	"Zenith Stingray",
 	"Hoshi Orion",
-	"Sochaux Mistral"
+	"Sochaux Mistral",
+	"Mir Cars Goblin"
 ]
 
 var everyman_list = [
@@ -1435,10 +1435,10 @@ var sedans = {
 	],
 
 	"Berkshire Mocha":[
-		"", "Country: UK", "HP: 400", "WEIGHT: 1810 KG",
-		"0-100 KM/H: 5.0s", "TOP SPEED: 259 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: NA",
-		"TORQUE: 420 NM",
+		"", "Country: UK", "HP: 207", "WEIGHT: 1659 KG",
+		"0-100 KM/H: 8.2s", "TOP SPEED: 225 KM/H",
+		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Turbo",
+		"TORQUE: 435 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
@@ -1480,9 +1480,9 @@ var urban_racers = {
 	],
 
 	"Berkshire Blunt":[
-		"", "Country: UK", "HP: 207", "WEIGHT: 1722 KG",
-		"0-100 KM/H: 8.0s", "TOP SPEED: 235 KM/H",
-		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Turbo", "TORQUE: 435 NM",
+		"", "Country: UK", "HP: 406", "WEIGHT: 1785 KG",
+		"0-100 KM/H: 5.3s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 

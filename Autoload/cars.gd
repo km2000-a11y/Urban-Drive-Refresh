@@ -42,19 +42,19 @@ var class_lists: Dictionary = {
 
 	"sedans": [
 		"Kuro Vault",
-		"Berkshire Blunt",
 		"Schroder Prince",
 		"Zenith Centerback",
 		"Zenith Stingray",
 		"Hoshi Orion",
-		"Sochaux Mistral"
+		"Sochaux Mistral",
+		"Mir Cars Goblin"
 	],
 
 	"urban": [
 		"Berkshire Greyhound",
 		"Strandberg Persian",
-		"Mir Cars Goblin",
 		"Bartoli Serpent",
+		"Berkshire Blunt",
 		"Brutus Matador II",
 		"Kuro Zephyr",
 		"Schroder Habanero"
@@ -176,9 +176,9 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Berkshire Siamese",
-		"Berkshire Blunt",
 		"Zenith Centerback",
-		"Bartoli Serpent"
+		"Bartoli Serpent",
+		"Berkshire Mocha"
 	],
 
 	"zenith_competition": [
@@ -237,7 +237,7 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Schroder Smokescreen",
 		"Eisenach Caracal",
-		"Berkshire Blunt"
+		"Berkshire Mocha"
 	],
 
 	"all_wheel_grip": [
@@ -263,8 +263,8 @@ var class_lists: Dictionary = {
 	"urban_performance_cars": [
 		"Berkshire Greyhound",
 		"Strandberg Persian",
-		"Mir Cars Goblin",
 		"Bartoli Serpent",
+		"Berkshire Blunt",
 		"Brutus Matador II",
 		"Kuro Zephyr",
 		"Schroder Habanero"
@@ -287,7 +287,6 @@ var class_lists: Dictionary = {
 		"Brutus Mammoth",
 		"Brutus Miami",
 		"Kronstadt Atrocity",
-		"Berkshire Mocha",
 		"Kestrel Speedster",
 		"Brutus Roadstar",
 		"Schroder Habanero",
@@ -306,7 +305,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
 		"Strandberg Persian",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Berkshire Blunt"
 	],
 
 	"berkshire_cup": [
@@ -397,7 +397,6 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Strandberg Persian",
-		"Berkshire Blunt",
 		"Bartoli Serpent"
 	],
 
@@ -621,7 +620,8 @@ var class_lists: Dictionary = {
 		"Schroder Blitz",
 		"Eisenach Caracal",
 		"Strandberg Admiral",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Berkshire Mocha"
 	],
 
 	"rally_legends": [
@@ -681,7 +681,6 @@ var class_lists: Dictionary = {
 	"sleeper_showdown": [
 		"Kronstadt Atrocity",
 		"Strandberg Predator",
-		"Berkshire Mocha",
 		"Schroder Prince",
 		"Brutus Mammoth",
 		"Zenith Centerback",
@@ -713,7 +712,8 @@ var class_lists: Dictionary = {
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Berkshire Blunt"
 	],
 
 	"stingray_competition": [
