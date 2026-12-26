@@ -14,7 +14,10 @@ enum TorqueCharacter {
 	NORMAL,
 	TORQUEY,
 	SUPERCHARGED,
-	DIESEL
+	DIESEL,
+	BIG_TURBO,      # lag, then a huge surge in the middle of every gear
+	BIG_BLOCK,      # heavy and slow to wake, a big shove in the middle, breathless up top
+	DIESEL_PUNCH    # one massive wave of torque from about 60 to 150 km/h
 }
 var body_kit := 0
 var shift_timer := 0.0
@@ -25,19 +28,19 @@ var torque_character_values := {
 	# 4x4 SUVs
 	"Colossus Titan Max": TorqueCharacter.TORQUEY,
 	"Colossus Behemoth": TorqueCharacter.TORQUEY,
-	"Schroder Nomad": TorqueCharacter.DIESEL,
+	"Schroder Nomad": TorqueCharacter.DIESEL_PUNCH,
 	"Mir Cars Nightwolf": TorqueCharacter.DIESEL,
 
 	# Muscle
-	"Brutus Widowmaker": TorqueCharacter.TORQUEY,
-	"Mir Cars Hutch": TorqueCharacter.TORQUEY,
+	"Brutus Widowmaker": TorqueCharacter.BIG_BLOCK,
+	"Mir Cars Hutch": TorqueCharacter.BIG_BLOCK,
 
 	# Compact
 	"Straeda Volant": TorqueCharacter.TORQUEY,
 	"Eisenach Bengal": TorqueCharacter.HIGH_REV,
 	"Schroder Atrix Q32": TorqueCharacter.TORQUEY,
 	"Berkshire Siamese": TorqueCharacter.NORMAL,
-	"Schroder Rally": TorqueCharacter.SPORTS,
+	"Schroder Rally": TorqueCharacter.BIG_TURBO,
 
 	# Executive
 	"Mir Cars Goblin": TorqueCharacter.NORMAL,
@@ -51,12 +54,12 @@ var torque_character_values := {
 
 	# Urban Performance
 	"Brutus Mammoth": TorqueCharacter.TORQUEY,
-	"Strandberg Predator": TorqueCharacter.TORQUEY,
+	"Strandberg Predator": TorqueCharacter.BIG_TURBO,
 	"Zenith Stingray": TorqueCharacter.NORMAL,
 	"Kronstadt Atrocity": TorqueCharacter.TORQUEY,
 	"Strandberg Persian": TorqueCharacter.TORQUEY,
 	"Schroder Prince": TorqueCharacter.HIGH_REV,
-	"Schroder Habanero": TorqueCharacter.TORQUEY,
+	"Schroder Habanero": TorqueCharacter.DIESEL_PUNCH,
 
 	# Sport Coupe
 	"Zenith Horizon": TorqueCharacter.HIGH_REV,
@@ -82,7 +85,7 @@ var torque_character_values := {
 
 	# Track Cars
 	"Kestrel Guillotine": TorqueCharacter.HIGH_REV,
-	"Brutus Thunderbolt": TorqueCharacter.TORQUEY,
+	"Brutus Thunderbolt": TorqueCharacter.BIG_BLOCK,
 	"Mir Cars Athletic C70": TorqueCharacter.HIGH_REV,
 	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV,
 	"Brutus Roadstar": TorqueCharacter.SPORTS,
@@ -99,26 +102,26 @@ var torque_character_values := {
 	"Brutus Fighter": TorqueCharacter.NORMAL,
 	"Brutus Kudu": TorqueCharacter.TORQUEY,
 	"Mir Cars Pillager": TorqueCharacter.NORMAL,
-	"Brutus Haymaker": TorqueCharacter.TORQUEY,
+	"Brutus Haymaker": TorqueCharacter.BIG_BLOCK,
 	"Strandberg Jetstream": TorqueCharacter.SPORTS,
 	"Berkshire Greyhound": TorqueCharacter.TORQUEY,
-	"Kaze Typhoon": TorqueCharacter.SPORTS,
+	"Kaze Typhoon": TorqueCharacter.BIG_TURBO,
 	"Hoshi Orion": TorqueCharacter.SPORTS,
 	"Strandberg Courier": TorqueCharacter.DIESEL,
-	"Schroder Smokescreen": TorqueCharacter.DIESEL,
+	"Schroder Smokescreen": TorqueCharacter.DIESEL_PUNCH,
 	"Sochaux Mistral": TorqueCharacter.DIESEL,
 	"Strandberg Slipstream": TorqueCharacter.SPORTS,
 	"Brutus Picador": TorqueCharacter.HIGH_REV,
 	"Schroder Blitz": TorqueCharacter.TORQUEY,
-	"Eisenach Caracal": TorqueCharacter.DIESEL,
+	"Eisenach Caracal": TorqueCharacter.DIESEL_PUNCH,
 	"Kronstadt Viscount": TorqueCharacter.TORQUEY,
 	"Berkshire Ocelot": TorqueCharacter.DIESEL,
 	"Mir Cars Meridian": TorqueCharacter.NORMAL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
-	"Eisenach Lynx": TorqueCharacter.DIESEL,
+	"Eisenach Lynx": TorqueCharacter.DIESEL_PUNCH,
 	"Berkshire Falcon": TorqueCharacter.TORQUEY,
 	"Kaze Sprite": TorqueCharacter.NORMAL,
-	"Kuro Kitsune": TorqueCharacter.SPORTS,
+	"Kuro Kitsune": TorqueCharacter.BIG_TURBO,
 	"Eisenach Margay": TorqueCharacter.HIGH_REV,
 	"Tsubasa Raiden": TorqueCharacter.HIGH_REV
 }
@@ -391,6 +394,11 @@ enum EngineType {
 # stretch takes a long clear straight, and tyres only hold so much cornering force.
 # Asking for more runs the car wide and scrubs speed off, drifting included.
 const POWER_FADE := [[0.55, 1.0], [0.75, 0.62], [0.85, 0.26], [0.92, 0.06], [1.0, 0.015]]
+# Mid-range punch: how hard these torque characters pull, by share of max revs
+# (petrol) or by km/h (diesel).
+const BIG_TURBO_PULL := [[0.30, 0.45], [0.45, 0.65], [0.55, 2.10], [0.68, 2.10], [0.80, 1.00], [1.0, 0.75]]
+const BIG_BLOCK_PULL := [[0.20, 0.60], [0.42, 0.80], [0.52, 1.85], [0.62, 1.85], [0.75, 0.95], [1.0, 0.65]]
+const DIESEL_PUNCH_PULL := [[25.0, 0.80], [55.0, 1.30], [75.0, 2.70], [140.0, 2.70], [175.0, 1.50], [215.0, 0.85]]
 const TYRE_GRIP := 38.0           # m/s2 of cornering a car with turn_speed 2.5 can hold
 const GRIP_OVERSHOOT := 0.30      # how much more the tyres give when pushed far past that
 const GRIP_SCRUB := 3.0           # m/s2 lost while cornering right at the limit
@@ -492,7 +500,7 @@ var engine_type_values = {
 	"Kronstadt Atrocity": EngineType.V8_MUSCLE,
 	"Strandberg Persian": EngineType.V8_LUXURY,
 	"Schroder Prince": EngineType.V8_EXOTIC,
-	"Schroder Habanero": EngineType.V8_LUXURY,
+	"Schroder Habanero": EngineType.DIESEL_V6,
 
 	# Sport Coupe
 	"Zenith Horizon": EngineType.V6_NA,
@@ -833,14 +841,19 @@ func apply_stats() -> void:
 		+ (100.0 / zero_to_hundred)
 		+ ((horsepower / mass) * 700.0)
 	)
+## Reads a table of [x, value] points, blending between them.
+static func _on_curve(points: Array, x: float) -> float:
+	for i in range(1, points.size()):
+		if x <= points[i][0]:
+			var a: Array = points[i - 1]
+			var b: Array = points[i]
+			return lerpf(a[1], b[1], clampf((x - a[0]) / (b[0] - a[0]), 0.0, 1.0))
+	return points[-1][1]
+
+
 ## Share of full power left at this share of the car's top speed.
 static func power_left(ratio: float) -> float:
-	for i in range(1, POWER_FADE.size()):
-		if ratio <= POWER_FADE[i][0]:
-			var a: Array = POWER_FADE[i - 1]
-			var b: Array = POWER_FADE[i]
-			return lerpf(a[1], b[1], clampf((ratio - a[0]) / (b[0] - a[0]), 0.0, 1.0))
-	return POWER_FADE[-1][1]
+	return _on_curve(POWER_FADE, ratio)
 
 
 ## Most cornering force (m/s2) the tyres hold. The racing AI plans its corners with it too.
@@ -2064,6 +2077,27 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 					accel_kmh_per_sec *= 0.70
 
 				shift_delay = 0.35
+				shift_up_rpm = int(max_rpm * 0.65)
+
+			TorqueCharacter.BIG_TURBO:
+
+				accel_kmh_per_sec *= _on_curve(BIG_TURBO_PULL, rpm_ratio)
+
+				shift_delay = 0.16
+				shift_up_rpm = int(max_rpm * 0.82)
+
+			TorqueCharacter.BIG_BLOCK:
+
+				accel_kmh_per_sec *= _on_curve(BIG_BLOCK_PULL, rpm_ratio)
+
+				shift_delay = 0.25
+				shift_up_rpm = int(max_rpm * 0.76)
+
+			TorqueCharacter.DIESEL_PUNCH:
+
+				accel_kmh_per_sec *= _on_curve(DIESEL_PUNCH_PULL, speed_kmh)
+
+				shift_delay = 0.30
 				shift_up_rpm = int(max_rpm * 0.65)
 		# Engine personality modifies WHERE power happens
 		accel_kmh_per_sec *= engine_multiplier

@@ -225,7 +225,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Zenith Centerback",
 		"Bartoli Serpent",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Habanero"
 	],
 
 	"zenith_competition": [
@@ -284,7 +285,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Schroder Smokescreen",
 		"Eisenach Caracal",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Habanero"
 	],
 
 	"all_wheel_grip": [
@@ -336,7 +338,6 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Kestrel Speedster",
 		"Brutus Roadstar",
-		"Schroder Habanero",
 		"Brutus Ambassador",
 		"Berkshire Greyhound",
 		"Colossus Behemoth",
@@ -668,7 +669,8 @@ var class_lists: Dictionary = {
 		"Eisenach Caracal",
 		"Strandberg Admiral",
 		"Berkshire Mark E",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Habanero"
 	],
 
 	"rally_legends": [

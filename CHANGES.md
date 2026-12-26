@@ -230,3 +230,7 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Police lose most of their built-in top speed bonus (now 0-12%, was 8-24%), because the power fade already favours faster cars.
 - Lower top speeds: Zenith Diplomat 240 km/h, Brutus Ambassador 225, Berkshire Siamese 235, Berkshire Mocha 225, Kronstadt Baron 230, Strandberg Courier 218, Schroder Smokescreen 230, Sochaux Mistral 230, Eisenach Caracal 240, Schroder Chancellor 250, Strandberg Admiral 250 (and 288 hp).
 - Sporty SUVs rebalanced: Schroder Habanero 6.8 s and 242 km/h, Strandberg Persian 6.9 s and 235, Kronstadt Atrocity 6.6 s and 238 (now 92,000, was 145,000), Brutus Mammoth 6.3 s and 230, Schroder Nomad 8.0 s and 216.
+
+## Mid-range punch
+- Three new torque characters: big turbo (lag, then a huge surge in every gear: Strandberg Predator, Schroder Rally, Kuro Kitsune, Kaze Typhoon), big block (Brutus Widowmaker, Mir Cars Hutch, Brutus Haymaker, Brutus Thunderbolt) and diesel punch (one wave of torque from about 60 to 150 km/h: Schroder Habanero, Schroder Nomad, Schroder Smokescreen, Eisenach Caracal, Eisenach Lynx).
+- Schroder Habanero is now a 2009 Cayenne 3.0 diesel (V6, 240 hp, 550 Nm, 0-100 8.3 s, 220 km/h; 78,000 to buy, was 95,000) with diesel sound and soot. Same body, still in Urban Performance. It joins the Diesel Masters, V6 and Boost cups and leaves the V8 cup.

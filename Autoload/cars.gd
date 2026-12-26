@@ -178,7 +178,8 @@ var class_lists: Dictionary = {
 		"Berkshire Siamese",
 		"Zenith Centerback",
 		"Bartoli Serpent",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Habanero"
 	],
 
 	"zenith_competition": [
@@ -237,7 +238,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Baron",
 		"Schroder Smokescreen",
 		"Eisenach Caracal",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Habanero"
 	],
 
 	"all_wheel_grip": [
@@ -289,7 +291,6 @@ var class_lists: Dictionary = {
 		"Kronstadt Atrocity",
 		"Kestrel Speedster",
 		"Brutus Roadstar",
-		"Schroder Habanero",
 		"Brutus Ambassador",
 		"Berkshire Greyhound",
 		"Colossus Behemoth",
@@ -621,7 +622,8 @@ var class_lists: Dictionary = {
 		"Eisenach Caracal",
 		"Strandberg Admiral",
 		"Berkshire Mark E",
-		"Berkshire Mocha"
+		"Berkshire Mocha",
+		"Schroder Habanero"
 	],
 
 	"rally_legends": [
@@ -1908,7 +1910,7 @@ const RENAMED_CARS := {
 	"Brutus Stormbird": "Brutus Roadstar",
 	"Zenith Panther": "Brutus Haymaker",      # QX56 dropped; owners get the pickup
 	"Brutus Grizzly": "Brutus Haymaker",      # Grand Cherokee dropped before release
-	"Brutus Dragster": "Schroder Habanero",  # Grand Prix GXP dropped; owners get the Cayenne S
+	"Brutus Dragster": "Schroder Habanero",  # Grand Prix GXP dropped; owners get the Cayenne
 	"Kronstadt Vesper": "Kronstadt Regent",   # CLK500 dropped; owners get the SL500
 }
 

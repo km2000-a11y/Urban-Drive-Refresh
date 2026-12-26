@@ -23,7 +23,7 @@ CARS = {
 "Kronstadt Atrocity":("mercedes_ml55","2001 Mercedes-Benz ML55 AMG"),
 "Schroder Prince":("vw_passat_w8","2002 VW Passat W8"),
 "Zenith Horizon":("nissan_350z","2003 Nissan 350Z"),
-"Schroder Habanero":("porsche_cayenne_s","2005 Porsche Cayenne S"),
+"Schroder Habanero":("porsche_cayenne_s","2009 Porsche Cayenne 3.0 Diesel"),
 "Kestrel Seabird":("lotus_exige_s","2005 Lotus Exige"),
 "Kuro Serenity":("lexus_sc400","1999 Lexus SC400"),
 "Kestrel Speedster":("morgan_aero_8","2001 Morgan Aero 8"),

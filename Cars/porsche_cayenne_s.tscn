@@ -1,26 +1,16 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=19 format=3 uid="uid://32kl34ofvu6k"]
 
-[ext_resource type="Script" path="res://Cars/schroder_habanero.gd" id="1_vrity"]
-
+[ext_resource type="Script" uid="uid://bmjhpsme0if50" path="res://Cars/schroder_habanero.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
-
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="9_yftpp"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/porsche_cayenne_s/shell.res" id="ud_shell"]
-
+[ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="9_yftpp"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/porsche_cayenne_s/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/porsche_cayenne_s/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/porsche_cayenne_s/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/porsche_cayenne_s/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://daxi48c43bja8" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.651, 0.667, 0.682, 1)

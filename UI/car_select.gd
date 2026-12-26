@@ -68,7 +68,7 @@ var car_prices := {
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
 	"Berkshire Mark E": 205000,
-	"Schroder Habanero": 95000,
+	"Schroder Habanero": 78000,
 
 	# Sport Racing
 	"Berkshire V12-S": 220000,
@@ -169,7 +169,7 @@ var car_sell_prices := {
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
 	"Berkshire Mark E": 153750,
-	"Schroder Habanero": 71250,
+	"Schroder Habanero": 58500,
 
 	# Sport Racing
 	"Berkshire V12-S": 165000,
@@ -1501,9 +1501,10 @@ var urban_racers = {
 	],
 
 	"Schroder Habanero":[
-		"", "Country: Germany", "HP: 340", "WEIGHT: 2245 KG",
-		"0-100 KM/H: 6.8s", "TOP SPEED: 242 KM/H",
-		"ENGINE: V8 4.5L", "ASPIRATION: NA", "TORQUE: 420 NM",
+		"", "Country: Germany", "HP: 240", "WEIGHT: 2240 KG",
+		"0-100 KM/H: 8.3s", "TOP SPEED: 220 KM/H",
+		"ENGINE: V6 3.0L DIESEL", "ASPIRATION: Turbo",
+		"TORQUE: 550 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
 
