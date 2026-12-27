@@ -1115,7 +1115,8 @@ func update_gears(speed_kmh: float) -> void:
 		shifting = true
 		shift_timer = shift_delay
 
-		current_gear -= 1
+		# Nearly stopped: straight into first instead of one slow change after another.
+		current_gear = 1 if speed_kmh < 15.0 else current_gear - 1
 		rpm *= 1.30
 
 	current_gear = clamp(current_gear, 1, gear_count)

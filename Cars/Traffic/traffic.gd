@@ -395,6 +395,10 @@ func _follow_speed(forward: Vector3) -> float:
 				continue
 			var rel: Vector3 = (node as Node3D).global_position - global_position
 			rel.y = 0.0
+			# In a bend a commuter in the other lane can look dead ahead; two of them
+			# used to stop for each other there and block the road.
+			if "_lateral" in node and absf(node._lateral - _lateral) > 2.2:
+				continue
 			var ahead := rel.dot(forward)
 			if ahead <= 0.0 or ahead > look or absf(rel.dot(my_right)) > 2.2:
 				continue

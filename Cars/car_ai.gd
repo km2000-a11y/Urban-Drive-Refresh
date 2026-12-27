@@ -47,6 +47,8 @@ const OVERTAKE_MIN_CORNER_DIST := 45.0
 const QUEUE_SPEED := 3.0              # m/s: a racer ahead slower than this is stopped
 const QUEUE_WAIT := 0.8               # s behind a stopped racer before driving round it
 const QUEUE_CREEP := 6.0              # m/s while doing that
+const STANDOFF_RANGE := 12.0          # m: a stopped commuter this close ahead can hold us up
+const STANDOFF_CREEP_TIME := 2.5      # s of nudging past it before we look again
 const LANE_HALF_WIDTH := 2.3       # a car this close to the target lane's centre fills it
 const PASS_SPEED_MARGIN := 15.0     # m/s: a pass can add this much speed before a corner counts
 
@@ -191,6 +193,8 @@ var _whisk := PackedFloat32Array()   # hit distance per whisker (INF = clear)
 var _whisk_len := WHISKER_MIN
 var _wall_ahead := INF
 var _threat_cap_ms := INF
+var _standoff_time := 0.0            # how long a stopped commuter has held us at a standstill
+var _standoff_creep := 0.0           # > 0 while nudging past it
 var _dodge := 0.0
 var _aim := Vector3.ZERO
 
@@ -292,6 +296,7 @@ func update(delta: float) -> void:
 	_threat_check(forward, right)
 	_plan_cap_ms = _traffic_cap()
 	_update_lane(delta, forward, right, blocker)
+	_break_standoff(delta)
 
 	# 3. Steering (pure pursuit with room-clamped lateral line)
 	var look := clampf(speed_ms * LOOKAHEAD_TIME + LOOKAHEAD_MIN, LOOKAHEAD_MIN, LOOKAHEAD_MAX)
@@ -1111,6 +1116,38 @@ func _plan_traffic(tree: SceneTree) -> void:
 			best_cost = cost
 			_plan_lat = x
 	_plan_on = true
+
+
+## A commuter stops for a racer in front of it and the racer stops for the
+## commuter, so in a tight bend, where both sit at an angle, they could wait for
+## each other for good. After QUEUE_WAIT seconds the racer nudges its way past.
+func _break_standoff(delta: float) -> void:
+	_standoff_creep = maxf(_standoff_creep - delta, 0.0)
+	if _standoff_creep <= 0.0:
+		# The caps flicker from tick to tick, so go by how long we've really stood here.
+		if car.current_speed / 3.6 < QUEUE_SPEED and _stopped_commuter_near():
+			_standoff_time += delta
+		else:
+			_standoff_time = maxf(_standoff_time - delta, 0.0)
+		if _standoff_time < QUEUE_WAIT:
+			return
+		_standoff_time = 0.0
+		_standoff_creep = STANDOFF_CREEP_TIME
+	_threat_cap_ms = maxf(_threat_cap_ms, QUEUE_CREEP)
+	_plan_cap_ms = maxf(_plan_cap_ms, QUEUE_CREEP)
+	_emergency = false
+
+
+func _stopped_commuter_near() -> bool:
+	for i in _neigh.size():
+		var other = _neigh[i]
+		if not is_instance_valid(other) or not (other as Node).is_in_group("traffic") \
+				or (_neigh_vel[i] as Vector3).length() > QUEUE_SPEED:
+			continue
+		var rel := (other as Node3D).global_position - car.global_position
+		if rel.length() < STANDOFF_RANGE and rel.dot(-car.global_transform.basis.z) > 0.0:
+			return true
+	return false
 
 
 func _right_of(i: int) -> Vector3:
