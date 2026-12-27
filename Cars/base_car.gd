@@ -116,6 +116,7 @@ var torque_character_values := {
 	"Eisenach Caracal": TorqueCharacter.DIESEL_PUNCH,
 	"Kronstadt Viscount": TorqueCharacter.TORQUEY,
 	"Berkshire Ocelot": TorqueCharacter.DIESEL,
+	"Berkshire Burmese": TorqueCharacter.TORQUEY,
 	"Mir Cars Meridian": TorqueCharacter.NORMAL,
 	"Brutus Sunstrike": TorqueCharacter.SPORTS,
 	"Eisenach Lynx": TorqueCharacter.DIESEL_PUNCH,
@@ -211,6 +212,7 @@ var stability_values := {
 	"Eisenach Caracal": 2.80,
 	"Kronstadt Viscount": 3.30,
 	"Berkshire Ocelot": 2.60,
+	"Berkshire Burmese": 2.70,
 	"Mir Cars Meridian": 3.80,
 	"Brutus Sunstrike": 2.60,
 	"Eisenach Lynx": 3.20,
@@ -312,6 +314,7 @@ var oversteer_values := {
 	"Eisenach Caracal": 1.60,
 	"Kronstadt Viscount": 1.50,
 	"Berkshire Ocelot": 2.20,
+	"Berkshire Burmese": 2.60,
 	"Mir Cars Meridian": 0.10,
 	"Brutus Sunstrike": 3.00,
 	"Eisenach Lynx": 2.50,
@@ -557,6 +560,7 @@ var engine_type_values = {
 	"Eisenach Caracal": EngineType.DIESEL_I6,
 	"Kronstadt Viscount": EngineType.V8_LUXURY,
 	"Berkshire Ocelot": EngineType.DIESEL_V6,
+	"Berkshire Burmese": EngineType.V8_LUXURY,
 	"Mir Cars Meridian": EngineType.V6_NA,
 	"Brutus Sunstrike": EngineType.I4_TURBO,
 	"Eisenach Lynx": EngineType.DIESEL_I6,
@@ -712,6 +716,7 @@ var layout_values := {
 	"Eisenach Caracal": Layout.FR,
 	"Kronstadt Viscount": Layout.FR,
 	"Berkshire Ocelot": Layout.FR,
+	"Berkshire Burmese": Layout.FR,
 	"Mir Cars Meridian": Layout.FFT,
 	"Brutus Sunstrike": Layout.FR,
 	"Eisenach Lynx": Layout.FR,
@@ -2578,7 +2583,7 @@ func _knock_traffic(before: Vector3) -> void:
 	var share := mine / (mine + pow(TRAFFIC_MASS, BULLY_POWER))
 	var kept := TRAFFIC_KEPT_HEAVY * clampf((share - 0.5) / 0.25, 0.0, 1.0)
 	if ai_racer:
-		kept = maxf(kept, Global.ai_traffic_hit_kept())
+		kept = maxf(kept, Global.AI_TRAFFIC_HIT_KEPT)
 	elif share < TRAFFIC_SHOVE_SHARE:
 		return
 	var along := before.normalized()

@@ -61,7 +61,7 @@ func _build_layout() -> void:
 	settings.add_theme_constant_override("separation", 6)
 	root.add_child(settings)
 	# Settings sit in their own column to the right of the mode buttons.
-	HudStyle.place(settings, 0.0, 1.0, 360, 230, 580, 40)
+	HudStyle.place(settings, 0.0, 1.0, 360, 168, 580, 40)
 
 	var vol_label: Label = volume_label
 	vol_label.reparent(settings)
@@ -75,15 +75,6 @@ func _build_layout() -> void:
 
 	settings.add_child(_caption("engine_volume"))
 	settings.add_child(_slider(Global.engine_volume, func(v): Global.set_engine_volume(int(v))))
-
-	settings.add_child(_caption("ai_difficulty"))
-	var diff := OptionButton.new()
-	diff.add_item(Localization.translate("easy"), 0)
-	diff.add_item(Localization.translate("normal"), 1)
-	diff.add_item(Localization.translate("hard"), 2)
-	diff.select(Global.ai_difficulty)
-	diff.item_selected.connect(func(i): Global.set_ai_difficulty(i))
-	settings.add_child(diff)
 
 	# Keyboard / gamepad: start on the first visible mode button.
 	for b in menu.get_children():

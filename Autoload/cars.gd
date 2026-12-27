@@ -31,7 +31,6 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Eisenach Bengal",
 		"Strandberg Courier",
-		"Strandberg Jetstream",
 		"Schroder Atrix Q32"
 	],
 
@@ -47,7 +46,8 @@ var class_lists: Dictionary = {
 		"Zenith Stingray",
 		"Hoshi Orion",
 		"Sochaux Mistral",
-		"Mir Cars Goblin"
+		"Mir Cars Goblin",
+		"Berkshire Burmese"
 	],
 
 	"urban": [
@@ -57,7 +57,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Brutus Matador II",
 		"Kuro Zephyr",
-		"Schroder Habanero"
+		"Schroder Habanero",
+		"Strandberg Jetstream"
 	],
 
 	"body_on_frame": [
@@ -156,7 +157,6 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Eisenach Bengal",
 		"Strandberg Courier",
-		"Strandberg Jetstream",
 		"Schroder Atrix Q32"
 	],
 
@@ -209,7 +209,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Viscount",
 		"Schroder Chancellor",
 		"Strandberg Admiral",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Berkshire Burmese"
 	],
 
 	"japanese_cup": [
@@ -269,7 +270,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Brutus Matador II",
 		"Kuro Zephyr",
-		"Schroder Habanero"
+		"Schroder Habanero",
+		"Strandberg Jetstream"
 	],
 
 	"eisenach_cup": [
@@ -307,7 +309,8 @@ var class_lists: Dictionary = {
 		"Brutus Fighter",
 		"Strandberg Persian",
 		"Berkshire Mark E",
-		"Berkshire Blunt"
+		"Berkshire Blunt",
+		"Berkshire Burmese"
 	],
 
 	"berkshire_cup": [
@@ -318,7 +321,8 @@ var class_lists: Dictionary = {
 		"Berkshire Tempest",
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Berkshire Burmese"
 	],
 
 	"drop_top_challenge": [
@@ -398,7 +402,8 @@ var class_lists: Dictionary = {
 		"Haechi Exodus",
 		"Kuro Zephyr",
 		"Strandberg Persian",
-		"Bartoli Serpent"
+		"Bartoli Serpent",
+		"Berkshire Burmese"
 	],
 
 	"low_displacement_challenge": [
@@ -437,7 +442,8 @@ var class_lists: Dictionary = {
 		"Schroder Touring",
 		"Kronstadt Bogeyman",
 		"Brutus Fighter",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Berkshire Burmese"
 	],
 
 	"american_thunder": [
@@ -476,7 +482,8 @@ var class_lists: Dictionary = {
 		"Straeda Volant",
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
-		"Berkshire Mark E"
+		"Berkshire Mark E",
+		"Berkshire Burmese"
 	],
 
 	"grand_touring": [
@@ -552,7 +559,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Athletic C70",
 		"Berkshire Falcon",
 		"Berkshire Mark E",
-		"Bartoli Serpent"
+		"Bartoli Serpent",
+		"Berkshire Burmese"
 	],
 
 	"japan_vs_germany": [
@@ -753,6 +761,7 @@ var car_scene_paths = {
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
 	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
+	"Berkshire Burmese":"res://Cars/jaguar_xj_2010.tscn",
 	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
@@ -1166,6 +1175,16 @@ var car_colors = {
 	Color8(34,52,84),     # Barents Blue
 	Color8(236,236,232),  # Ice White
 	Color8(150,136,112)   # Ash Gold
+],
+"Berkshire Burmese":[
+	Color8(30,44,84),     # Indigo (default)
+	Color8(14,14,16),     # Ebony
+	Color8(92,96,102),    # Lunar Grey
+	Color8(176,178,180),  # Rhodium Silver
+	Color8(238,238,234),  # Polaris White
+	Color8(96,18,28),     # Claret
+	Color8(24,56,42),     # Botanical Green
+	Color8(176,160,130)   # Cashmere
 ],
 "Berkshire Ocelot":[
 	Color8(88,92,98),     # Lunar Grey (default)

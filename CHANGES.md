@@ -234,3 +234,9 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 ## Mid-range punch
 - Three new torque characters: big turbo (lag, then a huge surge in every gear: Strandberg Predator, Schroder Rally, Kuro Kitsune, Kaze Typhoon), big block (Brutus Widowmaker, Mir Cars Hutch, Brutus Haymaker, Brutus Thunderbolt) and diesel punch (one wave of torque from about 60 to 150 km/h: Schroder Habanero, Schroder Nomad, Schroder Smokescreen, Eisenach Caracal, Eisenach Lynx).
 - Schroder Habanero is now a 2009 Cayenne 3.0 diesel (V6, 240 hp, 550 Nm, 0-100 8.3 s, 220 km/h; 78,000 to buy, was 95,000) with diesel sound and soot. Same body, still in Urban Performance. It joins the Diesel Masters, V6 and Boost cups and leaves the V8 cup.
+
+## Berkshire Burmese, and the Jetstream moves up
+- New car: Berkshire Burmese (2010 Jaguar XJ 5.0, 5.0 L V8, 385 hp, 515 Nm, rear-wheel drive, 0-100 5.7 s, 250 km/h; 110,000 to buy) in Executive Cars, with its own body, eight colours and two body kits.
+- Strandberg Jetstream (9-3 Viggen) moved from Compact Cars to Urban Performance, and from the Street Tuners cup to the Urban Performance cup.
+- AI cars no longer jam the tight bend early in Split: they used to aim at the next waypoint through the inside wall and wedge on its corner; now they go round first. Racers also nudge past a stopped commuter, commuters in different lanes no longer stop for each other in bends, and every car goes straight into first gear after a hard stop.
+- Removed the opponent difficulty setting from the main menu. Opponents always race at the old Normal level.

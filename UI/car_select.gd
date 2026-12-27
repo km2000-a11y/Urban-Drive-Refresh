@@ -54,6 +54,7 @@ var car_prices := {
 	"Eisenach Caracal": 56000,
 	"Kronstadt Viscount": 72000,
 	"Berkshire Ocelot": 76000,
+	"Berkshire Burmese": 110000,
 	"Strandberg Persian": 88000,
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
@@ -155,6 +156,7 @@ var car_sell_prices := {
 	"Eisenach Caracal": 42000,
 	"Kronstadt Viscount": 54000,
 	"Berkshire Ocelot": 57000,
+	"Berkshire Burmese": 82500,
 	"Strandberg Persian": 66000,
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
@@ -551,6 +553,16 @@ var car_colors = {
 	Color8(34,52,84),     # Barents Blue
 	Color8(236,236,232),  # Ice White
 	Color8(150,136,112)   # Ash Gold
+],
+"Berkshire Burmese":[
+	Color8(30,44,84),     # Indigo (default)
+	Color8(14,14,16),     # Ebony
+	Color8(92,96,102),    # Lunar Grey
+	Color8(176,178,180),  # Rhodium Silver
+	Color8(238,238,234),  # Polaris White
+	Color8(96,18,28),     # Claret
+	Color8(24,56,42),     # Botanical Green
+	Color8(176,160,130)   # Cashmere
 ],
 "Berkshire Ocelot":[
 	Color8(88,92,98),     # Lunar Grey (default)
@@ -1146,7 +1158,6 @@ var compact_list = [
 	"Straeda Volant",
 	"Eisenach Bengal",
 	"Strandberg Courier",
-	"Strandberg Jetstream",
 	"Schroder Atrix Q32"
 ]
 
@@ -1157,7 +1168,8 @@ var urban_list = [
 	"Berkshire Blunt",
 	"Brutus Matador II",
 	"Kuro Zephyr",
-	"Schroder Habanero"
+	"Schroder Habanero",
+	"Strandberg Jetstream"
 ]
 
 var body_on_frame_list = [
@@ -1175,7 +1187,8 @@ var sedans_list = [
 	"Zenith Stingray",
 	"Hoshi Orion",
 	"Sochaux Mistral",
-	"Mir Cars Goblin"
+	"Mir Cars Goblin",
+	"Berkshire Burmese"
 ]
 
 var everyman_list = [
@@ -1447,6 +1460,13 @@ var sedans = {
 		"0-100 KM/H: 8.7s", "TOP SPEED: 230 KM/H",
 		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 440 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+
+	"Berkshire Burmese":[
+		"", "Country: UK", "HP: 385", "WEIGHT: 1755 KG",
+		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 515 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
 	"Berkshire Ocelot":[
@@ -2093,6 +2113,7 @@ var car_scene_paths = {
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
 	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
+	"Berkshire Burmese":"res://Cars/jaguar_xj_2010.tscn",
 	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
@@ -3555,6 +3576,7 @@ func car_has_bodykits() -> bool:
 		"Kuro Kitsune",
 		"Schroder Smokescreen",
 		"Berkshire Ocelot",
+		"Berkshire Burmese",
 		"Strandberg Slipstream",
 		"Brutus Picador",
 		"Schroder Blitz",

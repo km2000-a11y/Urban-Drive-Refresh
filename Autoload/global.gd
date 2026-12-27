@@ -10,70 +10,33 @@ var nitro_active := false
 var nitro_timer := 0.0
 
 
-# =========================================================
-# AI DIFFICULTY (0 = Easy, 1 = Normal, 2 = Hard), saved in user://gameplay_settings.cfg
-# =========================================================
 const SETTINGS_PATH := "user://gameplay_settings.cfg"  # own file: Localization rewrites settings.cfg
-var ai_difficulty: int = 1
 
-# Per difficulty: [easy, normal, hard]
-const AI_THROTTLE := [0.9, 1.0, 1.0]        # target-speed multiplier
-const AI_CORNER_SPEED := [0.85, 1.05, 1.12]  # cornering speed multiplier
-const AI_NITRO_CHANCE := [0.3, 1.0, 1.5]    # nitro-use multiplier
+
+# =========================================================
+# HOW TOUGH THE OPPONENTS ARE (the same for everybody)
+# =========================================================
+const AI_THROTTLE := 1.0            # target-speed multiplier
+const AI_CORNER_SPEED := 1.05       # cornering speed multiplier
+const AI_NITRO_CHANCE := 1.0        # nitro-use multiplier
 # How much an AI that leads the player eases off (catch-up help for the player).
-# AI behind the player still speed up the same on every level.
-const AI_LEAD_EASE := [0.25, 0.04, 0.0]
+const AI_LEAD_EASE := 0.04
 # The same for an AI that is getting away (see CarAI.AHEAD_GAP).
-const AI_LEASH := [0.50, 0.42, 0.28]
+const AI_LEASH := 0.42
 # How long opponents defend their place, as a share of CarController.ai_hold_laps.
-const AI_HOLD := [0.55, 1.0, 1.06]
+const AI_HOLD := 1.0
 # How hard opponents behind the player chase (0..1, see CarAI._fight_push()).
-const AI_CHASE := [0.35, 0.8, 1.0]
+const AI_CHASE := 0.8
 # Share of its speed an AI racer keeps when it runs straight into a civilian car.
-const AI_TRAFFIC_HIT_KEPT := [0.70, 0.80, 0.88]
+const AI_TRAFFIC_HIT_KEPT := 0.80
 
 func _ready() -> void:
 	load_settings()
 	ensure_audio_buses()
 
-func set_ai_difficulty(level: int) -> void:
-	ai_difficulty = clampi(level, 0, 2)
-	save_settings()
-
-func ai_throttle_mult() -> float:
-	return AI_THROTTLE[ai_difficulty]
-
-func ai_corner_mult() -> float:
-	return AI_CORNER_SPEED[ai_difficulty]
-
-func ai_nitro_chance() -> float:
-	return AI_NITRO_CHANCE[ai_difficulty]
-
-func ai_lead_ease() -> float:
-	return AI_LEAD_EASE[ai_difficulty]
-
-func ai_leash() -> float:
-	return AI_LEASH[ai_difficulty]
-
-func ai_hold() -> float:
-	return AI_HOLD[ai_difficulty]
-
-func ai_chase() -> float:
-	return AI_CHASE[ai_difficulty]
-
-func ai_traffic_hit_kept() -> float:
-	return AI_TRAFFIC_HIT_KEPT[ai_difficulty]
-
-func save_settings() -> void:
-	var cfg := ConfigFile.new()
-	cfg.load(SETTINGS_PATH)
-	cfg.set_value("gameplay", "ai_difficulty", ai_difficulty)
-	cfg.save(SETTINGS_PATH)
-
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
-		ai_difficulty = clampi(int(cfg.get_value("gameplay", "ai_difficulty", 1)), 0, 2)
 		controls_hint_races = int(cfg.get_value("gameplay", "controls_hint_races", 0))
 		music_volume = int(cfg.get_value("audio", "music", 80))
 		engine_volume = int(cfg.get_value("audio", "engine", 80))

@@ -30,6 +30,7 @@ CARS = {
 "Berkshire Blunt":("jaguar_s_type_r","2003 Jaguar S-Type R"),
 "Berkshire V12-S":("aston_martin_db9","2004 Aston DB9"),
 "Berkshire Mark E":("jaguar_xkr_2008","2008 Jaguar XKR"),
+"Berkshire Burmese":("jaguar_xj_2010","2010 Jaguar XJ 5.0"),
 "Bartoli Cruiser":("maserati_4200_gt","2003 Maserati 4200"),
 "Bartoli Serpent":("alfa_romeo_gt","2006 Alfa Romeo GT 3.2"),
 "Berkshire Tempest":("aston_martin_vanquish","2002 Aston Vanquish"),

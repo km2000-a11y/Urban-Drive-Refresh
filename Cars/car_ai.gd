@@ -24,6 +24,7 @@ const MIN_CORNER_MS := 11.0          # never plan below ~40 km/h, even in hairpi
 const BRAKE_MARGIN := 0.85           # plan with 85% of the car's real braking power
 const ENVELOPE_RANGE := 400.0        # metres of track the braking planner looks at
 const ENVELOPE_POINTS := 14          # max waypoints the planner looks at
+const CAR_HALF_WIDTH := 1.2          # m, with a little to spare
 const REACH_RADIUS := 10.0           # counts a waypoint as reached inside this radius
 const PASS_MAX_DIST := 26.0          # max distance to allow half-plane pass advance (avoids hairpin skips)
 
@@ -89,8 +90,8 @@ const STUCK_SPEED_KMH := 4.0
 const STUCK_TIME := 1.2
 
 ## Up to +25% pace for an AI behind the player. An AI ahead eases off by
-## Global.ai_lead_ease() instead (25% easy, 4% normal, none on hard), and by up
-## to Global.ai_leash() once it is getting away.
+## Global.AI_LEAD_EASE instead, and by up
+## to Global.AI_LEASH once it is getting away.
 ## Set to 0.0 to disable rubber-banding.
 const RUBBER_BAND := 0.25
 
@@ -283,7 +284,7 @@ func update(delta: float) -> void:
 	var speed_ms := speed_kmh / 3.6
 
 	# 1. Speed envelope from upcoming corners
-	var diff_mult := clampf(Global.ai_throttle_mult(), 0.5, 1.1)
+	var diff_mult := clampf(Global.AI_THROTTLE, 0.5, 1.1)
 	var rubber := _rubber_band()
 	var push := _fight_push()
 	car.ai_push = push * (DUEL_PUSH if Modes.mode == "Duel" else 1.0)
@@ -427,7 +428,7 @@ func update(delta: float) -> void:
 		_nitro_roll = randf()
 	_was_straight = straight
 
-	var nitro_mult := clampf(Global.ai_nitro_chance(), 0.0, 2.0)
+	var nitro_mult := clampf(Global.AI_NITRO_CHANCE, 0.0, 2.0)
 	var chance := clampf(lerpf(0.35, 0.9, aggression) * nitro_mult + maxf(rubber, 0.0) * 4.0, 0.0, 1.0)
 	chance *= clampf(1.0 + rubber * 8.0, 0.0, 1.0)      # no nitro while getting away
 	var reserve := 0 if aggression > 0.6 or nitro_mult > 1.0 else 1
@@ -528,7 +529,7 @@ func _corner_speed(k: float) -> float:
 	var w0 := car.turn_speed * _agility() * 0.85
 	var v_steer := r * w0 / (1.0 + r * w0 * 0.55 * 3.6 / 250.0)
 
-	var mult := skill * clampf(Global.ai_corner_mult(), 0.7, 1.2)
+	var mult := skill * clampf(Global.AI_CORNER_SPEED, 0.7, 1.2)
 	return clampf(minf(v_grip, v_steer) * mult, MIN_CORNER_MS, top_ms * 1.2)
 
 
@@ -560,7 +561,7 @@ func _advance_waypoint() -> void:
 		var to := _pos[idx] - my
 		to.y = 0.0
 		var dist := to.length()
-		var reached := dist < REACH_RADIUS
+		var reached := dist < REACH_RADIUS and _way_clear(_pos[(idx + 1) % n])
 		var facing_forward := (-car.transform.basis.z).dot(incoming) > 0.0
 
 		var passed := (
@@ -828,6 +829,19 @@ func _wall_between(from: Vector3, to: Vector3) -> bool:
 	if hit.is_empty() or _is_vehicle(hit.get("collider")):
 		return false
 	return absf((hit.get("normal", Vector3.UP) as Vector3).y) < 0.6   # kerbs/ramps aren't walls
+
+
+## True if the whole width of the car could drive straight to a point. In a tight
+## bend (the first one in Split) a waypoint is "reached" while the inside wall still
+## hides the next one; aiming at that one wedged cars on the corner of the wall.
+func _way_clear(to: Vector3) -> bool:
+	var ahead := to - car.global_position
+	ahead.y = 0.0
+	if ahead.length_squared() < 1.0:
+		return true
+	var side := Vector3(-ahead.z, 0.0, ahead.x).normalized() * CAR_HALF_WIDTH
+	return not _wall_between(car.global_position + side, to + side) \
+			and not _wall_between(car.global_position - side, to - side)
 
 
 ## Average flat normal of the walls the car is touching right now (ZERO if none).
@@ -1281,17 +1295,17 @@ func _rubber_band() -> float:
 	var diff := car.get_race_progress() - _player.get_race_progress()
 	var r := -clampf(diff / span, -1.0, 1.0)
 	if r < 0.0:
-		var ease_off := -r * clampf(Global.ai_lead_ease(), 0.0, RUBBER_BAND)   # ahead of the player
+		var ease_off := -r * clampf(Global.AI_LEAD_EASE, 0.0, RUBBER_BAND)   # ahead of the player
 		var lead := diff / float(_pos.size()) * _loop_len
 		var allowed := maxf(AHEAD_GAP + FIELD_GAP * _between, _planned_lead() + PLAN_SLACK)
 		var away := clampf((lead - allowed) / LEASH_LENGTH, 0.0, 1.0)
-		return -maxf(ease_off, away * Global.ai_leash())
+		return -maxf(ease_off, away * Global.AI_LEASH)
 	return r * RUBBER_BAND
 
 
 ## Metres this car means to be ahead of the player by now (0 once it gives way).
 func _planned_lead() -> float:
-	var until := car.ai_hold_laps * Global.ai_hold()
+	var until := car.ai_hold_laps * Global.AI_HOLD
 	if until <= 0.0 or _pos.is_empty():
 		return 0.0
 	var player_laps := _player.get_race_progress() / float(_pos.size())
@@ -1318,10 +1332,10 @@ func _fight_push() -> float:
 	var hold := 0.0
 	if lead > -HOLD_LOST or Modes.mode == "Duel":     # a lone opponent fights to get back past you
 		# The cars give way one by one, each at its own point in the race.
-		var fade := clampf((car.ai_hold_laps * Global.ai_hold() - player_laps) / 0.08, 0.0, 1.0)
+		var fade := clampf((car.ai_hold_laps * Global.AI_HOLD - player_laps) / 0.08, 0.0, 1.0)
 		hold = fade * clampf((_planned_lead() + HOLD_RAMP * 0.5 - lead) / HOLD_RAMP, 0.0, 1.0)
 	var too_far := -lead - BEHIND_GAP - FIELD_GAP * _between
-	return maxf(hold, Global.ai_chase() * clampf(too_far / CHASE_RAMP, 0.0, 1.0))
+	return maxf(hold, Global.AI_CHASE * clampf(too_far / CHASE_RAMP, 0.0, 1.0))
 
 
 ## Counts the racers between us and the player, for our place in the queue.
