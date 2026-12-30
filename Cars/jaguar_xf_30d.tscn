@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://c3uealo78rk7b"]
 
-[ext_resource type="Script" uid="uid://brnui56g15s80" path="res://Cars/berkshire_ocelot.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://brnui56g15s80" path="res://Cars/berkshire_carbonblower.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
@@ -43,7 +43,7 @@ color_ramp = SubResource("GradientTexture1D_nfu50")
 [sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
 size = Vector2(0.5, 0.5)
 
-[node name="Ocelot" type="CharacterBody3D"]
+[node name="Carbonblower" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_vrity")

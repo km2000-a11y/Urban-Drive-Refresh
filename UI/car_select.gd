@@ -53,8 +53,11 @@ var car_prices := {
 	"Schroder Blitz": 62000,
 	"Eisenach Caracal": 56000,
 	"Kronstadt Viscount": 72000,
-	"Berkshire Ocelot": 76000,
+	"Berkshire Carbonblower": 58000,
 	"Berkshire Burmese": 110000,
+	"Eisenach Formula": 186000,
+	"Brutus Captain": 58000,
+	"Kronstadt Kompressor": 34000,
 	"Strandberg Persian": 88000,
 	"Brutus Mammoth": 90000,
 	"Zenith Stingray": 150000,
@@ -94,7 +97,7 @@ var car_prices := {
 	"Brutus Ambassador": 48000,
 	"Kronstadt Baron": 85000,
 	"Schroder Chancellor": 62000,
-	"Strandberg Admiral": 82000,
+	"Strandberg Admiral": 46000,
 	"Haechi Exodus": 78000,
 	"Kuro Zephyr": 80000,
 	"Schroder Touring": 120000,
@@ -155,8 +158,11 @@ var car_sell_prices := {
 	"Schroder Blitz": 46500,
 	"Eisenach Caracal": 42000,
 	"Kronstadt Viscount": 54000,
-	"Berkshire Ocelot": 57000,
+	"Berkshire Carbonblower": 43500,
 	"Berkshire Burmese": 82500,
+	"Eisenach Formula": 139500,
+	"Brutus Captain": 43500,
+	"Kronstadt Kompressor": 25500,
 	"Strandberg Persian": 66000,
 	"Brutus Mammoth": 67500,
 	"Zenith Stingray": 112500,
@@ -196,7 +202,7 @@ var car_sell_prices := {
 	"Brutus Ambassador": 36000,
 	"Kronstadt Baron": 63750,
 	"Schroder Chancellor": 46500,
-	"Strandberg Admiral": 61500,
+	"Strandberg Admiral": 34500,
 	"Haechi Exodus": 58500,
 	"Kuro Zephyr": 60000,
 	"Schroder Touring": 90000,
@@ -554,6 +560,33 @@ var car_colors = {
 	Color8(236,236,232),  # Ice White
 	Color8(150,136,112)   # Ash Gold
 ],
+"Kronstadt Kompressor":[
+	Color8(20,60,50),  # Tourmaline Green (default)
+	Color8(16,16,18),  # Obsidian Black
+	Color8(182,186,190),  # Brilliant Silver
+	Color8(236,236,230),  # Polar White
+	Color8(26,40,78),  # Azurite Blue
+	Color8(112,22,34),  # Almandine Red
+	Color8(92,96,102)   # Pearl Grey
+],
+"Brutus Captain":[
+	Color8(150,132,100),  # Light Tundra (default)
+	Color8(14,14,16),  # Black
+	Color8(232,230,222),  # Ceramic White
+	Color8(172,176,180),  # Silver Birch
+	Color8(88,24,30),  # Autumn Red
+	Color8(34,46,74),  # True Blue
+	Color8(78,82,84)   # Dark Shadow Grey
+],
+"Eisenach Formula":[
+	Color8(150,20,30),  # Indianapolis Red (default)
+	Color8(16,16,18),  # Carbon Black
+	Color8(176,180,184),  # Silverstone
+	Color8(238,238,236),  # Alpine White
+	Color8(18,52,124),  # Interlagos Blue
+	Color8(70,76,82),  # Space Grey
+	Color8(128,98,64)   # Sepang Bronze
+],
 "Berkshire Burmese":[
 	Color8(30,44,84),     # Indigo (default)
 	Color8(14,14,16),     # Ebony
@@ -564,7 +597,7 @@ var car_colors = {
 	Color8(24,56,42),     # Botanical Green
 	Color8(176,160,130)   # Cashmere
 ],
-"Berkshire Ocelot":[
+"Berkshire Carbonblower":[
 	Color8(88,92,98),     # Lunar Grey (default)
 	Color8(14,14,16),     # Ebony Black
 	Color8(178,180,182),  # Liquid Silver
@@ -1019,12 +1052,12 @@ var car_colors = {
 		Color8(206,164,30)    # Lime Rock Gold
 	],
 	"Strandberg Admiral":[
-		Color8(70,58,50),     # Oyster Brown (default)
-		Color8(18,18,20),     # Black Sapphire
-		Color8(182,186,190),  # Electric Silver
-		Color8(34,46,70),     # Caspian Blue
-		Color8(236,236,232),  # Ice White
-		Color8(196,182,156)   # Seashell
+		Color8(46,66,82),      # Slate Blue (default)
+		Color8(18,18,20),      # Black
+		Color8(182,186,190),   # Silver
+		Color8(196,182,156),   # Ash Gold
+		Color8(236,236,232),   # White
+		Color8(92,20,34)       # Ruby Red
 	],
 	"Kronstadt Baron":[
 		Color8(18,18,20),      # Obsidian Black (default)
@@ -1162,14 +1195,21 @@ var compact_list = [
 ]
 
 var urban_list = [
-	"Berkshire Greyhound",
 	"Strandberg Persian",
+	"Brutus Captain",
 	"Bartoli Serpent",
-	"Berkshire Blunt",
-	"Brutus Matador II",
 	"Kuro Zephyr",
 	"Schroder Habanero",
 	"Strandberg Jetstream"
+]
+
+var four_door_list = [
+	"Berkshire Greyhound",
+	"Brutus Matador II",
+	"Mir Cars Goblin",
+	"Berkshire Blunt",
+	"Zenith Centerback",
+	"Berkshire Carbonblower"
 ]
 
 var body_on_frame_list = [
@@ -1181,14 +1221,12 @@ var body_on_frame_list = [
 ]
 
 var sedans_list = [
-	"Kuro Vault",
 	"Schroder Prince",
-	"Zenith Centerback",
 	"Zenith Stingray",
 	"Hoshi Orion",
 	"Sochaux Mistral",
-	"Mir Cars Goblin",
-	"Berkshire Burmese"
+	"Berkshire Burmese",
+	"Strandberg Admiral"
 ]
 
 var everyman_list = [
@@ -1196,7 +1234,7 @@ var everyman_list = [
 	"Schroder Rally",
 	"Brutus Matador",
 	"Schroder Smokescreen",
-	"Berkshire Siamese"
+	"Kronstadt Kompressor"
 ]
 
 var torque_monsters_list = [
@@ -1206,18 +1244,15 @@ var luxury_boat_list = [
 	"Zenith Diplomat",
 	"Brutus Miami",
 	"Brutus Ambassador",
-	"Berkshire Mocha",
-	"Strandberg Admiral",
-	"Kronstadt Baron",
-	"Schroder Chancellor"
+	"Kuro Vault",
+	"Kronstadt Baron"
 ]
 
 var sports_wagon_list = [
 	"Strandberg Predator",
 	"Strandberg Slipstream",
-	"Brutus Picador",
+	"Berkshire Siamese",
 	"Schroder Blitz",
-	"Eisenach Caracal",
 	"Kronstadt Viscount"
 ]
 
@@ -1251,7 +1286,7 @@ var sport_list = [
 var sport_racing_list = [
 	"Berkshire V12-S",
 	"Bartoli Cruiser",
-	"Berkshire Mark E",
+	"Eisenach Formula",
 	"Berkshire Tempest",
 	"Brutus Venom",
 	"Kestrel Battleaxe"
@@ -1334,8 +1369,8 @@ var compact = {
 	],
 
 	"Berkshire Siamese":[
-		"", "Country: UK", "HP: 231", "WEIGHT: 1595 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 235 KM/H",
+		"", "Country: UK", "HP: 231", "WEIGHT: 1665 KG",
+		"0-100 KM/H: 7.1s", "TOP SPEED: 231 KM/H",
 		"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 279 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
@@ -1469,10 +1504,31 @@ var sedans = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
-	"Berkshire Ocelot":[
-		"", "Country: UK", "HP: 240", "WEIGHT: 1820 KG",
-		"0-100 KM/H: 7.1s", "TOP SPEED: 240 KM/H",
-		"ENGINE: V6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 500 NM",
+	"Berkshire Carbonblower":[
+		"", "Country: UK", "HP: 207", "WEIGHT: 1771 KG",
+		"0-100 KM/H: 8.2s", "TOP SPEED: 229 KM/H",
+		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 435 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kronstadt Kompressor":[
+		"", "Country: Germany", "HP: 193", "WEIGHT: 1390 KG",
+		"0-100 KM/H: 8.1s", "TOP SPEED: 230 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Supercharged", "TORQUE: 280 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Brutus Captain":[
+		"", "Country: USA", "HP: 302", "WEIGHT: 2240 KG",
+		"0-100 KM/H: 7.8s", "TOP SPEED: 200 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 407 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Eisenach Formula":[
+		"", "Country: Germany", "HP: 507", "WEIGHT: 1755 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 305 KM/H",
+		"ENGINE: V10 5.0L", "ASPIRATION: NA", "TORQUE: 520 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1674,10 +1730,10 @@ var luxury_boat = {
 	],
 
 	"Strandberg Admiral":[
-		"", "Country: Sweden", "HP: 304", "WEIGHT: 1817 KG",
-		"0-100 KM/H: 6.7s", "TOP SPEED: 250 KM/H",
-		"ENGINE: L6 3.0L", "ASPIRATION: Turbo", "TORQUE: 440 NM",
-		"TRANSMISSION: FOUR WHEEL DRIVE"
+		"", "Country: Sweden", "HP: 210", "WEIGHT: 1590 KG",
+		"0-100 KM/H: 7.6s", "TOP SPEED: 235 KM/H",
+		"ENGINE: L5 2.5L", "ASPIRATION: Turbo", "TORQUE: 320 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
 }
 
@@ -2005,6 +2061,9 @@ func _ready():
 		$Control/ClassList/UrbanRacers.disabled = \
 			not _class_has_eligible(urban_list)
 
+		$Control/ClassList/FourDoor.disabled = \
+			not _class_has_eligible(four_door_list)
+
 		$Control/ClassList/BodyOnFrame.disabled = \
 			not _class_has_eligible(body_on_frame_list)
 
@@ -2112,7 +2171,10 @@ var car_scene_paths = {
 	"Schroder Blitz":"res://Cars/audi_s4_avant_b5.tscn",
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
-	"Berkshire Ocelot":"res://Cars/jaguar_xf_30d.tscn",
+	"Berkshire Carbonblower":"res://Cars/jaguar_xf_30d.tscn",
+	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
+	"Brutus Captain":"res://Cars/lincoln_aviator.tscn",
+	"Eisenach Formula":"res://Cars/bmw_m5_e60.tscn",
 	"Berkshire Burmese":"res://Cars/jaguar_xj_2010.tscn",
 	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
@@ -2234,7 +2296,7 @@ func _get_filtered_list(raw_list: Array) -> Array:
 	# Road Challenge
 	if GameMode.game_mode == "Road Challenge":
 		var filtered := []
-		var unlock_class: String = "urban" if car_class in ["sports_wagon", "body_on_frame"] else car_class
+		var unlock_class: String = "urban" if car_class in ["sports_wagon", "body_on_frame", "four_door"] else car_class
 
 		for car_name in raw_list:
 			if RoadChallengeSave.unlocked.get(unlock_class, false):
@@ -2510,7 +2572,7 @@ func _on_4x4suv_pressed():
 		return
 
 	car_name = list[car_index]
-	update_car_ui(suv[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 func _on_compact_cars_pressed():
@@ -2521,7 +2583,7 @@ func _on_compact_cars_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(compact[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2533,7 +2595,7 @@ func _on_muscle_cars_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(muscle[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 func _on_urban_racers_pressed():
@@ -2544,7 +2606,7 @@ func _on_urban_racers_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(urban_racers[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2568,7 +2630,7 @@ func _on_sedans_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(sedans[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2580,7 +2642,7 @@ func _on_sport_coupe_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(sport[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2592,7 +2654,7 @@ func _on_supercars_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(supercars[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 func _on_sport_racing_pressed():
@@ -2603,7 +2665,7 @@ func _on_sport_racing_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(sport_racing[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2901,7 +2963,7 @@ func _on_track_cars_pressed():
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(track_cars[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -2917,6 +2979,7 @@ func _update_class_locks():
 		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
 		$Control/ClassList/BodyOnFrame.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
+		$Control/ClassList/FourDoor.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
 		$Control/ClassList/SportsWagons.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
 		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
 		$Control/ClassList/SportsRoadsters.disabled = not RoadChallengeSave.unlocked.get("sports_roadster", false)
@@ -3033,6 +3096,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return everyman_list
 		"urban":
 			return urban_list
+		"four_door":
+			return four_door_list
 		"body_on_frame":
 			return body_on_frame_list
 		"sedans":
@@ -3129,7 +3194,7 @@ const PREVIEW_UPGRADES := Rect2(690, 150, 560, 420)
 const CLASS_BUTTONS := {
 	"suv": "SUV", "body_on_frame": "BodyOnFrame", "muscle": "MuscleCars", "compact": "CompactCars",
 	"lightweight_scouts": "LightweightScouts", "everyman": "Everyman",
-	"luxury_boat": "LuxuryBoats", "sedans": "Sedans", "urban": "UrbanRacers",
+	"luxury_boat": "LuxuryBoats", "sedans": "Sedans", "urban": "UrbanRacers", "four_door": "FourDoor",
 	"sports_wagon": "SportsWagons", "sport": "SportCoupe",
 	"sports_roadster": "SportsRoadsters", "sport_racing": "SportRacing",
 	"supercars": "Supercars", "track_cars": "TrackCars", "special": "TorqueMonsters",
@@ -3173,14 +3238,14 @@ func _restyle() -> void:
 	$MoneyLabel.add_theme_color_override("font_color", Kit.GOLD)
 
 	var classes: VBoxContainer = $Control/ClassList
-	classes.add_theme_constant_override("separation", 4)
+	classes.add_theme_constant_override("separation", 1)
 	_set_rect.call_deferred(classes, Kit.MARGIN, 100, 272, 528)   # once the buttons have their new width
 	for b: Button in classes.get_children():
 		b.clip_text = true
 		b.text = b.text.strip_edges()
 		Kit.style_button(b, 17, false, 4)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(272, 31)
+		b.custom_minimum_size = Vector2(272, 30)
 		b.pressed.connect(_mark_class.bind(b))
 
 	_set_rect($Control/Cars, 340, 74, 568, 50)
@@ -3392,7 +3457,7 @@ func _on_torque_monsters_pressed() -> void:
 	if list.is_empty(): return
 
 	car_name = list[car_index]
-	update_car_ui(torque_monsters[car_name], car_name)
+	update_car_ui(get_base_stats_for(car_name), car_name)
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
@@ -3413,6 +3478,18 @@ func _on_body_on_frame_pressed() -> void:
 	car_class = "body_on_frame"
 
 	var list = _get_filtered_list(body_on_frame_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(get_base_stats_for(car_name), car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
+func _on_four_door_pressed() -> void:
+	car_class = "four_door"
+
+	var list = _get_filtered_list(four_door_list)
 	car_index = 0
 	if list.is_empty(): return
 
@@ -3575,7 +3652,11 @@ func car_has_bodykits() -> bool:
 		"Mir Cars Meridian",
 		"Kuro Kitsune",
 		"Schroder Smokescreen",
-		"Berkshire Ocelot",
+		"Berkshire Carbonblower",
+		"Kronstadt Kompressor",
+		"Brutus Captain",
+		"Eisenach Formula",
+		"Berkshire Siamese",
 		"Berkshire Burmese",
 		"Strandberg Slipstream",
 		"Brutus Picador",

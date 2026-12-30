@@ -6,11 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="9_yftpp"]
-[ext_resource type="ArrayMesh" uid="uid://13k3bgwp1iv0" path="res://Models/Cars/volvo_s80_t6/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" uid="uid://ctglt3urdxxmt" path="res://Models/Cars/volvo_s80_t6/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" uid="uid://dexxv8j21pqp3" path="res://Models/Cars/volvo_s80_t6/kit2.res" id="ud_kit2"]
-[ext_resource type="ArrayMesh" uid="uid://c3vvhtt6feix8" path="res://Models/Cars/volvo_s80_t6/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://bgtu5n3iu57p1" path="res://Models/Cars/Wheels/wheel_multi.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s80_t6/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s80_t6/kit1.res" id="ud_kit1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s80_t6/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_s80_t6/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
@@ -62,28 +62,28 @@ transform = Transform3D(-1.2, 0, -1.88745e-07, 0, 1, 0, 1.81195e-07, 0, -1.25, 0
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(0, -0.0966, 0, 0.1242, 0, 0, 0, 0, 0.09936, -0.0293378, 0.230279, 0.161552)
+transform = Transform3D(0, -0.0897, 0, 0.1188, 0, 0, 0, 0, 0.09504, -0.0283341, 0.224879, 0.165728)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(0, 0.0966, 0, 0.1242, 0, 0, 0, 0, -0.09936, -0.076944, 0.391709, 0.168712)
+transform = Transform3D(0, 0.0897, 0, 0.1188, 0, 0, 0, 0, -0.09504, -0.0779477, 0.386309, 0.172888)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0, -0.0966, 0, 0.1242, 0, 0, 0, 0, 0.09936, 0.256787, 0.273035, 0.56224)
+transform = Transform3D(0, -0.0897, 0, 0.1188, 0, 0, 0, 0, 0.09504, 0.257791, 0.267635, 0.553456)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(0, 0.0966, 0, 0.1242, 0, 0, 0, 0, -0.09936, 0.109818, 0.34908, 0.0931118)
+transform = Transform3D(0, 0.0897, 0, 0.1188, 0, 0, 0, 0, -0.09504, 0.108814, 0.34368, 0.0843278)
 mesh = ExtResource("ud_wheel")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
@@ -112,11 +112,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.223073, -0.0868804, -0.224289)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.21969, -0.117997, -0.228744)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.211061, -0.0868804, -0.22429)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.207679, -0.117997, -0.228744)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

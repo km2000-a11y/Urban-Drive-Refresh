@@ -1,22 +1,22 @@
 extends CarController
 
-# 2009 Jaguar XF 3.0 V6 Diesel (X250): 3.0 L twin-turbo diesel V6, 6-speed automatic, rear-wheel drive.
+# 2008 Jaguar XF 2.7 Diesel (X250): 2.7 L twin-turbo diesel V6, 6-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Berkshire Ocelot"
+var def_car_name := "Berkshire Carbonblower"
 var country := "UK"
-var engine := "V6 3.0L TD"
-var weight_kg := 1820
-var zero_to_hundred_display := 7.1
+var engine := "V6 2.7L TD"
+var weight_kg := 1771
+var zero_to_hundred_display := 8.2
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1820.0
-	horsepower = 240
+	mass = 1771.0
+	horsepower = 207
 	max_rpm = 4800.0
 	idle_rpm = 700.0
-	zero_to_hundred = 7.1
-	top_speed_kmh = 246
+	zero_to_hundred = 8.2
+	top_speed_kmh = 229
 
 	transmission = "Rear wheel drive"
 	has_turbo = true
