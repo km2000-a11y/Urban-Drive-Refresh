@@ -2171,7 +2171,7 @@ var car_scene_paths = {
 	"Schroder Blitz":"res://Cars/audi_s4_avant_b5.tscn",
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
-	"Berkshire Carbonblower":"res://Cars/jaguar_xf_30d.tscn",
+	"Berkshire Carbonblower":"res://Cars/jaguar_xf_27d.tscn",
 	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
 	"Brutus Captain":"res://Cars/lincoln_aviator.tscn",
 	"Eisenach Formula":"res://Cars/bmw_m5_e60.tscn",

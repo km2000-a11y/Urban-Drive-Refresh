@@ -192,7 +192,7 @@ CARS = {
  # 2008 Jaguar XF 2.7d (X250): low nose, long bonnet with a centre bulge, coupe-like arched roof running
  # into a short high boot, lamps with a big inner and small outer round lens, plain barred grille (no
  # badge or mesh oval), chrome blade across the boot between slim lamps, twin pipes.
- "Berkshire Carbonblower":     ("jaguar_xf_30d", "sedan", 4.96, 1.88, 1.44, 2.91, 0.91, 0.70, dict(rho=.90, nose_round=.13, tail_round=.11, nose_top=.51, hood_f=.56, hood_u=.05, hood_ridge=.025, cowl=.64, belt_r=.68,
+ "Berkshire Carbonblower":     ("jaguar_xf_27d", "sedan", 4.96, 1.88, 1.44, 2.91, 0.91, 0.70, dict(rho=.90, nose_round=.13, tail_round=.11, nose_top=.51, hood_f=.56, hood_u=.05, hood_ridge=.025, cowl=.64, belt_r=.68,
         ws=.335, rf=.49, rr=.70, bw=.89, rear_curve=.35, ws_curve=.35, roof_drop=.05, deck=.72, tail_top=.67, nose_pinch=.09, tail_pinch=.08, tumble=.34, flare=.018, waist=.010, side_glass_end=.50,
         wheel="spoke10", tire_w=.27, extras=[("grille_bars", 4, .44, .68, .24), ("exhaust", 2, .32, .07)],
         decals=[F("chrome", peanut((.56, .70, .30, .27), (.82, .73, .24, .20)), 1), F("headlight", peanut((.56, .70, .26, .23), (.82, .73, .20, .16)), 2),
