@@ -62,6 +62,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "Urban Performance Cars"
 
+[node name="FourDoor" type="Button" parent="Control/ClassList"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Four-Door Sports Cars"
+
 [node name="SportsWagons" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
@@ -279,6 +284,7 @@ offset_bottom = 614.0
 [connection signal="pressed" from="Control/ClassList/LuxuryBoats" to="." method="_on_luxury_boats_pressed"]
 [connection signal="pressed" from="Control/ClassList/Sedans" to="." method="_on_sedans_pressed"]
 [connection signal="pressed" from="Control/ClassList/UrbanRacers" to="." method="_on_urban_racers_pressed"]
+[connection signal="pressed" from="Control/ClassList/FourDoor" to="." method="_on_four_door_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportsWagons" to="." method="_on_sports_wagons_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportCoupe" to="." method="_on_sport_coupe_pressed"]
 [connection signal="pressed" from="Control/ClassList/SportsRoadsters" to="." method="_on_sports_roadsters_pressed"]

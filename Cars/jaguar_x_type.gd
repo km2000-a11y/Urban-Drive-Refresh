@@ -1,23 +1,23 @@
 extends CarController
 
-# 2004 Jaguar X-Type 3.0: 3.0 L V6, 5-speed manual, four-wheel drive.
+# 2003 Jaguar X-Type Estate 3.0: 3.0 L V6, 5-speed manual, four-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Berkshire Siamese"
 var country := "UK"
 var engine := "V6 3.0L"
-var weight_kg := 1595
-var zero_to_hundred_display := 6.9
+var weight_kg := 1665
+var zero_to_hundred_display := 7.1
 
 func _ready():
-	# GAMEPLAY STATS — Compact V6 sports sedan
+	# GAMEPLAY STATS — Compact V6 estate
 
-	mass = 1595.0
+	mass = 1665.0
 	horsepower = 231
 	max_rpm = 6800.0
-	zero_to_hundred = 6.6
-	top_speed_kmh = 235
-	turn_speed = 2.65
+	zero_to_hundred = 7.0
+	top_speed_kmh = 231
+	turn_speed = 2.58
 	brake_strength = 11.6
 	lateral_friction = 1.08
 
