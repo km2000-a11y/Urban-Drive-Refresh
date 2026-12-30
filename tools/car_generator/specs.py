@@ -189,7 +189,7 @@ CARS = {
                 F("trim", rrect(0, .18, 1.3, .08, .5)),
                 R("taillight", rrect(.70, .70, .56, .24, .3), 1), R("lit:ffffff", rrect(.84, .70, .09, .09, .2), 2),
                 R("chrome", rrect(0, .70, .46, .035, .3), 1), R("trim", rrect(0, .26, 1.3, .10, .5))])),
- # 2009 Jaguar XF 3.0d (X250): low nose, long bonnet with a centre bulge, coupe-like arched roof running
+ # 2008 Jaguar XF 2.7d (X250): low nose, long bonnet with a centre bulge, coupe-like arched roof running
  # into a short high boot, lamps with a big inner and small outer round lens, plain barred grille (no
  # badge or mesh oval), chrome blade across the boot between slim lamps, twin pipes.
  "Berkshire Carbonblower":     ("jaguar_xf_30d", "sedan", 4.96, 1.88, 1.44, 2.91, 0.91, 0.70, dict(rho=.90, nose_round=.13, tail_round=.11, nose_top=.51, hood_f=.56, hood_u=.05, hood_ridge=.025, cowl=.64, belt_r=.68,

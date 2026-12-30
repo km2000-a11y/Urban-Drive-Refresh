@@ -7,16 +7,16 @@ var def_car_name := "Berkshire Carbonblower"
 var country := "UK"
 var engine := "V6 2.7L TD"
 var weight_kg := 1771
-var zero_to_hundred_display := 8.2
+var zero_to_hundred_display := 7.9
 
 func _ready():
 	# GAMEPLAY STATS
 	mass = 1771.0
-	horsepower = 207
+	horsepower = 205
 	max_rpm = 4800.0
 	idle_rpm = 700.0
-	zero_to_hundred = 8.2
-	top_speed_kmh = 229
+	zero_to_hundred = 7.9
+	top_speed_kmh = 238
 
 	transmission = "Rear wheel drive"
 	has_turbo = true

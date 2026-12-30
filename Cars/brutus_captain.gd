@@ -7,7 +7,7 @@ var def_car_name := "Brutus Captain"
 var country := "USA"
 var engine := "V8 4.6L"
 var weight_kg := 2240
-var zero_to_hundred_display := 7.8
+var zero_to_hundred_display := 6.8
 
 func _ready():
 	# GAMEPLAY STATS

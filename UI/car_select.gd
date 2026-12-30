@@ -1505,8 +1505,8 @@ var sedans = {
 	],
 
 	"Berkshire Carbonblower":[
-		"", "Country: UK", "HP: 207", "WEIGHT: 1771 KG",
-		"0-100 KM/H: 8.2s", "TOP SPEED: 229 KM/H",
+		"", "Country: UK", "HP: 205", "WEIGHT: 1771 KG",
+		"0-100 KM/H: 7.9s", "TOP SPEED: 238 KM/H",
 		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 435 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
@@ -1520,7 +1520,7 @@ var sedans = {
 
 	"Brutus Captain":[
 		"", "Country: USA", "HP: 302", "WEIGHT: 2240 KG",
-		"0-100 KM/H: 7.8s", "TOP SPEED: 200 KM/H",
+		"0-100 KM/H: 6.8s", "TOP SPEED: 225 KM/H",
 		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 407 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
