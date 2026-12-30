@@ -243,7 +243,7 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## Four-Door Sports Cars and the final roster
 - New Car Select class, Four-Door Sports Cars: Berkshire Greyhound, Brutus Matador II, Mir Cars Goblin, Berkshire Blunt, Zenith Centerback and Berkshire Carbonblower. It has its own Amateur championship, the Four-Door Derby, and opens together with Urban in Road Challenge.
-- New cars, each with its own body, seven colours and two body kits: Kronstadt Kompressor (1997 Mercedes C230 Kompressor, 193 hp, rear-wheel drive, 0-100 8.1 s, 230 km/h; 34,000) in Everyman Performance, Brutus Captain (2004 Lincoln Aviator, 4.6 V8, 302 hp, four-wheel drive, 7.8 s, 200 km/h; 58,000) in Urban Performance, and Eisenach Formula (2006 BMW M5, 5.0 V10, 507 hp, rear-wheel drive, 4.7 s, 305 km/h; 186,000) in Sport Racing.
+- New cars, each with its own body, seven colours and two body kits: Kronstadt Kompressor (1997 Mercedes C230 Kompressor, 193 hp, rear-wheel drive, 0-100 7.3 s, 239 km/h; 34,000) in Everyman Performance, Brutus Captain (2004 Lincoln Aviator, 4.6 V8, 302 hp, four-wheel drive, 7.8 s, 200 km/h; 58,000) in Urban Performance, and Eisenach Formula (2006 BMW M5, 5.0 V10, 507 hp, rear-wheel drive, 4.7 s, 305 km/h; 186,000) in Sport Racing.
 - Berkshire Carbonblower (2008 Jaguar XF 2.7 diesel, 207 hp, 8.2 s, 229 km/h; 58,000) replaces the hidden Berkshire Ocelot, with the same body.
 - Berkshire Siamese is now an X-Type Estate 3.0 with a new body and two body kits (7.1 s, 231 km/h), in Sports Wagons. Strandberg Admiral is now a 2004 S80 2.5T with a new body (210 hp, front-wheel drive, 7.6 s, 235 km/h; 46,000, was 82,000), in Executive Cars.
 - Kuro Vault moved to Luxury Boats.

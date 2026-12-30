@@ -1513,7 +1513,7 @@ var sedans = {
 
 	"Kronstadt Kompressor":[
 		"", "Country: Germany", "HP: 193", "WEIGHT: 1390 KG",
-		"0-100 KM/H: 8.1s", "TOP SPEED: 230 KM/H",
+		"0-100 KM/H: 7.3s", "TOP SPEED: 239 KM/H",
 		"ENGINE: L4 2.3L", "ASPIRATION: Supercharged", "TORQUE: 280 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],

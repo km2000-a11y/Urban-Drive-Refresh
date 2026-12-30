@@ -7,7 +7,7 @@ var def_car_name := "Kronstadt Kompressor"
 var country := "Germany"
 var engine := "L4 2.3L Kompressor"
 var weight_kg := 1390
-var zero_to_hundred_display := 8.1
+var zero_to_hundred_display := 7.3
 
 func _ready():
 	# GAMEPLAY STATS
