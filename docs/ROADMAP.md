@@ -93,5 +93,4 @@ Size: **S** = an hour or two, **M** = a session, **L** = several sessions.
 
 ## Later (after the cleanup)
 
-- Music is 82 MB of MP3; OGG would be smaller and loop cleanly.
 - Install the GitHub CLI (`gh`) to switch to pull requests instead of local merges.

@@ -2527,7 +2527,7 @@ func load_preview_car(path: String):
 	else:
 		model_root = car
 
-	model_root.scale = Vector3.ONE * 1.9
+	model_root.scale = Vector3.ONE * 1.5
 	model_root.position = Vector3.ZERO
 
 	# -------------------------
@@ -2595,6 +2595,7 @@ func _process(delta):
 		model_root = preview_car
 
 	model_root.rotate_y(rotation_speed * delta)
+	model_root.position = -(model_root.transform.basis * preview_centre)   # turn on its own middle
 
 # -------------------------
 # CLASS BUTTONS
@@ -2715,7 +2716,7 @@ func _on_sport_racing_pressed():
 
 func _input(event):
 	# Ignore color inputs when no car class is selected (main menu)
-	if upgrade_mode:
+	if upgrade_mode or is_instance_valid(_compare):
 		return
 	if car_class == "":
 		if event.is_action_pressed("car_select_left") or event.is_action_pressed("car_select_right"):
@@ -2770,7 +2771,7 @@ func _build_car_arrows() -> void:
 		b.add_theme_font_size_override("font_size", 34)
 		b.focus_mode = Control.FOCUS_NONE
 		b.size = Vector2(48, 90)
-		b.position = Vector2(PREVIEW.position.x if d < 0 else PREVIEW.end.x - 48, 300)
+		b.position = Vector2(_preview_rect().position.x if d < 0 else _preview_rect().end.x - 48, _preview_rect().get_center().y - 45)
 		b.pressed.connect(switch_car.bind(d))
 		_car_arrows.add_child(b)
 	_car_arrows.visible = false
@@ -3227,7 +3228,8 @@ const Kit = preload("res://UI/menu_kit.gd")
 const HudStyle = preload("res://UI/hud_style.gd")
 const TrackMap = preload("res://UI/track_map.gd")
 
-const PREVIEW := Rect2(340, 180, 568, 340)
+const PREVIEW := Rect2(340, 184, 568, 440)
+const PREVIEW_GARAGE := Rect2(340, 184, 568, 340)   # leaves room for the garage buttons
 const PREVIEW_UPGRADES := Rect2(690, 150, 560, 420)
 # class id in Cars.class_lists -> button in ClassList
 const CLASS_BUTTONS := {
@@ -3324,7 +3326,11 @@ func _restyle() -> void:
 	Kit.style_button($Select, 24, true)
 	_set_rect($Select, 924, 642, 308, 54)
 	Kit.style_button($BackBtn, 20)
-	_set_rect($BackBtn, Kit.MARGIN, 650, 200, 46)
+	_set_rect($BackBtn, Kit.MARGIN, 642, 272, 54)
+	var compare := Kit.button(Localization.translate("compare_cars"), _open_compare, 20)
+	compare.name = "CompareButton"
+	$Control.add_child(compare)
+	_set_rect(compare, 340, 642, 568, 54)
 
 	var camera: Camera3D = $SubViewportContainer/SubViewport/CarPreview/PreviewCamera
 	var env := Environment.new()
@@ -3333,14 +3339,24 @@ func _restyle() -> void:
 	env.ambient_light_energy = 0.6
 	camera.environment = env
 
+func _preview_rect() -> Rect2:
+	if upgrade_mode:
+		return PREVIEW_UPGRADES
+	return PREVIEW_GARAGE if Cars.garage_mode else PREVIEW
+
 func _place_preview() -> void:
-	var r := PREVIEW_UPGRADES if upgrade_mode else PREVIEW
+	var r := _preview_rect()
 	$SubViewportContainer.stretch = true
 	_set_rect($SubViewportContainer, r.position.x, r.position.y, r.size.x, r.size.y)
+	if preview_car:
+		_frame_preview(preview_car)
 
 func _mark_class(button: Button) -> void:
 	for b: Button in $Control/ClassList.get_children():
 		Kit.mark_selected(b, b == button)
+
+const PREVIEW_FILL := 0.76   # share of the preview's width the car takes; lower = smaller car
+var preview_centre := Vector3.ZERO   # middle of the model on the ground plane, in its own space
 
 # Point the camera so every car, from a roadster to an H1, fills the frame while it turns.
 func _frame_preview(car: Node3D) -> void:
@@ -3350,24 +3366,22 @@ func _frame_preview(car: Node3D) -> void:
 	if model == null:
 		model = car
 	var to_model := model.global_transform.affine_inverse()
-	var reach := 0.0   # widest point from the turning axis
-	var low := INF
-	var high := -INF
+	var bounds := AABB()
 	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-		if not mesh.is_visible_in_tree() or mesh.mesh == null:
-			continue
-		var b := to_model * mesh.global_transform * mesh.get_aabb()
-		for i in 8:
-			var p := b.get_endpoint(i)
-			reach = maxf(reach, Vector2(p.x, p.z).length())
-			low = minf(low, p.y)
-			high = maxf(high, p.y)
-	if reach <= 0.0:
+		if mesh.is_visible_in_tree() and mesh.mesh:
+			var b := to_model * mesh.global_transform * mesh.get_aabb()
+			bounds = bounds.merge(b) if bounds.has_surface() else b
+	if not bounds.has_surface():
 		return
+	var centre := bounds.get_center()
+	preview_centre = Vector3(centre.x, 0, centre.z)
+	model.position = -(model.transform.basis * preview_centre)
 	var size_scale := model.global_transform.basis.get_scale().x
-	var middle := model.global_position + Vector3.UP * (low + high) / 2.0 * size_scale
+	var reach := Vector2(bounds.size.x, bounds.size.z).length() / 2.0 * size_scale
+	var middle := preview_holder.global_position + Vector3.UP * centre.y * size_scale
 	var camera: Camera3D = $SubViewportContainer/SubViewport/CarPreview/PreviewCamera
-	var distance := reach * size_scale * 1.75
+	var view := _preview_rect().size
+	var distance := reach / (tan(deg_to_rad(camera.fov / 2.0)) * view.x / view.y * PREVIEW_FILL)
 	camera.global_position = middle + Vector3(0, distance * 0.3, distance)
 	camera.look_at(middle)
 	camera.make_current()
@@ -3416,6 +3430,7 @@ func _build_stat_bars() -> void:
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		bar.add_theme_stylebox_override("fill", bar_fill)
+		bar.add_theme_stylebox_override("background", Kit.box(Kit.BORDER, Color.TRANSPARENT, Color.TRANSPARENT, 0))
 		row.add_child(name_label)
 		row.add_child(bar)
 		bars.add_child(row)
@@ -3425,18 +3440,113 @@ func _stat_ratio(key: String, value: float) -> float:
 	var r: Array = STAT_RANGES[key]
 	return clampf((value - r[0]) / (r[1] - r[0]), 0.04, 1.0)
 
-func _update_stat_bars(cc) -> void:
-	if cc == null or stat_bars.is_empty():
-		return
+func _stat_ratios(cc) -> Dictionary:
 	var drivetrain := 1.0
 	if cc.transmission == "Four wheel drive":
 		drivetrain = 1.08
 	elif cc.transmission == "Rear wheel drive":
 		drivetrain = 0.96
-	stat_bars["speed"].value = _stat_ratio("speed", cc.top_speed_kmh)
-	stat_bars["acceleration"].value = _stat_ratio("acceleration", cc.zero_to_hundred)
-	stat_bars["handling"].value = _stat_ratio("handling", cc.turn_speed * drivetrain)
-	stat_bars["braking"].value = _stat_ratio("braking", cc.brake_strength)
+	return {
+		"speed": _stat_ratio("speed", cc.top_speed_kmh),
+		"acceleration": _stat_ratio("acceleration", cc.zero_to_hundred),
+		"handling": _stat_ratio("handling", cc.turn_speed * drivetrain),
+		"braking": _stat_ratio("braking", cc.brake_strength),
+	}
+
+func _update_stat_bars(cc) -> void:
+	if cc == null or stat_bars.is_empty():
+		return
+	var ratios := _stat_ratios(cc)
+	for key in stat_bars:
+		stat_bars[key].value = ratios[key]
+
+# =========================================================
+# COMPARE
+# A table of the cars on offer (UI/car_compare.gd). Choosing one shows it here.
+# =========================================================
+const CarCompare = preload("res://UI/car_compare.gd")
+var _compare: Control = null
+
+func _open_compare() -> void:
+	if car_class == "" or is_instance_valid(_compare):
+		return
+	_compare = CarCompare.new()
+	_compare.setup(_compare_entries, car_name)
+	_compare.picked.connect(_on_compare_picked)
+	_compare.tree_exited.connect(func(): if is_inside_tree(): $Control/CompareButton.grab_focus())
+	add_child(_compare)
+
+func _on_compare_picked(entry: Dictionary) -> void:
+	_compare.queue_free()
+	if entry.class_id != car_class:
+		$Control/ClassList.get_node(CLASS_BUTTONS[entry.class_id]).pressed.emit()
+	var index := _get_filtered_list(get_list_for_class(car_class)).find(entry.name)
+	if index >= 0:
+		switch_car(index - car_index)
+
+func _compare_entries(all_classes: bool) -> Array:
+	var entries := []
+	var seen := {}
+	var open_class := car_class   # _get_filtered_list() reads it
+	for class_id: String in (CLASS_BUTTONS.keys() if all_classes else [open_class]):
+		var button: Button = $Control/ClassList.get_node_or_null(CLASS_BUTTONS.get(class_id, "-"))
+		if all_classes and (button == null or button.disabled or not button.visible):
+			continue
+		car_class = class_id
+		for car: String in _get_filtered_list(get_list_for_class(class_id)):
+			var cc: CarController = null if seen.has(car) else _car_stats(car)
+			if cc == null:
+				continue
+			seen[car] = true
+			var e := _stat_ratios(cc)
+			e["overall"] = (e.speed + e.acceleration + e.handling + e.braking) / 4.0
+			var mph: bool = SpeedSettings.SPEED_UNIT == "mph"
+			e["text"] = {
+				"overall": "%.1f" % (e.overall * 10.0),
+				"speed": "%d MPH" % int(_kmh_to_mph(cc.top_speed_kmh)) if mph else "%d %s" % [int(cc.top_speed_kmh), Localization.translate("kmh")],
+				"acceleration": "%.1f s" % cc.zero_to_hundred,
+				"handling": "%.1f" % (e.handling * 10.0),
+				"braking": "%.1f" % (e.braking * 10.0),
+			}
+			e["name"] = car
+			e["class_id"] = class_id
+			e["class_label"] = button.text if button else ""
+			entries.append(e)
+			cc.free()
+	car_class = open_class
+	return entries
+
+# Nodes base_car.gd looks up with @onready; empty stand-ins are enough to read the figures.
+const CAR_NODES := [
+	"ModelRoot/WheelHolder", "ModelRoot/WheelHolder3", "RevPlayer", "BrakePlayer",
+	"CrashPlayer", "SkidPlayer", "ForwardRef", "Exhaust/GPUParticles3D",
+]
+
+# A car's figures, upgrades included, without loading its 3D model. Free it after use.
+func _car_stats(car: String) -> CarController:
+	for dependency in ResourceLoader.get_dependencies(car_scene_paths.get(car, "")):
+		var path := dependency.get_slice("::", dependency.get_slice_count("::") - 1)
+		if not path.ends_with(".gd"):
+			continue
+		var script := load(path) as GDScript
+		var base := script.get_base_script() if script else null
+		if base != CarController:
+			continue
+		var cc: CarController = script.new()
+		for node_path in CAR_NODES:
+			var parent: Node = cc
+			for part: String in node_path.split("/"):
+				var child := parent.get_node_or_null(part)
+				if child == null:
+					child = Node.new()
+					child.name = part
+					parent.add_child(child)
+				parent = child
+		cc._ready()          # only the car's own _ready(), which sets its figures
+		cc.car_name = car
+		cc.apply_stats()
+		return cc
+	return null
 
 func _update_live_stats(cc):
 
