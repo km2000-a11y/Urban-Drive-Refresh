@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://3amcud48scsm"
+path="res://.godot/imported/Four on the Grid.ogg-6f0997a26cea942f07560c70071f7118.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Music/Four on the Grid.ogg"
+dest_files=["res://.godot/imported/Four on the Grid.ogg-6f0997a26cea942f07560c70071f7118.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

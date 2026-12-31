@@ -26,10 +26,10 @@ def drops(s, *sections, level=-24):
 def four_on_the_grid():
     """Menu. Brief: relaxed, bass-heavy electro-funk for picking a car with friends. D dorian."""
     s = Song(135, 64, swing=.12)
-    s.track("kick", -17); s.track("snare", -20, verb=.18); s.track("hats", -29, pan=.15); s.track("perc", -28, pan=-.3, echo=.25)
+    s.track("kick", -17); s.track("snare", -20, verb=.18); s.track("hats", -33, pan=.15); s.track("perc", -28, pan=-.3, echo=.25)
     s.track("bass", -18, duck=.45); s.track("keys", -23, verb=.3, echo=.12, duck=.2, hp=160); s.track("pad", -28, verb=.4, duck=.35, hp=200)
     s.track("lead", -20.5, echo=.3, verb=.22, hp=250); s.track("bell", -25, pan=.25, echo=.4, verb=.3)
-    drops(s, 1, 3, 5, 6, level=-27)
+    drops(s, 1, 3, 5, 6, level=-30)
 
     s.beat("kick", "kick", "X.....x...x..... X..x......x....x", span(1, 2, 3, 5, 6, 7, step=2))
     s.beat("kick", "kick", "X...............", span(0, 4, step=2))
@@ -68,10 +68,10 @@ def four_on_the_grid():
 def hot_tarmac():
     """Race. Brief: rubbery, cheeky street funk over a house beat. F minor."""
     s = Song(128, 64, swing=.16)
-    s.track("kick", -16); s.track("snare", -19.5, verb=.15); s.track("hats", -28, pan=-.12); s.track("perc", -27, pan=.35, echo=.2)
+    s.track("kick", -16); s.track("snare", -19.5, verb=.15); s.track("hats", -32, pan=-.12); s.track("perc", -27, pan=.35, echo=.2)
     s.track("bass", -16.5, duck=.5); s.track("organ", -23, pan=-.2, echo=.18, verb=.2, duck=.3, hp=180)
     s.track("voice", -20, echo=.25, verb=.15, hp=150); s.track("stab", -23, pan=.2, verb=.25, echo=.15); s.track("pad", -29, verb=.4, duck=.5, hp=200)
-    drops(s, 1, 2, 4, 6, level=-25)
+    drops(s, 1, 2, 4, 6, level=-28)
 
     s.beat("kick", "kick", "X...X...X...X...", span(1, 2, 3, 5, 6, 7)); s.beat("kick", "kick", "X...X...X...X.x.", span(0))
     s.beat("kick", "boom", "X.........x.....", span(4))
@@ -103,10 +103,10 @@ def hot_tarmac():
 def mango_boulevard():
     """Race. Brief: sunny mambo meets house: montuno piano, brass, congas. G dorian."""
     s = Song(132, 64)
-    s.track("kick", -17.5); s.track("snare", -21.5, verb=.2); s.track("hats", -28, pan=.1); s.track("conga", -21.5, pan=-.25, verb=.12)
+    s.track("kick", -17.5); s.track("snare", -21.5, verb=.2); s.track("hats", -32, pan=.1); s.track("conga", -21.5, pan=-.25, verb=.12)
     s.track("bell", -26, pan=.35, verb=.15); s.track("bass", -17, duck=.35); s.track("piano", -20, verb=.18, duck=.15, hp=170)
     s.track("brass", -19, verb=.25, echo=.1, hp=180); s.track("solo", -20.5, pan=.1, verb=.25, echo=.25); s.track("pad", -30, verb=.4, duck=.4, hp=220)
-    drops(s, 1, 3, 5, 6, level=-26)
+    drops(s, 1, 3, 5, 6, level=-29)
 
     s.beat("kick", "kick", "X...X...X...X...", span(1, 2, 3, 5, 6, 7)); s.beat("kick", "kick", "X.....x...x.....", span(4))
     s.beat("snare", "clap", "....x.......x...", span(1, 2, 3, 5, 6)); s.beat("snare", "timbale", "X.xx.x.xx.X.xxXX", last(0, 1, 2, 4, 5))
@@ -139,10 +139,10 @@ def mango_boulevard():
 def kick_the_kerb():
     """Race. Brief: big-beat block party: heavy breakbeat, scratches, robot shouts. E minor."""
     s = Song(124, 56, swing=.1)
-    s.track("kick", -15.5); s.track("snare", -18, verb=.14); s.track("hats", -27, pan=.12); s.track("scratch", -23.5, pan=-.3, echo=.12)
+    s.track("kick", -15.5); s.track("snare", -18, verb=.14); s.track("hats", -31, pan=.12); s.track("scratch", -23.5, pan=-.3, echo=.12)
     s.track("bass", -17, duck=.35); s.track("organ", -21.5, pan=.18, verb=.18, hp=170); s.track("voice", -20.5, echo=.28, verb=.12, hp=140)
     s.track("lead", -20.5, echo=.2, verb=.15, hp=200); s.track("guitar", -24, verb=.1, hp=150)
-    drops(s, 1, 2, 4, 5, level=-25)
+    drops(s, 1, 2, 4, 5, level=-28)
 
     s.beat("kick", "boom", "X.x.......x..x.. X......x..x.....", span(1, 2, 3, 5, 6, step=2)); s.beat("kick", "boom", "X.........x.....", span(4))
     s.beat("kick", "kick", "X...............", [4, 5, 6])
@@ -173,10 +173,10 @@ def kick_the_kerb():
 def steel_overpass():
     """Race. Brief: fast electronic metal: palm-muted riffs, double kick, screaming lead. D minor."""
     s = Song(156, 80)
-    s.track("kick", -17); s.track("snare", -18, verb=.16); s.track("hats", -26.5, pan=.15); s.track("tom", -21, verb=.15)
+    s.track("kick", -17); s.track("snare", -18, verb=.16); s.track("hats", -30.5, pan=.15); s.track("tom", -21, verb=.15)
     s.track("bass", -20, duck=.25); s.track("chug", -18.5, verb=.05, hp=70); s.track("guitar", -18, verb=.08, hp=80)
     s.track("solo", -18.5, echo=.28, verb=.22, hp=250); s.track("synth", -24, echo=.2, verb=.2, duck=.3, hp=250); s.track("pad", -28, verb=.4, hp=200)
-    drops(s, 1, 3, 5, 6, 8, level=-24)
+    drops(s, 1, 3, 5, 6, 8, level=-27)
 
     s.beat("kick", "rock", "X..xx.x.X..xx.x. X..xx.x.X.xxxxxx", span(1, 2, 5, 9, step=2)); s.beat("kick", "rock", "xxxxxxxxxxxxxxxx", span(4, 7), .85)
     s.beat("kick", "rock", "X.....x.x.x.....", span(3, 8)); s.beat("kick", "rock", "X...............", span(0, 6))
@@ -211,10 +211,10 @@ def steel_overpass():
 def scrapyard_carnival():
     """Race. Brief: tribal drums on scrap metal over drum and bass. C# minor pentatonic."""
     s = Song(168, 80)
-    s.track("kick", -17); s.track("snare", -19, verb=.12); s.track("hats", -28, pan=-.1); s.track("toms", -17.5, verb=.2); s.track("metal", -22, pan=.3, verb=.25, echo=.15)
+    s.track("kick", -17); s.track("snare", -19, verb=.12); s.track("hats", -32, pan=-.1); s.track("toms", -17.5, verb=.2); s.track("metal", -22, pan=.3, verb=.25, echo=.15)
     s.track("conga", -23.5, pan=-.35, verb=.15); s.track("bass", -17, duck=.4); s.track("mallet", -20, pan=.08, echo=.25, verb=.2)
     s.track("chant", -21, verb=.4, echo=.15, hp=130); s.track("pad", -27, verb=.5, duck=.3, hp=140); s.track("stab", -23.5, pan=-.15, verb=.25, echo=.2, hp=200)
-    drops(s, 1, 2, 4, 6, 8, level=-25)
+    drops(s, 1, 2, 4, 6, 8, level=-28)
 
     s.beat("kick", "kick", "X.........x..... X.x.......x.....", span(2, 3, 4, 6, 7, 8, step=2)); s.beat("kick", "boom", "X...............", span(0, 1, 5, 9, step=2))
     s.beat("snare", "snare", "....X..o.o..X..o", span(2, 3, 4, 6, 7, 8)); s.beat("snare", "snare", "x.xxx.xxx.xxXXXX", last(1, 5), .8); s.beat("snare", "rim", "...x..x...x..x..", span(1, 5, 9))
@@ -241,10 +241,10 @@ def scrapyard_carnival():
 def neon_claws():
     """Race. Brief: prowling electro: acid lines, big saw hook, stop-start beat. F# minor."""
     s = Song(142, 72)
-    s.track("kick", -16); s.track("snare", -19.5, verb=.15); s.track("hats", -27, pan=.1); s.track("perc", -27, pan=-.35, echo=.3)
+    s.track("kick", -16); s.track("snare", -19.5, verb=.15); s.track("hats", -31, pan=.1); s.track("perc", -27, pan=-.35, echo=.3)
     s.track("bass", -18, duck=.6); s.track("acid", -21, pan=-.1, echo=.15, duck=.35, hp=140); s.track("arp", -24.5, pan=.2, echo=.35, verb=.2, duck=.3, hp=250)
     s.track("lead", -18.5, echo=.28, verb=.22, duck=.15, hp=220); s.track("pad", -25.5, verb=.4, duck=.6, hp=180); s.track("voice", -22, echo=.3, verb=.2)
-    drops(s, 1, 2, 3, 5, 7, level=-24)
+    drops(s, 1, 2, 3, 5, 7, level=-27)
 
     s.beat("kick", "kick", "X...X...X...X...", span(1, 3, 5, 7)); s.beat("kick", "kick", "X..x..x...x.x... X..x..x...x...x.", span(2, 6, 8, step=2)); s.beat("kick", "boom", "X...............", span(0, 4, step=2))
     s.beat("snare", "clap", "....X.......X...", span(1, 2, 3, 5, 6, 7, 8)); s.beat("snare", "snare", "....x.......x..o", span(2, 3, 6, 7), .7)
