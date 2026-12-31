@@ -168,7 +168,8 @@ func _slot(gear: int) -> Vector2:
 func _change_gear(delta: float) -> void:
 	var target := _slot(_gear)
 	var in_gear := _lever_at.is_equal_approx(target)
-	if in_gear and _gear_now() != _gear:
+	# Only when you change gear yourself: in automatic both hands stay on the wheel.
+	if in_gear and (car as CarController).mechanical and _gear_now() != _gear:
 		_gear = _gear_now()
 		target = _slot(_gear)
 		in_gear = false
