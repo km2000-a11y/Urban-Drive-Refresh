@@ -140,11 +140,12 @@ def roof_rails(car, mb, crossbars=False, tag="chrome"):
     def roof_y(u):
         return car._gh_roof(u) + p.get("roof_crown", 0.025) * H * 0.7
     x = 0.36 * W
+    h, th = p.get("rail_h", 0.035) * H, p.get("rail_t", 0.03)          # height above the roof, thickness
     pts = [(u0 + (u1 - u0) * t) for t in np.linspace(0, 1, 6)]
     for a, b in zip(pts, pts[1:]):
-        beam(mb, (x, roof_y(a) + 0.035 * H, a), (x, roof_y(b) + 0.035 * H, b), 0.03 * W, 0.03 * H, tag, 600)
+        beam(mb, (x, roof_y(a) + h, a), (x, roof_y(b) + h, b), th * W, th * H, tag, 600)
     for u in (u0 + 0.02 * L, u1 - 0.02 * L):
-        beam(mb, (x, roof_y(u), u), (x, roof_y(u) + 0.035 * H, u), 0.03 * W, 0.02 * L, tag, 610)
+        beam(mb, (x, roof_y(u), u), (x, roof_y(u) + h, u), th * W, 0.02 * L, tag, 610)
     if crossbars:
         for t in (0.25, 0.6, 0.9):
             u = u0 + (u1 - u0) * t
@@ -325,6 +326,18 @@ def lightbar(car, mb, left="ff1a1a", right="1a4dff"):
 def pushbar(car, mb):
     bullbar(car, mb, tag="trim", uprights=True)
 
+def front_bumper(car, mb, tag="trim", slats=0, slat_tag="col:8d9196", slat_w=0.40):
+    """plain full-width bumper across the lower half of the nose, with optional grille slats between the lamps."""
+    L, H, W = car.L, car.H, car.W
+    _, _, lo, hi = car.cap_frame(True)
+    hw = car.half_w(0.004 * L)
+    y0, y1 = lo + 0.10 * (hi - lo), lo + 0.36 * (hi - lo)
+    box(mb, (0.0, y0, -0.022 * L), (hw * 0.97, y1, 0.02 * L), tag, 670, open_x0=True)
+    beam(mb, (hw * 0.96, 0.5 * (y0 + y1), -0.012 * L), (car.half_w(0.05 * L) + 0.004 * W, 0.5 * (y0 + y1), 0.05 * L), 0.022 * W, y1 - y0, tag, 672)
+    for i in range(slats):
+        y = lo + (0.46 + 0.36 * (i + 0.5) / slats) * (hi - lo)
+        box(mb, (0.0, y - 0.008 * H, -0.006 * L), (slat_w * hw, y + 0.008 * H, 0.004 * L), slat_tag, 674 + i, open_x0=True)
+
 def push_bumper(car, mb, tag="trim"):
     """slim police push bumper between the headlamps (right half; mirrored)."""
     L, H, W = car.L, car.H, car.W
@@ -364,6 +377,7 @@ def build_kit(car, items):
         elif k == "roll_hoop": roll_hoops(car, right, *a)
         elif k == "lightbar": lightbar(car, full_extra)
         elif k == "pushbar": pushbar(car, right)
+        elif k == "front_bumper": front_bumper(car, right, *a)
         else: raise ValueError(k)
     full = MB(); full.extend(right); full.extend(right.mirrored_x()); full.extend(full_extra)
     return full

@@ -1,26 +1,16 @@
 [gd_scene load_steps=25 format=3 uid="uid://c1c8cpynqamkv"]
 
 [ext_resource type="Script" uid="uid://cjknvqs0siy0c" path="res://Cars/shelby_gt500_1968.gd" id="1_madci"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_1hchx"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_1hchx"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_madci"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_q2nk6"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_vclxy"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_classic.res" id="ud_wheel"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/kit1.res" id="ud_kit1"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/kit2.res" id="ud_kit2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_gt500_1967/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://8hgdqm3ico0g" path="res://Models/Cars/Wheels/wheel_classic.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0.501961, 1)
@@ -208,12 +198,12 @@ visible = false
 mesh = ExtResource("ud_kit2")
 
 [node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.585, 0, 0.585, 0, -0.585, 0, 0, 0.353801, 0.162264, 0.624517)
+transform = Transform3D(0, 0, 0.585, 0, 0.585, 0, -0.585, 0, 0, 0.364097, 0.162264, 0.624517)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_xneao")
 
 [node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.585, 0, 0.585, 0, 0.585, 0, 0, -0.353802, 0.162264, 0.624517)
+transform = Transform3D(0, 0, -0.585, 0, 0.585, 0, 0.585, 0, 0, -0.364098, 0.162264, 0.624517)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_xneao")
 
@@ -223,22 +213,22 @@ material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_xneao")
 
 [node name="Decal4" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.585, 0, 0.585, 0, -0.585, 0, 0, 0.351803, 0.0871286, 0.590317)
+transform = Transform3D(0, 0, 0.585, 0, 0.585, 0, -0.585, 0, 0, 0.362099, 0.0871286, 0.590317)
 material_override = SubResource("StandardMaterial3D_udes4")
 mesh = SubResource("TextMesh_18hds")
 
 [node name="Decal5" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.585, 0, 0.585, 0, 0.585, 0, 0, -0.351803, 0.0871286, 0.590317)
+transform = Transform3D(0, 0, -0.585, 0, 0.585, 0, 0.585, 0, 0, -0.362099, 0.0871286, 0.590317)
 material_override = SubResource("StandardMaterial3D_udes4")
 mesh = SubResource("TextMesh_18hds")
 
 [node name="Decal6" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.2925, 0, 0.2925, 0, -0.2925, 0, 0, 0.346633, 0.240465, 1.05691)
+transform = Transform3D(0, 0, 0.2925, 0, 0.2925, 0, -0.2925, 0, 0, 0.356929, 0.240465, 1.05691)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_6lxgw")
 
 [node name="Decal7" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.2925, 0, 0.2925, 0, 0.2925, 0, 0, -0.346634, 0.240465, 1.05691)
+transform = Transform3D(0, 0, -0.2925, 0, 0.2925, 0, 0.2925, 0, 0, -0.35693, 0.240465, 1.05691)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_6lxgw")
 

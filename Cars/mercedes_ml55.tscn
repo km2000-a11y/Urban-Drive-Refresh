@@ -199,17 +199,17 @@ mesh = ExtResource("ud_shell")
 mesh = ExtResource("ud_details")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.190451, 0.296687, 1.02424)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.190451, 0.296685, 1.02424)
 script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.238784, 0.296687, 1.02424)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.238784, 0.296685, 1.02424)
 script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.238784, 0.296687, 1.02424)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.238784, 0.296685, 1.02424)
 script = ExtResource("6_sk45h")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.190451, 0.296687, 1.02424)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.190451, 0.296685, 1.02424)
 script = ExtResource("6_sk45h")
