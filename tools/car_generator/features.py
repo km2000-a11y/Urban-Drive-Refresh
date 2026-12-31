@@ -419,9 +419,9 @@ def details(car, mb):
     yh = car.surf_q(uh, 2.45)[1]                            # every handle sits at the height of the front one
     for i, u in enumerate(ends):
         u1, u0 = u - 0.013 * L, u - 0.047 * L
-        car.patch(mb, (u0 - 0.003 * L) / L, (u1 + 0.003 * L) / L, lambda t, u0=u0, u1=u1: tuple(car.s_at_y(u0 + (u1 - u0) * t, yh + d * H) for d in (-0.017, 0.015)), "trim", eps=0.006, nu=2)
-        a, b = (np.array([car.x_at_y(v, yh) + 0.007 * W, yh, v]) for v in (u0, u1))
-        beam(mb, a, b, 0.012 * W, 0.015 * H, tag, 1000 + 10 * i)
+        flat_plate(car, mb, u0 - 0.003 * L, u1 + 0.003 * L, yh - 0.017 * H, yh + 0.015 * H, 0.004 * W, "trim", 990 + i)
+        x0, x1 = plate_x(car, u0, u1, yh, yh)
+        beam(mb, (x0 + 0.008 * W, yh, u0), (x1 + 0.008 * W, yh, u1), 0.012 * W, 0.015 * H, tag, 1000 + 10 * i)
     # ---- bonnet and boot lid
     h0, h1 = (p["hood_u"] + 0.012) * L, (p["ws"] - 0.012) * L
     strip(h0, h1, 4.10, 4.20, nu=10)
@@ -439,15 +439,29 @@ def details(car, mb):
         va, vb = (p["ws"] + 0.012) * L, (p["ws"] + 0.030) * L
         beam(mb, (0.05 * W, car._gh_roof(va) + 0.016 * H, va), (0.29 * W, car._gh_roof(vb) + 0.004 * H, vb), 0.008 * L, 0.008 * H, "trim", 1050)
 
+def plate_x(car, u0, u1, y0, y1):
+    """x at both ends of a flat plate that touches the body side without sinking into it"""
+    ys = (y0, 0.5 * (y0 + y1), y1)
+    a, b, m = (max(car.x_at_y(u, y) for y in ys) for u in (u0, u1, 0.5 * (u0 + u1)))
+    bulge = max(0.0, m - 0.5 * (a + b))
+    return a + bulge, b + bulge
+
+def flat_plate(car, mb, u0, u1, y0, y1, out, tag, isl):
+    """one flat rectangle standing just off the body side: stays straight where the body curves over an arch"""
+    x0, x1 = plate_x(car, u0, u1, y0, y1)
+    mb.quad((x0 + out, y0, u0), (x0 + out, y1, u0), (x1 + out, y1, u1), (x1 + out, y0, u1), tag, island=isl)
+
 def fuel_flap(car, mb):
     """outline of the filler flap on the right rear wing only (full mesh)."""
     L, H = car.L, car.H
-    u0, u1, w = car.ur + 0.30 * car.Ra, car.ur + 0.30 * car.Ra + 0.034 * L, 0.0024 * L
+    u0, u1, w = car.ur + 0.30 * car.Ra, car.ur + 0.30 * car.Ra + 0.034 * L, 0.0030 * L
     if u1 > 0.955 * L: return
     yt = car.surf_q(u0, 2.8)[1]; yl = yt - 0.085 * H
     if car.surf_q(u0, 0.6)[1] > yl or car.surf_q(u1, 2.8)[1] < yt - 0.02 * H: return          # no room above the arch
-    for a, b, ya, yb in ((u0, u0 + w, yl, yt), (u1 - w, u1, yl, yt), (u0, u1, yl, yl + 0.008 * H), (u0, u1, yt - 0.008 * H, yt)):
-        car.patch(mb, a / L, b / L, lambda v, a=a, b=b, ya=ya, yb=yb: (car.s_at_y(a + (b - a) * v, ya), car.s_at_y(a + (b - a) * v, yb)), "trim", eps=0.005, nu=1)
+    x0, x1 = plate_x(car, u0, u1, yl, yt)
+    def at(u, y): return (x0 + (x1 - x0) * (u - u0) / (u1 - u0) + 0.004 * car.W, y, u)
+    for a, b, ya, yb in ((u0, u0 + w, yl, yt), (u1 - w, u1, yl, yt), (u0, u1, yl, yl + 0.010 * H), (u0, u1, yt - 0.010 * H, yt)):
+        mb.quad(at(a, ya), at(a, yb), at(b, yb), at(b, ya), "trim", island=1045)
 
 def shark_fin(car, mb, tag="paint"):
     """little aerial fin at the back of the roof (full mesh)."""

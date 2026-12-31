@@ -210,8 +210,8 @@ CARS = {
  # 2009 Jaguar XF 2.7d (X250): the modern one. High waist, blunt nose, coupe roof over four doors, slim lamps swept back onto
  # the wings, a vent behind each front wheel and slim tail lamps joined by a bright blade. Own face: wide low trapezoid
  # intake with one blade across it; no upright mesh grille, no badge.
- "Berkshire Carbon":     ("jaguar_xf_27d", "sedan", 4.96, 1.88, 1.46, 2.91, 0.91, 0.74, dict(rho=.52, tumble=.33, ws=.335, rf=.485, rr=.70, bw=.905, ws_curve=.38, rear_curve=.16, roof_drop=.055, roof_crown=.02, side_glass_end=.50, nose_top=.575, hood_f=.635, hood_u=.05, hood_ridge=.03, cowl=.69, belt_r=.745,
-        deck=.795, tail_top=.755, nose_round=.12, tail_round=.09, nose_pinch=.11, tail_pinch=.07, flare=.028, flare_r=1.3, waist=.014, frame_tag="chrome", glass_top=.90, chin="paint", dark_rocker=True, wheel="spoke10", tire_w=.30,
+ "Berkshire Carbon":     ("jaguar_xf_27d", "sedan", 4.96, 1.88, 1.46, 2.91, 0.91, 0.74, dict(rho=.52, tumble=.33, ws=.335, rf=.485, rr=.70, bw=.905, ws_curve=.38, rear_curve=.16, roof_drop=.055, roof_crown=.02, side_glass_end=.50, nose_top=.555, hood_f=.61, hood_u=.05, hood_ridge=.03, cowl=.67, belt_r=.715,
+        deck=.765, tail_top=.73, nose_round=.12, tail_round=.09, nose_pinch=.11, tail_pinch=.07, flare=.028, flare_r=1.3, waist=.014, frame_tag="chrome", glass_top=.90, chin="paint", dark_rocker=True, wheel="spoke10", tire_w=.30,
         extras=[("exhaust", 2, .33, .08), "fin"],
         decals=[F("trim", [(.47, .655), (.97, .69), (.985, .86), (.80, .845), (.50, .735)], 1), F("headlight", [(.50, .67), (.95, .705), (.965, .845), (.81, .83), (.525, .725)], 2), F("col:20242a", ellipse(.66, .745, .11, .075, 14), 3), F("lit:ffffff", ellipse(.66, .745, .075, .05, 12), 4), F("col:20242a", ellipse(.83, .775, .12, .085, 14), 3), F("lit:ffffff", ellipse(.83, .775, .08, .057, 12), 4),
                 N("trim", .085, (.69, .86), (.93, .99)), N("headlight", .076, (.705, .845), (.93, .975)), N("lit:e0861c", .030, (.705, .74), (.78, .81)),
@@ -1077,3 +1077,46 @@ CARS.update({
                 *_checks(("col:1d4fc4", "col:f0dc14"), .05, .23, 6),
                 R("taillight", [(.74, .42), (.95, .42), (.95, .95), (.78, .95)], 1), R("lit:ff5a4a", rrect(.865, .82, .10, .18, .3), 2), R("lit:ffffff", rrect(.85, .50, .12, .08, .3), 2), R("trim", rrect(0, .20, 1.4, .13, .4), 1)])),
 })
+
+# ---------------------------------------------------------------- lamps that reach the edge of the nose carry on round the corner
+def _wrap_lamps():
+    boxy = ("box_suv", "suv", "pickup", "box_sedan")
+    for n, c in list(CARS.items()):
+        ov = c[8]; dec = ov["decals"] if "decals" in ov else spec_decals(c[1], ov)
+        if any(d[0] == "corner" and d[2] for d in dec): continue
+        if any(d[0] == "patch" and d[2] < .03 and (d[1] == "headlight" or d[1].startswith("lit:")) for d in dec): continue
+        best = None
+        for d in dec:
+            if d[0] != "cap" or not d[2] or d[1] != "headlight": continue
+            xs, ys = [q[0] for q in d[3]], [q[1] for q in d[3]]
+            edge = [q[1] for q in d[3] if q[0] > max(xs) - .06]
+            if max(xs) < .86 or max(edge) - min(edge) < .55 * (max(ys) - min(ys)): continue      # inboard or round lamps stay on the nose
+            if best is None or max(xs) > best[0]: best = (max(xs), min(edge), max(edge))
+        if not best: continue
+        _, lo, hi = best; h = hi - lo; ln = .026 if c[1] in boxy else .046
+        k = .06 if c[1] in boxy else .42                                                          # how far it tapers towards the back
+        far = (min(lo + k * h + (0 if c[1] in boxy else .10), .90), min(hi + (.01 if c[1] in boxy else .08), .97))
+        CARS[n] = c[:8] + ({**ov, "decals": list(dec) + [N("trim", ln + .007, (lo - .015, hi + .015), (far[0] - .01, far[1] + .015)), N("headlight", ln, (lo, hi), far)]},)
+_wrap_lamps()
+
+# ---------------------------------------------------------------- four-door proportions
+def _four_door_stance():
+    """Put the cabin where a real one sits: screen base about 0.55 m behind the front axle, boot starting about 0.45 m
+    behind the rear axle, and the middle pillar half way along the doors. Moves are capped so each car keeps its own shape."""
+    for n, c in list(CARS.items()):
+        _, arch, L, W, H, WB, FO, D, ov = c
+        p = {**BASE, **ARCH[arch], **ov}
+        if not p.get("bpillar") or p.get("doors", 4) != 4: continue
+        new = dict(ov)
+        ws = max(p["ws"] - .045, min(p["ws"], (FO + .55) / L)); new["ws"] = ws
+        new["rf"] = p["rf"] - min(.055, 1.1 * (p["ws"] - ws))
+        ra, ur = D / 2 * p.get("arch_gap", 1.12) / L, (FO + WB) / L
+        bw = p["bw"]
+        if p["kind"] == "closed":
+            bw = max(bw - .035, min(bw, ur + .45 / L)); new["bw"] = bw
+            new["rr"] = p["rr"] - .3 * (p["bw"] - bw)
+        start = max(FO / L + 1.10 * ra, ws + .035)
+        end = min(ur - .45 * ra, bw - .012)
+        new["bpillar"] = start + .51 * (end - start)
+        CARS[n] = c[:8] + (new,)
+_four_door_stance()

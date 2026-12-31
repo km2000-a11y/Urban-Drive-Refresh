@@ -1,22 +1,36 @@
 [gd_scene load_steps=26 format=3 uid="uid://72uh2jduq10m"]
 
 [ext_resource type="Script" uid="uid://b0isf7hyx4jdo" path="res://Cars/audi_tt_roadster_32_2004.gd" id="1_j8p6p"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_epe3n"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_6d3fy"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_epe3n"]
+
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_s0kkr"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_6d3fy"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/kit2.res" id="ud_kit2"]
+
 [ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://daxi48c43bja8" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_tt_roadster/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.752941, 0.752941, 0.752941, 1)
 metallic = 0.12
 metallic_specular = 0.6
 roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uddecal"]
+albedo_color = Color(0.04, 0.05, 0.12, 1)
+roughness = 0.4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8q3ki"]
 albedo_color = Color(0, 0, 1, 1)
@@ -25,10 +39,6 @@ albedo_color = Color(0, 0, 1, 1)
 text = "10"
 font_size = 32
 depth = 0.004
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uddecal"]
-albedo_color = Color(0.04, 0.05, 0.12, 1)
-roughness = 0.4
 
 [sub_resource type="TextMesh" id="TextMesh_yso3f"]
 text = "NORDMANN"

@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 240
 	max_rpm = 5800.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.9
-	top_speed_kmh = 215
+	zero_to_hundred = 6.7
+	top_speed_kmh = 243
 
 	transmission = "Front wheel drive"
 	has_supercharger = true

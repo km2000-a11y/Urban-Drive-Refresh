@@ -1,6 +1,6 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=19 format=3 uid="uid://d30ocwnivge0n"]
 
-[ext_resource type="Script" path="res://Cars/brutus_bodybuilder.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://curbais4l1eup" path="res://Cars/brutus_bodybuilder.gd" id="1_vrity"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 
@@ -122,11 +122,11 @@ mesh = ExtResource("ud_kit2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.22144, -0.131207, -0.204475)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.22144, -0.131208, -0.204475)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.209428, -0.131207, -0.204475)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.209428, -0.131208, -0.204475)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

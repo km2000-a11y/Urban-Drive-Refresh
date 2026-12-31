@@ -97,11 +97,11 @@ transform = Transform3D(0, 0.1104, 0, 0.130909, 0, 0, 0, 0, -0.09, 0.0789728, 0.
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245199, 0.276943, 0.832494)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245199, 0.276942, 0.832494)
 script = ExtResource("3_ut3kc")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.196866, 0.276943, 0.832494)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.196866, 0.276942, 0.832494)
 script = ExtResource("3_ut3kc")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]

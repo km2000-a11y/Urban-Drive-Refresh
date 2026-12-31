@@ -1,16 +1,26 @@
 [gd_scene load_steps=19 format=3 uid="uid://b1fa3l35j83qh"]
 
 [ext_resource type="Script" uid="uid://66aejnneromh" path="res://Cars/sochaux_mistral.gd" id="1_vrity"]
+
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
+
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
+
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
+
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
+
 [ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="9_yftpp"]
-[ext_resource type="ArrayMesh" uid="uid://c0260h6vrxkki" path="res://Models/Cars/peugeot_607/details.res" id="ud_details"]
-[ext_resource type="ArrayMesh" uid="uid://cebf7a6gvtx5l" path="res://Models/Cars/peugeot_607/kit1.res" id="ud_kit1"]
-[ext_resource type="ArrayMesh" uid="uid://bisnpp2plpo1x" path="res://Models/Cars/peugeot_607/kit2.res" id="ud_kit2"]
-[ext_resource type="ArrayMesh" uid="uid://rnfk4vsx78a7" path="res://Models/Cars/peugeot_607/shell.res" id="ud_shell"]
-[ext_resource type="ArrayMesh" uid="uid://4euh847st326" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/shell.res" id="ud_shell"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/details.res" id="ud_details"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/kit1.res" id="ud_kit1"]
+
+[ext_resource type="ArrayMesh" path="res://Models/Cars/peugeot_607/kit2.res" id="ud_kit2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0, 0, 0, 1)
