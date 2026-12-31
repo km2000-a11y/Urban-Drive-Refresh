@@ -282,19 +282,22 @@ const DRIFT_MIN_SPEED_KMH := 35.0
 const DRIFT_AMOUNT := 1.0
 const DRIFT_ANGLE_DEG := {"Rear wheel drive": 24.0, "Four wheel drive": 16.0, "Front wheel drive": 12.0}
 const DRIFT_ANGLE_TAIL_HAPPY := 6.0   # extra degrees for the wildest cars in oversteer_values
-const DRIFT_BUILD := {"Rear wheel drive": 3.0, "Four wheel drive": 2.5, "Front wheel drive": 2.0}   # how eagerly the tail steps out
+const DRIFT_BUILD := {"Rear wheel drive": 5.5, "Four wheel drive": 4.8, "Front wheel drive": 3.8}   # how eagerly the tail steps out
 const DRIFT_FWD_PROVOKE := 2.0        # front-wheel drive: that much quicker off the throttle or on the brake
 const DRIFT_FWD_MIN_SPEED_KMH := 50.0
 const DRIFT_KEEP_SPEED_KMH := 25.0    # a drift dies out below this
-const DRIFT_SWING_MAX := 0.9          # rad/s the tail can swing at most (its weight)
-const DRIFT_CATCH_RATE := 4.0         # how quickly it straightens once you let go
+const DRIFT_SWING_MAX := 1.3          # rad/s the tail can swing at most (its weight)
+const DRIFT_CATCH_RATE := 7.0         # how quickly it straightens once you let go
 const DRIFT_OFF_THROTTLE := 0.55      # share of the angle left off the gas: power holds the slide
 const DRIFT_HOLD_ANGLE := 0.55        # share of the full angle held with the wheel straight
-const DRIFT_TURN := 0.95              # cornering in a full drift, as a share of the tyres' grip
-const DRIFT_TURN_NEUTRAL := 0.35      # the same with the wheel straight
+const DRIFT_TURN := 1.05              # cornering in a full drift, as a share of the tyres' grip
+const DRIFT_TURN_NEUTRAL := 0.50      # the same with the wheel straight
 const DRIFT_TURN_COUNTER := -0.25     # and on full opposite lock (runs wide)
 const DRIFT_SCRUB := 14.0             # m/s2 lost at 45 degrees and 100 km/h: sliding is slower than gripping
-const DRIFT_EXIT_PULL := 0.6          # how hard the car goes where its nose points when it grips again
+const DRIFT_EXIT_PULL := 1.1          # how hard the car goes where its nose points when it grips again
+# The tyres let go and bite again quickly: slow numbers here make the car feel like it floats.
+const DRIFT_RESPONSE := 12.0          # how fast the slide starts and ends with the button
+const DRIFT_STEER_RESPONSE := 11.0    # how fast the front wheels answer in a slide (7 when gripping)
 # --- What a drift pays ---
 const DRIFT_REWARD_ANGLE_DEG := 7.0   # a slide counts from this angle
 const DRIFT_COMBO_STEP := 2.0         # s of sliding per extra multiplier
@@ -1313,7 +1316,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				nitro_bottles += 1
 	else:
 			clean_drive_timer = 0.0
-	drift_factor = lerp(drift_factor, target_drift, delta * 6.0)
+	drift_factor = lerp(drift_factor, target_drift, clampf(delta * DRIFT_RESPONSE, 0.0, 1.0))
 	drifting = drift_factor > 0.1
 	var sliding := drifting and absf(slip_angle) > deg_to_rad(DRIFT_REWARD_ANGLE_DEG)
 	if not is_ai:
@@ -1340,7 +1343,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	# Faster steering response for the player (was delta * 2.5, ~0.4 s to full lock).
 	# AI keeps its own smoothing in _update_ai_inputs().
-	var steer_response := 4.0 if is_ai else 7.0
+	var steer_response := 4.0 if is_ai else (DRIFT_STEER_RESPONSE if drifting else 7.0)
 	steering = lerp(
 		steering,
 		steer,
