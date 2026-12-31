@@ -340,7 +340,7 @@ CARS = {
                 F("grille", [(-.40, .58), (.40, .58), (.44, .84), (-.44, .84)], 2), F("chrome", rrect(0, .71, .17, .08, .7), 3),
                 F("grille", [(-.52, .14), (.52, .14), (.58, .40), (-.58, .40)], 2), F("trim", ellipse(.77, .28, .23, .22, 14), 1), F("lit:f2f5fa", ellipse(.77, .28, .15, .15, 14), 2),
                 P("trim", .22, .31, (.70, .80), (.70, .80)), P("trim", .33, .62, (.27, .285), (.34, .355)), ("rvent", "trim", .012, .035, .22, .42), P("taillight", .965, 1.0, (.29, .42), (.29, .42)),
-                R("trim", rrect(0, .72, 1.86, .34, .2), 1)] + [R("taillight", rrect(x, .72, .115, .30, .2), 2) for x in (.56, .70, .84)] + [R("lit:ff5a4a", rrect(x, .76, .06, .12, .3), 3) for x in (.56, .70, .84)] + [R("lit:ffffff", rrect(.42, .72, .09, .16, .2), 2),
+                R("trim", rrect(0, .72, 1.86, .34, .2), 1)] + [R("taillight", rrect(x, .72, .115, .30, .2), 2) for x in (.84,)] + [R("lit:ff5a4a", rrect(x, .76, .06, .12, .3), 3) for x in (.84,)] + [R("lit:ffffff", rrect(.42, .72, .09, .16, .2), 2),
                 R("trim", rrect(0, .20, 1.5, .18, .3), 1)])),
  # 1997 Mercedes-Benz CLK GTR: road-legal racer; bubble cabin well forward over a very long flat tail, paired oval lamps,
  # upright barred grille between big side ducts, roof intake, louvred wings, full-width rear wing on struts.
