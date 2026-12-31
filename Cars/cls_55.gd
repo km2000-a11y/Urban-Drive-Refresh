@@ -1,71 +1,34 @@
 extends CarController
 
+# 1996 Volvo 850R: 2.3 L turbo five, 5-speed manual, front-wheel drive.
+
 # COSMETIC INFO (UI only)
-
-var def_car_name := "Strandberg Sovereign"
-
+var def_car_name := "Strandberg Brick"
 var country := "Sweden"
-
-var engine := "V8 4.4L"
-
-var weight_kg := 1850
-
-var zero_to_hundred_display := 5.70
-
+var engine := "L5 2.3L Turbo"
+var weight_kg := 1540
+var zero_to_hundred_display := 6.7
 
 func _ready():
-
-	# GAMEPLAY STATS — Volvo S80 V8 4WD
-
-	mass = 1710.0
-
-	horsepower = 260
-
+	# GAMEPLAY STATS
+	mass = 1540.0
+	horsepower = 250
 	max_rpm = 6500.0
-
-	idle_rpm = 650.0
-
-	zero_to_hundred = 5.9
-
-	top_speed_kmh = 253
+	idle_rpm = 750.0
+	zero_to_hundred = 6.7
+	top_speed_kmh = 254
 
 	transmission = "Front wheel drive"
-
-	# HANDLING — Fast Swedish luxury flagship
-	# Extremely stable at speed,
-	# confident 4WD grip,
-	# more autobahn express than sports car
-
-	turn_speed = 2.25
-
-	brake_strength = 12.5
-
-	lateral_friction = 1.28
-
-
-	has_supercharger = false
-
 	has_turbo = true
 
-	# 6-speed automatic
+	# Square wagon with a big turbo: quick in a straight line, pushes wide when hurried
+	turn_speed = 2.45
+	brake_strength = 12.2
+	lateral_friction = 1.06
 
-	gear_count = 6
-
-	gear_ratios = [
-
-		4.15, # 1st
-		2.37, # 2nd
-		1.56, # 3rd
-		1.16, # 4th
-		0.86, # 5th
-		0.69  # 6th
-
-	]
-
+	gear_count = 5
+	gear_ratios = [3.38, 1.90, 1.28, 0.95, 0.72]
 	shift_up_rpm = 6200
-
-	shift_down_rpm = 1900
+	shift_down_rpm = 2400
 
 	apply_stats()
-
-	print("Child READY loaded:", def_car_name)

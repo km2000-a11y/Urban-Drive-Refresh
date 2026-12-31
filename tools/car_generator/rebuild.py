@@ -2,7 +2,7 @@
 
 Usage (from anywhere):
     python tools/car_generator/rebuild.py --godot "C:/path/to/Godot_v4.4-stable_win64.exe"            # all cars
-    python tools/car_generator/rebuild.py --godot godot "Berkshire V12-S" "Linetti Shepherd"           # just some
+    python tools/car_generator/rebuild.py --godot godot "Berkshire L6-S" "Linetti Shepherd"           # just some
 
 Steps: 1) generate mesh data from specs.py, 2) Godot (headless) turns it into res://Models/Cars/*.res,
 3) the car scenes are updated in place (only ModelRoot visuals; WheelHolders, Body, BodyKits, scripts untouched).

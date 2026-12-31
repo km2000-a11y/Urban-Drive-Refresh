@@ -1,17 +1,17 @@
 extends CarController
 
-# 2003 Jaguar XK8 Convertible: 4.2 L AJ-V8, 6-speed ZF automatic, rear-wheel drive.
+# 2003 Jaguar XK8 Coupe: 4.2 L AJ-V8, 6-speed ZF automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Berkshire Falcon"
+var def_car_name := "Berkshire Panther"
 var country := "UK"
 var engine := "V8 4.2L"
-var weight_kg := 1760
-var zero_to_hundred_display := 6.6
+var weight_kg := 1690
+var zero_to_hundred_display := 6.4
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1760.0
+	mass = 1690.0
 	horsepower = 300
 	max_rpm = 6500.0
 	idle_rpm = 650.0

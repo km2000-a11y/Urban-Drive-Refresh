@@ -1,38 +1,34 @@
 extends CarController
 
+# 1998 Aston Martin DB7: 3.2 L supercharged straight six, 5-speed manual, rear-wheel drive.
+
 # COSMETIC INFO (UI only)
-var def_car_name := "Berkshire V12-S"
+var def_car_name := "Berkshire L6-S"
 var country := "UK"
-var engine := "V12 5.9L"
-var weight_kg := 1740
-var zero_to_hundred_display := 5.10
+var engine := "L6 3.2L Supercharged"
+var weight_kg := 1700
+var zero_to_hundred_display := 5.8
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1740.0
-	horsepower = 450
-	max_rpm = 6500.0
-	zero_to_hundred = 5.1
-	top_speed_kmh = 296
-	turn_speed = 2.70
-	brake_strength = 13.2
-	lateral_friction = 1.08
+	mass = 1700.0
+	horsepower = 335
+	max_rpm = 6000.0
+	idle_rpm = 700.0
+	zero_to_hundred = 5.8
+	top_speed_kmh = 266
+
 	transmission = "Rear wheel drive"
+	has_supercharger = true
 
-	
+	# Smooth grand tourer: easy balance, never in a hurry to let go
+	turn_speed = 2.6
+	brake_strength = 12.6
+	lateral_friction = 1.05
 
-	# Aston 6-speed automatic (long gears, smooth shifts)
-	gear_count = 6
-	gear_ratios = [
-		3.15,  # 1st - strong GT launch
-		2.18,  # 2nd
-		1.52,  # 3rd
-		1.14,  # 4th
-		0.87,  # 5th
-		0.69   # 6th - overdrive for 300 km/h
-	]
-	shift_up_rpm = 6200
-	shift_down_rpm = 2200
+	gear_count = 5
+	gear_ratios = [3.55, 2.04, 1.40, 1.00, 0.76]
+	shift_up_rpm = 5700
+	shift_down_rpm = 2100
 
 	apply_stats()
-	print("Child READY loaded:", def_car_name)

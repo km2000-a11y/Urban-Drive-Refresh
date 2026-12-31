@@ -3,7 +3,7 @@ extends CarController
 # COSMETIC INFO (UI only)
 var def_car_name := "Mir Cars Hutch"
 var country := "UAE"
-var engine := "V8 7.1L"
+var engine := "V8 7.4L"
 var weight_kg := 1780
 var zero_to_hundred_display := 5.60
 

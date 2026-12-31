@@ -71,833 +71,557 @@ var class_lists: Dictionary = {
 	"suv": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Schroder Nomad",
-		"Mir Cars Nightwolf"
+		"Strandberg Haymaker",
+		"Mir Cars Nightwolf",
+		"Schroder Adventurer"
 	],
-
-	"compact": [
-		"Straeda Volant",
-		"Eisenach Bengal",
-		"Strandberg Courier",
-		"Schroder Atrix Q32"
-	],
-
 	"muscle": [
 		"Brutus Widowmaker",
-		"Mir Cars Hutch"
+		"Mir Cars Hutch",
+		"Eisenach Margay",
+		"Berkshire Classico"
 	],
-
+	"compact": [
+		"Schroder Compaque",
+		"Schroder Atrix Q32",
+		"Strandberg Fastback",
+		"Kronstadt Kompressor",
+		"Schroder Compaque Turbodiesel"
+	],
 	"sedans": [
-		"Schroder Prince",
-		"Hoshi Orion",
-		"Sochaux Mistral",
-		"Berkshire Burmese",
-		"Strandberg Admiral",
-		"Brutus Bodybuilder"
-	],
-
-	"urban": [
-		"Strandberg Persian",
-		"Brutus Captain",
-		"Bartoli Serpent",
-		"Kuro Zephyr",
-		"Schroder Habanero",
-		"Strandberg Jetstream"
-	],
-
-	"four_door": [
-		"Berkshire Greyhound",
-		"Brutus Matador II",
-		"Mir Cars Goblin",
-		"Berkshire Blunt",
+		"Brutus Miami",
 		"Zenith Centerback",
-		"Berkshire Carbon"
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Brutus Hustler",
+		"Hoshi Orion"
 	],
-	"body_on_frame": [
-		"Brutus Mammoth",
-		"Kronstadt Atrocity",
-		"Brutus Kudu",
-		"Mir Cars Pillager",
-		"Kuro Workhorse",
+	"urban": [
+		"Zenith Trumpet",
+		"Mir Cars Sunstrike",
+		"Zenith Horizon",
+		"Strandberg Brick",
+		"Brutus Pillager",
 		"Brutus Haymaker"
 	],
-
 	"sport": [
-		"Zenith Horizon",
-		"Kuro Serenity",
-		"Schroder Touring",
-		"Schroder Comet",
-		"Kronstadt Bogeyman",
 		"Eisenach Lynx",
-		"Haechi Exodus"
+		"Kestrel Seabird",
+		"Kuro Serenity",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire Panther"
 	],
-
 	"sport_racing": [
-		"Berkshire V12-S",
+		"Kronstadt Pillager",
+		"Berkshire L6-S",
 		"Bartoli Cruiser",
-		"Eisenach Formula",
-		"Berkshire Tempest",
-		"Brutus Venom",
-		"Kestrel Battleaxe"
+		"Kestrel Battleaxe",
+		"Brutus Swinger",
+		"Brutus Supreme"
 	],
-
 	"supercars": [
+		"Brutus R-1Z",
 		"Linetti Shepherd",
 		"Linetti Firestorm",
-		"Linetti Terror",
 		"Mir Cars Raptor"
 	],
-
 	"track_cars": [
-		"Kestrel Guillotine",
-		"Brutus Thunderbolt",
+		"Bartoli Track Cruiser",
 		"Mir Cars Athletic C70",
-		"Bartoli Track Cruiser"
-	],
-
-	"special": [
-		"Berkshire Sheriff"
-	],
-
-	"everyman": [
-		"Kaze Typhoon",
-		"Schroder Rally",
-		"Zenith Stingray",
-		"Brutus Matador",
-		"Kronstadt Kompressor"
-	],
-
-	"sports_roadster": [
-		"Brutus Sunstrike",
-		"Kestrel Speedster",
-		"Brutus Roadstar",
-		"Kronstadt Regent",
-		"Brutus Fighter",
-		"Berkshire Falcon"
-	],
-	"lightweight_scouts": [
-		"Tsubasa Raiden",
-		"Kestrel Seabird",
-		"Kaze Sprite",
-		"Kuro Kitsune",
-		"Eisenach Margay"
-	],
-	"luxury_boat": [
-		"Zenith Diplomat",
-		"Brutus Miami",
-		"Brutus Ambassador",
-		"Kuro Vault",
-		"Kronstadt Baron"
-	],
-	"sports_wagon": [
-		"Strandberg Predator",
-		"Strandberg Slipstream",
-		"Berkshire Siamese",
-		"Schroder Blitz",
-		"Kronstadt Viscount"
+		"Kronstadt LeMans"
 	],
 	"colossus": [
-	"Colossus Titan Max",
-	"Colossus Behemoth",
-	"Schroder Nomad",
-	"Mir Cars Nightwolf"
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Strandberg Haymaker",
+		"Mir Cars Nightwolf",
+		"Schroder Adventurer"
 	],
-
 	"street_tuners": [
-		"Straeda Volant",
-		"Eisenach Bengal",
-		"Strandberg Courier",
-		"Schroder Atrix Q32"
+		"Schroder Compaque",
+		"Schroder Atrix Q32",
+		"Strandberg Fastback",
+		"Kronstadt Kompressor",
+		"Schroder Compaque Turbodiesel"
 	],
-
 	"muscle_hustle": [
+		"Brutus Widowmaker",
 		"Mir Cars Hutch",
-		"Brutus Widowmaker"
+		"Eisenach Margay",
+		"Berkshire Classico"
+	],
+	"everyman_open": [
+		"Schroder Compaque",
+		"Schroder Compaque Turbodiesel",
+		"Strandberg Fastback",
+		"Kronstadt Kompressor",
+		"Strandberg Brick",
+		"Zenith Centerback",
+		"Eisenach Margay"
+	],
+	"goblin_grand_prix": [
+		"Schroder Compaque",
+		"Schroder Compaque Turbodiesel",
+		"Eisenach Margay",
+		"Kestrel Seabird",
+		"Kronstadt Kompressor",
+		"Strandberg Fastback"
+	],
+	"executive_express": [
+		"Brutus Miami",
+		"Zenith Centerback",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Brutus Hustler",
+		"Hoshi Orion"
+	],
+	"luxury_liners": [
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Brutus Hustler"
+	],
+	"brute_force": [
+		"Colossus Titan Max",
+		"Colossus Behemoth",
+		"Strandberg Haymaker",
+		"Mir Cars Nightwolf",
+		"Schroder Adventurer",
+		"Brutus Haymaker"
+	],
+	"four_door_derby": [
+		"Berkshire Blunt",
+		"Zenith Trumpet",
+		"Zenith Centerback",
+		"Brutus Pillager",
+		"Hoshi Orion",
+		"Kronstadt Pillager"
+	],
+	"wagon_wars": [
+		"Strandberg Brick",
+		"Strandberg Haymaker",
+		"Schroder Adventurer",
+		"Mir Cars Nightwolf"
+	],
+	"roadster_rally": [
+		"Schroder Atrix Q32",
+		"Kestrel Speedster",
+		"Zenith Horizon",
+		"Kestrel Seabird"
 	],
 	"v6_engines": [
 		"Schroder Atrix Q32",
 		"Zenith Horizon",
-		"Zenith Stingray",
-		"Brutus Matador II",
-		"Brutus Matador",
-		"Sochaux Mistral",
-		"Schroder Blitz",
-		"Haechi Exodus",
-		"Kuro Zephyr",
-		"Berkshire Siamese",
 		"Zenith Centerback",
-		"Bartoli Serpent",
-		"Schroder Habanero",
-		"Berkshire Carbon",
-		"Kuro Workhorse",
-		"Brutus Bodybuilder"
+		"Zenith Trumpet",
+		"Brutus Pillager"
 	],
-
 	"zenith_competition": [
+		"Zenith Trumpet",
 		"Zenith Horizon",
 		"Zenith Diplomat",
-		"Zenith Centerback",
-		"Zenith Stingray"
+		"Zenith Centerback"
 	],
-
 	"businessman_racers": [
 		"Brutus Miami",
+		"Zenith Centerback",
 		"Kuro Vault",
 		"Zenith Diplomat",
-		"Zenith Centerback",
-		"Mir Cars Goblin",
-		"Zenith Stingray",
-		"Berkshire Siamese",
-		"Schroder Prince",
-		"Schroder Habanero",
-		"Brutus Ambassador",
-		"Kronstadt Baron",
-		"Berkshire Greyhound",
+		"Brutus Hustler",
+		"Hoshi Orion",
 		"Berkshire Blunt",
-		"Sochaux Mistral",
-		"Kronstadt Viscount",
-		"Strandberg Admiral",
-		"Kuro Zephyr",
-		"Berkshire Burmese",
-		"Berkshire Carbon",
-		"Brutus Bodybuilder"
+		"Zenith Trumpet",
+		"Brutus Pillager",
+		"Kronstadt Pillager"
 	],
-
 	"japanese_cup": [
-		"Zenith Horizon",
 		"Mir Cars Nightwolf",
-		"Kuro Vault",
-		"Kuro Serenity",
-		"Zenith Stingray",
-		"Zenith Diplomat",
+		"Hoshi Orion",
+		"Zenith Trumpet",
 		"Zenith Centerback",
-		"Kaze Typhoon",
-		"Hoshi Orion",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Kuro Kitsune",
-		"Kuro Zephyr",
-		"Kuro Workhorse"
-	],
-
-	"diesel_masters": [
-		"Strandberg Courier",
-		"Colossus Titan Max",
-		"Schroder Nomad",
-		"Sochaux Mistral",
-		"Mir Cars Nightwolf",
-		"Eisenach Lynx",
-		"Kronstadt Baron",
-		"Schroder Habanero",
-		"Berkshire Carbon"
-	],
-
-	"all_wheel_grip": [
-		"Schroder Atrix Q32",
-		"Colossus Titan Max",
-		"Colossus Behemoth",
-		"Schroder Prince",
-		"Mir Cars Nightwolf",
-		"Schroder Nomad",
-		"Schroder Rally",
-		"Brutus Matador II",
-		"Kaze Typhoon",
-		"Hoshi Orion",
-		"Kronstadt Atrocity",
-		"Schroder Blitz",
-		"Strandberg Persian",
-		"Schroder Habanero",
-		"Berkshire Siamese",
-		"Brutus Captain",
-		"Kuro Workhorse"
-	],
-
-	"urban_performance_cars": [
-		"Strandberg Persian",
-		"Brutus Captain",
-		"Bartoli Serpent",
-		"Kuro Zephyr",
-		"Schroder Habanero",
-		"Strandberg Jetstream"
-	],
-
-	"eisenach_cup": [
-		"Eisenach Bengal",
-		"Eisenach Lynx",
-		"Eisenach Margay",
-		"Eisenach Formula"
-	],
-
-	"v8_fury": [
-		"Mir Cars Hutch",
 		"Kuro Vault",
-		"Mir Cars Goblin",
 		"Zenith Diplomat",
-		"Bartoli Cruiser",
-		"Kuro Serenity",
-		"Brutus Mammoth",
-		"Brutus Miami",
-		"Kronstadt Atrocity",
-		"Kestrel Speedster",
-		"Brutus Roadstar",
-		"Brutus Ambassador",
-		"Berkshire Greyhound",
+		"Zenith Horizon",
+		"Kuro Serenity"
+	],
+	"diesel_masters": [
+		"Colossus Titan Max",
+		"Schroder Adventurer",
+		"Mir Cars Nightwolf",
+		"Schroder Compaque Turbodiesel",
+		"Eisenach Lynx"
+	],
+	"all_wheel_grip": [
+		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Brutus Venom",
-		"Brutus Widowmaker",
-		"Berkshire Falcon",
-		"Kronstadt Viscount",
-		"Kronstadt Regent",
-		"Brutus Kudu",
-		"Mir Cars Pillager",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
-		"Strandberg Persian",
-		"Berkshire Blunt",
-		"Berkshire Burmese",
-		"Brutus Captain"
-	],
-
-	"berkshire_cup": [
-		"Berkshire Siamese",
-		"Berkshire Blunt",
-		"Berkshire V12-S",
-		"Berkshire Tempest",
-		"Berkshire Greyhound",
-		"Berkshire Falcon",
-		"Berkshire Burmese",
-		"Berkshire Carbon"
-	],
-
-	"drop_top_challenge": [
-		"Straeda Volant",
+		"Strandberg Haymaker",
+		"Mir Cars Nightwolf",
+		"Schroder Adventurer",
+		"Schroder Compaque",
 		"Schroder Atrix Q32",
-		"Kestrel Speedster",
-		"Brutus Roadstar",
-		"Brutus Sunstrike",
-		"Kaze Sprite",
-		"Berkshire Falcon",
-		"Kronstadt Regent",
-		"Brutus Fighter"
+		"Hoshi Orion",
+		"Brutus Pillager"
 	],
-
+	"urban_performance_cars": [
+		"Zenith Trumpet",
+		"Mir Cars Sunstrike",
+		"Zenith Horizon",
+		"Strandberg Brick",
+		"Brutus Pillager",
+		"Brutus Haymaker"
+	],
+	"eisenach_cup": [
+		"Eisenach Margay",
+		"Eisenach Lynx"
+	],
+	"v8_fury": [
+		"Colossus Behemoth",
+		"Strandberg Haymaker",
+		"Brutus Widowmaker",
+		"Mir Cars Hutch",
+		"Brutus Miami",
+		"Kuro Vault",
+		"Zenith Diplomat",
+		"Brutus Hustler",
+		"Mir Cars Sunstrike",
+		"Kuro Serenity",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire Panther",
+		"Kronstadt Pillager",
+		"Bartoli Cruiser",
+		"Brutus Swinger",
+		"Brutus Supreme"
+	],
+	"berkshire_cup": [
+		"Berkshire Classico",
+		"Berkshire Blunt",
+		"Berkshire Panther",
+		"Berkshire L6-S"
+	],
+	"drop_top_challenge": [
+		"Schroder Atrix Q32",
+		"Kestrel Speedster"
+	],
 	"under_400_hp": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
+		"Strandberg Haymaker",
 		"Mir Cars Nightwolf",
-		"Schroder Nomad",
-		"Straeda Volant",
-		"Zenith Stingray",
+		"Schroder Adventurer",
+		"Brutus Widowmaker",
+		"Mir Cars Hutch",
+		"Eisenach Margay",
+		"Berkshire Classico",
+		"Schroder Compaque",
 		"Schroder Atrix Q32",
-		"Eisenach Bengal",
-		"Berkshire Siamese",
-		"Zenith Horizon",
-		"Kuro Serenity",
-		"Mir Cars Goblin",
+		"Strandberg Fastback",
+		"Kronstadt Kompressor",
+		"Schroder Compaque Turbodiesel",
 		"Brutus Miami",
+		"Zenith Centerback",
 		"Kuro Vault",
 		"Zenith Diplomat",
-		"Zenith Centerback",
-		"Schroder Prince",
-		"Brutus Mammoth",
-		"Strandberg Predator",
-		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Schroder Comet",
-		"Schroder Rally",
-		"Brutus Matador",
-		"Brutus Roadstar",
-		"Brutus Matador II",
-		"Kaze Typhoon",
+		"Brutus Hustler",
 		"Hoshi Orion",
-		"Strandberg Courier",
-		"Brutus Sunstrike",
+		"Zenith Trumpet",
+		"Zenith Horizon",
+		"Strandberg Brick",
+		"Brutus Pillager",
 		"Eisenach Lynx",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Brutus Ambassador",
-		"Kronstadt Baron",
-		"Strandberg Jetstream",
-		"Berkshire Greyhound",
-		"Mir Cars Hutch",
-		"Schroder Habanero",
-		"Kronstadt Atrocity",
-		"Bartoli Cruiser",
-		"Brutus Widowmaker",
-		"Berkshire Falcon",
-		"Sochaux Mistral",
-		"Kuro Kitsune",
-		"Strandberg Slipstream",
-		"Schroder Blitz",
-		"Kronstadt Viscount",
-		"Kronstadt Regent",
-		"Eisenach Margay",
-		"Strandberg Admiral",
-		"Brutus Kudu",
-		"Mir Cars Pillager",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
-		"Haechi Exodus",
-		"Kuro Zephyr",
-		"Strandberg Persian",
-		"Bartoli Serpent",
-		"Berkshire Burmese",
-		"Kronstadt Kompressor",
-		"Brutus Captain",
-		"Berkshire Carbon",
-		"Kuro Workhorse",
-		"Brutus Bodybuilder"
-	],
-
-	"low_displacement_challenge": [
-		"Straeda Volant",
 		"Kestrel Seabird",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Hoshi Orion",
-		"Brutus Sunstrike",
-		"Kuro Kitsune"
+		"Kuro Serenity",
+		"Kestrel Speedster",
+		"Berkshire Panther",
+		"Berkshire L6-S",
+		"Bartoli Cruiser",
+		"Brutus Swinger",
+		"Brutus Supreme"
 	],
-
+	"low_displacement_challenge": [
+		"Kestrel Seabird",
+		"Schroder Compaque",
+		"Schroder Compaque Turbodiesel",
+		"Kronstadt Kompressor",
+		"Strandberg Fastback",
+		"Strandberg Brick",
+		"Eisenach Margay",
+		"Hoshi Orion"
+	],
 	"swedish_cup": [
-		"Strandberg Predator",
-		"Strandberg Courier",
-		"Strandberg Jetstream",
-		"Strandberg Slipstream",
-		"Strandberg Admiral",
-		"Strandberg Persian"
+		"Strandberg Haymaker",
+		"Strandberg Fastback",
+		"Strandberg Brick"
 	],
-
 	"gentleman_racers": [
+		"Berkshire Classico",
+		"Eisenach Lynx",
+		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire V12-S",
-		"Kuro Serenity",
-		"Bartoli Cruiser",
-		"Berkshire Tempest",
-		"Schroder Comet",
-		"Kronstadt Baron",
-		"Eisenach Lynx",
-		"Berkshire Falcon",
-		"Kronstadt Regent",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
-		"Berkshire Burmese",
-		"Eisenach Formula"
+		"Berkshire Panther",
+		"Kronstadt Pillager",
+		"Berkshire L6-S",
+		"Bartoli Cruiser"
 	],
-
 	"american_thunder": [
 		"Mir Cars Hutch",
+		"Brutus Widowmaker",
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Mir Cars Goblin",
 		"Brutus Miami",
-		"Brutus Mammoth",
-		"Brutus Venom",
-		"Brutus Thunderbolt",
-		"Brutus Matador",
-		"Brutus Roadstar",
-		"Brutus Matador II",
-		"Brutus Sunstrike",
-		"Brutus Ambassador",
-		"Mir Cars Raptor",
-		"Brutus Widowmaker",
-		"Brutus Kudu",
-		"Mir Cars Pillager",
+		"Brutus Hustler",
+		"Mir Cars Sunstrike",
+		"Brutus Pillager",
 		"Brutus Haymaker",
-		"Brutus Fighter",
-		"Brutus Captain",
-		"Brutus Bodybuilder"
+		"Brutus Swinger",
+		"Brutus Supreme",
+		"Brutus R-1Z",
+		"Mir Cars Raptor"
 	],
-
 	"british_invasion": [
+		"Berkshire Classico",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Berkshire Siamese",
 		"Berkshire Blunt",
-		"Berkshire V12-S",
-		"Berkshire Tempest",
-		"Kestrel Battleaxe",
-		"Kestrel Guillotine",
-		"Straeda Volant",
-		"Berkshire Greyhound",
-		"Berkshire Falcon",
-		"Berkshire Burmese",
-		"Berkshire Carbon"
+		"Berkshire Panther",
+		"Berkshire L6-S",
+		"Kestrel Battleaxe"
 	],
-
 	"grand_touring": [
-		"Bartoli Cruiser",
-		"Berkshire V12-S",
-		"Berkshire Tempest",
-		"Brutus Roadstar",
+		"Berkshire Classico",
+		"Eisenach Lynx",
 		"Kuro Serenity",
-		"Eisenach Lynx",
-		"Berkshire Falcon",
-		"Kronstadt Regent",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
-		"Eisenach Formula"
+		"Berkshire Panther",
+		"Berkshire L6-S",
+		"Bartoli Cruiser"
 	],
-
 	"german_cup": [
-		"Schroder Atrix Q32",
-		"Eisenach Bengal",
-		"Kronstadt Atrocity",
-		"Schroder Prince",
-		"Schroder Comet",
-		"Schroder Rally",
-		"Eisenach Lynx",
-		"Kronstadt Baron",
-		"Schroder Nomad",
-		"Schroder Blitz",
-		"Kronstadt Viscount",
-		"Kronstadt Regent",
+		"Schroder Adventurer",
 		"Eisenach Margay",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Schroder Habanero",
+		"Schroder Compaque",
+		"Schroder Atrix Q32",
 		"Kronstadt Kompressor",
-		"Eisenach Formula"
+		"Schroder Compaque Turbodiesel",
+		"Eisenach Lynx",
+		"Kronstadt Pillager"
 	],
-
 	"kestrel_max": [
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Kestrel Battleaxe",
-		"Kestrel Guillotine"
+		"Kestrel Battleaxe"
 	],
-
 	"v12_engines": [
-		"Berkshire V12-S",
-		"Berkshire Tempest",
+		"Berkshire Classico",
 		"Linetti Firestorm",
-		"Linetti Terror",
 		"Bartoli Track Cruiser",
-		"Mir Cars Athletic C70"
+		"Mir Cars Athletic C70",
+		"Kronstadt LeMans"
 	],
-
 	"england_vs_italy": [
+		"Berkshire Classico",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Kestrel Battleaxe",
-		"Kestrel Guillotine",
-		"Berkshire Siamese",
 		"Berkshire Blunt",
-		"Berkshire V12-S",
-		"Berkshire Tempest",
+		"Berkshire Panther",
+		"Berkshire L6-S",
+		"Kestrel Battleaxe",
 		"Bartoli Cruiser",
-		"Bartoli Track Cruiser",
 		"Linetti Shepherd",
 		"Linetti Firestorm",
-		"Linetti Terror",
-		"Straeda Volant",
-		"Berkshire Greyhound",
-		"Mir Cars Athletic C70",
-		"Berkshire Falcon",
-		"Bartoli Serpent",
-		"Berkshire Burmese",
-		"Berkshire Carbon"
+		"Bartoli Track Cruiser"
 	],
-
 	"japan_vs_germany": [
-		"Zenith Horizon",
-		"Zenith Diplomat",
+		"Mir Cars Nightwolf",
+		"Hoshi Orion",
+		"Zenith Trumpet",
 		"Zenith Centerback",
 		"Kuro Vault",
-		"Mir Cars Nightwolf",
-		"Zenith Stingray",
-		"Schroder Atrix Q32",
+		"Zenith Diplomat",
+		"Zenith Horizon",
 		"Kuro Serenity",
-		"Eisenach Bengal",
-		"Kronstadt Atrocity",
-		"Schroder Prince",
-		"Schroder Comet",
-		"Schroder Rally",
-		"Kronstadt Baron",
-		"Hoshi Orion",
-		"Kaze Typhoon",
-		"Eisenach Lynx",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Schroder Nomad",
-		"Kuro Kitsune",
-		"Schroder Blitz",
-		"Kronstadt Viscount",
-		"Kronstadt Regent",
+		"Schroder Adventurer",
 		"Eisenach Margay",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Kuro Zephyr",
-		"Schroder Habanero",
+		"Schroder Compaque",
+		"Schroder Atrix Q32",
 		"Kronstadt Kompressor",
-		"Eisenach Formula",
-		"Kuro Workhorse"
+		"Schroder Compaque Turbodiesel",
+		"Eisenach Lynx",
+		"Kronstadt Pillager"
 	],
-
 	"colin_tribute": [
 		"Kestrel Seabird"
 	],
-
 	"speedster_tournament": [
 		"Kestrel Speedster"
 	],
-
 	"boost_club": [
-		"Straeda Volant",
-		"Strandberg Predator",
-		"Schroder Rally",
-		"Brutus Matador II",
-		"Kaze Typhoon",
-		"Hoshi Orion",
-		"Strandberg Courier",
-		"Brutus Sunstrike",
-		"Strandberg Jetstream",
 		"Colossus Titan Max",
-		"Berkshire Blunt",
-		"Schroder Nomad",
-		"Sochaux Mistral",
 		"Mir Cars Nightwolf",
-		"Eisenach Lynx",
-		"Kuro Kitsune",
-		"Kronstadt Baron",
-		"Strandberg Slipstream",
-		"Schroder Blitz",
-		"Strandberg Admiral",
-		"Schroder Habanero",
+		"Schroder Adventurer",
+		"Schroder Compaque",
+		"Strandberg Fastback",
 		"Kronstadt Kompressor",
-		"Berkshire Carbon",
-		"Kuro Workhorse",
-		"Brutus Bodybuilder"
-	],
-
-	"rally_legends": [
-		"Schroder Rally",
+		"Schroder Compaque Turbodiesel",
 		"Hoshi Orion",
-		"Straeda Volant",
-		"Strandberg Jetstream",
+		"Strandberg Brick",
+		"Brutus Pillager",
+		"Eisenach Lynx",
+		"Berkshire Blunt",
+		"Berkshire L6-S"
+	],
+	"rally_legends": [
+		"Schroder Compaque",
+		"Hoshi Orion",
+		"Strandberg Fastback",
+		"Strandberg Brick",
 		"Eisenach Margay"
 	],
-
 	"featherweights": [
 		"Kestrel Seabird",
-		"Straeda Volant",
-		"Schroder Comet",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Brutus Sunstrike",
 		"Kestrel Speedster",
-		"Kuro Kitsune",
-		"Eisenach Margay"
+		"Eisenach Margay",
+		"Schroder Compaque",
+		"Schroder Compaque Turbodiesel",
+		"Kronstadt Kompressor"
 	],
-
 	"coupe_clash": [
+		"Berkshire Classico",
 		"Zenith Horizon",
+		"Mir Cars Sunstrike",
 		"Kuro Serenity",
-		"Schroder Comet",
-		"Schroder Rally",
 		"Kestrel Seabird",
-		"Kuro Kitsune",
 		"Eisenach Margay",
 		"Eisenach Lynx",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Haechi Exodus",
-		"Bartoli Serpent"
+		"Berkshire Panther"
 	],
-
 	"nineties_heroes": [
-		"Schroder Comet",
-		"Schroder Rally",
+		"Mir Cars Nightwolf",
+		"Kronstadt Kompressor",
+		"Schroder Compaque",
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
-		"Strandberg Predator",
-		"Brutus Matador",
-		"Brutus Ambassador",
-		"Mir Cars Nightwolf",
-		"Kuro Kitsune",
-		"Schroder Blitz",
-		"Kronstadt Regent",
-		"Brutus Kudu",
-		"Schroder Touring",
-		"Kronstadt Kompressor"
+		"Strandberg Brick"
 	],
-
 	"sleeper_showdown": [
-		"Kronstadt Atrocity",
-		"Strandberg Predator",
-		"Schroder Prince",
-		"Brutus Mammoth",
+		"Strandberg Brick",
+		"Strandberg Fastback",
+		"Strandberg Haymaker",
 		"Zenith Centerback",
-		"Brutus Matador",
-		"Brutus Matador II",
-		"Kaze Typhoon",
-		"Schroder Habanero",
+		"Zenith Trumpet",
 		"Hoshi Orion",
-		"Strandberg Jetstream",
-		"Berkshire Greyhound",
+		"Brutus Pillager",
+		"Brutus Hustler",
 		"Brutus Miami",
-		"Strandberg Slipstream",
-		"Schroder Blitz",
-		"Kronstadt Viscount",
-		"Brutus Kudu",
-		"Mir Cars Pillager",
-		"Berkshire Carbon",
-		"Brutus Bodybuilder"
+		"Mir Cars Sunstrike",
+		"Schroder Compaque"
 	],
-
 	"transatlantic": [
 		"Mir Cars Hutch",
-		"Schroder Habanero",
-		"Brutus Venom",
-		"Berkshire V12-S",
-		"Bartoli Cruiser",
-		"Schroder Comet",
 		"Brutus Widowmaker",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
 		"Berkshire Blunt",
-		"Eisenach Formula"
+		"Berkshire Panther",
+		"Berkshire L6-S",
+		"Bartoli Cruiser",
+		"Kronstadt Pillager",
+		"Mir Cars Sunstrike",
+		"Brutus Swinger",
+		"Brutus Supreme"
 	],
-
 	"stingray_competition": [
-		"Zenith Stingray"
+		"Zenith Centerback"
 	],
-
 	"fwd_frenzy": [
-		"Straeda Volant",
+		"Strandberg Fastback",
+		"Schroder Compaque Turbodiesel",
 		"Brutus Miami",
-		"Zenith Stingray",
-		"Strandberg Jetstream",
-		"Sochaux Mistral",
-		"Strandberg Predator",
-		"Brutus Matador",
-		"Strandberg Slipstream",
-		"Strandberg Courier",
-		"Tsubasa Raiden",
-		"Brutus Ambassador",
-		"Bartoli Serpent",
-		"Strandberg Admiral",
-		"Brutus Bodybuilder"
+		"Zenith Centerback",
+		"Strandberg Brick"
 	],
-
 	"millennium_cup": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
+		"Strandberg Haymaker",
+		"Schroder Adventurer",
 		"Schroder Atrix Q32",
-		"Mir Cars Goblin",
+		"Strandberg Fastback",
+		"Schroder Compaque Turbodiesel",
 		"Brutus Miami",
-		"Zenith Stingray",
-		"Schroder Prince",
-		"Strandberg Jetstream",
 		"Zenith Centerback",
-		"Kronstadt Atrocity",
-		"Berkshire Greyhound",
-		"Zenith Horizon",
-		"Kronstadt Viscount",
-		"Berkshire Blunt",
-		"Brutus Roadstar",
-		"Kestrel Speedster",
+		"Brutus Hustler",
 		"Hoshi Orion",
-		"Berkshire Falcon",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Kronstadt Baron",
-		"Mir Cars Pillager",
+		"Zenith Trumpet",
+		"Mir Cars Sunstrike",
+		"Zenith Horizon",
 		"Brutus Haymaker",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
-		"Kuro Zephyr",
-		"Strandberg Persian",
-		"Schroder Habanero",
-		"Berkshire Siamese",
-		"Bartoli Serpent",
-		"Berkshire Burmese",
-		"Brutus Captain",
-		"Strandberg Admiral",
-		"Kuro Workhorse",
-		"Brutus Bodybuilder"
+		"Brutus Pillager",
+		"Eisenach Lynx",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire Panther"
 	],
-
 	"five_hundred_club": [
-		"Berkshire Tempest",
-		"Berkshire V12-S",
+		"Brutus Haymaker",
+		"Kronstadt Pillager",
+		"Brutus R-1Z",
 		"Linetti Shepherd",
 		"Linetti Firestorm",
 		"Mir Cars Raptor",
-		"Linetti Terror",
 		"Bartoli Track Cruiser",
-		"Brutus Thunderbolt",
 		"Mir Cars Athletic C70",
-		"Eisenach Formula"
+		"Kronstadt LeMans"
 	]
 }
 var cup_rewards: Dictionary = {
-	# Each prize car is one you can enter in a championship coming up,
-	# and single-car cups get their car from the cup right before them.
-	"colossus": "Straeda Volant",             # -> Street Tuners
-	"street_tuners": "Brutus Widowmaker",          # -> Muscle Hustle
-	"muscle_hustle": "Zenith Horizon",        # -> V6 Engines
-	"v6_engines": "Zenith Diplomat",          # -> Zenith Competition
-	"zenith_competition": "Kuro Vault",       # -> Businessman Racers
-	"businessman_racers": "Kuro Serenity",    # -> Japanese Cup
-	"japanese_cup": "Sochaux Mistral",      # -> Diesel Masters
-	"diesel_masters": "Strandberg Predator",  # -> Boost Club
-	"boost_club": "Schroder Rally",                      # -> Rally Legends
-	"rally_legends": "Schroder Prince",       # -> Four-Wheel Grip
-	"all_wheel_grip": "Kronstadt Atrocity",   # -> Brute Force
-	"urban_performance_cars": "Eisenach Bengal",  # -> Eisenach Cup
-	"eisenach_cup": "Kestrel Seabird",        # -> Low Displacement / Colin Tribute
-	"low_displacement_challenge": "Brutus Mammoth",  # -> Sleeper Showdown
-	"colin_tribute": "Kestrel Speedster",     # -> Speedster Tournament
-	"speedster_tournament": "Schroder Comet",            # -> Featherweights
-	"featherweights": "Zenith Stingray",      # -> Stingray Competition
-	"stingray_competition": "Brutus Roadstar", # -> Drop Top Challenge
-	"drop_top_challenge": "Schroder Habanero",  # -> Sleeper Showdown
-	"coupe_clash": "Zenith Centerback",         # -> Sleeper Showdown
-	"nineties_heroes": "Schroder Nomad",  # -> Swedish Cup
-	"sleeper_showdown": "Schroder Atrix Q32", # -> German Cup
-	"japan_vs_germany": "Mir Cars Hutch",     # -> Transatlantic / American Thunder
-	"british_invasion": "Berkshire V12-S",    # -> Gentleman Racers / Grand Touring
-	"under_400_hp": "Brutus Venom",           # -> Transatlantic
-	"german_cup": "Berkshire Tempest",        # -> Gentleman Racers
-	"swedish_cup": "Bartoli Cruiser",         # -> England vs Italy
-	"england_vs_italy": "Kestrel Battleaxe",  # -> Kestrel Max
+	# Every car but the starter is a prize once, in time for a championship it can enter;
+	# single-car cups get their car from a cup before them. The other cups pay cash only.
+	"colossus": "Schroder Compaque Turbodiesel",   # -> Street Tuners
+	"street_tuners": "Mir Cars Hutch",   # -> Muscle Hustle
+	"muscle_hustle": "Zenith Trumpet",   # -> V6 Engines
+	"v6_engines": "Zenith Diplomat",   # -> Zenith Competition
+	"zenith_competition": "Kuro Vault",   # -> Businessman Racers
+	"businessman_racers": "Kuro Serenity",   # -> Japanese Cup
+	"japanese_cup": "Mir Cars Nightwolf",   # -> Diesel Masters
+	"diesel_masters": "Strandberg Fastback",   # -> FWD Frenzy / Boost Club
+	"fwd_frenzy": "Kronstadt Kompressor",   # -> Boost Club
+	"boost_club": "Schroder Compaque",   # -> Rally Legends
+	"rally_legends": "Schroder Adventurer",   # -> Four-Wheel Grip / Brute Force
+	"all_wheel_grip": "Strandberg Haymaker",   # -> Brute Force / Wagon Wars
+	"everyman_open": "Strandberg Brick",   # -> FWD Frenzy / Boost Club
+	"goblin_grand_prix": "Eisenach Margay",   # -> Rally Legends / Eisenach Cup
+	"executive_express": "Hoshi Orion",   # -> Japanese Cup / Rally Legends
+	"brute_force": "Brutus Haymaker",   # -> Urban Performance
+	"urban_performance_cars": "Zenith Horizon",   # -> Roadster Rally / Coupe Clash
+	"four_door_derby": "Brutus Miami",   # -> Luxury Liners
+	"luxury_liners": "Eisenach Lynx",   # -> Eisenach Cup
+	"eisenach_cup": "Kestrel Seabird",   # -> Low Displacement / Colin Tribute
+	"low_displacement_challenge": "Colossus Titan Max",   # -> Millennium Cup / American Thunder
+	"colin_tribute": "Kestrel Speedster",   # -> Speedster Tournament
+	"speedster_tournament": "Schroder Atrix Q32",   # -> Roadster Rally / Drop Top Challenge
+	"featherweights": "Zenith Centerback",   # -> Centerback Competition
+	"wagon_wars": "Brutus Hustler",   # -> Sleeper Showdown
+	"strandberg_cup": "Brutus Widowmaker",   # -> Transatlantic
+	"roadster_rally": "Berkshire Classico",   # -> Coupe Clash
+	"drop_top_challenge": "Mir Cars Sunstrike",   # -> Coupe Clash
+	"kuro_cup": "Brutus Pillager",   # -> Sleeper Showdown
+	"nineties_heroes": "Berkshire Blunt",   # -> British Invasion
+	"sport_coupe_masters": "Berkshire Panther",   # -> British Invasion / Berkshire Cup
+	"british_invasion": "Berkshire L6-S",   # -> Berkshire Cup
+	"berkshire_cup": "Kronstadt Pillager",   # -> German Cup / Kronstadt Cup
+	"under_400_hp": "Brutus Swinger",   # -> Transatlantic
+	"swedish_cup": "Bartoli Cruiser",   # -> England vs Italy
+	"england_vs_italy": "Kestrel Battleaxe",   # -> Kestrel Max
+	"millennium_cup": "Brutus Supreme",   # -> Brutus Brawl
 	"gentleman_racers": "Linetti Shepherd",   # -> Supercars
-	"grand_touring": "Brutus Thunderbolt",    # -> Track Cars
-	"transatlantic": "Mir Cars Raptor",       # -> Supercars
-	"american_thunder": "Kestrel Guillotine", # -> Kestrel Max
-	"v8_fury": "Linetti Firestorm",           # -> V12 Engines
-	"kestrel_max": "Linetti Terror",          # -> Supercars
-	"sport_racing": "Bartoli Track Cruiser",  # -> V12 Engines
-	"track_cars": "Mir Cars Athletic C70",
-
-	# Championships added with the career classes.
-	"everyman_open": "Kaze Sprite",
-	"brute_force": "Brutus Kudu",
-	"wagon_wars": "Strandberg Slipstream",
-	"goblin_grand_prix": "Kuro Kitsune",
-	"luxury_liners": "Kronstadt Baron",
-	"roadster_rally": "Kronstadt Regent",
-	"executive_express": "Berkshire Siamese",
-	"four_door_derby": "Berkshire Carbon",
-	"sport_coupe_masters": "Kronstadt Bogeyman",
-	"berkshire_cup": "Berkshire Falcon",
-	"schroder_cup": "Schroder Blitz",
-	"brutus_brawl": "Brutus Matador II",
-	"mir_cars_cup": "Mir Cars Goblin",
-	"kuro_cup": "Tsubasa Raiden",
-	"strandberg_cup": "Strandberg Admiral",
-	"kronstadt_cup": "Kronstadt Viscount",
-	"fwd_frenzy": "Brutus Bodybuilder",
-	"millennium_cup": "Kuro Zephyr",
-	"five_hundred_club": "Brutus Haymaker"
+	"transatlantic": "Mir Cars Raptor",   # -> Supercars
+	"american_thunder": "Brutus R-1Z",   # -> 430 HP Club / Supercars
+	"v8_fury": "Linetti Firestorm",   # -> V12 Engines
+	"sport_racing": "Bartoli Track Cruiser",   # -> V12 Engines
+	"grand_touring": "Kronstadt LeMans",   # -> V12 Engines / Track Cars
+	"track_cars": "Mir Cars Athletic C70"   # -> World Grand Prix
 }
 # ============================================================
 #  CAREER CLASSES
@@ -1246,14 +970,14 @@ var cups: Dictionary = {
 	"transatlantic": {"eligible_classes": ["transatlantic"]},
 	"grand_touring": {"eligible_classes": ["grand_touring"]},
 
-	"everyman_open": {"eligible_classes": ["everyman"]},
-	"goblin_grand_prix": {"eligible_classes": ["lightweight_scouts"]},
+	"everyman_open": {"eligible_classes": ["everyman_open"]},
+	"goblin_grand_prix": {"eligible_classes": ["goblin_grand_prix"]},
 	"executive_express": {"eligible_classes": ["sedans"]},
-	"luxury_liners": {"eligible_classes": ["luxury_boat"]},
-	"brute_force": {"eligible_classes": ["body_on_frame"]},
-	"four_door_derby": {"eligible_classes": ["four_door"]},
-	"wagon_wars": {"eligible_classes": ["sports_wagon"]},
-	"roadster_rally": {"eligible_classes": ["sports_roadster"]},
+	"luxury_liners": {"eligible_classes": ["luxury_liners"]},
+	"brute_force": {"eligible_classes": ["brute_force"]},
+	"four_door_derby": {"eligible_classes": ["four_door_derby"]},
+	"wagon_wars": {"eligible_classes": ["wagon_wars"]},
+	"roadster_rally": {"eligible_classes": ["roadster_rally"]},
 	"sport_coupe_masters": {"eligible_classes": ["sport"]},
 	"world_grand_prix": {"eligible_classes": ["sport_racing", "supercars", "track_cars"]},
 	"fwd_frenzy": {"eligible_classes": ["fwd_frenzy"]},
@@ -1280,7 +1004,7 @@ func get_available_cars(cup_id: String) -> Array[String]:
 	# One-make cups take every road car of the brand.
 	if cup.has("brand"):
 		for class_id in Cars.class_lists:
-			if class_id in ["supercars", "track_cars", "special"]:
+			if class_id in ["supercars", "track_cars"]:
 				continue
 			for car_name: String in Cars.class_lists[class_id]:
 				if car_name.begins_with(cup["brand"] + " ") and not result.has(car_name):

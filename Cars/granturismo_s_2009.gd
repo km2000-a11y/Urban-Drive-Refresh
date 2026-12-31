@@ -3,9 +3,9 @@ extends CarController
 # COSMETIC INFO (UI only)
 var def_car_name := "Bartoli Cruiser"
 var country := "Italy"
-var engine := "V8 4.7L"
-var weight_kg := 1880
-var zero_to_hundred_display := 4.90
+var engine := "V8 4.2L"
+var weight_kg := 1720
+var zero_to_hundred_display := 5.3
 
 func _ready():
 	# GAMEPLAY STATS
@@ -13,7 +13,7 @@ func _ready():
 	horsepower = 385
 	max_rpm = 7200.0
 	zero_to_hundred = 5.3
-	top_speed_kmh = 289
+	top_speed_kmh = 283
 	turn_speed = 2.75
 	brake_strength = 13.4
 	lateral_friction = 1.08

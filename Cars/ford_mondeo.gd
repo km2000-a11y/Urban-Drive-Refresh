@@ -1,18 +1,18 @@
 extends CarController
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Brutus Goblin"
+var def_car_name := "Brutus Hustler"
 var country := "USA"
-var engine := "I5 2.5L Turbo"
-var weight_kg := 1550
+var engine := "V8 3.9L"
+var weight_kg := 1711
 var zero_to_hundred_display := 6.6
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1710.0
+	mass = 1711.0
 	horsepower = 280
 	max_rpm = 6500.0
-	zero_to_hundred = 6.1
+	zero_to_hundred = 6.6
 	top_speed_kmh = 250
 	turn_speed = 2.5
 	brake_strength = 11.8

@@ -1,22 +1,22 @@
 extends CarController
 
-# 2006 Infiniti G35 (V35): 3.5 L V6, 6-speed manual, rear-wheel drive.
+# 2004 Infiniti G35: 3.5 L V6, 6-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Zenith Centerback"
+var def_car_name := "Zenith Trumpet"
 var country := "Japan"
 var engine := "V6 3.5L"
-var weight_kg := 1585
-var zero_to_hundred_display := 6.0
+var weight_kg := 1540
+var zero_to_hundred_display := 6.3
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1585.0
-	horsepower = 298
-	max_rpm = 7000.0
+	mass = 1540.0
+	horsepower = 260
+	max_rpm = 6600.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.0
-	top_speed_kmh = 250
+	zero_to_hundred = 6.3
+	top_speed_kmh = 240
 
 	transmission = "Rear wheel drive"
 
@@ -36,7 +36,7 @@ func _ready():
 		0.79  # 6th - overdrive
 	]
 
-	shift_up_rpm = 6700
+	shift_up_rpm = 6300
 	shift_down_rpm = 2200
 
 	apply_stats()

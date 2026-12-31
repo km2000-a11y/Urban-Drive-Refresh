@@ -18,218 +18,115 @@ var zero_to_hundred: float
 var unlocked_cars := {}
 var car_prices := {
 	# 4x4 SUV
-	"Colossus Behemoth": 0,
-	"Mir Cars Nightwolf": 25000,
 	"Colossus Titan Max": 50000,
-	"Schroder Nomad": 62000,
-
-	# Muscle
+	"Colossus Behemoth": 0,
+	"Strandberg Haymaker": 88000,
+	"Mir Cars Nightwolf": 25000,
+	"Schroder Adventurer": 62000,
+	# Classic
 	"Brutus Widowmaker": 40000,
 	"Mir Cars Hutch": 55000,
-
-	# Compact
-	"Straeda Volant": 35000,
-	"Berkshire Siamese": 52000,
-	"Eisenach Bengal": 45000,
-	"Schroder Rally": 60000,
-
+	"Eisenach Margay": 52000,
+	"Berkshire Classico": 78000,
+	# Compact Cars
+	"Schroder Compaque": 36000,
 	"Schroder Atrix Q32": 55000,
-
-	# Executive
-	"Mir Cars Goblin": 60000,
+	"Strandberg Fastback": 40000,
+	"Kronstadt Kompressor": 34000,
+	"Schroder Compaque Turbodiesel": 26000,
+	# Executive Cars
 	"Brutus Miami": 75000,
-	"Berkshire Mocha": 62000,
+	"Zenith Centerback": 58000,
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
-	"Zenith Centerback": 72000,
-	"Bartoli Serpent": 64000,
-	"Brutus Matador": 78000,
-
+	"Brutus Hustler": 60000,
+	"Hoshi Orion": 62000,
 	# Urban Performance
-	"Schroder Prince": 95000,
-	"Sochaux Mistral": 58000,
-	"Strandberg Slipstream": 48000,
-	"Brutus Picador": 45000,
-	"Schroder Blitz": 62000,
-	"Eisenach Caracal": 56000,
-	"Kronstadt Viscount": 72000,
-	"Berkshire Carbon": 58000,
-	"Berkshire Burmese": 110000,
-	"Brutus Bodybuilder": 40000,
-	"Kuro Workhorse": 52000,
-	"Eisenach Formula": 186000,
-	"Brutus Captain": 58000,
-	"Kronstadt Kompressor": 34000,
-	"Strandberg Persian": 88000,
-	"Brutus Mammoth": 90000,
-	"Zenith Stingray": 58000,
-	"Strandberg Predator": 165000,
-	"Kronstadt Atrocity": 92000,
-
-	# Sport Coupe
+	"Zenith Trumpet": 68000,
+	"Mir Cars Sunstrike": 88000,
 	"Zenith Horizon": 65000,
+	"Strandberg Brick": 48000,
+	"Brutus Pillager": 120000,
+	"Brutus Haymaker": 95000,
+	# Sport Coupe
+	"Eisenach Lynx": 92000,
 	"Kestrel Seabird": 125000,
-	"Schroder Comet": 190000,
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
-	"Berkshire Mark E": 205000,
-	"Schroder Habanero": 78000,
-
+	"Berkshire Panther": 84000,
 	# Sport Racing
-	"Berkshire V12-S": 220000,
+	"Kronstadt Pillager": 165000,
+	"Berkshire L6-S": 160000,
 	"Bartoli Cruiser": 175000,
-	"Berkshire Tempest": 255000,
-	"Brutus Venom": 235000,
 	"Kestrel Battleaxe": 275000,
-
+	"Brutus Swinger": 98000,
+	"Brutus Supreme": 130000,
 	# Supercars
+	"Brutus R-1Z": 330000,
 	"Linetti Shepherd": 300000,
-	"Kestrel Guillotine": 320000,
 	"Linetti Firestorm": 360000,
 	"Mir Cars Raptor": 410000,
-	"Linetti Terror": 460000,
-
 	# Track Cars
-	"Brutus Thunderbolt": 500000,
 	"Bartoli Track Cruiser": 600000,
 	"Mir Cars Athletic C70": 700000,
-	"Brutus Roadstar": 90000,
-	"Brutus Matador II": 120000,
-	"Brutus Ambassador": 48000,
-	"Kronstadt Baron": 85000,
-	"Schroder Chancellor": 62000,
-	"Strandberg Admiral": 46000,
-	"Haechi Exodus": 78000,
-	"Kuro Zephyr": 80000,
-	"Schroder Touring": 120000,
-	"Kronstadt Bogeyman": 98000,
-	"Brutus Fighter": 105000,
-	"Brutus Kudu": 38000,
-	"Mir Cars Pillager": 42000,
-	"Brutus Haymaker": 95000,
-	"Strandberg Jetstream": 40000,
-	"Berkshire Greyhound": 45000,
-	"Kaze Typhoon": 65000,
-	"Hoshi Orion": 62000,
-	"Strandberg Courier": 38000,
-	"Schroder Smokescreen": 32000,
-	"Mir Cars Meridian": 55000,
-	"Brutus Sunstrike": 52000,
-	"Eisenach Lynx": 92000,
-	"Berkshire Falcon": 84000,
-	"Kronstadt Regent": 90000,
-	"Kaze Sprite": 22000,
-	"Kuro Kitsune": 48000,
-	"Eisenach Margay": 52000,
-	"Tsubasa Raiden": 30000
+	"Kronstadt LeMans": 650000,
 }
 var car_sell_prices := {
 	# 4x4 SUV
-	"Colossus Behemoth": 0,
-	"Mir Cars Nightwolf": 18750,
 	"Colossus Titan Max": 37500,
-	"Schroder Nomad": 46500,
-
-	# Muscle
+	"Colossus Behemoth": 0,
+	"Strandberg Haymaker": 66000,
+	"Mir Cars Nightwolf": 18750,
+	"Schroder Adventurer": 46500,
+	# Classic
 	"Brutus Widowmaker": 30000,
 	"Mir Cars Hutch": 41250,
-
-	# Compact
-	"Straeda Volant": 26250,
-	"Schroder Rally": 37500,
-	"Berkshire Siamese": 39000,
-	"Eisenach Bengal": 33750,
+	"Eisenach Margay": 39000,
+	"Berkshire Classico": 58500,
+	# Compact Cars
+	"Schroder Compaque": 27000,
 	"Schroder Atrix Q32": 41250,
-
-	# Executive
-	"Mir Cars Goblin": 45000,
+	"Strandberg Fastback": 30000,
+	"Kronstadt Kompressor": 25500,
+	"Schroder Compaque Turbodiesel": 19500,
+	# Executive Cars
 	"Brutus Miami": 56250,
-	"Berkshire Mocha": 46500,
+	"Zenith Centerback": 43500,
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
-	"Zenith Centerback": 54000,
-	"Bartoli Serpent": 48000,
-	"Brutus Matador": 58500,
-
+	"Brutus Hustler": 45000,
+	"Hoshi Orion": 46500,
 	# Urban Performance
-	"Schroder Prince": 71250,
-	"Sochaux Mistral": 43500,
-	"Strandberg Slipstream": 36000,
-	"Brutus Picador": 33750,
-	"Schroder Blitz": 46500,
-	"Eisenach Caracal": 42000,
-	"Kronstadt Viscount": 54000,
-	"Berkshire Carbon": 43500,
-	"Berkshire Burmese": 82500,
-	"Brutus Bodybuilder": 30000,
-	"Kuro Workhorse": 39000,
-	"Eisenach Formula": 139500,
-	"Brutus Captain": 43500,
-	"Kronstadt Kompressor": 25500,
-	"Strandberg Persian": 66000,
-	"Brutus Mammoth": 67500,
-	"Zenith Stingray": 43500,
-	"Strandberg Predator": 123750,
-	"Kronstadt Atrocity": 69000,
-
-	# Sport Coupe
+	"Zenith Trumpet": 51000,
+	"Mir Cars Sunstrike": 66000,
 	"Zenith Horizon": 48750,
+	"Strandberg Brick": 36000,
+	"Brutus Pillager": 90000,
+	"Brutus Haymaker": 71250,
+	# Sport Coupe
+	"Eisenach Lynx": 69000,
 	"Kestrel Seabird": 93750,
-	"Schroder Comet": 108750,
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
-	"Berkshire Mark E": 153750,
-	"Schroder Habanero": 58500,
-
+	"Berkshire Panther": 63000,
 	# Sport Racing
-	"Berkshire V12-S": 165000,
+	"Kronstadt Pillager": 123750,
+	"Berkshire L6-S": 120000,
 	"Bartoli Cruiser": 131250,
-	"Berkshire Tempest": 191250,
-	"Brutus Venom": 176250,
 	"Kestrel Battleaxe": 206250,
-
+	"Brutus Swinger": 73500,
+	"Brutus Supreme": 97500,
 	# Supercars
+	"Brutus R-1Z": 247500,
 	"Linetti Shepherd": 225000,
-	"Kestrel Guillotine": 240000,
 	"Linetti Firestorm": 270000,
 	"Mir Cars Raptor": 307500,
-	"Linetti Terror": 345000,
-
 	# Track Cars
-	"Brutus Thunderbolt": 375000,
 	"Bartoli Track Cruiser": 450000,
 	"Mir Cars Athletic C70": 525000,
-	"Brutus Roadstar": 67500,
-	"Brutus Matador II": 73500,
-	"Brutus Ambassador": 36000,
-	"Kronstadt Baron": 63750,
-	"Schroder Chancellor": 46500,
-	"Strandberg Admiral": 34500,
-	"Haechi Exodus": 58500,
-	"Kuro Zephyr": 60000,
-	"Schroder Touring": 90000,
-	"Kronstadt Bogeyman": 73500,
-	"Brutus Fighter": 78750,
-	"Brutus Kudu": 28500,
-	"Mir Cars Pillager": 31500,
-	"Brutus Haymaker": 71250,
-	"Strandberg Jetstream": 30000,
-	"Berkshire Greyhound": 33750,
-	"Kaze Typhoon": 48750,
-	"Hoshi Orion": 46500,
-	"Strandberg Courier": 28500,
-	"Schroder Smokescreen": 24000,
-	"Mir Cars Meridian": 41250,
-	"Brutus Sunstrike": 39000,
-	"Eisenach Lynx": 69000,
-	"Berkshire Falcon": 63000,
-	"Kronstadt Regent": 67500,
-	"Kaze Sprite": 16500,
-	"Kuro Kitsune": 36000,
-	"Eisenach Margay": 39000,
-	"Tsubasa Raiden": 22500
+	"Kronstadt LeMans": 487500,
 }
 
 
@@ -242,877 +139,163 @@ var rotation_speed := 1.0
 # COLOR DATA
 # -------------------------
 var car_colors = {
-
-# SUV
-"Strandberg Predator":[
-
-	Color8(235,235,235), # Arctic White (default)
-
-	Color8(15,15,15),    # Jet Black
-
-	Color8(185,185,185), # Silver Metallic
-
-	Color8(235,210,95), # 850R Cream Yelloweam Beige
-
-	Color8(0,35,85),     # Nautic Blue
-
-	Color8(15,45,120),   # Dark Sapphire Blue
-
-	Color8(135,15,15),   # Garnet Red
-
-	Color8(25,90,45)     # Dark Olive Green
-
-],
-"Colossus Titan Max":[
-	Color8(255,0,0),
-	Color8(255,255,0),
-	Color8(0,0,0)
-],
-
-"Colossus Behemoth":[
-	Color8(255,255,0),
-	Color8(255,0,0),
-	Color8(0,0,0)
-],
-
-"Schroder Nomad": [
-	Color8(178, 180, 182), # Reflex Silver (default)
-	Color8(15, 15, 17),    # Black
-	Color8(236, 236, 232), # Campanella White
-	Color8(95, 98, 100),   # Offroad Grey
-	Color8(30, 45, 80),    # Shadow Blue
-	Color8(110, 20, 30),   # Wild Cherry Red
-	Color8(85, 95, 80)     # Galapagos
-],
-
-"Mir Cars Nightwolf":[
-	Color8(20,58,46),     # Dark Green Mica (default)
-	Color8(236,236,232),  # Super White
-	Color8(172,174,176),  # Silver Metallic
-	Color8(30,40,72),     # Dark Blue Mica
-	Color8(18,18,20),     # Black
-	Color8(110,24,30),    # Dark Red Mica
-	Color8(176,162,132)   # Beige Metallic
-],
-
-# COMPACT
-
-"Kuro Zephyr":[
-	Color8(74,86,104),    # Blue Onyx (default)
-	Color8(16,16,18),     # Obsidian
-	Color8(196,198,200),  # Tungsten Pearl
-	Color8(116,20,32),    # Matador Red
-	Color8(236,236,232),  # Crystal White
-	Color8(92,94,98)      # Smoky Granite
-],
-"Schroder Rally":[
-	Color8(220,220,220), # Silver
-	Color8(255,255,255), # White
-	Color8(20,20,20),    # Black
-	Color8(180,0,0),     # Red
-	Color8(0,70,140),    # Audi Blue
-	Color8(90,90,90),    # Grey
-	Color8(255,215,0)    # Yellow
-],
-
-"Straeda Volant":[
-	Color8(132, 132, 132), # Classic Grey (Default)
-	Color8(20, 20, 20),    # Midnight Black
-	Color8(245, 245, 245), # Cream White
-	Color8(200, 30, 50),   # Chili Red
-	Color8(25, 70, 180),   # Electric Blue
-	Color8(20, 120, 70),   # British Racing Green
-	Color8(255, 200, 0),   # Sunny Yellow
-	Color8(255, 160, 200), # Rose Pink
-	Color8(190, 150, 90),  # Mocha Brown
-	Color8(140, 40, 180)   # Velvet Purple
-],
-"Schroder Atrix Q32":[
-	Color8(192,192,192),
-	Color8(255,255,255),
-	Color8(140,0,255),
-	Color8(0,120,160),
-	Color8(200,40,40),
-	Color8(20,20,20),
-	Color8(255,140,0),
-	Color8(255,215,0)
-],
-
-"Eisenach Bengal":[
-	Color8(255,255,255),
-	Color8(255,99,71),
-	Color8(185,155,185),
-	Color8(60,60,60),
-	Color8(0,0,0),
-	Color8(0,90,180),
-	Color8(255,200,0)
-],
-
-"Zenith Horizon":[
-	Color8(255,116,49),
-	Color8(255,255,255),
-	Color8(0,90,180),
-	Color8(180,180,180),
-	Color8(20,20,20),
-	Color8(200,40,40),
-	Color8(120,0,180),
-	Color8(255,215,0)
-],
-
-# MUSCLE
-
-"Brutus Widowmaker":[
-	Color8(0,0,128),
-	Color8(255,255,255),
-	Color8(200,200,200),
-	Color8(160,0,0),
-	Color8(0,0,0),
-	Color8(255,140,0),
-	Color8(255,215,0),
-	Color8(0,70,40)
-],
-
-"Mir Cars Hutch":[
-	Color8(228,31,36),
-	Color8(255,255,255),
-	Color8(160,160,160),
-	Color8(0,40,120),
-	Color8(20,20,20),
-	Color8(255,140,0)
-],
-
-# URBAN
-
-"Kuro Serenity":[
-	Color8(20,40,60),
-	Color8(255,255,255),
-	Color8(180,180,180),
-	Color8(60,60,60),
-	Color8(0,0,0),
-	Color8(90,70,50)
-],
-"Zenith Touring":[
-	Color8(255,255,255),  # White (default)
-	Color8(20,20,20),     # Black
-	Color8(192,192,192),  # Silver
-	Color8(90,90,90),     # Gunmetal
-	Color8(25,35,80),     # Midnight Blue
-	Color8(120,20,20),    # Burgundy
-	Color8(145,145,125),  # Champagne
-	Color8(0,66,37)       # Emerald Green
-],
-"Kestrel Seabird":[
-	Color8(50,205,50),
-	Color8(255,80,20),
-	Color8(255,255,255),
-	Color8(255,200,0),
-	Color8(0,120,200),
-	Color8(200,40,40),
-	Color8(20,20,20),
-	Color8(180,180,180),
-	Color8(140,0,255),
-	Color8(0,70,40)
-],
-
-"Kestrel Speedster":[
-	Color8(180,180,180),
-	Color8(255,255,255),
-	Color8(20,20,20),
-	Color8(0,70,40),
-	Color8(0,90,180),
-	Color8(255,140,0),
-	Color8(255,220,0),
-	Color8(90,90,90)
-],
-
-"Zenith Stingray":[
-	Color8(255,255,255),   # Pearl White (default)
-	Color8(15,15,15),      # Obsidian Black
-	Color8(95,95,105),     # Gunmetal Grey
-	Color8(125,0,0)        # Deep Burgundy
-],
-
-
-"Berkshire Mark E":[
-	Color8(28,58,92),     # Indigo Blue (default)
-	Color8(14,15,17),     # Ebony
-	Color8(172,176,180),  # Liquid Silver
-	Color8(236,236,232),  # Porcelain
-	Color8(16,58,42),     # Emerald Green
-	Color8(118,16,26),    # Salsa Red
-	Color8(84,88,94),     # Lunar Grey
-	Color8(156,140,112)   # Winter Gold
-],
-"Berkshire Blunt":[
-	Color8(0,66,37),
-	Color8(173,69,67),
-	Color8(180,180,180),
-	Color8(172,213,243),
-	Color8(0,0,0),
-	Color8(255,255,255),
-	Color8(120,0,0),
-	Color8(90,70,50),
-	Color8(40,40,80),
-	Color8(160,160,160)
-],
-"Berkshire Mocha":[
-	Color8(139,69,19),    # Mocha Brown (default)
-	Color8(0,0,0),        # Black
-	Color8(255,255,255),  # White
-	Color8(192,192,192),  # Silver
-	Color8(25,35,80),     # Sapphire Blue
-	Color8(110,20,20),    # Burgundy Red
-	Color8(0,66,37),      # British Racing Green
-	Color8(90,90,90),     # Gunmetal Grey
-	Color8(145,145,125),  # Willow Green
-	Color8(220,200,170)   # Champagne Gold
-],
-"Bartoli Cruiser":[
-	Color8(0,157,196),
-	Color8(180,180,180),
-	Color8(255,255,255),
-	Color8(20,20,20),
-	Color8(120,0,0),
-	Color8(0,70,120),
-	Color8(90,90,90)
-],
-
-# EXECUTIVE
-
-"Brutus Miami":[
-	Color8(245,245,240),   # White Diamond (default)
-	Color8(20,20,20),      # Jet Black
-	Color8(185,185,175),   # Silver Frost
-	Color8(60,60,70),      # Gunmetal Grey
-	Color8(145,145,125),   # Champagne Beige
-	Color8(90,70,50),      # Cashmere Brown
-	Color8(25,35,80),      # Midnight Blue
-	Color8(123,3,35),      # Crimson Pearl
-	Color8(150,150,170),   # Platinum Mist
-	Color8(0,66,37)        # Emerald Green
-],
-"Mir Cars Goblin":[
-	Color8(20,20,20),     # Black
-	Color8(255,255,255),  # White
-	Color8(180,180,180),  # Silver
-	Color8(60,80,130),    # Executive Blue
-	Color8(120,30,30),    # Burgundy Red
-	Color8(90,100,80)     # Sage Green
-],
-
-"Kuro Vault":[
-	Color8(123,3,35),
-	Color8(255,255,255),
-	Color8(60,60,60),
-	Color8(0,70,120),
-	Color8(180,180,180),
-	Color8(20,40,60)
-],
-
-"Bartoli Serpent":[
-	Color8(140,14,24),    # Rosso (default)
-	Color8(16,16,18),     # Carbon Black
-	Color8(170,174,178),  # Techno Grey
-	Color8(236,236,230),  # Ice White
-	Color8(30,46,84),     # Lightning Blue
-	Color8(78,82,88),     # Stromboli Grey
-	Color8(44,58,50),     # Boreal Green
-	Color8(150,128,100)   # Bronze
-],
-"Zenith Centerback":[
-	Color8(15,15,18),     # Black Obsidian (default)
-	Color8(235,232,220),  # Ivory Pearl
-	Color8(165,168,172),  # Liquid Platinum
-	Color8(70,72,78),     # Diamond Graphite
-	Color8(30,40,70),     # Midnight Blue
-	Color8(90,25,30)      # Garnet
-],
-
-"Brutus Matador":[
-	Color8(160,18,24),    # Electric Red (default)
-	Color8(15,15,18),     # Black
-	Color8(185,188,192),  # Silver
-	Color8(235,235,232),  # Oxford White
-	Color8(20,58,42),     # Deep Emerald Green
-	Color8(35,45,85),     # Twilight Blue
-	Color8(110,90,78)     # Mocha Frost
-],
-
-"Zenith Diplomat":[
-	Color8(0,0,0),        # Black (default)
-	Color8(255,255,255),  # White
-	Color8(128,128,128),  # Silver
-	Color8(25,35,80),     # Midnight Blue
-	Color8(80,20,20)      # Burgundy
-],
-
-"Mir Cars Meridian":[
-	Color8(232,232,226),  # White Platinum (default)
-	Color8(14,14,16),     # Black
-	Color8(170,174,178),  # Vapor Silver
-	Color8(24,30,52),     # Dark Ink Blue
-	Color8(150,16,22),    # Vivid Red
-	Color8(150,156,136),  # Light Sage
-	Color8(88,88,90)      # Tungsten Grey
-],
-"Strandberg Persian":[
-	Color8(74,28,34),     # Ruby Red (default)
-	Color8(16,16,18),     # Black Sapphire
-	Color8(176,180,182),  # Silver
-	Color8(58,64,70),     # Titanium Grey
-	Color8(34,52,84),     # Barents Blue
-	Color8(236,236,232),  # Ice White
-	Color8(150,136,112)   # Ash Gold
-],
-"Kronstadt Kompressor":[
-	Color8(20,60,50),  # Tourmaline Green (default)
-	Color8(16,16,18),  # Obsidian Black
-	Color8(182,186,190),  # Brilliant Silver
-	Color8(236,236,230),  # Polar White
-	Color8(26,40,78),  # Azurite Blue
-	Color8(112,22,34),  # Almandine Red
-	Color8(92,96,102)   # Pearl Grey
-],
-"Brutus Captain":[
-	Color8(150,132,100),  # Light Tundra (default)
-	Color8(14,14,16),  # Black
-	Color8(232,230,222),  # Ceramic White
-	Color8(172,176,180),  # Silver Birch
-	Color8(88,24,30),  # Autumn Red
-	Color8(34,46,74),  # True Blue
-	Color8(78,82,84)   # Dark Shadow Grey
-],
-"Eisenach Formula":[
-	Color8(150,20,30),  # Indianapolis Red (default)
-	Color8(16,16,18),  # Carbon Black
-	Color8(176,180,184),  # Silverstone
-	Color8(238,238,236),  # Alpine White
-	Color8(18,52,124),  # Interlagos Blue
-	Color8(70,76,82),  # Space Grey
-	Color8(128,98,64)   # Sepang Bronze
-],
-"Kuro Workhorse":[
-	Color8(186,38,34),  # Radiant Red (default)
-	Color8(16,16,18),  # Black Sand
-	Color8(178,182,186),  # Silver Streak
-	Color8(238,238,234),  # Super White
-	Color8(38,72,122),  # Speedway Blue
-	Color8(86,90,84),  # Phantom Grey
-	Color8(150,132,98)   # Desert Sand
-],
-"Brutus Bodybuilder":[
-	Color8(34,52,44),  # Dark Spruce (default)
-	Color8(16,16,18),  # Black
-	Color8(176,180,184),  # Sterling Silver
-	Color8(236,234,226),  # Bright White
-	Color8(112,24,34),  # Cardinal Red
-	Color8(38,56,96),  # Ming Blue
-	Color8(164,146,112)   # Cashmere
-],
-"Berkshire Burmese":[
-	Color8(30,44,84),     # Indigo (default)
-	Color8(14,14,16),     # Ebony
-	Color8(92,96,102),    # Lunar Grey
-	Color8(176,178,180),  # Rhodium Silver
-	Color8(238,238,234),  # Polaris White
-	Color8(96,18,28),     # Claret
-	Color8(24,56,42),     # Botanical Green
-	Color8(176,160,130)   # Cashmere
-],
-"Berkshire Carbon":[
-	Color8(88,92,98),     # Lunar Grey (default)
-	Color8(14,14,16),     # Ebony Black
-	Color8(178,180,182),  # Liquid Silver
-	Color8(26,38,74),     # Indigo Blue
-	Color8(96,16,26),     # Claret
-	Color8(236,234,226),  # Porcelain White
-	Color8(120,140,152)   # Frost Blue
-],
-"Strandberg Slipstream":[
-	Color8(120,124,128),  # Titan Grey (default)
-	Color8(16,16,18),  # Black
-	Color8(206,208,208),  # Silver
-	Color8(28,40,72),  # Nocturne Blue
-	Color8(120,18,26),  # Laser Red
-	Color8(200,196,180)  # Parchment Silver
-],
-"Brutus Picador":[
-	Color8(16,52,140),  # Performance Blue (default)
-	Color8(150,14,24),  # Infra Red
-	Color8(18,18,20),  # Panther Black
-	Color8(190,194,198),  # Moondust Silver
-	Color8(84,90,96),  # Machine Grey
-	Color8(238,238,234)  # Diamond White
-],
-"Schroder Blitz":[
-	Color8(232,190,20),  # Imola Yellow (default)
-	Color8(20,48,148),  # Nogaro Blue
-	Color8(16,16,18),  # Brilliant Black
-	Color8(188,190,192),  # Avus Silver
-	Color8(150,16,24),  # Laser Red
-	Color8(30,62,48)  # Cactus Green
-],
-"Eisenach Caracal":[
-	Color8(44,58,84),  # Orient Blue (default)
-	Color8(18,18,20),  # Black Sapphire
-	Color8(176,178,180),  # Titanium Silver
-	Color8(82,86,90),  # Titanium Grey
-	Color8(236,236,232),  # Alpine White
-	Color8(92,34,40)  # Chiaretto Red
-],
-"Kronstadt Viscount":[
-	Color8(172,176,180),  # Brilliant Silver (default)
-	Color8(14,14,16),  # Obsidian Black
-	Color8(34,44,70),  # Tansanite Blue
-	Color8(92,96,98),  # Tectite Grey
-	Color8(58,72,66),  # Vanadium Green
-	Color8(238,238,234)  # Alabaster White
-],
-"Sochaux Mistral":[
-	Color8(150,152,156),  # Aluminium Grey (default)
-	Color8(16,16,18),     # Obsidian Black
-	Color8(28,40,72),     # Montebello Blue
-	Color8(78,80,84),     # Hurricane Grey
-	Color8(120,18,22),    # Lucifer Red
-	Color8(236,236,232),  # Banquise White
-	Color8(104,96,86)     # Thorium Grey
-],
-"Schroder Prince": [
-	Color8(0, 0, 50),      # Midnight Blue (default)
-	Color8(185, 185, 175), # Reflex Silver
-	Color8(25, 25, 25),    # Black Magic Pearl
-	Color8(40, 65, 105),   # Indigo Blue
-	Color8(90, 95, 90),    # Platinum Grey
-	Color8(65, 75, 65),    # Dark Forest Green
-	Color8(125, 115, 105), # Mocha Beige
-	Color8(245, 245, 240)  # Alpine White
-],
-
-"Schroder Suppressor":[
-	Color8(75,78,71),
-	Color8(180,180,180),
-	Color8(60,60,60),
-	Color8(0,70,120),
-	Color8(255,255,255)
-],
-
-# SPORT COUPE
-
-"Strandberg Pilot":[
-
-	Color8(0,192,192),    # Turquoise Pearl (default)
-
-	Color8(255,255,255),  # Polar White
-
-	Color8(190,190,190),  # Silver Metallic
-
-	Color8(120,20,20),    # Burgundy Red
-
-	Color8(20,20,20),     # Black Sapphire
-
-	Color8(0,50,110),     # Nautic Blue
-
-	Color8(110,70,140),   # Volvo Purple
-
-	Color8(140,140,160)   # Blue Grey Metallic
-
-],
-"Schroder Comet":[
-	Color8(255,255,255), # White
-	Color8(180,180,180), # Silver
-	Color8(20,20,20),    # Black
-	Color8(140,0,0),     # Guards Red
-	Color8(25,35,80),    # Midnight Blue
-	Color8(0,66,37),     # Dark Green
-	Color8(145,145,125), # Champagne
-	Color8(120,120,140)  # Polar Silver
-],
-
-"Eisenach Roadstar":[
-	Color8(199,55,47),     # Crimson Red (default)
-	Color8(192,192,192),   # Titanium Silver
-	Color8(255,255,255),   # Alpine White
-	Color8(15,15,15),      # Sapphire Black
-	Color8(25,35,80),      # Monaco Blue
-	Color8(0,66,37),       # Oxford Green
-	Color8(145,145,125),   # Champagne Beige
-	Color8(90,70,50)       # Sepang Bronze
-],
-"Eisenach Monarch":[
-	Color8(0,0,80),        # Orient Blue (default)
-	Color8(0,0,0),         # Black
-	Color8(255,255,255),   # White
-	Color8(192,192,192),   # Titanium Silver
-	Color8(80,80,80),      # Graphite
-	Color8(120,20,20),     # Burgundy
-	Color8(0,66,37),       # Oxford Green
-	Color8(145,145,125)    # Champagne
-],
-
-"Berkshire V12-S":[
-	Color8(46,54,64),
-	Color8(255,255,255),
-	Color8(80,120,160),
-	Color8(160,160,160),
-	Color8(0,0,0),
-	Color8(120,0,0)
-],
-"Strandberg Sovereign":[
-
-	Color8(255,255,255), # Ice White (default)
-
-	Color8(20,20,20),    # Black Sapphire
-
-	Color8(190,190,190), # Silver Metallic
-
-	Color8(60,60,60),    # Dark Grey
-
-	Color8(0,40,100),    # Nautic Blue
-
-	Color8(125,80,165),  # Volvo Purple
-
-	Color8(120,20,20),   # Burgundy
-
-	Color8(160,180,200)  # Ice Blue Metallic
-
-],
-
-"Kestrel Touring":[
-	Color8(255,54,35),
-	Color8(160,40,200),
-	Color8(120,255,40),
-	Color8(255,90,20),
-	Color8(255,255,255),
-	Color8(20,20,20),
-	Color8(255,215,0),
-	Color8(0,90,180),
-	Color8(180,180,180),
-	Color8(120,0,0)
-],
-
-# SPORT RACING
-
-"Kestrel Battleaxe":[
-	Color8(180,20,35),
-	Color8(255,255,255),
-	Color8(255,140,0),
-	Color8(200,40,80),
-	Color8(120,255,40),
-	Color8(160,40,200),
-	Color8(20,20,20),
-	Color8(255,215,0),
-	Color8(0,90,180),
-	Color8(180,180,180)
-],
-
-"Berkshire Tempest":[
-	Color8(192,192,192),
-	Color8(255,255,255),
-	Color8(0,80,120),
-	Color8(160,160,160),
-	Color8(0,0,0),
-	Color8(120,0,0)
-],
-
-"Brutus Venom":[
-	Color8(255,0,0),
-	Color8(255,255,255),
-	Color8(180,180,180),
-	Color8(0,0,0),
-	Color8(0,40,120),
-	Color8(255,140,0),
-	Color8(255,215,0),
-	Color8(140,0,255)
-],
-
-"Linetti Shepherd":[
-	Color8(50,220,40),
-	Color8(255,255,255),
-	Color8(255,200,0),
-	Color8(0,160,80),
-	Color8(255,120,0),
-	Color8(20,20,20),
-	Color8(255,215,0),
-	Color8(180,180,180),
-	Color8(0,90,180),
-	Color8(200,40,40)
-],
-"Kronstadt Regent":[
-	Color8(176,180,184),  # Brilliant Silver (default)
-	Color8(14,14,16),     # Black
-	Color8(146,16,26),    # Imperial Red
-	Color8(26,36,66),     # Azurite Blue
-	Color8(240,240,236),  # Polar White
-	Color8(28,62,52)      # Brilliant Emerald
-],
-"Berkshire Falcon":[
-	Color8(12,52,32),     # British Racing Green (default)
-	Color8(185,186,182),  # Platinum Silver
-	Color8(18,18,20),     # Ebony
-	Color8(28,40,78),     # Sapphire Blue
-	Color8(140,20,26),    # Phoenix Red
-	Color8(62,64,68),     # Anthracite
-	Color8(170,150,112)   # Topaz
-],
-"Mir Cars Blazer": [
-	Color8(15, 15, 15),    # Obsidian Black (default)
-	Color8(192, 192, 192), # Brilliant Silver
-	Color8(255, 255, 255), # Polar White
-	Color8(55, 75, 145),   # Tanzanite Blue
-	Color8(20, 65, 35),    # Designo Green
-	Color8(120, 20, 20)    # Designo Red
-],
-
-
-# SUPERCARS
-"Kestrel Guillotine":[
-	Color8(120,0,180),     # Default TVR purple
-	Color8(255,255,255),   # Crystal white
-	Color8(255,220,40),    # Metallic yellow
-	Color8(255,140,0),     # Volcano orange
-	Color8(220,0,0),       # Rosso red
-	Color8(0,170,255),     # Electric blue
-	Color8(0,255,180),     # Chameleon turquoise
-	Color8(40,40,40),      # Anthracite
-	Color8(255,105,180),   # TVR pink madness
-	Color8(180,255,120)    # Lime green
-],
-
-"Linetti Firestorm":[
-	Color8(225,220,40),
-	Color8(255,255,255),
-	Color8(255,80,0),
-	Color8(200,160,0),
-	Color8(200,20,20),
-	Color8(20,20,20),
-	Color8(180,180,180),
-	Color8(0,90,180),
-	Color8(140,0,255),
-	Color8(0,70,40)
-],
-
-"Mir Cars Raptor":[
-	Color8(225,20,40),
-	Color8(255,255,255),
-	Color8(160,160,160),
-	Color8(0,40,80),
-	Color8(0,0,0),
-	Color8(0,90,180),
-],
-
-"Linetti Terror":[
-	Color8(65,66,76),
-	Color8(255,255,255),
-	Color8(255,200,0),
-	Color8(160,160,160),
-	Color8(255,120,0),
-	Color8(200,20,20),
-	Color8(20,20,20),
-	Color8(140,0,255),
-	Color8(0,90,180),
-	Color8(0,70,40)
-],
-
-# TRACK
-
-"Bartoli Track Cruiser":[
-	Color8(0,157,192),
-	Color8(255,255,255),
-	Color8(180,180,180),
-	Color8(0,90,160)
-],
-
-"Brutus Thunderbolt":[
-	Color8(255,0,0),
-	Color8(255,255,255),
-	Color8(60,60,60),
-	Color8(0,40,120)
-],
-
-"Mir Cars Athletic C70":[
-	Color8(255,80,20),
-	Color8(255,255,255),
-	Color8(60,60,60),
-	Color8(0,90,160),
-	Color8(255,215,0),
-	Color8(140,0,255),
-	Color8(200,40,40),
-	Color8(20,20,20)
-],
-"Schroder Habanero":[
-	Color8(166,170,174),  # Crystal Silver (default)
-	Color8(24,26,30),     # Basalt Black
-	Color8(92,96,100),    # Titanium Grey
-	Color8(236,236,230),  # Sand White
-	Color8(112,20,28),    # Carmon Red
-	Color8(34,48,88),     # Lapis Blue
-	Color8(150,136,108),  # Prosecco
-	Color8(60,68,54)      # Olive Green
-],
-"Kronstadt Atrocity": [
-	Color8(190,192,195),  # Brilliant Silver (default)
-	Color8(15,15,17),     # Obsidian Black
-	Color8(240,240,236),  # Alabaster White
-	Color8(28,40,72),     # Ocean Blue
-	Color8(98,100,102),   # Tectite Grey
-	Color8(120,14,22),    # Magma Red
-	Color8(35,52,44)      # Jade Green
-],
-"Brutus Mammoth": [
-	Color8(18,18,20),      # Black (default)
-	Color8(185,188,192),   # Silverstone Metallic
-	Color8(130,10,20),     # Red Jewel Tintcoat
-	Color8(25,55,120),     # Superior Blue Metallic
-	Color8(90,92,96),      # Graystone Metallic
-	Color8(240,240,236),   # Summit White
-	Color8(30,45,35),      # Dark Green Metallic
-	Color8(60,40,30)       # Bordeaux Brown
-],
-"Berkshire Siamese":[
-	Color8(0,0,0),        # Black (default)
-	Color8(255,255,255),  # White
-	Color8(192,192,192),  # Silver
-	Color8(90,90,90),     # Graphite Grey
-	Color8(25,35,80),     # Midnight Blue
-	Color8(0,66,37),      # British Racing Green
-	Color8(110,20,20),    # Burgundy Red
-	Color8(145,145,125),  # Champagne Gold
-	Color8(90,70,50),     # Mocha Brown
-	Color8(135,155,170)   # Ice Blue Metallic
-],
-	"Brutus Roadstar":[
-		Color8(200,20,25),    # Torch Red (default)
-		Color8(80,140,190),   # Thunderbird Blue
-		Color8(240,238,230),  # Whisper White
-		Color8(15,15,18),     # Evening Black
-		Color8(200,200,205),  # Platinum Silver
-		Color8(240,200,40),   # Inspiration Yellow
-		Color8(100,30,25),    # Mahogany
-		Color8(210,195,160)   # Light Sand
+	# 4x4 SUV
+	"Colossus Titan Max":[
+		Color8(255,0,0),
+		Color8(255,255,0),
+		Color8(0,0,0)
 	],
-	"Brutus Matador II":[
-		Color8(20,20,22),     # Tuxedo Black (default)
-		Color8(170,172,175),  # Ingot Silver
-		Color8(95,98,102),    # Sterling Grey
-		Color8(140,15,20),    # Red Candy
-		Color8(25,40,80),     # Kona Blue
-		Color8(235,235,228),  # White Platinum
-		Color8(150,125,95),   # Ginger Ale
-		Color8(30,60,55)      # Atlantis Green
+	"Colossus Behemoth":[
+		Color8(255,255,0),
+		Color8(255,0,0),
+		Color8(0,0,0)
 	],
-	"Brutus Ambassador":[
-		Color8(18,18,20),      # Black Clearcoat (default)
-		Color8(180,182,186),   # Silver Frost
-		Color8(238,238,232),   # Performance White
-		Color8(110,20,28),     # Autumn Red
-		Color8(205,195,170),   # Light Parchment
-		Color8(60,62,66),      # Deep Charcoal
-		Color8(20,30,60)       # Midnight Blue
+	"Strandberg Haymaker":[
+		Color8(74,28,34),     # Ruby Red (default)
+		Color8(16,16,18),     # Black Sapphire
+		Color8(176,180,182),  # Silver
+		Color8(58,64,70),     # Titanium Grey
+		Color8(34,52,84),     # Barents Blue
+		Color8(236,236,232),  # Ice White
+		Color8(150,136,112)   # Ash Gold
 	],
-	"Schroder Chancellor":[
-		Color8(24,58,50),     # Cactus Green (default)
-		Color8(178,182,186),  # Polished Aluminium
-		Color8(18,18,20),     # Brilliant Black
-		Color8(26,36,72),     # Santorin Blue
-		Color8(96,22,34),     # Ruby Red
-		Color8(236,236,232)   # Casablanca White
+	"Mir Cars Nightwolf":[
+		Color8(20,58,46),     # Dark Green Mica (default)
+		Color8(236,236,232),  # Super White
+		Color8(172,174,176),  # Silver Metallic
+		Color8(30,40,72),     # Dark Blue Mica
+		Color8(18,18,20),     # Black
+		Color8(110,24,30),    # Dark Red Mica
+		Color8(176,162,132)   # Beige Metallic
 	],
-	"Brutus Kudu":[
-		Color8(62,12,22),     # Dark Cherry (default)
-		Color8(16,16,18),     # Black
-		Color8(66,78,74),     # Dark Grey Green
-		Color8(168,172,176),  # Silver
-		Color8(232,232,228),  # Arctic White
-		Color8(26,44,86)      # Deep Blue
+	"Schroder Adventurer": [
+		Color8(178, 180, 182), # Reflex Silver (default)
+		Color8(15, 15, 17),    # Black
+		Color8(236, 236, 232), # Campanella White
+		Color8(95, 98, 100),   # Offroad Grey
+		Color8(30, 45, 80),    # Shadow Blue
+		Color8(110, 20, 30),   # Wild Cherry Red
+		Color8(85, 95, 80)     # Galapagos
 	],
-	"Mir Cars Pillager":[
-		Color8(17,17,19),     # Black (default)
-		Color8(30,38,62),     # Dark Blue Pearl
-		Color8(78,18,30),     # Dark Toreador Red
-		Color8(170,173,177),  # Silver Birch
-		Color8(92,95,98),     # Dark Shadow Grey
-		Color8(232,232,228)   # Vibrant White
+	# Classic
+	"Brutus Widowmaker":[
+		Color8(0,0,128),
+		Color8(255,255,255),
+		Color8(200,200,200),
+		Color8(160,0,0),
+		Color8(0,0,0),
+		Color8(255,140,0),
+		Color8(255,215,0),
+		Color8(0,70,40)
 	],
-	"Brutus Haymaker":[
-		Color8(178,20,24),    # Flame Red (default)
-		Color8(16,16,18),     # Black
-		Color8(178,181,185),  # Bright Silver
-		Color8(236,236,232),  # Bright White
-		Color8(226,182,24),   # Solar Yellow
-		Color8(30,54,112)     # Electric Blue
+	"Mir Cars Hutch":[
+		Color8(228,31,36),
+		Color8(255,255,255),
+		Color8(160,160,160),
+		Color8(0,40,120),
+		Color8(20,20,20),
+		Color8(255,140,0)
 	],
-	"Schroder Touring":[
-		Color8(20,40,34),     # Forest Green (default)
-		Color8(16,16,18),     # Black
-		Color8(170,173,177),  # Polar Silver
-		Color8(104,18,40),    # Amaranth Violet
-		Color8(24,36,78),     # Midnight Blue
-		Color8(178,20,26)     # Guards Red
+	"Eisenach Margay":[
+		Color8(196,30,34),    # Henna Red (default)
+		Color8(238,238,234),  # Alpine White
+		Color8(18,18,20),     # Diamond Black
+		Color8(176,180,184),  # Salmon Silver
+		Color8(38,58,104),    # Royal Blue
+		Color8(236,196,40)    # Dakar Yellow
 	],
-	"Kronstadt Bogeyman":[
-		Color8(184,187,190),  # Brilliant Silver (default)
-		Color8(16,16,18),     # Black
-		Color8(30,42,74),     # Quartz Blue
-		Color8(120,16,28),    # Magma Red
-		Color8(92,95,98),     # Tectite Grey
-		Color8(236,236,232)   # Polar White
+	"Berkshire Classico":[
+		Color8(150,20,28),   # Signal Red (default)
+		Color8(18,58,40),   # Racing Green
+		Color8(236,230,212),   # Old English White
+		Color8(150,172,190),   # Pale Blue
+		Color8(196,168,60),   # Primrose
+		Color8(16,16,18)   # Black
 	],
-	"Brutus Fighter":[
-		Color8(186,188,190),  # Light Platinum (default)
-		Color8(16,16,18),     # Black Raven
-		Color8(120,14,26),    # Crimson Pearl
-		Color8(70,96,132),    # Xenon Blue
-		Color8(150,132,104),  # Bronze Mist
-		Color8(74,78,84)      # Thunder Grey
+	# Compact Cars
+	"Schroder Compaque":[
+		Color8(214,170,24),   # Imola Yellow (default)
+		Color8(24,58,130),   # Nogaro Blue
+		Color8(176,180,184),   # Silver
+		Color8(150,22,28),   # Misano Red
+		Color8(16,16,18),   # Brilliant Black
+		Color8(236,236,232)   # White
 	],
-	"Haechi Exodus":[
-		Color8(158,24,30),    # Tsukuba Red (default)
-		Color8(16,16,18),     # Bathurst Black
-		Color8(28,62,140),    # Mirabeau Blue
-		Color8(172,175,179),  # Silverstone
-		Color8(236,236,232),  # Karussell White
-		Color8(206,164,30)    # Lime Rock Gold
+	"Schroder Atrix Q32":[
+		Color8(192,192,192),
+		Color8(255,255,255),
+		Color8(140,0,255),
+		Color8(0,120,160),
+		Color8(200,40,40),
+		Color8(20,20,20),
+		Color8(255,140,0),
+		Color8(255,215,0)
 	],
-	"Strandberg Admiral":[
-		Color8(46,66,82),      # Slate Blue (default)
-		Color8(18,18,20),      # Black
-		Color8(182,186,190),   # Silver
-		Color8(196,182,156),   # Ash Gold
-		Color8(236,236,232),   # White
-		Color8(92,20,34)       # Ruby Red
-	],
-	"Kronstadt Baron":[
-		Color8(18,18,20),      # Obsidian Black (default)
-		Color8(172,175,180),   # Brilliant Silver
-		Color8(236,236,232),   # Alabaster White
-		Color8(92,96,102),     # Tectite Grey
-		Color8(25,35,60),      # Black Opal
-		Color8(190,180,160),   # Desert Silver
-		Color8(100,20,30)      # Almandine Red
-	],
-	"Strandberg Jetstream":[
+	"Strandberg Fastback":[
 		Color8(35,85,165),     # Lightning Blue (default)
 		Color8(235,190,20),    # Monte Carlo Yellow
 		Color8(15,15,17),      # Black
 		Color8(175,178,182),   # Silver
 		Color8(95,98,104)      # Steel Grey
 	],
-	"Berkshire Greyhound":[
-		Color8(25,50,120),     # Trophy Blue (default)
-		Color8(150,20,25),     # Firestorm Red
-		Color8(110,112,116),   # X-Power Grey
-		Color8(55,58,62),      # Anthracite
-		Color8(15,15,17),      # Black
-		Color8(20,60,40),      # Le Mans Green
-		Color8(185,188,192)    # Starlight Silver
+	"Kronstadt Kompressor":[
+		Color8(20,60,50),  # Tourmaline Green (default)
+		Color8(16,16,18),  # Obsidian Black
+		Color8(182,186,190),  # Brilliant Silver
+		Color8(236,236,230),  # Polar White
+		Color8(26,40,78),  # Azurite Blue
+		Color8(112,22,34),  # Almandine Red
+		Color8(92,96,102)   # Pearl Grey
 	],
-	"Kaze Typhoon":[
-		Color8(30,60,140),     # Winning Blue (default)
-		Color8(150,20,25),     # Velocity Red
-		Color8(95,98,105),     # Titanium Grey
-		Color8(15,15,18),      # Onyx Black
-		Color8(235,235,232),   # Pearl White
-		Color8(170,172,176)    # Sunlight Silver
+	"Schroder Compaque Turbodiesel":[
+		Color8(170,172,176),   # Light Silver (default)
+		Color8(16,16,18),      # Brilliant Black
+		Color8(160,20,26),     # Laser Red
+		Color8(28,44,92),      # Santorin Blue
+		Color8(225,180,30),    # Imola Yellow
+		Color8(236,236,232)    # Casablanca White
+	],
+	# Executive Cars
+	"Brutus Miami":[
+		Color8(245,245,240),   # White Diamond (default)
+		Color8(20,20,20),      # Jet Black
+		Color8(185,185,175),   # Silver Frost
+		Color8(60,60,70),      # Gunmetal Grey
+		Color8(145,145,125),   # Champagne Beige
+		Color8(90,70,50),      # Cashmere Brown
+		Color8(25,35,80),      # Midnight Blue
+		Color8(123,3,35),      # Crimson Pearl
+		Color8(150,150,170),   # Platinum Mist
+		Color8(0,66,37)        # Emerald Green
+	],
+	"Zenith Centerback":[
+		Color8(255,255,255),   # Pearl White (default)
+		Color8(15,15,15),      # Obsidian Black
+		Color8(95,95,105),     # Gunmetal Grey
+		Color8(125,0,0)        # Deep Burgundy
+	],
+	"Kuro Vault":[
+		Color8(123,3,35),
+		Color8(255,255,255),
+		Color8(60,60,60),
+		Color8(0,70,120),
+		Color8(180,180,180),
+		Color8(20,40,60)
+	],
+	"Zenith Diplomat":[
+		Color8(0,0,0),        # Black (default)
+		Color8(255,255,255),  # White
+		Color8(128,128,128),  # Silver
+		Color8(25,35,80),     # Midnight Blue
+		Color8(80,20,20)      # Burgundy
+	],
+	"Brutus Hustler":[
+		Color8(20,20,20),     # Black
+		Color8(255,255,255),  # White
+		Color8(180,180,180),  # Silver
+		Color8(60,80,130),    # Executive Blue
+		Color8(120,30,30),    # Burgundy Red
+		Color8(90,100,80)     # Sage Green
 	],
 	"Hoshi Orion":[
 		Color8(20,35,90),      # Regal Blue Pearl (default)
@@ -1123,30 +306,62 @@ var car_colors = {
 		Color8(180,160,120),   # Champagne Gold Opal
 		Color8(90,94,100)      # Diamond Gray
 	],
-	"Schroder Smokescreen":[
-		Color8(170,172,176),   # Light Silver (default)
-		Color8(16,16,18),      # Brilliant Black
-		Color8(160,20,26),     # Laser Red
-		Color8(28,44,92),      # Santorin Blue
-		Color8(225,180,30),    # Imola Yellow
-		Color8(236,236,232)    # Casablanca White
+	# Urban Performance
+	"Zenith Trumpet":[
+		Color8(15,15,18),     # Black Obsidian (default)
+		Color8(235,232,220),  # Ivory Pearl
+		Color8(165,168,172),  # Liquid Platinum
+		Color8(70,72,78),     # Diamond Graphite
+		Color8(30,40,70),     # Midnight Blue
+		Color8(90,25,30)      # Garnet
 	],
-	"Strandberg Courier":[
-		Color8(170,173,177),   # Silver Metallic (default)
-		Color8(20,22,26),      # Black Sapphire
-		Color8(140,20,25),     # Passion Red
-		Color8(238,238,235),   # Ice White
-		Color8(100,102,106),   # Titanium Grey
-		Color8(35,50,80)       # Barents Blue
+	"Mir Cars Sunstrike":[
+	Color8(196,54,24),   # Brazen Orange (default)
+	Color8(26,60,128),   # Impulse Blue
+	Color8(160,18,26),   # Torrid Red
+	Color8(176,180,184),   # Quicksilver
+	Color8(16,16,18),   # Phantom Black
+	Color8(74,24,72)   # Cosmos Purple
+],
+	"Zenith Horizon":[
+		Color8(255,116,49),
+		Color8(255,255,255),
+		Color8(0,90,180),
+		Color8(180,180,180),
+		Color8(20,20,20),
+		Color8(200,40,40),
+		Color8(120,0,180),
+		Color8(255,215,0)
 	],
-	"Brutus Sunstrike":[
-		Color8(160,15,20),     # Liquid Red (default)
-		Color8(40,45,60),      # Mysterious
-		Color8(175,178,182),   # Cool Silver
-		Color8(15,15,15),      # Black
-		Color8(95,98,102),     # Sly Gray
-		Color8(235,190,20)     # Mean Yellow
+	"Strandberg Brick":[
+		Color8(235,235,235), # Arctic White (default)
+		Color8(15,15,15),    # Jet Black
+		Color8(185,185,185), # Silver Metallic
+		Color8(235,210,95), # 850R Cream Yelloweam Beige
+		Color8(0,35,85),     # Nautic Blue
+		Color8(15,45,120),   # Dark Sapphire Blue
+		Color8(135,15,15),   # Garnet Red
+		Color8(25,90,45)     # Dark Olive Green
 	],
+	"Brutus Pillager":[
+		Color8(20,20,22),     # Tuxedo Black (default)
+		Color8(170,172,175),  # Ingot Silver
+		Color8(95,98,102),    # Sterling Grey
+		Color8(140,15,20),    # Red Candy
+		Color8(25,40,80),     # Kona Blue
+		Color8(235,235,228),  # White Platinum
+		Color8(150,125,95),   # Ginger Ale
+		Color8(30,60,55)      # Atlantis Green
+	],
+	"Brutus Haymaker":[
+		Color8(178,20,24),    # Flame Red (default)
+		Color8(16,16,18),     # Black
+		Color8(178,181,185),  # Bright Silver
+		Color8(236,236,232),  # Bright White
+		Color8(226,182,24),   # Solar Yellow
+		Color8(30,54,112)     # Electric Blue
+	],
+	# Sport Coupe
 	"Eisenach Lynx":[
 		Color8(25,40,75),      # Monaco Blue (default)
 		Color8(240,240,236),   # Alpine White
@@ -1156,40 +371,179 @@ var car_colors = {
 		Color8(150,20,25),     # Vermilion Red
 		Color8(130,105,80)     # Mojave
 	],
-	"Kaze Sprite":[
-		Color8(180,15,20),     # Classic Red (default)
-		Color8(15,15,15),      # Brilliant Black
-		Color8(238,238,234),   # Pure White
-		Color8(170,172,176),   # Sunlight Silver
-		Color8(15,55,35),      # British Racing Green
-		Color8(30,60,130),     # Crystal Blue
-		Color8(95,98,102)      # Titanium Gray
+	"Kestrel Seabird":[
+		Color8(50,205,50),
+		Color8(255,80,20),
+		Color8(255,255,255),
+		Color8(255,200,0),
+		Color8(0,120,200),
+		Color8(200,40,40),
+		Color8(20,20,20),
+		Color8(180,180,180),
+		Color8(140,0,255),
+		Color8(0,70,40)
 	],
-	"Eisenach Margay":[
-		Color8(196,30,34),    # Henna Red (default)
-		Color8(238,238,234),  # Alpine White
-		Color8(18,18,20),     # Diamond Black
-		Color8(176,180,184),  # Salmon Silver
-		Color8(38,58,104),    # Royal Blue
-		Color8(236,196,40)    # Dakar Yellow
+	"Kuro Serenity":[
+		Color8(20,40,60),
+		Color8(255,255,255),
+		Color8(180,180,180),
+		Color8(60,60,60),
+		Color8(0,0,0),
+		Color8(90,70,50)
 	],
-	"Kuro Kitsune":[
-		Color8(185,18,24),     # Super Red (default)
-		Color8(15,15,17),      # Black
-		Color8(238,238,234),   # Super White
-		Color8(150,153,158),   # Sonic Shadow
-		Color8(20,62,48),      # Dark Green Mica
-		Color8(30,55,120),     # Blue Mica
-		Color8(30,130,135)     # Turquoise Mica
+	"Kestrel Speedster":[
+		Color8(180,180,180),
+		Color8(255,255,255),
+		Color8(20,20,20),
+		Color8(0,70,40),
+		Color8(0,90,180),
+		Color8(255,140,0),
+		Color8(255,220,0),
+		Color8(90,90,90)
 	],
-	"Tsubasa Raiden":[
-		Color8(238,236,228),   # Championship White (default)
-		Color8(15,15,18),      # Nighthawk Black
-		Color8(170,15,20),     # Milano Red
-		Color8(175,178,182),   # Satin Silver
-		Color8(20,60,150)      # Vivid Blue
-	]
-
+	"Berkshire Blunt":[
+		Color8(0,66,37),
+		Color8(173,69,67),
+		Color8(180,180,180),
+		Color8(172,213,243),
+		Color8(0,0,0),
+		Color8(255,255,255),
+		Color8(120,0,0),
+		Color8(90,70,50),
+		Color8(40,40,80),
+		Color8(160,160,160)
+	],
+	"Berkshire Panther":[
+		Color8(12,52,32),     # British Racing Green (default)
+		Color8(185,186,182),  # Platinum Silver
+		Color8(18,18,20),     # Ebony
+		Color8(28,40,78),     # Sapphire Blue
+		Color8(140,20,26),    # Phoenix Red
+		Color8(62,64,68),     # Anthracite
+		Color8(170,150,112)   # Topaz
+	],
+	# Sport Racing
+	"Kronstadt Pillager":[
+		Color8(120,126,132),   # Tectite Grey (default)
+		Color8(178,182,186),   # Iridium Silver
+		Color8(18,18,20),   # Obsidian Black
+		Color8(28,40,72),   # Capri Blue
+		Color8(110,22,30),   # Barolo Red
+		Color8(236,236,232)   # Alabaster White
+	],
+	"Berkshire L6-S":[
+		Color8(46,54,64),
+		Color8(255,255,255),
+		Color8(80,120,160),
+		Color8(160,160,160),
+		Color8(0,0,0),
+		Color8(120,0,0)
+	],
+	"Bartoli Cruiser":[
+		Color8(0,157,196),
+		Color8(180,180,180),
+		Color8(255,255,255),
+		Color8(20,20,20),
+		Color8(120,0,0),
+		Color8(0,70,120),
+		Color8(90,90,90)
+	],
+	"Kestrel Battleaxe":[
+		Color8(180,20,35),
+		Color8(255,255,255),
+		Color8(255,140,0),
+		Color8(200,40,80),
+		Color8(120,255,40),
+		Color8(160,40,200),
+		Color8(20,20,20),
+		Color8(255,215,0),
+		Color8(0,90,180),
+		Color8(180,180,180)
+	],
+	"Brutus Swinger":[
+		Color8(166,18,26),   # Bright Red (default)
+		Color8(230,232,232),   # Arctic White
+		Color8(24,48,112),   # Navy Blue
+		Color8(206,80,28),   # Sunset Orange
+		Color8(20,20,22),   # Onyx Black
+		Color8(110,114,120)   # Light Pewter
+	],
+	"Brutus Supreme":[
+		Color8(38,74,140),   # Sonic Blue (default)
+		Color8(168,20,28),   # Torch Red
+		Color8(18,18,20),   # Black
+		Color8(206,86,24),   # Competition Orange
+		Color8(178,182,186),   # Silver
+		Color8(66,96,84)   # Mystic Green
+	],
+	# Supercars
+	"Brutus R-1Z":[
+		Color8(255,0,0),
+		Color8(255,255,255),
+		Color8(180,180,180),
+		Color8(0,0,0),
+		Color8(0,40,120),
+		Color8(255,140,0),
+		Color8(255,215,0),
+		Color8(140,0,255)
+	],
+	"Linetti Shepherd":[
+		Color8(50,220,40),
+		Color8(255,255,255),
+		Color8(255,200,0),
+		Color8(0,160,80),
+		Color8(255,120,0),
+		Color8(20,20,20),
+		Color8(255,215,0),
+		Color8(180,180,180),
+		Color8(0,90,180),
+		Color8(200,40,40)
+	],
+	"Linetti Firestorm":[
+		Color8(225,220,40),
+		Color8(255,255,255),
+		Color8(255,80,0),
+		Color8(200,160,0),
+		Color8(200,20,20),
+		Color8(20,20,20),
+		Color8(180,180,180),
+		Color8(0,90,180),
+		Color8(140,0,255),
+		Color8(0,70,40)
+	],
+	"Mir Cars Raptor":[
+		Color8(225,20,40),
+		Color8(255,255,255),
+		Color8(160,160,160),
+		Color8(0,40,80),
+		Color8(0,0,0),
+		Color8(0,90,180),
+	],
+	# Track Cars
+	"Bartoli Track Cruiser":[
+		Color8(0,157,192),
+		Color8(255,255,255),
+		Color8(180,180,180),
+		Color8(0,90,160)
+	],
+	"Mir Cars Athletic C70":[
+		Color8(255,80,20),
+		Color8(255,255,255),
+		Color8(60,60,60),
+		Color8(0,90,160),
+		Color8(255,215,0),
+		Color8(140,0,255),
+		Color8(200,40,40),
+		Color8(20,20,20)
+	],
+	"Kronstadt LeMans":[
+		Color8(180,184,190),   # Racing Silver (default)
+		Color8(20,20,22),   # Black
+		Color8(236,236,234),   # White
+		Color8(28,48,96),   # Dark Blue
+		Color8(150,20,28),   # Red
+		Color8(206,170,36)   # Signal Yellow
+	],
 }
 
 # -------------------------
@@ -1199,134 +553,73 @@ var car_colors = {
 var suv_list = [
 	"Colossus Titan Max",
 	"Colossus Behemoth",
-	"Schroder Nomad",
-	"Mir Cars Nightwolf"
+	"Strandberg Haymaker",
+	"Mir Cars Nightwolf",
+	"Schroder Adventurer"
 ]
-
 
 var muscle_list = [
 	"Brutus Widowmaker",
-	"Mir Cars Hutch"
+	"Mir Cars Hutch",
+	"Eisenach Margay",
+	"Berkshire Classico"
 ]
 
 var compact_list = [
-	"Straeda Volant",
-	"Eisenach Bengal",
-	"Strandberg Courier",
-	"Schroder Atrix Q32"
-]
-
-var urban_list = [
-	"Strandberg Persian",
-	"Brutus Captain",
-	"Bartoli Serpent",
-	"Kuro Zephyr",
-	"Schroder Habanero",
-	"Strandberg Jetstream"
-]
-
-var four_door_list = [
-	"Berkshire Greyhound",
-	"Brutus Matador II",
-	"Mir Cars Goblin",
-	"Berkshire Blunt",
-	"Zenith Centerback",
-	"Berkshire Carbon"
-]
-
-var body_on_frame_list = [
-	"Brutus Mammoth",
-	"Kronstadt Atrocity",
-	"Brutus Kudu",
-	"Mir Cars Pillager",
-	"Kuro Workhorse",
-	"Brutus Haymaker"
+	"Schroder Compaque",
+	"Schroder Atrix Q32",
+	"Strandberg Fastback",
+	"Kronstadt Kompressor",
+	"Schroder Compaque Turbodiesel"
 ]
 
 var sedans_list = [
-	"Schroder Prince",
-	"Hoshi Orion",
-	"Sochaux Mistral",
-	"Berkshire Burmese",
-	"Strandberg Admiral",
-	"Brutus Bodybuilder"
-]
-
-var everyman_list = [
-	"Kaze Typhoon",
-	"Schroder Rally",
-	"Zenith Stingray",
-	"Brutus Matador",
-	"Kronstadt Kompressor"
-]
-
-var torque_monsters_list = [
-]
-
-var luxury_boat_list = [
-	"Zenith Diplomat",
 	"Brutus Miami",
-	"Brutus Ambassador",
+	"Zenith Centerback",
 	"Kuro Vault",
-	"Kronstadt Baron"
+	"Zenith Diplomat",
+	"Brutus Hustler",
+	"Hoshi Orion"
 ]
 
-var sports_wagon_list = [
-	"Strandberg Predator",
-	"Strandberg Slipstream",
-	"Berkshire Siamese",
-	"Schroder Blitz",
-	"Kronstadt Viscount"
-]
-
-var lightweight_scouts_list = [
-	"Tsubasa Raiden",
-	"Kestrel Seabird",
-	"Kaze Sprite",
-	"Kuro Kitsune",
-	"Eisenach Margay"
-]
-
-var sports_roadster_list = [
-	"Brutus Sunstrike",
-	"Kestrel Speedster",
-	"Brutus Roadstar",
-	"Kronstadt Regent",
-	"Brutus Fighter",
-	"Berkshire Falcon"
+var urban_list = [
+	"Zenith Trumpet",
+	"Mir Cars Sunstrike",
+	"Zenith Horizon",
+	"Strandberg Brick",
+	"Brutus Pillager",
+	"Brutus Haymaker"
 ]
 
 var sport_list = [
-	"Zenith Horizon",
-	"Kuro Serenity",
-	"Schroder Touring",
-	"Schroder Comet",
-	"Kronstadt Bogeyman",
 	"Eisenach Lynx",
-	"Haechi Exodus"
+	"Kestrel Seabird",
+	"Kuro Serenity",
+	"Kestrel Speedster",
+	"Berkshire Blunt",
+	"Berkshire Panther"
 ]
 
 var sport_racing_list = [
-	"Berkshire V12-S",
+	"Kronstadt Pillager",
+	"Berkshire L6-S",
 	"Bartoli Cruiser",
-	"Eisenach Formula",
-	"Berkshire Tempest",
-	"Brutus Venom",
-	"Kestrel Battleaxe"
+	"Kestrel Battleaxe",
+	"Brutus Swinger",
+	"Brutus Supreme"
 ]
 
 var supercars_list = [
+	"Brutus R-1Z",
 	"Linetti Shepherd",
 	"Linetti Firestorm",
-	"Linetti Terror",
 	"Mir Cars Raptor"
 ]
 
 var track_cars_list = [
-	"Kestrel Guillotine",
-	"Brutus Thunderbolt",
+	"Bartoli Track Cruiser",
 	"Mir Cars Athletic C70",
-	"Bartoli Track Cruiser"
+	"Kronstadt LeMans"
 ]
 
 
@@ -1340,76 +633,29 @@ var suv = {
 		"ENGINE: V8 6.5L DIESEL", "ASPIRATION: Turbo", "TORQUE: 583 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-
 	"Colossus Behemoth":[
 		"", "Country: USA", "HP: 316", "WEIGHT: 2900 KG",
 		"0-100 KM/H: 10.2s", "TOP SPEED: 198 KM/H",
 		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 488 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-
-	"Schroder Nomad":[
-	"",
-	"Country: Germany",
-	"HP: 313",
-	"WEIGHT: 2550 KG",
-	"0-100 KM/H: 8.0s",
-	"TOP SPEED: 216 KM/H",
-	"ENGINE: V10 5.0L DIESEL",
-	"ASPIRATION: Twin-Turbo",
-	"TORQUE: 750 NM",
-	"TRANSMISSION: FOUR-WHEEL DRIVE"
-],
-
+	"Strandberg Haymaker":[
+		"", "Country: Sweden", "HP: 315", "WEIGHT: 2180 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 235 KM/H",
+		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 440 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
 	"Mir Cars Nightwolf":[
 		"", "Country: UAE", "HP: 168", "WEIGHT: 2220 KG",
 		"0-100 KM/H: 11.4s", "TOP SPEED: 190 KM/H",
 		"ENGINE: L6 4.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 380 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	]
-}
-
-var compact = {
-	"Straeda Volant":[
-		"", "Country: UK", "HP: 180", "WEIGHT: 1375 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 238 KM/H",
-		"ENGINE: L4 1.6L", "ASPIRATION: Turbo", "TORQUE: 260 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-
-	"Eisenach Bengal":[
-		"", "Country: Germany", "HP: 265", "WEIGHT: 1430 KG",
-		"0-100 KM/H: 6.1s", "TOP SPEED: 246 KM/H",
-		"ENGINE: L6 3.0L", "ASPIRATION: NA", "TORQUE: 320 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Schroder Atrix Q32":[
-		"", "Country: Germany", "HP: 247", "WEIGHT: 1470 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 320 NM",
+	"Schroder Adventurer":[
+		"", "Country: Germany", "HP: 313", "WEIGHT: 2550 KG",
+		"0-100 KM/H: 8.0s", "TOP SPEED: 216 KM/H",
+		"ENGINE: V10 5.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 750 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Berkshire Siamese":[
-		"", "Country: UK", "HP: 231", "WEIGHT: 1665 KG",
-		"0-100 KM/H: 7.1s", "TOP SPEED: 231 KM/H",
-		"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 279 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Schroder Rally":[
-	"", "Country: Germany", "HP: 230", "WEIGHT: 1430 KG",
-	"0-100 KM/H: 5.9s", "TOP SPEED: 250 KM/H",
-	"ENGINE: L5 2.2L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
-	"TRANSMISSION: FOUR-WHEEL DRIVE"
-],
-
-	"Strandberg Courier":[
-		"", "Country: Sweden", "HP: 177", "WEIGHT: 1450 KG",
-		"0-100 KM/H: 8.3s", "TOP SPEED: 218 KM/H",
-		"ENGINE: L5 2.4L DIESEL", "ASPIRATION: Turbo", "TORQUE: 400 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
 }
 
@@ -1420,257 +666,129 @@ var muscle = {
 		"ENGINE: V8 7.0L", "ASPIRATION: NA", "TORQUE: 540 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
 	"Mir Cars Hutch":[
 		"", "Country: UAE", "HP: 372", "WEIGHT: 1780 KG",
 		"0-100 KM/H: 5.6s", "TOP SPEED: 221 KM/H",
-		"ENGINE: V8 7.1L", "ASPIRATION: NA", "TORQUE: 560 NM",
+		"ENGINE: V8 7.4L", "ASPIRATION: NA", "TORQUE: 560 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Eisenach Margay":[
+		"", "Country: Germany", "HP: 200", "WEIGHT: 1165 KG",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 235 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: NA", "TORQUE: 240 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Berkshire Classico":[
+		"", "Country: UK", "HP: 272", "WEIGHT: 1520 KG",
+		"0-100 KM/H: 6.8s", "TOP SPEED: 235 KM/H",
+		"ENGINE: V12 5.3L", "ASPIRATION: NA", "TORQUE: 412 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
-var everyman = {
-	"Hoshi Orion":[
-		"", "Country: Japan", "HP: 276", "WEIGHT: 1430 KG",
-		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
-		"ENGINE: H4 2.0L", "ASPIRATION: Turbo", "TORQUE: 343 NM",
+var compact = {
+	"Schroder Compaque":[
+		"", "Country: Germany", "HP: 207", "WEIGHT: 1375 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 238 KM/H",
+		"ENGINE: L4 1.8L", "ASPIRATION: Turbo", "TORQUE: 270 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-
-	"Kaze Typhoon":[
-		"", "Country: Japan", "HP: 274", "WEIGHT: 1590 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 240 KM/H",
-		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 380 NM",
+	"Schroder Atrix Q32":[
+		"", "Country: Germany", "HP: 247", "WEIGHT: 1470 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 320 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-
-	"Zenith Stingray": [
-	"", "Country: Japan", "HP: 265", "WEIGHT: 1475 KG",
-	"0-100 KM/H: 5.9s", "TOP SPEED: 253 KM/H",
-	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
-],
-
-	"Brutus Matador":[
-	"", "Country: USA", "HP: 220", "WEIGHT: 1520 KG",
-	"0-100 KM/H: 6.8s", "TOP SPEED: 230 KM/H",
-	"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 271 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
-],
-
-	"Mir Cars Meridian":[
-		"", "Country: USA", "HP: 263", "WEIGHT: 1610 KG",
-		"0-100 KM/H: 7.0s", "TOP SPEED: 210 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 337 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Schroder Smokescreen":[
-		"", "Country: Germany", "HP: 250", "WEIGHT: 1240 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 230 KM/H",
-		"ENGINE: L4 1.9L DIESEL", "ASPIRATION: Turbo", "TORQUE: 520 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	]
-}
-
-var torque_monsters = {
-}
-
-var sedans = {
-	"Mir Cars Goblin":[
-		"", "Country: USA", "HP: 230", "WEIGHT: 1580 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 380 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kuro Vault":[
-		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
-		"0-100 KM/H: 6.1s", "TOP SPEED: 256 KM/H",
-		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Strandberg Jetstream":[
+	"Strandberg Fastback":[
 		"", "Country: Sweden", "HP: 230", "WEIGHT: 1435 KG",
 		"0-100 KM/H: 6.8s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-
-	"Schroder Prince":[
-		"", "Country: Germany", "HP: 340", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 5.8s", "TOP SPEED: 253 KM/H",
-		"ENGINE: W8 4.0L", "ASPIRATION: NA", "TORQUE: 370 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Berkshire Mocha":[
-		"", "Country: UK", "HP: 207", "WEIGHT: 1659 KG",
-		"0-100 KM/H: 8.2s", "TOP SPEED: 225 KM/H",
-		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Turbo",
-		"TORQUE: 435 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Sochaux Mistral":[
-		"", "Country: France", "HP: 204", "WEIGHT: 1795 KG",
-		"0-100 KM/H: 8.7s", "TOP SPEED: 230 KM/H",
-		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 440 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Berkshire Burmese":[
-		"", "Country: UK", "HP: 385", "WEIGHT: 1755 KG",
-		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 515 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Berkshire Carbon":[
-		"", "Country: UK", "HP: 205", "WEIGHT: 1771 KG",
-		"0-100 KM/H: 7.9s", "TOP SPEED: 238 KM/H",
-		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 435 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Kronstadt Kompressor":[
 		"", "Country: Germany", "HP: 193", "WEIGHT: 1390 KG",
 		"0-100 KM/H: 7.3s", "TOP SPEED: 239 KM/H",
 		"ENGINE: L4 2.3L", "ASPIRATION: Supercharged", "TORQUE: 280 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
+	"Schroder Compaque Turbodiesel":[
+		"", "Country: Germany", "HP: 150", "WEIGHT: 1300 KG",
+		"0-100 KM/H: 8.6s", "TOP SPEED: 216 KM/H",
+		"ENGINE: L4 1.9L DIESEL", "ASPIRATION: Turbo", "TORQUE: 320 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
+}
 
-	"Brutus Captain":[
-		"", "Country: USA", "HP: 302", "WEIGHT: 2240 KG",
-		"0-100 KM/H: 6.8s", "TOP SPEED: 225 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 407 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
+var sedans = {
+	"Brutus Miami":[
+		"", "Country: USA", "HP: 300", "WEIGHT: 1810 KG",
+		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 400 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-
-	"Eisenach Formula":[
-		"", "Country: Germany", "HP: 507", "WEIGHT: 1755 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 305 KM/H",
-		"ENGINE: V10 5.0L", "ASPIRATION: NA", "TORQUE: 520 NM",
+	"Zenith Centerback":[
+		"", "Country: Japan", "HP: 265", "WEIGHT: 1475 KG",
+		"0-100 KM/H: 5.9s", "TOP SPEED: 253 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+	"Kuro Vault":[
+		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
+		"0-100 KM/H: 6.1s", "TOP SPEED: 256 KM/H",
+		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 410 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Zenith Diplomat":[
+		"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 240 KM/H",
+		"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Brutus Hustler":[
+		"", "Country: USA", "HP: 280", "WEIGHT: 1711 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 388 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Hoshi Orion":[
+		"", "Country: Japan", "HP: 276", "WEIGHT: 1430 KG",
+		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
+		"ENGINE: H4 2.0L", "ASPIRATION: Turbo", "TORQUE: 343 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	]
 }
 
 var urban_racers = {
-	"Berkshire Greyhound":[
-		"", "Country: UK", "HP: 256", "WEIGHT: 1640 KG",
-		"0-100 KM/H: 6.2s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Zenith Centerback":[
-		"", "Country: Japan", "HP: 298", "WEIGHT: 1585 KG",
-		"0-100 KM/H: 6.0s", "TOP SPEED: 250 KM/H",
+	"Zenith Trumpet":[
+		"", "Country: Japan", "HP: 260", "WEIGHT: 1540 KG",
+		"0-100 KM/H: 6.3s", "TOP SPEED: 240 KM/H",
 		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 353 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Kuro Workhorse":[
-		"", "Country: Japan", "HP: 304", "WEIGHT: 1870 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 200 KM/H",
-		"ENGINE: V6 4.0L", "ASPIRATION: Supercharged", "TORQUE: 452 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Brutus Bodybuilder":[
-		"", "Country: USA", "HP: 240", "WEIGHT: 1610 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 215 KM/H",
-		"ENGINE: V6 3.8L", "ASPIRATION: Supercharged", "TORQUE: 380 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Bartoli Serpent":[
-		"", "Country: Italy", "HP: 240", "WEIGHT: 1410 KG",
-		"0-100 KM/H: 6.7s", "TOP SPEED: 243 KM/H",
-		"ENGINE: V6 3.2L", "ASPIRATION: NA", "TORQUE: 300 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Berkshire Blunt":[
-		"", "Country: UK", "HP: 406", "WEIGHT: 1785 KG",
-		"0-100 KM/H: 5.3s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
+	"Mir Cars Sunstrike":[
+		"", "Country: UAE", "HP: 400", "WEIGHT: 1690 KG",
+		"0-100 KM/H: 5.0s", "TOP SPEED: 255 KM/H",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 542 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Berkshire Mark E":[
-		"", "Country: UK", "HP: 420", "WEIGHT: 1715 KG",
-		"0-100 KM/H: 5.0s", "TOP SPEED: 280 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 560 NM",
+	"Zenith Horizon":[
+		"", "Country: Japan", "HP: 287", "WEIGHT: 1460 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Brutus Matador II":[
+	"Strandberg Brick":[
+		"", "Country: Sweden", "HP: 250", "WEIGHT: 1540 KG",
+		"0-100 KM/H: 6.7s", "TOP SPEED: 254 KM/H",
+		"ENGINE: L5 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+	"Brutus Pillager":[
 		"", "Country: USA", "HP: 365", "WEIGHT: 1980 KG",
 		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
 		"ENGINE: V6 3.5L", "ASPIRATION: Twin-Turbo", "TORQUE: 475 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-
-	"Schroder Habanero":[
-		"", "Country: Germany", "HP: 240", "WEIGHT: 2240 KG",
-		"0-100 KM/H: 8.3s", "TOP SPEED: 220 KM/H",
-		"ENGINE: V6 3.0L DIESEL", "ASPIRATION: Turbo",
-		"TORQUE: 550 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Kuro Zephyr":[
-		"", "Country: Japan", "HP: 306", "WEIGHT: 1600 KG",
-		"0-100 KM/H: 5.6s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 375 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Strandberg Persian":[
-		"", "Country: Sweden", "HP: 315", "WEIGHT: 2180 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 235 KM/H",
-		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 440 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	]
-}
-
-var body_on_frame = {
-	"Brutus Mammoth":[
-		"", "Country: USA", "HP: 395", "WEIGHT: 2040 KG",
-		"0-100 KM/H: 6.3s", "TOP SPEED: 230 KM/H",
-		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 542 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kronstadt Atrocity":[
-		"",
-		"Country: Germany",
-		"HP: 347",
-		"WEIGHT: 2115 KG",
-		"0-100 KM/H: 6.6s",
-		"TOP SPEED: 238 KM/H",
-		"ENGINE: V8 5.4L",
-		"ASPIRATION: NA",
-		"TORQUE: 510 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Brutus Kudu":[
-		"", "Country: USA", "HP: 260", "WEIGHT: 1832 KG",
-		"0-100 KM/H: 7.3s", "TOP SPEED: 230 KM/H",
-		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 447 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Mir Cars Pillager":[
-		"", "Country: USA", "HP: 302", "WEIGHT: 1903 KG",
-		"0-100 KM/H: 7.8s", "TOP SPEED: 188 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 431 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Brutus Haymaker":[
 		"", "Country: USA", "HP: 500", "WEIGHT: 2548 KG",
 		"0-100 KM/H: 5.6s", "TOP SPEED: 237 KM/H",
@@ -1679,292 +797,103 @@ var body_on_frame = {
 	]
 }
 
-var sports_wagon = {
-	"Strandberg Predator":[
-		"", "Country: Sweden", "HP: 342", "WEIGHT: 1720 KG",
-		"0-100 KM/H: 5.5s", "TOP SPEED: 256 KM/H",
-		"ENGINE: L5 2.3L", "ASPIRATION: Turbo",
-		"TORQUE: 350 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Strandberg Slipstream":[
-		"", "Country: Sweden", "HP: 260", "WEIGHT: 1655 KG",
-		"0-100 KM/H: 7.2s", "TOP SPEED: 245 KM/H",
-		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Brutus Picador":[
-		"", "Country: USA", "HP: 226", "WEIGHT: 1540 KG",
-		"0-100 KM/H: 7.7s", "TOP SPEED: 241 KM/H",
-		"ENGINE: V6 3.0L", "ASPIRATION: NA", "TORQUE: 280 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Schroder Blitz":[
-		"", "Country: Germany", "HP: 265", "WEIGHT: 1540 KG",
-		"0-100 KM/H: 5.7s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 2.7L", "ASPIRATION: Twin-Turbo", "TORQUE: 400 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
-	"Eisenach Caracal":[
-		"", "Country: Germany", "HP: 231", "WEIGHT: 1760 KG",
-		"0-100 KM/H: 7.3s", "TOP SPEED: 240 KM/H",
-		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Turbo", "TORQUE: 500 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kronstadt Viscount":[
-		"", "Country: Germany", "HP: 306", "WEIGHT: 1790 KG",
-		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 460 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	]
-}
-
-var luxury_boat = {
-	"Zenith Diplomat":[
-	"", "Country: Japan", "HP: 278", "WEIGHT: 1840 KG",
-	"0-100 KM/H: 6.7s", "TOP SPEED: 240 KM/H",
-	"ENGINE: V8 4.1L", "ASPIRATION: NA", "TORQUE: 400 NM",
-	"TRANSMISSION: REAR-WHEEL DRIVE"
-],
-
-	"Brutus Miami":[
-	"",
-	"Country: USA",
-	"HP: 300",
-	"WEIGHT: 1810 KG",
-	"0-100 KM/H: 6.2s",
-	"TOP SPEED: 250 KM/H",
-	"ENGINE: V8 4.6L",
-	"ASPIRATION: NA",
-	"TORQUE: 400 NM",
-	"TRANSMISSION: FRONT-WHEEL DRIVE"
-],
-
-	"Brutus Ambassador":[
-		"", "Country: USA", "HP: 275", "WEIGHT: 1755 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 225 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 373 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Kronstadt Baron":[
-		"", "Country: Germany", "HP: 197", "WEIGHT: 1850 KG",
-		"0-100 KM/H: 7.9s", "TOP SPEED: 230 KM/H",
-		"ENGINE: L6 3.2L DIESEL", "ASPIRATION: Turbo", "TORQUE: 470 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Schroder Chancellor":[
-		"", "Country: Germany", "HP: 300", "WEIGHT: 1750 KG",
-		"0-100 KM/H: 7.3s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 400 NM",
-		"TRANSMISSION: FOUR WHEEL DRIVE"
-	],
-
-	"Strandberg Admiral":[
-		"", "Country: Sweden", "HP: 210", "WEIGHT: 1590 KG",
-		"0-100 KM/H: 7.6s", "TOP SPEED: 235 KM/H",
-		"ENGINE: L5 2.5L", "ASPIRATION: Turbo", "TORQUE: 320 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	]
-}
-
-var lightweight_scouts = {
-	"Tsubasa Raiden":[
-		"", "Country: Japan", "HP: 197", "WEIGHT: 1204 KG",
-		"0-100 KM/H: 6.8s", "TOP SPEED: 235 KM/H",
-		"ENGINE: L4 2.0L", "ASPIRATION: NA", "TORQUE: 196 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
-
-	"Kestrel Seabird":[
-		"", "Country: UK", "HP: 192", "WEIGHT: 875 KG",
-		"0-100 KM/H: 5.2s", "TOP SPEED: 246 KM/H",
-		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 181 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kaze Sprite":[
-		"", "Country: Japan", "HP: 142", "WEIGHT: 1100 KG",
-		"0-100 KM/H: 8.5s", "TOP SPEED: 205 KM/H",
-		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 168 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Eisenach Margay":[
-		"", "Country: Germany", "HP: 200", "WEIGHT: 1165 KG",
-		"0-100 KM/H: 6.7s", "TOP SPEED: 235 KM/H",
-		"ENGINE: L4 2.3L", "ASPIRATION: NA", "TORQUE: 240 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kuro Kitsune":[
-		"", "Country: Japan", "HP: 245", "WEIGHT: 1270 KG",
-		"0-100 KM/H: 6.0s", "TOP SPEED: 250 KM/H",
-		"ENGINE: L4 2.0L", "ASPIRATION: Turbo", "TORQUE: 304 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	]
-}
-
-var sports_roadster = {
-	"Brutus Sunstrike":[
-		"", "Country: USA", "HP: 260", "WEIGHT: 1340 KG",
-		"0-100 KM/H: 5.6s", "TOP SPEED: 229 KM/H",
-		"ENGINE: L4 2.0L", "ASPIRATION: Turbo", "TORQUE: 353 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kestrel Speedster":[
-		"", "Country: UK", "HP: 362", "WEIGHT: 1165 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 273 KM/H",
-		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 410 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Brutus Roadstar":[
-		"", "Country: USA", "HP: 280", "WEIGHT: 1717 KG",
-		"0-100 KM/H: 6.9s", "TOP SPEED: 230 KM/H",
-		"ENGINE: V8 3.9L", "ASPIRATION: NA", "TORQUE: 388 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kronstadt Regent":[
-		"", "Country: Germany", "HP: 320", "WEIGHT: 1835 KG",
-		"0-100 KM/H: 6.5s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.0L", "ASPIRATION: NA", "TORQUE: 470 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Brutus Fighter":[
-		"", "Country: USA", "HP: 320", "WEIGHT: 1653 KG",
-		"0-100 KM/H: 6.1s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 420 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Berkshire Falcon":[
-		"", "Country: UK", "HP: 294", "WEIGHT: 1760 KG",
-		"0-100 KM/H: 6.6s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 411 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	]
-}
-
 var sport = {
-	"Zenith Horizon":[
-		"", "Country: Japan", "HP: 287", "WEIGHT: 1460 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Kuro Serenity":[
-		"", "Country: Japan", "HP: 290", "WEIGHT: 1640 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 253 KM/H",
-		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 407 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Schroder Touring":[
-		"", "Country: Germany", "HP: 345", "WEIGHT: 1620 KG",
-		"0-100 KM/H: 5.7s", "TOP SPEED: 275 KM/H",
-		"ENGINE: V8 5.4L", "ASPIRATION: NA", "TORQUE: 500 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Schroder Comet":[
-	"", "Country: Germany", "HP: 285", "WEIGHT: 1370 KG",
-	"0-100 KM/H: 5.2s", "TOP SPEED: 275 KM/H",
-	"ENGINE: F6 3.6L", "ASPIRATION: NA", "TORQUE: 340 NM",
-	"TRANSMISSION: REAR-WHEEL DRIVE"
-],
-
-	"Kronstadt Bogeyman":[
-		"", "Country: Germany", "HP: 342", "WEIGHT: 1545 KG",
-		"0-100 KM/H: 5.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.4L", "ASPIRATION: NA", "TORQUE: 510 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Eisenach Lynx":[
 		"", "Country: Germany", "HP: 286", "WEIGHT: 1725 KG",
 		"0-100 KM/H: 6.3s", "TOP SPEED: 250 KM/H",
 		"ENGINE: L6 3.0L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 580 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Haechi Exodus":[
-		"", "Country: South Korea", "HP: 306", "WEIGHT: 1537 KG",
-		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
-		"ENGINE: V6 3.8L", "ASPIRATION: NA", "TORQUE: 361 NM",
+	"Kestrel Seabird":[
+		"", "Country: UK", "HP: 192", "WEIGHT: 875 KG",
+		"0-100 KM/H: 5.2s", "TOP SPEED: 246 KM/H",
+		"ENGINE: L4 1.8L", "ASPIRATION: NA", "TORQUE: 181 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Kuro Serenity":[
+		"", "Country: Japan", "HP: 290", "WEIGHT: 1640 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 253 KM/H",
+		"ENGINE: V8 4.0L", "ASPIRATION: NA", "TORQUE: 407 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Kestrel Speedster":[
+		"", "Country: UK", "HP: 286", "WEIGHT: 1145 KG",
+		"0-100 KM/H: 5.0s", "TOP SPEED: 257 KM/H",
+		"ENGINE: V8 4.4L", "ASPIRATION: NA", "TORQUE: 440 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Berkshire Blunt":[
+		"", "Country: UK", "HP: 406", "WEIGHT: 1785 KG",
+		"0-100 KM/H: 5.3s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Berkshire Panther":[
+		"", "Country: UK", "HP: 300", "WEIGHT: 1690 KG",
+		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 420 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
 var sport_racing = {
-	"Berkshire V12-S":[
-		"", "Country: UK", "HP: 420", "WEIGHT: 1740 KG",
-		"0-100 KM/H: 5.0s", "TOP SPEED: 295 KM/H",
-		"ENGINE: V12 5.9L", "ASPIRATION: NA", "TORQUE: 570 NM",
+	"Kronstadt Pillager":[
+		"", "Country: Germany", "HP: 469", "WEIGHT: 1920 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.4L", "ASPIRATION: Supercharged", "TORQUE: 700 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
+	"Berkshire L6-S":[
+		"", "Country: UK", "HP: 335", "WEIGHT: 1700 KG",
+		"0-100 KM/H: 5.8s", "TOP SPEED: 266 KM/H",
+		"ENGINE: L6 3.2L", "ASPIRATION: Supercharged", "TORQUE: 490 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
 	"Bartoli Cruiser":[
-		"", "Country: Italy", "HP: 434", "WEIGHT: 1880 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 295 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 450 NM",
+		"", "Country: Italy", "HP: 385", "WEIGHT: 1720 KG",
+		"0-100 KM/H: 5.3s", "TOP SPEED: 283 KM/H",
+		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 451 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Berkshire Tempest":[
-		"", "Country: UK", "HP: 460", "WEIGHT: 1780 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 311 KM/H",
-		"ENGINE: V12 5.9L", "ASPIRATION: NA", "TORQUE: 580 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
-	"Brutus Venom":[
-		"", "Country: USA", "HP: 415", "WEIGHT: 1560 KG",
-		"0-100 KM/H: 4.1s", "TOP SPEED: 300 KM/H",
-		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 565 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Kestrel Battleaxe":[
 		"", "Country: UK", "HP: 406", "WEIGHT: 1078 KG",
 		"0-100 KM/H: 3.9s", "TOP SPEED: 293 KM/H",
 		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 475 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Brutus Swinger":[
+		"", "Country: USA", "HP: 310", "WEIGHT: 1530 KG",
+		"0-100 KM/H: 5.5s", "TOP SPEED: 255 KM/H",
+		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 460 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+	"Brutus Supreme":[
+		"", "Country: USA", "HP: 390", "WEIGHT: 1665 KG",
+		"0-100 KM/H: 4.9s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: Supercharged", "TORQUE: 529 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
 var supercars = {
+	"Brutus R-1Z":[
+		"", "Country: USA", "HP: 638", "WEIGHT: 1512 KG",
+		"0-100 KM/H: 3.5s", "TOP SPEED: 330 KM/H",
+		"ENGINE: V8 6.2L", "ASPIRATION: Supercharged", "TORQUE: 819 NM",
+		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
 	"Linetti Shepherd":[
 		"", "Country: Italy", "HP: 500", "WEIGHT: 1430 KG",
 		"0-100 KM/H: 4.2s", "TOP SPEED: 305 KM/H",
 		"ENGINE: V10 5.0L", "ASPIRATION: NA", "TORQUE: 510 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-
 	"Linetti Firestorm":[
 		"", "Country: Italy", "HP: 493", "WEIGHT: 1625 KG",
 		"0-100 KM/H: 4.2s", "TOP SPEED: 328 KM/H",
 		"ENGINE: V12 5.7L", "ASPIRATION: NA", "TORQUE: 580 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Linetti Terror":[
-		"", "Country: Italy", "HP: 572", "WEIGHT: 1630 KG",
-		"0-100 KM/H: 3.7s", "TOP SPEED: 330 KM/H",
-		"ENGINE: V12 6.2L", "ASPIRATION: NA", "TORQUE: 650 NM",
-		"TRANSMISSION: FOUR-WHEEL DRIVE"
-	],
-
 	"Mir Cars Raptor":[
 		"", "Country: USA", "HP: 532", "WEIGHT: 1378 KG",
 		"0-100 KM/H: 3.8s", "TOP SPEED: 327 KM/H",
@@ -1974,31 +903,22 @@ var supercars = {
 }
 
 var track_cars = {
-	"Kestrel Guillotine":[
-		"", "Country: UK", "HP: 440", "WEIGHT: 1100 KG",
-		"0-100 KM/H: 3.6s", "TOP SPEED: 315 KM/H",
-		"ENGINE: L6 4.0L", "ASPIRATION: NA", "TORQUE: 450 NM",
+	"Bartoli Track Cruiser":[
+		"", "Country: Italy", "HP: 621", "WEIGHT: 1335 KG",
+		"0-100 KM/H: 3.4s", "TOP SPEED: 335 KM/H",
+		"ENGINE: V12 6.0L", "ASPIRATION: NA", "TORQUE: 652 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Brutus Thunderbolt":[
-		"", "Country: USA", "HP: 605", "WEIGHT: 1390 KG",
-		"0-100 KM/H: 3.6s", "TOP SPEED: 338 KM/H",
-		"ENGINE: V10 6.4L", "ASPIRATION: NA", "TORQUE: 640 NM",
-		"TRANSMISSION: REAR-WHEEL DRIVE"
-	],
-
 	"Mir Cars Athletic C70":[
 		"", "Country: UAE", "HP: 655", "WEIGHT: 1378 KG",
 		"0-100 KM/H: 3.65s", "TOP SPEED: 342 KM/H",
 		"ENGINE: V12 7.5L", "ASPIRATION: NA", "TORQUE: 650 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-
-	"Bartoli Track Cruiser":[
-		"", "Country: Italy", "HP: 621", "WEIGHT: 1335 KG",
-		"0-100 KM/H: 3.4s", "TOP SPEED: 335 KM/H",
-		"ENGINE: V12 6.0L", "ASPIRATION: NA", "TORQUE: 652 NM",
+	"Kronstadt LeMans":[
+		"", "Country: Germany", "HP: 604", "WEIGHT: 1440 KG",
+		"0-100 KM/H: 3.8s", "TOP SPEED: 320 KM/H",
+		"ENGINE: V12 6.9L", "ASPIRATION: NA", "TORQUE: 775 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -2086,66 +1006,10 @@ func _ready():
 
 	if GameMode.game_mode == "Club Cups":
 
-		$Control/ClassList/SUV.disabled = \
-			not _class_has_eligible(suv_list)
+		for class_id: String in CLASS_BUTTONS:
+			$Control/ClassList.get_node(CLASS_BUTTONS[class_id]).disabled = \
+				not _class_has_eligible(get_list_for_class(class_id))
 
-		$Control/ClassList/CompactCars.disabled = \
-			not _class_has_eligible(compact_list)
-
-		$Control/ClassList/MuscleCars.disabled = \
-			not _class_has_eligible(muscle_list)
-
-		$Control/ClassList/UrbanRacers.disabled = \
-			not _class_has_eligible(urban_list)
-
-		$Control/ClassList/FourDoor.disabled = \
-			not _class_has_eligible(four_door_list)
-
-		$Control/ClassList/BodyOnFrame.disabled = \
-			not _class_has_eligible(body_on_frame_list)
-
-		$Control/ClassList/Everyman.disabled = \
-			not _class_has_eligible(everyman_list)
-
-		$Control/ClassList/Sedans.disabled = \
-			not _class_has_eligible(sedans_list)
-
-		$Control/ClassList/SportsRoadsters.disabled = \
-			not _class_has_eligible(sports_roadster_list)
-
-		$Control/ClassList/LightweightScouts.disabled = \
-			not _class_has_eligible(lightweight_scouts_list)
-
-		$Control/ClassList/LuxuryBoats.disabled = \
-			not _class_has_eligible(luxury_boat_list)
-
-		$Control/ClassList/SportsWagons.disabled = \
-			not _class_has_eligible(sports_wagon_list)
-
-		$Control/ClassList/TorqueMonsters.disabled = \
-			not _class_has_eligible(
-				torque_monsters_list
-			)
-
-		$Control/ClassList/SportCoupe.disabled = \
-			not _class_has_eligible(sport_list)
-
-		$Control/ClassList/SportRacing.disabled = \
-			not _class_has_eligible(
-				sport_racing_list
-			)
-
-		$Control/ClassList/Supercars.disabled = \
-			not _class_has_eligible(
-				supercars_list
-			)
-
-		$Control/ClassList/TrackCars.disabled = \
-			not _class_has_eligible(
-				track_cars_list
-			)
-
-	
 	_open_first_class()
 
 # Open on the car used last, or on the first class with something in it.
@@ -2181,114 +1045,60 @@ func _apply_dealership_ui():
 		_show_balance()
 	
 var car_scene_paths = {
+	# 4x4 SUV
 	"Colossus Titan Max":"res://Cars/hummer_h1.tscn",
 	"Colossus Behemoth":"res://Cars/hummer_h2.tscn",
-	"Berkshire Mocha":"res://Cars/jaguar_xj8_2006.tscn",
+	"Strandberg Haymaker":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Nightwolf":"res://Cars/toyota_land_cruiser_80.tscn",
-
-	"Schroder Atrix Q32":"res://Cars/audi_tt_roadster.tscn",
-	"Straeda B32":"res://Cars/mini_cooper_s_cabrio.tscn",
-	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
-
-
-	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
-	"Eisenach Roadstar":"res://Cars/bmw_z8.tscn",
-	"Zenith Stingray":"res://Cars/nissan_maxima_2002.tscn",
-	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
-	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
-	"Berkshire Mark E":"res://Cars/jaguar_xkr_2008.tscn",
+	"Schroder Adventurer":"res://Cars/vw_touareg.tscn",
+	# Classic
 	"Brutus Widowmaker":"res://Cars/shelby_gt500_1967.tscn",
 	"Mir Cars Hutch":"res://Cars/chevrolet_chevelle_ss.tscn",
-	"Schroder Nomad":"res://Cars/vw_touareg.tscn",
-	"Eisenach Bengal":"res://Cars/bmw_130i.tscn",
-	"Schroder Prince":"res://Cars/vw_passat_w8.tscn",
-	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
-	"Strandberg Slipstream":"res://Cars/saab_95_sportcombi.tscn",
-	"Brutus Picador":"res://Cars/ford_mondeo_st220_estate.tscn",
-	"Schroder Blitz":"res://Cars/audi_s4_avant_b5.tscn",
-	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
-	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
-	"Berkshire Carbon":"res://Cars/jaguar_xf_27d.tscn",
-	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
-	"Brutus Captain":"res://Cars/lincoln_aviator.tscn",
-	"Eisenach Formula":"res://Cars/bmw_m5_e60.tscn",
-	"Berkshire Burmese":"res://Cars/jaguar_xj_2010.tscn",
-	"Kuro Workhorse":"res://Cars/toyota_tacoma_2006.tscn",
-	"Brutus Bodybuilder":"res://Cars/buick_regal_gs_2003.tscn",
-	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
-	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
-	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
-	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
-	"Berkshire Siamese":"res://Cars/jaguar_x_type.tscn",
-	"Brutus Thunderbolt":"res://Cars/shelby_cobra_concept.tscn",
-	"Eisenach Monarch":"res://Cars/bmw_745.tscn",
-	"Straeda Volant":"res://Cars/mini_cooper_s_cabrio.tscn",
-	"Strandberg Predator":"res://Cars/volvo_850r.tscn",
-	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
-	"Kronstadt Atrocity":"res://Cars/mercedes_ml55.tscn",
-
-	"Berkshire Falcon":"res://Cars/jaguar_xk8_convertible.tscn",
-	"Kronstadt Regent":"res://Cars/mercedes_sl500_r129.tscn",
-	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
-	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
-	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
-	"Zenith Centerback":"res://Cars/infiniti_g35_2006.tscn",
-	"Bartoli Serpent":"res://Cars/alfa_romeo_gt.tscn",
-	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
-	"Strandberg Pilot":"res://Cars/saab_95.tscn",
-	"Brutus Mammoth":"res://Cars/chevrolet_trailblazer_ss.tscn",
-	"Berkshire V12-S":"res://Cars/aston_martin_db9.tscn",
-	"Berkshire Tempest":"res://Cars/aston_martin_vanquish.tscn",
-	"Schroder Habanero":"res://Cars/porsche_cayenne_s.tscn",
-	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
-	"Schroder Rally":"res://Cars/audi_s2.tscn",
-	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
-	"Mir Cars Goblin":"res://Cars/lincoln_ls.tscn",
-
-
-	"Schroder Atrocity":"res://Cars/audi_s6.tscn",
-	"Kestrel Battleaxe":"res://Cars/tvr_sagaris.tscn",
-	"Linetti Shepherd":"res://Cars/lamborghini_gallardo.tscn",
-	"Brutus Venom":"res://Cars/chevrolet_corvette_z06.tscn",
-	"Kronstadt Fortress":"res://Cars/mercedes_s600.tscn",
-	"Zenith Touring":"res://Cars/infiniti_g35.tscn",
-
-	"Linetti Terror":"res://Cars/lamborghini_murcielago.tscn",
-	"Linetti Firestorm":"res://Cars/lamborghini_diablo_roadster.tscn",
-	
-	"Schroder Comet":"res://Cars/porsche_993.tscn",
-	"Kestrel Guillotine":"res://Cars/tvr_tuscan.tscn",
-	"Mir Cars Raptor":"res://Cars/saleen_s7.tscn",
-	"Kuro Zephyr":"res://Cars/lexus_is350.tscn",
-	"Schroder Suppressor":"res://Cars/audi_a4.tscn",
-	"Mir Cars Blazer":"res://Cars/mercedes_sl500.tscn",
-	"Kestrel Touring":"res://Cars/tvr_cerbera.tscn",
-	"Brutus Roadstar":"res://Cars/ford_thunderbird.tscn",
-	"Brutus Matador II":"res://Cars/ford_taurus_sho_2011.tscn",
-	"Brutus Ambassador":"res://Cars/lincoln_continental.tscn",
-	"Kronstadt Baron":"res://Cars/mercedes_s320_cdi_w220.tscn",
-	"Schroder Chancellor":"res://Cars/audi_a8_d2.tscn",
-	"Strandberg Admiral":"res://Cars/volvo_s80_t6.tscn",
-	"Haechi Exodus":"res://Cars/hyundai_genesis_coupe.tscn",
-	"Schroder Touring":"res://Cars/porsche_928_gts.tscn",
-	"Kronstadt Bogeyman":"res://Cars/mercedes_clk55.tscn",
-	"Brutus Fighter":"res://Cars/cadillac_xlr.tscn",
-	"Brutus Kudu":"res://Cars/chevrolet_impala_ss.tscn",
-	"Mir Cars Pillager":"res://Cars/mercury_marauder.tscn",
-	"Brutus Haymaker":"res://Cars/dodge_ram_srt10.tscn",
-	"Strandberg Jetstream":"res://Cars/saab_93_viggen.tscn",
-	"Berkshire Greyhound":"res://Cars/mg_zt.tscn",
-	"Kaze Typhoon":"res://Cars/mazdaspeed_6.tscn",
-	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
-	"Strandberg Courier":"res://Cars/volvo_s40_d5.tscn",
-	"Schroder Smokescreen":"res://Cars/vw_golf_mk5.tscn",
-	"Brutus Sunstrike":"res://Cars/pontiac_solstice_gxp.tscn",
-	"Eisenach Lynx":"res://Cars/bmw_635d.tscn",
-	"Kaze Sprite":"res://Cars/mazda_mx5_nb.tscn",
-	"Kuro Kitsune":"res://Cars/toyota_mr2_sw20.tscn",
 	"Eisenach Margay":"res://Cars/bmw_m3_e30.tscn",
-	"Tsubasa Raiden":"res://Cars/honda_civic_type_r.tscn"
-
+	"Berkshire Classico":"res://Cars/jaguar_e_type_v12.tscn",
+	# Compact Cars
+	"Schroder Compaque":"res://Cars/audi_s3_8l.tscn",
+	"Schroder Atrix Q32":"res://Cars/audi_tt_roadster.tscn",
+	"Strandberg Fastback":"res://Cars/saab_93_viggen.tscn",
+	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
+	"Schroder Compaque Turbodiesel":"res://Cars/vw_golf_mk5.tscn",
+	# Executive Cars
+	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
+	"Zenith Centerback":"res://Cars/nissan_maxima_2002.tscn",
+	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
+	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
+	"Brutus Hustler":"res://Cars/lincoln_ls.tscn",
+	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
+	# Urban Performance
+	"Zenith Trumpet":"res://Cars/infiniti_g35_2006.tscn",
+	"Mir Cars Sunstrike":"res://Cars/pontiac_gto_2006.tscn",
+	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
+	"Strandberg Brick":"res://Cars/volvo_850r.tscn",
+	"Brutus Pillager":"res://Cars/ford_taurus_sho_2011.tscn",
+	"Brutus Haymaker":"res://Cars/dodge_ram_srt10.tscn",
+	# Sport Coupe
+	"Eisenach Lynx":"res://Cars/bmw_635d.tscn",
+	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
+	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
+	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
+	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
+	"Berkshire Panther":"res://Cars/jaguar_xk8_convertible.tscn",
+	# Sport Racing
+	"Kronstadt Pillager":"res://Cars/mercedes_cls55.tscn",
+	"Berkshire L6-S":"res://Cars/aston_martin_db9.tscn",
+	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
+	"Kestrel Battleaxe":"res://Cars/tvr_sagaris.tscn",
+	"Brutus Swinger":"res://Cars/chevrolet_camaro_z28.tscn",
+	"Brutus Supreme":"res://Cars/ford_mustang_svt_cobra.tscn",
+	# Supercars
+	"Brutus R-1Z":"res://Cars/chevrolet_corvette_z06.tscn",
+	"Linetti Shepherd":"res://Cars/lamborghini_gallardo.tscn",
+	"Linetti Firestorm":"res://Cars/lamborghini_diablo_roadster.tscn",
+	"Mir Cars Raptor":"res://Cars/saleen_s7.tscn",
+	# Track Cars
+	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
+	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
+	"Kronstadt LeMans":"res://Cars/mercedes_clk_gtr.tscn",
 }
 
 # -------------------------
@@ -2335,10 +1145,9 @@ func _get_filtered_list(raw_list: Array) -> Array:
 	# Road Challenge
 	if GameMode.game_mode == "Road Challenge":
 		var filtered := []
-		var unlock_class: String = "urban" if car_class in ["sports_wagon", "body_on_frame", "four_door"] else car_class
 
 		for car_name in raw_list:
-			if RoadChallengeSave.unlocked.get(unlock_class, false):
+			if RoadChallengeSave.unlocked.get(car_class, false):
 				filtered.append(car_name)
 
 		return filtered
@@ -2371,26 +1180,12 @@ func get_base_stats_for(name: String) -> Array:
 		return compact[name]
 	if muscle.has(name):
 		return muscle[name]
-	if body_on_frame.has(name):
-		return body_on_frame[name]
 	if urban_racers.has(name):
 		return urban_racers[name]
-	if sports_roadster.has(name):
-		return sports_roadster[name]
-	if lightweight_scouts.has(name):
-		return lightweight_scouts[name]
-	if sports_wagon.has(name):
-		return sports_wagon[name]
-	if luxury_boat.has(name):
-		return luxury_boat[name]
 	if sedans.has(name):
 		return sedans[name]
 	if sport.has(name):
 		return sport[name]
-	if torque_monsters.has(name):
-		return torque_monsters[name]
-	if everyman.has(name):
-		return everyman[name]
 	if sport_racing.has(name):
 		return sport_racing[name]
 	if supercars.has(name):
@@ -2642,18 +1437,6 @@ func _on_urban_racers_pressed():
 	car_class = "urban"
 
 	var list = _get_filtered_list(urban_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-func _on_everyman_pressed():
-	car_class = "everyman"
-
-	var list = _get_filtered_list(everyman_list)
 	car_index = 0
 	if list.is_empty(): return
 
@@ -3018,13 +1801,6 @@ func _update_class_locks():
 		$Control/ClassList/CompactCars.disabled = not RoadChallengeSave.unlocked["compact"]
 		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
-		$Control/ClassList/BodyOnFrame.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
-		$Control/ClassList/FourDoor.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
-		$Control/ClassList/SportsWagons.disabled = not RoadChallengeSave.unlocked.get("urban", false)   # opens with Urban
-		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked.get("everyman", false)
-		$Control/ClassList/SportsRoadsters.disabled = not RoadChallengeSave.unlocked.get("sports_roadster", false)
-		$Control/ClassList/LightweightScouts.disabled = not RoadChallengeSave.unlocked.get("lightweight_scouts", false)
-		$Control/ClassList/LuxuryBoats.disabled = not RoadChallengeSave.unlocked.get("luxury_boat", false)
 		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
 		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
 		$Control/ClassList/Supercars.disabled = not RoadChallengeSave.unlocked["supercars"]
@@ -3122,24 +1898,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return compact_list
 		"muscle":
 			return muscle_list
-		"sports_roadster":
-			return sports_roadster_list
-		"lightweight_scouts":
-			return lightweight_scouts_list
-		"luxury_boat":
-			return luxury_boat_list
-		"sports_wagon":
-			return sports_wagon_list
-		"torque_monsters":
-			return torque_monsters_list
-		"everyman":
-			return everyman_list
 		"urban":
 			return urban_list
-		"four_door":
-			return four_door_list
-		"body_on_frame":
-			return body_on_frame_list
 		"sedans":
 			return sedans_list
 		"sport":
@@ -3233,12 +1993,8 @@ const PREVIEW_GARAGE := Rect2(340, 184, 568, 340)   # leaves room for the garage
 const PREVIEW_UPGRADES := Rect2(690, 150, 560, 420)
 # class id in Cars.class_lists -> button in ClassList
 const CLASS_BUTTONS := {
-	"suv": "SUV", "body_on_frame": "BodyOnFrame", "muscle": "MuscleCars", "compact": "CompactCars",
-	"lightweight_scouts": "LightweightScouts", "everyman": "Everyman",
-	"luxury_boat": "LuxuryBoats", "sedans": "Sedans", "urban": "UrbanRacers", "four_door": "FourDoor",
-	"sports_wagon": "SportsWagons", "sport": "SportCoupe",
-	"sports_roadster": "SportsRoadsters", "sport_racing": "SportRacing",
-	"supercars": "Supercars", "track_cars": "TrackCars", "special": "TorqueMonsters",
+	"suv": "SUV", "muscle": "MuscleCars", "compact": "CompactCars", "sedans": "Sedans", "urban": "UrbanRacers",
+	"sport": "SportCoupe", "sport_racing": "SportRacing", "supercars": "Supercars", "track_cars": "TrackCars",
 }
 
 func _set_rect(c: Control, x: float, y: float, w: float, h: float) -> void:
@@ -3598,92 +2354,6 @@ func localize_stat_line(line: String) -> String:
 		Localization.translate(right)
 
 
-func _on_torque_monsters_pressed() -> void:
-	car_class = "torque_monsters"
-
-	var list = _get_filtered_list(torque_monsters_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-
-func _on_luxury_boats_pressed() -> void:
-	car_class = "luxury_boat"
-
-	var list = _get_filtered_list(luxury_boat_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-func _on_body_on_frame_pressed() -> void:
-	car_class = "body_on_frame"
-
-	var list = _get_filtered_list(body_on_frame_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-func _on_four_door_pressed() -> void:
-	car_class = "four_door"
-
-	var list = _get_filtered_list(four_door_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-func _on_sports_wagons_pressed() -> void:
-	car_class = "sports_wagon"
-
-	var list = _get_filtered_list(sports_wagon_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-func _on_lightweight_scouts_pressed() -> void:
-	car_class = "lightweight_scouts"
-
-	var list = _get_filtered_list(lightweight_scouts_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-func _on_sports_roadsters_pressed() -> void:
-	car_class = "sports_roadster"
-
-	var list = _get_filtered_list(sports_roadster_list)
-	car_index = 0
-	if list.is_empty(): return
-
-	car_name = list[car_index]
-	update_car_ui(get_base_stats_for(car_name), car_name)
-	load_preview_car(car_scene_paths[car_name])
-	_reset_color()
-
-
 func _on_body_kit_1_button_pressed() -> void:
 
 	if not car_has_bodykits():
@@ -3764,66 +2434,28 @@ func _on_stock_btn_pressed() -> void:
 	Cars.save_unlocked_cars()
 func car_has_bodykits() -> bool:
 	return car_name in [
-		"Zenith Horizon",
-		"Berkshire Blunt",
-		"Berkshire Mark E",
-		"Eisenach Bengal",
-		"Schroder Prince",
+		"Strandberg Haymaker",
 		"Brutus Widowmaker",
 		"Mir Cars Hutch",
-		"Kestrel Speedster",
-		"Schroder Atrix Q32",
-		"Strandberg Predator",
-		"Schroder Comet",
-		"Schroder Habanero",
-		"Schroder Rally",
-		"Brutus Mammoth",
-		"Straeda Volant",
-		"Zenith Centerback",
-		"Bartoli Serpent",
-		"Brutus Matador",
-		"Brutus Roadstar",
-		"Brutus Matador II",
-		"Brutus Ambassador",
-		"Kronstadt Baron",
-		"Strandberg Jetstream",
-		"Berkshire Greyhound",
-		"Kaze Typhoon",
-		"Hoshi Orion",
-		"Strandberg Courier",
-		"Brutus Sunstrike",
-		"Eisenach Lynx",
-		"Kaze Sprite",
-		"Tsubasa Raiden",
-		"Berkshire Falcon",
-		"Kronstadt Regent",
-		"Sochaux Mistral",
-		"Mir Cars Meridian",
-		"Kuro Kitsune",
-		"Schroder Smokescreen",
-		"Berkshire Carbon",
-		"Kuro Workhorse",
-		"Brutus Bodybuilder",
-		"Kronstadt Kompressor",
-		"Brutus Captain",
-		"Eisenach Formula",
-		"Berkshire Siamese",
-		"Berkshire Burmese",
-		"Strandberg Slipstream",
-		"Brutus Picador",
-		"Schroder Blitz",
-		"Eisenach Caracal",
-		"Kronstadt Viscount",
 		"Eisenach Margay",
-		"Schroder Chancellor",
-		"Strandberg Admiral",
-		"Brutus Kudu",
-		"Mir Cars Pillager",
+		"Berkshire Classico",
+		"Schroder Compaque",
+		"Schroder Atrix Q32",
+		"Strandberg Fastback",
+		"Kronstadt Kompressor",
+		"Schroder Compaque Turbodiesel",
+		"Hoshi Orion",
+		"Zenith Trumpet",
+		"Mir Cars Sunstrike",
+		"Zenith Horizon",
+		"Strandberg Brick",
+		"Brutus Pillager",
 		"Brutus Haymaker",
-		"Schroder Touring",
-		"Kronstadt Bogeyman",
-		"Brutus Fighter",
-		"Haechi Exodus",
-		"Kuro Zephyr",
-		"Strandberg Persian"
+		"Eisenach Lynx",
+		"Kestrel Speedster",
+		"Berkshire Blunt",
+		"Berkshire Panther",
+		"Kronstadt Pillager",
+		"Brutus Swinger",
+		"Brutus Supreme"
 	]

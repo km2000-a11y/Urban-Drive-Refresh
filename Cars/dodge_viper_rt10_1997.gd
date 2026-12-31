@@ -1,38 +1,34 @@
 extends CarController
 
+# 2009 Chevrolet Corvette ZR1: 6.2 L supercharged V8, 6-speed manual, rear-wheel drive.
+
 # COSMETIC INFO (UI only)
-var def_car_name := "Brutus Venom"
+var def_car_name := "Brutus R-1Z"
 var country := "USA"
-var engine := "V10 8.0L"
-var weight_kg := 1560
-var zero_to_hundred_display := 4.10
+var engine := "V8 6.2L Supercharged"
+var weight_kg := 1512
+var zero_to_hundred_display := 3.5
 
 func _ready():
 	# GAMEPLAY STATS
-	mass = 1440.0
-	horsepower =400
-	max_rpm = 5600.0
-	zero_to_hundred = 4.2
-	top_speed_kmh = 300
-	turn_speed = 2.85
-	brake_strength = 11.5
-	lateral_friction = 1.02
-	transmission = "Rear wheel drive"
+	mass = 1512.0
+	horsepower = 638
+	max_rpm = 6600.0
+	idle_rpm = 650.0
+	zero_to_hundred = 3.5
+	top_speed_kmh = 330
 
-	# Viper RT/10 handling (raw, heavy steering, torque-heavy)
-	
-	# Dodge 6-speed manual (long gears, big torque)
+	transmission = "Rear wheel drive"
+	has_supercharger = true
+
+	# Carbon brakes and wide tyres hold on to a mountain of torque
+	turn_speed = 2.95
+	brake_strength = 15.0
+	lateral_friction = 1.14
+
 	gear_count = 6
-	gear_ratios = [
-		2.66,  # 1st - brutal launch torque
-		1.78,  # 2nd
-		1.30,  # 3rd
-		1.00,  # 4th
-		0.74,  # 5th
-		0.50   # 6th - long overdrive
-	]
-	shift_up_rpm = 5200
-	shift_down_rpm = 2000
+	gear_ratios = [2.29, 1.61, 1.21, 1.00, 0.81, 0.67]
+	shift_up_rpm = 6300
+	shift_down_rpm = 2300
 
 	apply_stats()
-	print("Child READY loaded:", def_car_name)

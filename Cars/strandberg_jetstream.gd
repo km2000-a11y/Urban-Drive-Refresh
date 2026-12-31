@@ -1,9 +1,9 @@
 extends CarController
 
-# 2000 Saab 9-3 Viggen: 2.3 L turbo four, 5-speed manual, front-wheel drive.
+# 2001 Saab 9-3 Viggen: 2.3 L turbo four, 5-speed manual, front-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Strandberg Jetstream"
+var def_car_name := "Strandberg Fastback"
 var country := "Sweden"
 var engine := "L4 2.3L Turbo"
 var weight_kg := 1435

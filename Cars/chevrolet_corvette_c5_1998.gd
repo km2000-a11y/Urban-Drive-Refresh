@@ -1,7 +1,7 @@
 extends CarController
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Zenith Stingray"
+var def_car_name := "Zenith Centerback"
 var country := "Japan"
 var engine := "V6 3.5L"
 var weight_kg := 1475

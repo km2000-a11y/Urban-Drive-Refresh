@@ -25,319 +25,169 @@ var shift_delay := 0.25
 var shifting := false
 
 var torque_character_values := {
-	# 4x4 SUVs
+	# 4x4 SUV
 	"Colossus Titan Max": TorqueCharacter.TORQUEY,
 	"Colossus Behemoth": TorqueCharacter.TORQUEY,
-	"Schroder Nomad": TorqueCharacter.DIESEL_PUNCH,
+	"Strandberg Haymaker": TorqueCharacter.TORQUEY,
 	"Mir Cars Nightwolf": TorqueCharacter.DIESEL,
-
-	# Muscle
+	"Schroder Adventurer": TorqueCharacter.DIESEL_PUNCH,
+	# Classic
 	"Brutus Widowmaker": TorqueCharacter.BIG_BLOCK,
 	"Mir Cars Hutch": TorqueCharacter.BIG_BLOCK,
-
-	# Compact
-	"Straeda Volant": TorqueCharacter.TORQUEY,
-	"Eisenach Bengal": TorqueCharacter.HIGH_REV,
+	"Eisenach Margay": TorqueCharacter.HIGH_REV,
+	"Berkshire Classico": TorqueCharacter.TORQUEY,
+	# Compact Cars
+	"Schroder Compaque": TorqueCharacter.SPORTS,
 	"Schroder Atrix Q32": TorqueCharacter.TORQUEY,
-	"Berkshire Siamese": TorqueCharacter.NORMAL,
-	"Schroder Rally": TorqueCharacter.BIG_TURBO,
-
-	# Executive
-	"Mir Cars Goblin": TorqueCharacter.NORMAL,
+	"Strandberg Fastback": TorqueCharacter.SPORTS,
+	"Kronstadt Kompressor": TorqueCharacter.SUPERCHARGED,
+	"Schroder Compaque Turbodiesel": TorqueCharacter.NORMAL,
+	# Executive Cars
 	"Brutus Miami": TorqueCharacter.TORQUEY,
+	"Zenith Centerback": TorqueCharacter.NORMAL,
 	"Kuro Vault": TorqueCharacter.NORMAL,
 	"Zenith Diplomat": TorqueCharacter.NORMAL,
-	"Zenith Centerback": TorqueCharacter.SPORTS,
-	"Bartoli Serpent": TorqueCharacter.SPORTS,
-	"Brutus Matador": TorqueCharacter.HIGH_REV,
-	"Berkshire Mocha": TorqueCharacter.DIESEL,
-
+	"Brutus Hustler": TorqueCharacter.NORMAL,
+	"Hoshi Orion": TorqueCharacter.SPORTS,
 	# Urban Performance
-	"Brutus Mammoth": TorqueCharacter.TORQUEY,
-	"Strandberg Predator": TorqueCharacter.BIG_TURBO,
-	"Zenith Stingray": TorqueCharacter.NORMAL,
-	"Kronstadt Atrocity": TorqueCharacter.TORQUEY,
-	"Strandberg Persian": TorqueCharacter.TORQUEY,
-	"Schroder Prince": TorqueCharacter.HIGH_REV,
-	"Schroder Habanero": TorqueCharacter.DIESEL_PUNCH,
-
-	# Sport Coupe
+	"Zenith Trumpet": TorqueCharacter.NORMAL,
+	"Mir Cars Sunstrike": TorqueCharacter.BIG_BLOCK,
 	"Zenith Horizon": TorqueCharacter.HIGH_REV,
+	"Strandberg Brick": TorqueCharacter.BIG_TURBO,
+	"Brutus Pillager": TorqueCharacter.TORQUEY,
+	"Brutus Haymaker": TorqueCharacter.BIG_BLOCK,
+	# Sport Coupe
+	"Eisenach Lynx": TorqueCharacter.DIESEL_PUNCH,
 	"Kestrel Seabird": TorqueCharacter.HIGH_REV,
 	"Kuro Serenity": TorqueCharacter.TORQUEY,
-	"Schroder Comet": TorqueCharacter.HIGH_REV,
 	"Kestrel Speedster": TorqueCharacter.SPORTS,
 	"Berkshire Blunt": TorqueCharacter.SUPERCHARGED,
-	"Berkshire Mark E": TorqueCharacter.SUPERCHARGED,
-
+	"Berkshire Panther": TorqueCharacter.TORQUEY,
 	# Sport Racing
-	"Berkshire V12-S": TorqueCharacter.HIGH_REV,
+	"Kronstadt Pillager": TorqueCharacter.TORQUEY,
+	"Berkshire L6-S": TorqueCharacter.NORMAL,
 	"Bartoli Cruiser": TorqueCharacter.SPORTS,
-	"Berkshire Tempest": TorqueCharacter.HIGH_REV,
-	"Brutus Venom": TorqueCharacter.SPORTS,
 	"Kestrel Battleaxe": TorqueCharacter.HIGH_REV,
-
+	"Brutus Swinger": TorqueCharacter.TORQUEY,
+	"Brutus Supreme": TorqueCharacter.SUPERCHARGED,
 	# Supercars
+	"Brutus R-1Z": TorqueCharacter.SUPERCHARGED,
 	"Linetti Shepherd": TorqueCharacter.HIGH_REV,
 	"Linetti Firestorm": TorqueCharacter.HIGH_REV,
-	"Linetti Terror": TorqueCharacter.HIGH_REV,
 	"Mir Cars Raptor": TorqueCharacter.SPORTS,
-
 	# Track Cars
-	"Kestrel Guillotine": TorqueCharacter.HIGH_REV,
-	"Brutus Thunderbolt": TorqueCharacter.BIG_BLOCK,
-	"Mir Cars Athletic C70": TorqueCharacter.HIGH_REV,
 	"Bartoli Track Cruiser": TorqueCharacter.HIGH_REV,
-	"Brutus Roadstar": TorqueCharacter.SPORTS,
-	"Brutus Matador II": TorqueCharacter.TORQUEY,
-	"Kronstadt Regent": TorqueCharacter.TORQUEY,
-	"Brutus Ambassador": TorqueCharacter.TORQUEY,
-	"Kronstadt Baron": TorqueCharacter.DIESEL,
-	"Schroder Chancellor": TorqueCharacter.NORMAL,
-	"Strandberg Admiral": TorqueCharacter.NORMAL,
-	"Haechi Exodus": TorqueCharacter.SPORTS,
-	"Kuro Zephyr": TorqueCharacter.SPORTS,
-	"Schroder Touring": TorqueCharacter.SPORTS,
-	"Kronstadt Bogeyman": TorqueCharacter.TORQUEY,
-	"Brutus Fighter": TorqueCharacter.NORMAL,
-	"Brutus Kudu": TorqueCharacter.TORQUEY,
-	"Mir Cars Pillager": TorqueCharacter.NORMAL,
-	"Brutus Haymaker": TorqueCharacter.BIG_BLOCK,
-	"Strandberg Jetstream": TorqueCharacter.SPORTS,
-	"Berkshire Greyhound": TorqueCharacter.TORQUEY,
-	"Kaze Typhoon": TorqueCharacter.BIG_TURBO,
-	"Hoshi Orion": TorqueCharacter.SPORTS,
-	"Strandberg Courier": TorqueCharacter.DIESEL,
-	"Schroder Smokescreen": TorqueCharacter.DIESEL_PUNCH,
-	"Sochaux Mistral": TorqueCharacter.DIESEL,
-	"Strandberg Slipstream": TorqueCharacter.SPORTS,
-	"Brutus Picador": TorqueCharacter.HIGH_REV,
-	"Schroder Blitz": TorqueCharacter.TORQUEY,
-	"Eisenach Caracal": TorqueCharacter.DIESEL_PUNCH,
-	"Kronstadt Viscount": TorqueCharacter.TORQUEY,
-	"Berkshire Carbon": TorqueCharacter.DIESEL,
-	"Berkshire Burmese": TorqueCharacter.TORQUEY,
-	"Kuro Workhorse": TorqueCharacter.SUPERCHARGED,
-	"Brutus Bodybuilder": TorqueCharacter.SUPERCHARGED,
-	"Kronstadt Kompressor": TorqueCharacter.SUPERCHARGED,
-	"Brutus Captain": TorqueCharacter.TORQUEY,
-	"Eisenach Formula": TorqueCharacter.HIGH_REV,
-	"Mir Cars Meridian": TorqueCharacter.NORMAL,
-	"Brutus Sunstrike": TorqueCharacter.SPORTS,
-	"Eisenach Lynx": TorqueCharacter.DIESEL_PUNCH,
-	"Berkshire Falcon": TorqueCharacter.TORQUEY,
-	"Kaze Sprite": TorqueCharacter.NORMAL,
-	"Kuro Kitsune": TorqueCharacter.BIG_TURBO,
-	"Eisenach Margay": TorqueCharacter.HIGH_REV,
-	"Tsubasa Raiden": TorqueCharacter.HIGH_REV
+	"Mir Cars Athletic C70": TorqueCharacter.HIGH_REV,
+	"Kronstadt LeMans": TorqueCharacter.HIGH_REV,
 }
 
 var stability_values := {
-	# Absolute lunatics
-	"Kestrel Battleaxe": 0.02,
-	"Kestrel Guillotine": 0.05,
-	"Kestrel Speedster": 0.08,
-
-	# Track-focused
-	"Kestrel Seabird": 0.15,
-	"Brutus Venom": 0.30,
-	"Mir Cars Raptor": 0.40,
-	"Brutus Thunderbolt": 0.50,
-
-	# Sports cars
-	"Schroder Comet": 0.80,
-	"Zenith Horizon": 0.85,
-	"Bartoli Cruiser": 1.00,
-	"Berkshire V12-S": 1.40,
-	"Berkshire Tempest": 1.60,
-	"Berkshire Blunt": 1.80,
-	"Berkshire Mark E": 1.50,
-	"Kuro Serenity": 2.20,
-
-	# Urban Performance
-	"Brutus Mammoth": 2.50,
-	"Strandberg Predator": 2.80,
-	"Kronstadt Atrocity": 3.00,
-	"Strandberg Persian": 3.00,
-	"Zenith Stingray": 3.50,
-	"Schroder Prince": 3.50,
-	"Schroder Habanero": 2.80,
-
-	# Executive
-	"Mir Cars Goblin": 4.00,
-	"Brutus Miami": 4.50,
-	"Zenith Diplomat": 4.50,
-	"Zenith Centerback": 2.60,
-	"Bartoli Serpent": 3.70,
-	"Brutus Matador": 3.80,
-	"Berkshire Mocha": 4.80,
-	"Kuro Vault": 5.00,
-
-	# Compact
-	"Straeda Volant": 4.00,
-	"Eisenach Bengal": 1.20,
-	"Schroder Atrix Q32": 2.00,
-	"Schroder Rally": 2.40,
-	"Berkshire Siamese": 3.80,
-
-	# Muscle
+	# 4x4 SUV
+	"Colossus Titan Max": 12.00,
+	"Colossus Behemoth": 8.00,
+	"Strandberg Haymaker": 3.00,
+	"Mir Cars Nightwolf": 6.00,
+	"Schroder Adventurer": 5.50,
+	# Classic
 	"Brutus Widowmaker": 3.20,
 	"Mir Cars Hutch": 3.50,
-
-	# SUVs
-	"Schroder Nomad": 5.50,
-	"Mir Cars Nightwolf": 6.00,
-	"Colossus Behemoth": 8.00,
-	"Colossus Titan Max": 12.00,
-	"Brutus Roadstar": 3.00,
-	"Brutus Matador II": 3.60,
-	"Kronstadt Regent": 3.00,
-	"Brutus Ambassador": 3.80,
-	"Kronstadt Baron": 3.60,
-	"Schroder Chancellor": 3.40,
-	"Strandberg Admiral": 3.40,
-	"Haechi Exodus": 2.70,
-	"Kuro Zephyr": 2.40,
-	"Schroder Touring": 3.10,
-	"Kronstadt Bogeyman": 2.90,
-	"Brutus Fighter": 3.10,
-	"Brutus Kudu": 2.90,
-	"Mir Cars Pillager": 3.10,
-	"Brutus Haymaker": 2.20,
-	"Strandberg Jetstream": 2.80,
-	"Berkshire Greyhound": 3.00,
-	"Kaze Typhoon": 2.60,
-	"Hoshi Orion": 2.80,
-	"Strandberg Courier": 4.00,
-	"Schroder Smokescreen": 2.40,
-	"Sochaux Mistral": 4.00,
-	"Strandberg Slipstream": 3.20,
-	"Brutus Picador": 2.90,
-	"Schroder Blitz": 2.80,
-	"Eisenach Caracal": 2.80,
-	"Kronstadt Viscount": 3.30,
-	"Berkshire Carbon": 2.60,
-	"Berkshire Burmese": 2.70,
-	"Kuro Workhorse": 3.00,
-	"Brutus Bodybuilder": 3.60,
-	"Kronstadt Kompressor": 2.80,
-	"Brutus Captain": 3.40,
-	"Eisenach Formula": 2.00,
-	"Mir Cars Meridian": 3.80,
-	"Brutus Sunstrike": 2.60,
-	"Eisenach Lynx": 3.20,
-	"Berkshire Falcon": 3.20,
-	"Kaze Sprite": 2.40,
-	"Kuro Kitsune": 2.00,
 	"Eisenach Margay": 2.10,
-	"Tsubasa Raiden": 3.00
+	"Berkshire Classico": 2.60,
+	# Compact Cars
+	"Schroder Compaque": 2.60,
+	"Schroder Atrix Q32": 2.00,
+	"Strandberg Fastback": 2.80,
+	"Kronstadt Kompressor": 2.80,
+	"Schroder Compaque Turbodiesel": 2.80,
+	# Executive Cars
+	"Brutus Miami": 4.50,
+	"Zenith Centerback": 3.50,
+	"Kuro Vault": 5.00,
+	"Zenith Diplomat": 4.50,
+	"Brutus Hustler": 4.00,
+	"Hoshi Orion": 2.80,
+	# Urban Performance
+	"Zenith Trumpet": 2.60,
+	"Mir Cars Sunstrike": 2.60,
+	"Zenith Horizon": 0.85,
+	"Strandberg Brick": 2.80,
+	"Brutus Pillager": 3.60,
+	"Brutus Haymaker": 2.20,
+	# Sport Coupe
+	"Eisenach Lynx": 3.20,
+	"Kestrel Seabird": 0.15,
+	"Kuro Serenity": 2.20,
+	"Kestrel Speedster": 0.08,
+	"Berkshire Blunt": 1.80,
+	"Berkshire Panther": 3.20,
+	# Sport Racing
+	"Kronstadt Pillager": 2.20,
+	"Berkshire L6-S": 1.80,
+	"Bartoli Cruiser": 1.00,
+	"Kestrel Battleaxe": 0.02,
+	"Brutus Swinger": 2.20,
+	"Brutus Supreme": 2.00,
+	# Supercars
+	"Brutus R-1Z": 0.60,
+	"Mir Cars Raptor": 0.40,
+	# Track Cars
+	"Kronstadt LeMans": 0.60,
 }
 var oversteer_values := {
-	# 4WD SUVs
-	"Schroder Nomad": 0.00,
-	"Mir Cars Nightwolf": 0.00,
-	"Colossus Behemoth": 0.00,
+	# 4x4 SUV
 	"Colossus Titan Max": 0.00,
-
-	# Executive
-	"Kuro Vault": 0.01,
-	"Mir Cars Goblin": 0.05,
-	"Zenith Diplomat": 0.10,
-	"Zenith Centerback": 2.40,
-	"Bartoli Serpent": 0.10,
-	"Brutus Matador": 0.10,
-	"Berkshire Mocha": 0.15,
-	"Brutus Miami": 0.25,
-
-	# Compact
-	"Straeda Volant": 0.30,
-	"Berkshire Siamese": 0.35,
-	"Schroder Atrix Q32": 0.40,
-	"Schroder Rally": 0.70,
-	"Eisenach Bengal": 1.00,
-
-	# Urban Performance
-	"Strandberg Predator": 2.20,
-	"Schroder Prince": 2.50,
-	"Zenith Stingray": 3.00,
-	"Kronstadt Atrocity": 3.00,
-	"Strandberg Persian": 3.00,
-	"Schroder Habanero": 2.50,
-	"Brutus Mammoth": 6.00,
-
-	# Muscle
-	"Mir Cars Hutch": 5.50,
+	"Colossus Behemoth": 0.00,
+	"Strandberg Haymaker": 3.00,
+	"Mir Cars Nightwolf": 0.00,
+	"Schroder Adventurer": 0.00,
+	# Classic
 	"Brutus Widowmaker": 7.00,
-
-	# Sport Coupe
-	"Kuro Serenity": 0.50,
-	"Schroder Comet": 1.50,
+	"Mir Cars Hutch": 5.50,
+	"Eisenach Margay": 3.20,
+	"Berkshire Classico": 4.00,
+	# Compact Cars
+	"Schroder Compaque": 0.40,
+	"Schroder Atrix Q32": 0.40,
+	"Strandberg Fastback": 0.50,
+	"Kronstadt Kompressor": 1.40,
+	"Schroder Compaque Turbodiesel": 0.10,
+	# Executive Cars
+	"Brutus Miami": 0.25,
+	"Zenith Centerback": 3.00,
+	"Kuro Vault": 0.01,
+	"Zenith Diplomat": 0.10,
+	"Brutus Hustler": 1.50,
+	"Hoshi Orion": 1.00,
+	# Urban Performance
+	"Zenith Trumpet": 2.40,
+	"Mir Cars Sunstrike": 3.50,
 	"Zenith Horizon": 2.00,
-	"Berkshire Blunt": 3.50,
-	"Berkshire Mark E": 2.40,
+	"Strandberg Brick": 0.40,
+	"Brutus Pillager": 1.00,
+	"Brutus Haymaker": 2.40,
+	# Sport Coupe
+	"Eisenach Lynx": 2.50,
 	"Kestrel Seabird": 10.00,
+	"Kuro Serenity": 0.50,
 	"Kestrel Speedster": 18.00,
-
+	"Berkshire Blunt": 3.50,
+	"Berkshire Panther": 2.50,
 	# Sport Racing
+	"Kronstadt Pillager": 3.00,
+	"Berkshire L6-S": 2.00,
 	"Bartoli Cruiser": 1.00,
-	"Berkshire V12-S": 2.00,
-	"Berkshire Tempest": 3.00,
-	"Brutus Venom": 10.00,
 	"Kestrel Battleaxe": 30.00,
-
+	"Brutus Swinger": 4.50,
+	"Brutus Supreme": 4.50,
 	# Supercars
-	"Linetti Terror": 3.00,
+	"Brutus R-1Z": 6.00,
 	"Linetti Shepherd": 4.00,
-	"Mir Cars Raptor": 5.00,
 	"Linetti Firestorm": 6.00,
-
+	"Mir Cars Raptor": 5.00,
 	# Track Cars
 	"Bartoli Track Cruiser": 2.00,
 	"Mir Cars Athletic C70": 3.00,
-	"Brutus Thunderbolt": 7.00,
-	"Kestrel Guillotine": 24.00,
-	"Brutus Roadstar": 4.00,
-	"Brutus Matador II": 1.00,
-	"Kronstadt Regent": 1.60,
-	"Brutus Ambassador": 0.40,
-	"Kronstadt Baron": 1.20,
-	"Schroder Chancellor": 2.30,
-	"Strandberg Admiral": 0.20,
-	"Haechi Exodus": 2.80,
-	"Kuro Zephyr": 2.20,
-	"Schroder Touring": 3.00,
-	"Kronstadt Bogeyman": 4.60,
-	"Brutus Fighter": 3.20,
-	"Brutus Kudu": 5.00,
-	"Mir Cars Pillager": 4.40,
-	"Brutus Haymaker": 2.40,
-	"Strandberg Jetstream": 0.50,
-	"Berkshire Greyhound": 1.80,
-	"Kaze Typhoon": 0.80,
-	"Hoshi Orion": 1.00,
-	"Strandberg Courier": 0.10,
-	"Schroder Smokescreen": 0.10,
-	"Sochaux Mistral": 0.10,
-	"Strandberg Slipstream": 0.20,
-	"Brutus Picador": 0.40,
-	"Schroder Blitz": 0.50,
-	"Eisenach Caracal": 1.60,
-	"Kronstadt Viscount": 1.50,
-	"Berkshire Carbon": 2.20,
-	"Berkshire Burmese": 2.60,
-	"Kuro Workhorse": 2.00,
-	"Brutus Bodybuilder": 0.15,
-	"Kronstadt Kompressor": 1.40,
-	"Brutus Captain": 1.80,
-	"Eisenach Formula": 2.80,
-	"Mir Cars Meridian": 0.10,
-	"Brutus Sunstrike": 3.00,
-	"Eisenach Lynx": 2.50,
-	"Berkshire Falcon": 2.50,
-	"Kaze Sprite": 3.50,
-	"Kuro Kitsune": 4.00,
-	"Eisenach Margay": 3.20,
-	"Tsubasa Raiden": 0.40
+	"Kronstadt LeMans": 3.00,
 }
 enum Layout {
 	FFT, # Front engine, front wheel drive, transverse
@@ -510,111 +360,60 @@ var has_turbo := false
 @onready var front_left := $ModelRoot/WheelHolder
 @onready var rear_left := $ModelRoot/WheelHolder3
 var engine_type_values = {
-	# 4x4 SUVs
+	# 4x4 SUV
 	"Colossus Titan Max": EngineType.V8_MUSCLE,
 	"Colossus Behemoth": EngineType.V8_MUSCLE,
-	"Schroder Nomad": EngineType.DIESEL_V8,
+	"Strandberg Haymaker": EngineType.V8_LUXURY,
 	"Mir Cars Nightwolf": EngineType.DIESEL_I6,
-
-	# Muscle
+	"Schroder Adventurer": EngineType.DIESEL_V8,
+	# Classic
 	"Brutus Widowmaker": EngineType.V8_MUSCLE,
 	"Mir Cars Hutch": EngineType.V8_MUSCLE,
-
-	# Compact
-	"Straeda Volant": EngineType.I4_TURBO,
-	"Eisenach Bengal": EngineType.I6_NA,
+	"Eisenach Margay": EngineType.I4_NA,
+	"Berkshire Classico": EngineType.V12_GT,
+	# Compact Cars
+	"Schroder Compaque": EngineType.I4_TURBO,
 	"Schroder Atrix Q32": EngineType.V6_NA,
-	"Berkshire Siamese": EngineType.V6_NA,
-	"Schroder Rally": EngineType.I5_TURBO,
-
-	# Executive
-	"Mir Cars Goblin": EngineType.V8_LUXURY,
+	"Strandberg Fastback": EngineType.I4_TURBO,
+	"Kronstadt Kompressor": EngineType.I4_TURBO,
+	"Schroder Compaque Turbodiesel": EngineType.DIESEL_I6,
+	# Executive Cars
 	"Brutus Miami": EngineType.V8_LUXURY,
+	"Zenith Centerback": EngineType.V6_NA,
 	"Kuro Vault": EngineType.V8_LUXURY,
 	"Zenith Diplomat": EngineType.V8_LUXURY,
-	"Zenith Centerback": EngineType.V6_NA,
-	"Bartoli Serpent": EngineType.V6_NA,
-	"Brutus Matador": EngineType.V6_NA,
-	"Berkshire Mocha": EngineType.DIESEL_V6,
-
+	"Brutus Hustler": EngineType.V8_LUXURY,
+	"Hoshi Orion": EngineType.I4_TURBO,
 	# Urban Performance
-	"Brutus Mammoth": EngineType.V8_MUSCLE,
-	"Strandberg Predator": EngineType.I5_TURBO,
-	"Zenith Stingray": EngineType.V6_NA,
-	"Kronstadt Atrocity": EngineType.V8_MUSCLE,
-	"Strandberg Persian": EngineType.V8_LUXURY,
-	"Schroder Prince": EngineType.V8_EXOTIC,
-	"Schroder Habanero": EngineType.DIESEL_V6,
-
-	# Sport Coupe
+	"Zenith Trumpet": EngineType.V6_NA,
+	"Mir Cars Sunstrike": EngineType.V8_MUSCLE,
 	"Zenith Horizon": EngineType.V6_NA,
+	"Strandberg Brick": EngineType.I5_TURBO,
+	"Brutus Pillager": EngineType.I6_TURBO,
+	"Brutus Haymaker": EngineType.V10_MUSCLE,
+	# Sport Coupe
+	"Eisenach Lynx": EngineType.DIESEL_I6,
 	"Kestrel Seabird": EngineType.I4_TURBO,
 	"Kuro Serenity": EngineType.V8_LUXURY,
-	"Schroder Comet": EngineType.I6_NA,
 	"Kestrel Speedster": EngineType.V8_MUSCLE,
 	"Berkshire Blunt": EngineType.V8_SUPERCHARGED,
-	"Berkshire Mark E": EngineType.V8_SUPERCHARGED,
-
+	"Berkshire Panther": EngineType.V8_LUXURY,
 	# Sport Racing
-	"Berkshire V12-S": EngineType.V12_GT,
+	"Kronstadt Pillager": EngineType.V8_SUPERCHARGED,
+	"Berkshire L6-S": EngineType.I6_TURBO,
 	"Bartoli Cruiser": EngineType.V8_EXOTIC,
-	"Berkshire Tempest": EngineType.V12_GT,
-	"Brutus Venom": EngineType.V8_MUSCLE,
 	"Kestrel Battleaxe": EngineType.I6_NA,
-
+	"Brutus Swinger": EngineType.V8_MUSCLE,
+	"Brutus Supreme": EngineType.V8_SUPERCHARGED,
 	# Supercars
+	"Brutus R-1Z": EngineType.V8_SUPERCHARGED,
 	"Linetti Shepherd": EngineType.V10_EXOTIC,
 	"Linetti Firestorm": EngineType.V12_EXOTIC,
-	"Linetti Terror": EngineType.V12_EXOTIC,
 	"Mir Cars Raptor": EngineType.V8_SUPERCHARGED,
-
 	# Track Cars
-	"Kestrel Guillotine": EngineType.I6_NA,
-	"Brutus Thunderbolt": EngineType.V10_MUSCLE,
-	"Mir Cars Athletic C70": EngineType.V12_EXOTIC,
 	"Bartoli Track Cruiser": EngineType.V12_EXOTIC,
-	"Brutus Roadstar": EngineType.V8_LUXURY,
-	"Brutus Matador II": EngineType.I6_TURBO,
-	"Kronstadt Regent": EngineType.V8_LUXURY,
-	"Brutus Ambassador": EngineType.V8_LUXURY,
-	"Kronstadt Baron": EngineType.DIESEL_I6,
-	"Schroder Chancellor": EngineType.V8_LUXURY,
-	"Strandberg Admiral": EngineType.I5_TURBO,
-	"Haechi Exodus": EngineType.V6_NA,
-	"Kuro Zephyr": EngineType.V6_NA,
-	"Schroder Touring": EngineType.V8_MUSCLE,
-	"Kronstadt Bogeyman": EngineType.V8_MUSCLE,
-	"Brutus Fighter": EngineType.V8_LUXURY,
-	"Brutus Kudu": EngineType.V8_MUSCLE,
-	"Mir Cars Pillager": EngineType.V8_MUSCLE,
-	"Brutus Haymaker": EngineType.V10_MUSCLE,
-	"Strandberg Jetstream": EngineType.I4_TURBO,
-	"Berkshire Greyhound": EngineType.V8_MUSCLE,
-	"Kaze Typhoon": EngineType.I4_TURBO,
-	"Hoshi Orion": EngineType.I4_TURBO,
-	"Strandberg Courier": EngineType.DIESEL_I6,
-	"Schroder Smokescreen": EngineType.DIESEL_I6,
-	"Sochaux Mistral": EngineType.DIESEL_V6,
-	"Strandberg Slipstream": EngineType.I4_TURBO,
-	"Brutus Picador": EngineType.V6_NA,
-	"Schroder Blitz": EngineType.V6_NA,
-	"Eisenach Caracal": EngineType.DIESEL_I6,
-	"Kronstadt Viscount": EngineType.V8_LUXURY,
-	"Berkshire Carbon": EngineType.DIESEL_V6,
-	"Berkshire Burmese": EngineType.V8_LUXURY,
-	"Kuro Workhorse": EngineType.V6_SUPERCHARGED,
-	"Brutus Bodybuilder": EngineType.V6_SUPERCHARGED,
-	"Kronstadt Kompressor": EngineType.I4_TURBO,
-	"Brutus Captain": EngineType.V8_LUXURY,
-	"Eisenach Formula": EngineType.V10_EXOTIC,
-	"Mir Cars Meridian": EngineType.V6_NA,
-	"Brutus Sunstrike": EngineType.I4_TURBO,
-	"Eisenach Lynx": EngineType.DIESEL_I6,
-	"Berkshire Falcon": EngineType.V8_LUXURY,
-	"Kaze Sprite": EngineType.I4_NA,
-	"Kuro Kitsune": EngineType.I4_TURBO,
-	"Eisenach Margay": EngineType.I4_NA,
-	"Tsubasa Raiden": EngineType.I4_NA
+	"Mir Cars Athletic C70": EngineType.V12_EXOTIC,
+	"Kronstadt LeMans": EngineType.V12_EXOTIC,
 }
 
 var wheelbase := 2.5
@@ -671,111 +470,60 @@ var has_supercharger :=false
 
 
 var layout_values := {
-	# 4x4 SUVs
+	# 4x4 SUV
 	"Colossus Titan Max": Layout.FAL,
 	"Colossus Behemoth": Layout.FAL,
-	"Schroder Nomad": Layout.FAL,
+	"Strandberg Haymaker": Layout.FAT,
 	"Mir Cars Nightwolf": Layout.FAL,
-
-	# Muscle
+	"Schroder Adventurer": Layout.FAL,
+	# Classic
 	"Brutus Widowmaker": Layout.FR,
 	"Mir Cars Hutch": Layout.FR,
-
-	# Compact
-	"Straeda Volant": Layout.FFT,
-	"Eisenach Bengal": Layout.FR,
+	"Eisenach Margay": Layout.FR,
+	"Berkshire Classico": Layout.FR,
+	# Compact Cars
+	"Schroder Compaque": Layout.FAT,
 	"Schroder Atrix Q32": Layout.FAT,
-	"Berkshire Siamese": Layout.FAT,
-	"Schroder Rally": Layout.FAT,
-
-	# Executive
-	"Mir Cars Goblin": Layout.FFL,
+	"Strandberg Fastback": Layout.FFT,
+	"Kronstadt Kompressor": Layout.FR,
+	"Schroder Compaque Turbodiesel": Layout.FFT,
+	# Executive Cars
 	"Brutus Miami": Layout.FFL,
+	"Zenith Centerback": Layout.FFL,
 	"Kuro Vault": Layout.FFL,
 	"Zenith Diplomat": Layout.FFL,
-	"Zenith Centerback": Layout.FR,
-	"Bartoli Serpent": Layout.FFT,
-	"Brutus Matador": Layout.FFT,
-	"Berkshire Mocha": Layout.FR,
-
+	"Brutus Hustler": Layout.FR,
+	"Hoshi Orion": Layout.FAL,
 	# Urban Performance
-	"Brutus Mammoth": Layout.FR,
-	"Strandberg Predator": Layout.FAL,
-	"Zenith Stingray": Layout.FFL,
-	"Kronstadt Atrocity": Layout.FAL,
-	"Strandberg Persian": Layout.FAT,
-	"Schroder Prince": Layout.FAL,
-	"Schroder Habanero": Layout.FAL,
-
-	# Sport Coupe
+	"Zenith Trumpet": Layout.FR,
+	"Mir Cars Sunstrike": Layout.FR,
 	"Zenith Horizon": Layout.FR,
+	"Strandberg Brick": Layout.FFT,
+	"Brutus Pillager": Layout.FAT,
+	"Brutus Haymaker": Layout.FR,
+	# Sport Coupe
+	"Eisenach Lynx": Layout.FR,
 	"Kestrel Seabird": Layout.RR,
 	"Kuro Serenity": Layout.FR,
-	"Schroder Comet": Layout.RR,
 	"Kestrel Speedster": Layout.FR,
 	"Berkshire Blunt": Layout.FR,
-	"Berkshire Mark E": Layout.FR,
-
+	"Berkshire Panther": Layout.FR,
 	# Sport Racing
-	"Berkshire V12-S": Layout.FR,
+	"Kronstadt Pillager": Layout.FR,
+	"Berkshire L6-S": Layout.FR,
 	"Bartoli Cruiser": Layout.FR,
-	"Berkshire Tempest": Layout.FR,
-	"Brutus Venom": Layout.FR,
 	"Kestrel Battleaxe": Layout.FR,
-
+	"Brutus Swinger": Layout.FR,
+	"Brutus Supreme": Layout.FR,
 	# Supercars
+	"Brutus R-1Z": Layout.FR,
 	"Linetti Shepherd": Layout.MR,
 	"Linetti Firestorm": Layout.MR,
-	"Linetti Terror": Layout.MA,
 	"Mir Cars Raptor": Layout.MR,
-
 	# Track Cars
-	"Kestrel Guillotine": Layout.FR,
-	"Brutus Thunderbolt": Layout.FR,
-	"Mir Cars Athletic C70": Layout.MR,
 	"Bartoli Track Cruiser": Layout.MR,
-	"Brutus Roadstar": Layout.FR,
-	"Brutus Matador II": Layout.FAT,
-	"Kronstadt Regent": Layout.FR,
-	"Brutus Ambassador": Layout.FFT,
-	"Kronstadt Baron": Layout.FR,
-	"Schroder Chancellor": Layout.FAL,
-	"Strandberg Admiral": Layout.FFT,
-	"Haechi Exodus": Layout.FR,
-	"Kuro Zephyr": Layout.FR,
-	"Schroder Touring": Layout.FR,
-	"Kronstadt Bogeyman": Layout.FR,
-	"Brutus Fighter": Layout.FR,
-	"Brutus Kudu": Layout.FR,
-	"Mir Cars Pillager": Layout.FR,
-	"Brutus Haymaker": Layout.FR,
-	"Strandberg Jetstream": Layout.FFT,
-	"Berkshire Greyhound": Layout.FR,
-	"Kaze Typhoon": Layout.FAT,
-	"Hoshi Orion": Layout.FAL,
-	"Strandberg Courier": Layout.FFT,
-	"Schroder Smokescreen": Layout.FFT,
-	"Sochaux Mistral": Layout.FFT,
-	"Strandberg Slipstream": Layout.FFT,
-	"Brutus Picador": Layout.FFT,
-	"Schroder Blitz": Layout.FAL,
-	"Eisenach Caracal": Layout.FR,
-	"Kronstadt Viscount": Layout.FR,
-	"Berkshire Carbon": Layout.FR,
-	"Berkshire Burmese": Layout.FR,
-	"Kuro Workhorse": Layout.FAL,
-	"Brutus Bodybuilder": Layout.FFT,
-	"Kronstadt Kompressor": Layout.FR,
-	"Brutus Captain": Layout.FAL,
-	"Eisenach Formula": Layout.FR,
-	"Mir Cars Meridian": Layout.FFT,
-	"Brutus Sunstrike": Layout.FR,
-	"Eisenach Lynx": Layout.FR,
-	"Berkshire Falcon": Layout.FR,
-	"Kaze Sprite": Layout.FR,
-	"Kuro Kitsune": Layout.MR,
-	"Eisenach Margay": Layout.FR,
-	"Tsubasa Raiden": Layout.FFT
+	"Mir Cars Athletic C70": Layout.MR,
+	"Kronstadt LeMans": Layout.MR,
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"
@@ -1648,12 +1396,6 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 					0.0015
 				)
 
-		elif car_name == "Kestrel Guillotine":
-			if speed_kmh > 200.0:
-				rotation.y += randf_range(
-					-0.0010,
-					0.0010
-				)
 
 		# (Kestrel Speedster's grip loss is applied below, after the base grip is set.)
 

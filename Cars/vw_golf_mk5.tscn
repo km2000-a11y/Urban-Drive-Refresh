@@ -1,6 +1,6 @@
 [gd_scene load_steps=19 format=3 uid="uid://ct88qpvry4g1s"]
 
-[ext_resource type="Script" uid="uid://dk4vu7s4kvyi1" path="res://Cars/schroder_smokescreen.gd" id="1_vrity"]
+[ext_resource type="Script" uid="uid://cb7ye4dcfpcpe" path="res://Cars/schroder_compaque_turbodiesel.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]

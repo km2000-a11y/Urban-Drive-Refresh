@@ -1,9 +1,9 @@
 extends CarController
 
-# 2007 Volvo XC90 V8: 4.4 L V8, 6-speed automatic, four-wheel drive.
+# 2006 Volvo XC90 V8: 4.4 L V8, 6-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Strandberg Persian"
+var def_car_name := "Strandberg Haymaker"
 var country := "Sweden"
 var engine := "V8 4.4L"
 var weight_kg := 2180

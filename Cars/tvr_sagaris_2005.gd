@@ -3,9 +3,9 @@ extends CarController
 # COSMETIC INFO (UI only)
 var def_car_name := "Kestrel Battleaxe"
 var country := "UK"
-var engine := "V6 4.0L"
+var engine := "L6 4.0L"
 var weight_kg := 1078
-var zero_to_hundred_display := 3.50
+var zero_to_hundred_display := 3.9
 
 func _ready():
 	# PERFORMANCE
