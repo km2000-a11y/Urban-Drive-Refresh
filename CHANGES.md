@@ -248,3 +248,10 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Berkshire Siamese is now an X-Type Estate 3.0 with a new body and two body kits (7.1 s, 231 km/h), in Sports Wagons. Strandberg Admiral is now a 2004 S80 2.5T with a new body (210 hp, front-wheel drive, 7.6 s, 235 km/h; 46,000, was 82,000), in Executive Cars.
 - Kuro Vault moved to Luxury Boats.
 - Berkshire Mocha, Schroder Chancellor, Brutus Picador, Eisenach Caracal and Berkshire Mark E no longer appear in Car Select, races or cups; their files are still in the project. The Executive Express prize is now the Berkshire Siamese.
+
+## Roster update: Workhorse, Bodybuilder and a G35
+- New cars, each with its own body, seven colours and two body kits: Kuro Workhorse (2006 Toyota Tacoma Double Cab, supercharged 4.0 V6, 304 hp, four-wheel drive, 0-100 6.9 s, 200 km/h; 52,000) in Body-on-Frame Brutes, and Brutus Bodybuilder (2003 Buick Regal GS, supercharged 3.8 V6, 240 hp, front-wheel drive, 6.9 s, 215 km/h; 40,000) in Executive Cars.
+- Zenith Centerback is now a 2006 G35 with a new body (298 hp, 1585 kg, 6-speed, 6.0 s, 250 km/h; was the M35).
+- Zenith Stingray is now a 2002 Maxima SE with a new body, and moves from Executive to Everyman Performance. It drives the same, costs 58,000 (was 150,000), and Car Select shows the figures it really has (265 hp, 5.9 s, 253 km/h).
+- Berkshire Carbonblower is now called Berkshire Carbon; saves are carried over.
+- Schroder Smokescreen no longer appears in Car Select, races or cups; its files are still in the project. The FWD Frenzy prize is now the Brutus Bodybuilder.

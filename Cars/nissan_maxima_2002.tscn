@@ -12,9 +12,9 @@
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="6_qstan"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_i35/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_maxima_2002/shell.res" id="ud_shell"]
 
-[ext_resource type="ArrayMesh" path="res://Models/Cars/infiniti_i35/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_maxima_2002/details.res" id="ud_details"]
 
 [ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke7.res" id="ud_wheel"]
 
@@ -148,7 +148,7 @@ albedo_color = Color(0.196078, 0, 1, 1)
 text = "ZENITH MOTORSPORT"
 font_size = 8
 
-[node name="CADILLAC CTS" type="CharacterBody3D"]
+[node name="Stingray" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_4pef0")
@@ -205,36 +205,36 @@ transform = Transform3D(-1.15, 0, -2.41593e-07, 0, 1.2, 0, 1.73645e-07, 0, -1.6,
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.203167, -0.15023, 0.711363)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder"]
-transform = Transform3D(0, -0.0864, 0, 0.099, 0, 0, 0, 0, 0.07425, 0.0445947, 0.212438, -0.131847)
+transform = Transform3D(0, -0.0936, 0, 0.1005, 0, 0, 0, 0, 0.075375, 0.0473934, 0.213938, -0.135222)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder2" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.319449, -0.31166, 0.718523)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder2"]
-transform = Transform3D(0, 0.0864, 0, 0.099, 0, 0, 0, 0, -0.07425, 0.00608015, 0.373868, -0.124687)
+transform = Transform3D(0, 0.0936, 0, 0.1005, 0, 0, 0, 0, -0.075375, 0.00328142, 0.375368, -0.128062)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder3" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.489292, -0.192986, 0.295571)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder3"]
-transform = Transform3D(0, -0.0864, 0, 0.099, 0, 0, 0, 0, 0.07425, 0.33072, 0.255193, 0.059861)
+transform = Transform3D(0, -0.0936, 0, 0.1005, 0, 0, 0, 0, 0.075375, 0.333518, 0.256693, 0.067736)
 mesh = ExtResource("ud_wheel")
 
 [node name="WheelHolder4" type="Node3D" parent="ModelRoot"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.132687, -0.269031, -0.173557)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/WheelHolder4"]
-transform = Transform3D(0, 0.0864, 0, 0.099, 0, 0, 0, 0, -0.07425, 0.192842, 0.331238, -0.409267)
+transform = Transform3D(0, 0.0936, 0, 0.1005, 0, 0, 0, 0, -0.075375, 0.190043, 0.332738, -0.401392)
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.300125, 0.158787, 1.06482)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.300733, 0.180862, 1.05942)
 script = ExtResource("6_qstan")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.133168, 0.158787, 1.06482)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.133776, 0.180862, 1.05942)
 script = ExtResource("6_qstan")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
@@ -247,7 +247,7 @@ mesh = ExtResource("ud_shell")
 mesh = ExtResource("ud_details")
 
 [node name="BodyKit1" type="Node3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.616916, 0, 0, 0, 0.80847, 0.0115319, 0.0714721, 1.13316)
+transform = Transform3D(1, 0, 0, 0, 0.627854, 0, 0, 0, 0.820598, 0.0115319, 0.0733917, 1.12981)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit1"]
@@ -261,7 +261,7 @@ material_override = SubResource("StandardMaterial3D_cq7lp")
 mesh = SubResource("BoxMesh_cl7r0")
 
 [node name="BodyKit2" type="Node3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 0.616916, 0, 0, 0, 0.80847, 0.0115319, 0.0714721, 1.13316)
+transform = Transform3D(1, 0, 0, 0, 0.627854, 0, 0, 0, 0.820598, 0.0115319, 0.0733917, 1.12981)
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]

@@ -228,6 +228,18 @@ class Car:
         t = q - j
         p = pts[j] * (1 - t) + pts[j + 1] * t
         return np.array([p[0], p[1], u])
+    def _side_at_y(self, u, y):
+        """(arc-length fraction, x) of the point at height y on the body side"""
+        pts, cum = self._row(u)
+        if y <= pts[0][1]: return 0.0, pts[0][0]
+        for j in range(4):
+            y0, y1 = pts[j][1], pts[j + 1][1]
+            if y0 <= y <= y1:
+                t = (y - y0) / max(y1 - y0, 1e-9)
+                return (cum[j] + t * (cum[j + 1] - cum[j])) / cum[-1], pts[j][0] + t * (pts[j + 1][0] - pts[j][0])
+        return cum[4] / cum[-1], pts[4][0]
+    def s_at_y(self, u, y): return self._side_at_y(u, y)[0]
+    def x_at_y(self, u, y): return self._side_at_y(u, y)[1]
     def patch(self, mb, u0, u1, sfun, tag, eps=0.006, nu=6, isl=80):
         L = self.L
         st = self.stations()
@@ -296,6 +308,7 @@ class Car:
         if p.get("wing"): self._wing(mb)
         self._decals(mb)
         import features
+        if p.get("details", True): features.details(self, mb)
         for ex in p.get("extras", []):
             name, args = (ex, ()) if isinstance(ex, str) else (ex[0], ex[1:])
             if name == "roof_rails": features.roof_rails(self, mb, *args)
@@ -312,8 +325,10 @@ class Car:
             elif name == "push_bumper": features.push_bumper(self, mb)
         full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
         self._plate(full)
+        if p.get("details", True): features.fuel_flap(self, full)
         for ex in p.get("extras", []):
             if ex == "spare": features.spare_on_tailgate(self, full)
+            if ex == "fin": features.shark_fin(self, full)
             if ex[0] == "lightbar": features.lightbar(self, full, *ex[1:])
         if p["kind"] == "roadster" and p.get("driver", True):
             features.driver(self, full)
@@ -332,7 +347,7 @@ class Car:
 
     # ---------------- lights, grilles, intakes ----------------
     def _decals(self, mb):
-        p = self.p
+        p, L = self.p, self.L
         for d in p.get("decals", []):
             kind = d[0]
             if kind == "patch":          # ("patch", tag, u0, u1, (sa0, sb0), (sa1, sb1))
@@ -342,6 +357,14 @@ class Car:
                     tt = t ** ease
                     return (s0[0] + (s1[0] - s0[0]) * tt, s0[1] + (s1[1] - s0[1]) * tt)
                 self.patch(mb, u0, u1, sf, tag, eps=0.011 if tag.startswith("lit:") else 0.006)   # bulbs sit on their housing
+            elif kind == "corner":       # ("corner", tag, front, length, (ya, yb) at the end face, (ya, yb) at the far end)
+                _, tag, front, ln, y0, y1 = d[:6]
+                _, _, lo, hi = self.cap_frame(front)
+                def cf(t, front=front, y0=y0, y1=y1, ln=ln, lo=lo, hi=hi):
+                    k = t if front else 1 - t
+                    u = (ln * t if front else 1 - ln * (1 - t)) * L
+                    return tuple(self.s_at_y(u, lo + (a + (b - a) * k) * (hi - lo)) for a, b in zip(y0, y1))
+                self.patch(mb, 0.0 if front else 1 - ln, ln if front else 1.0, cf, tag, eps=0.011 if tag.startswith("lit:") else (0.006 if tag in ("trim", "chrome") else 0.0085))
             elif kind in ("fvent", "rvent"):   # ("fvent", tag, du, length, s0, s1)
                 _, tag, du, ln, s0, s1 = d[:6]
                 if kind == "fvent":

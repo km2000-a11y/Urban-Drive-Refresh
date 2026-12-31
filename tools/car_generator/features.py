@@ -386,3 +386,72 @@ def side_exhaust(car, mb):
     x = car.half_w(u)
     for i, dy in enumerate((0.0, 0.07 * H)):
         beam(mb, (x - 0.06 * W, y + dy, u - 0.02 * L), (x + 0.015 * W, y + dy, u - 0.02 * L), 0.035 * H, 0.035 * H, "chrome", 980 + i)
+
+# ---------------------------------------------------------------- everyday details every car gets
+def details(car, mb):
+    """Door shut lines and handles, bonnet and boot lines, mirror glass, wipers (right half; mirrored).
+    Set details=False in a spec to leave them off, doors=2 for a two-door car that has a B-pillar."""
+    p, L, H, W = car.p, car.L, car.H, car.W
+    def s_at(u, q):
+        """body-side polyline position (0 = rocker, 3 = shoulder, 6 = top centre) -> arc-length fraction"""
+        pts, cum = car._row(u)
+        j = min(len(cum) - 2, int(q))
+        return (cum[j] + (q - j) * (cum[j + 1] - cum[j])) / cum[-1]
+    def strip(u0, u1, qa, qb, tag="trim", nu=1, eps=0.005):
+        car.patch(mb, u0 / L, u1 / L, lambda t: (s_at(u0 + (u1 - u0) * t, qa), s_at(u0 + (u1 - u0) * t, qb)), tag, eps=eps, nu=nu)
+    wl = 0.0040 * L                                         # width of a shut line
+    # ---- doors
+    ua = max(car.uf + car.Ra * 1.10, (p["ws"] + 0.035) * L)
+    if p.get("bpillar") and p.get("doors", 4) == 4:
+        ub = p["bpillar"] * L
+        uc = min(car.ur - car.Ra * 0.45, (p["bw"] - 0.012) * L)
+        ends = [ub, uc]
+    else:
+        back = p["cockpit"][1] if p["kind"] == "roadster" and p.get("cockpit") else (p.get("bpillar") or p["rr"] + 0.01)
+        ends = [min(car.ur - car.Ra * 0.95, back * L)]
+    for u in [ua] + ends:
+        strip(u - wl / 2, u + wl / 2, 0.05, 3.7)
+    sill_end = min(ends[-1], car.ur - car.Ra * 1.05)
+    if sill_end > ua: strip(ua, sill_end, 0.10, 0.17, nu=6)
+    bright = p.get("frame_tag") == "chrome" or p.get("belt_strip") == "chrome"
+    tag = p.get("handle_tag", "chrome" if bright else "col:85888d")
+    uh = ends[0] - 0.03 * L
+    yh = car.surf_q(uh, 2.45)[1]                            # every handle sits at the height of the front one
+    for i, u in enumerate(ends):
+        u1, u0 = u - 0.013 * L, u - 0.047 * L
+        car.patch(mb, (u0 - 0.003 * L) / L, (u1 + 0.003 * L) / L, lambda t, u0=u0, u1=u1: tuple(car.s_at_y(u0 + (u1 - u0) * t, yh + d * H) for d in (-0.017, 0.015)), "trim", eps=0.006, nu=2)
+        a, b = (np.array([car.x_at_y(v, yh) + 0.007 * W, yh, v]) for v in (u0, u1))
+        beam(mb, a, b, 0.012 * W, 0.015 * H, tag, 1000 + 10 * i)
+    # ---- bonnet and boot lid
+    h0, h1 = (p["hood_u"] + 0.012) * L, (p["ws"] - 0.012) * L
+    strip(h0, h1, 4.10, 4.20, nu=10)
+    strip(h0 - wl / 2, h0 + wl / 2, 4.10, 6.0)
+    if p["kind"] != "wagon" and p["bw"] < 0.93:
+        strip((p["bw"] + 0.012) * L, 0.985 * L, 4.20, 4.30, nu=6)
+    # ---- mirror glass
+    um = (p["ws"] + p.get("mirror_u", 0.035)) * L
+    hw = car.half_w(um) * p.get("gh_inset", 0.90)
+    y = car.top_y_at(um, hw) + 0.06 * H
+    z = um + 0.0305 * L
+    mb.quad((hw + 0.018 * W, y + 0.008 * H, z), (hw + 0.066 * W, y + 0.012 * H, z), (hw + 0.066 * W, y + 0.043 * H, z), (hw + 0.018 * W, y + 0.047 * H, z), "col:a9bac6", island=1040)
+    # ---- wipers, parked along the bottom of the windscreen
+    if p["kind"] != "roadster":
+        va, vb = (p["ws"] + 0.012) * L, (p["ws"] + 0.030) * L
+        beam(mb, (0.05 * W, car._gh_roof(va) + 0.016 * H, va), (0.29 * W, car._gh_roof(vb) + 0.004 * H, vb), 0.008 * L, 0.008 * H, "trim", 1050)
+
+def fuel_flap(car, mb):
+    """outline of the filler flap on the right rear wing only (full mesh)."""
+    L, H = car.L, car.H
+    u0, u1, w = car.ur + 0.30 * car.Ra, car.ur + 0.30 * car.Ra + 0.034 * L, 0.0024 * L
+    if u1 > 0.955 * L: return
+    yt = car.surf_q(u0, 2.8)[1]; yl = yt - 0.085 * H
+    if car.surf_q(u0, 0.6)[1] > yl or car.surf_q(u1, 2.8)[1] < yt - 0.02 * H: return          # no room above the arch
+    for a, b, ya, yb in ((u0, u0 + w, yl, yt), (u1 - w, u1, yl, yt), (u0, u1, yl, yl + 0.008 * H), (u0, u1, yt - 0.008 * H, yt)):
+        car.patch(mb, a / L, b / L, lambda v, a=a, b=b, ya=ya, yb=yb: (car.s_at_y(a + (b - a) * v, ya), car.s_at_y(a + (b - a) * v, yb)), "trim", eps=0.005, nu=1)
+
+def shark_fin(car, mb, tag="paint"):
+    """little aerial fin at the back of the roof (full mesh)."""
+    p, L, H, W = car.p, car.L, car.H, car.W
+    u = (p["rr"] - 0.035) * L
+    y = car._gh_roof(u) + p.get("roof_crown", 0.025) * H
+    beam(mb, (0, y + 0.004 * H, u - 0.012 * L), (0, y + 0.018 * H, u + 0.014 * L), 0.016 * W, 0.030 * H, tag, 1060)

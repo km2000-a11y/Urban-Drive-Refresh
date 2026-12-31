@@ -41,11 +41,11 @@ var class_lists: Dictionary = {
 
 	"sedans": [
 		"Schroder Prince",
-		"Zenith Stingray",
 		"Hoshi Orion",
 		"Sochaux Mistral",
 		"Berkshire Burmese",
-		"Strandberg Admiral"
+		"Strandberg Admiral",
+		"Brutus Bodybuilder"
 	],
 
 	"urban": [
@@ -63,13 +63,14 @@ var class_lists: Dictionary = {
 		"Mir Cars Goblin",
 		"Berkshire Blunt",
 		"Zenith Centerback",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon"
 	],
 	"body_on_frame": [
 		"Brutus Mammoth",
 		"Kronstadt Atrocity",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
+		"Kuro Workhorse",
 		"Brutus Haymaker"
 	],
 
@@ -113,8 +114,8 @@ var class_lists: Dictionary = {
 	"everyman": [
 		"Kaze Typhoon",
 		"Schroder Rally",
+		"Zenith Stingray",
 		"Brutus Matador",
-		"Schroder Smokescreen",
 		"Kronstadt Kompressor"
 	],
 
@@ -179,7 +180,9 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Bartoli Serpent",
 		"Schroder Habanero",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon",
+		"Kuro Workhorse",
+		"Brutus Bodybuilder"
 	],
 
 	"zenith_competition": [
@@ -208,7 +211,8 @@ var class_lists: Dictionary = {
 		"Strandberg Admiral",
 		"Kuro Zephyr",
 		"Berkshire Burmese",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon",
+		"Brutus Bodybuilder"
 	],
 
 	"japanese_cup": [
@@ -224,7 +228,8 @@ var class_lists: Dictionary = {
 		"Kaze Sprite",
 		"Tsubasa Raiden",
 		"Kuro Kitsune",
-		"Kuro Zephyr"
+		"Kuro Zephyr",
+		"Kuro Workhorse"
 	],
 
 	"diesel_masters": [
@@ -235,9 +240,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Nightwolf",
 		"Eisenach Lynx",
 		"Kronstadt Baron",
-		"Schroder Smokescreen",
 		"Schroder Habanero",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon"
 	],
 
 	"all_wheel_grip": [
@@ -256,7 +260,8 @@ var class_lists: Dictionary = {
 		"Strandberg Persian",
 		"Schroder Habanero",
 		"Berkshire Siamese",
-		"Brutus Captain"
+		"Brutus Captain",
+		"Kuro Workhorse"
 	],
 
 	"urban_performance_cars": [
@@ -314,7 +319,7 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
 		"Berkshire Burmese",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon"
 	],
 
 	"drop_top_challenge": [
@@ -375,7 +380,6 @@ var class_lists: Dictionary = {
 		"Berkshire Falcon",
 		"Sochaux Mistral",
 		"Kuro Kitsune",
-		"Schroder Smokescreen",
 		"Strandberg Slipstream",
 		"Schroder Blitz",
 		"Kronstadt Viscount",
@@ -394,7 +398,9 @@ var class_lists: Dictionary = {
 		"Berkshire Burmese",
 		"Kronstadt Kompressor",
 		"Brutus Captain",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon",
+		"Kuro Workhorse",
+		"Brutus Bodybuilder"
 	],
 
 	"low_displacement_challenge": [
@@ -404,8 +410,7 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Hoshi Orion",
 		"Brutus Sunstrike",
-		"Kuro Kitsune",
-		"Schroder Smokescreen"
+		"Kuro Kitsune"
 	],
 
 	"swedish_cup": [
@@ -456,7 +461,8 @@ var class_lists: Dictionary = {
 		"Mir Cars Pillager",
 		"Brutus Haymaker",
 		"Brutus Fighter",
-		"Brutus Captain"
+		"Brutus Captain",
+		"Brutus Bodybuilder"
 	],
 
 	"british_invasion": [
@@ -472,7 +478,7 @@ var class_lists: Dictionary = {
 		"Berkshire Greyhound",
 		"Berkshire Falcon",
 		"Berkshire Burmese",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon"
 	],
 
 	"grand_touring": [
@@ -500,7 +506,6 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kronstadt Baron",
 		"Schroder Nomad",
-		"Schroder Smokescreen",
 		"Schroder Blitz",
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
@@ -548,7 +553,7 @@ var class_lists: Dictionary = {
 		"Berkshire Falcon",
 		"Bartoli Serpent",
 		"Berkshire Burmese",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon"
 	],
 
 	"japan_vs_germany": [
@@ -573,7 +578,6 @@ var class_lists: Dictionary = {
 		"Tsubasa Raiden",
 		"Schroder Nomad",
 		"Kuro Kitsune",
-		"Schroder Smokescreen",
 		"Schroder Blitz",
 		"Kronstadt Viscount",
 		"Kronstadt Regent",
@@ -583,7 +587,8 @@ var class_lists: Dictionary = {
 		"Kuro Zephyr",
 		"Schroder Habanero",
 		"Kronstadt Kompressor",
-		"Eisenach Formula"
+		"Eisenach Formula",
+		"Kuro Workhorse"
 	],
 
 	"colin_tribute": [
@@ -612,13 +617,14 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kuro Kitsune",
 		"Kronstadt Baron",
-		"Schroder Smokescreen",
 		"Strandberg Slipstream",
 		"Schroder Blitz",
 		"Strandberg Admiral",
 		"Schroder Habanero",
 		"Kronstadt Kompressor",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon",
+		"Kuro Workhorse",
+		"Brutus Bodybuilder"
 	],
 
 	"rally_legends": [
@@ -638,7 +644,6 @@ var class_lists: Dictionary = {
 		"Brutus Sunstrike",
 		"Kestrel Speedster",
 		"Kuro Kitsune",
-		"Schroder Smokescreen",
 		"Eisenach Margay"
 	],
 
@@ -689,13 +694,13 @@ var class_lists: Dictionary = {
 		"Strandberg Jetstream",
 		"Berkshire Greyhound",
 		"Brutus Miami",
-		"Schroder Smokescreen",
 		"Strandberg Slipstream",
 		"Schroder Blitz",
 		"Kronstadt Viscount",
 		"Brutus Kudu",
 		"Mir Cars Pillager",
-		"Berkshire Carbonblower"
+		"Berkshire Carbon",
+		"Brutus Bodybuilder"
 	],
 
 	"transatlantic": [
@@ -732,7 +737,7 @@ var car_scene_paths = {
 
 	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
 	"Eisenach Roadstar":"res://Cars/bmw_z8.tscn",
-	"Zenith Stingray":"res://Cars/infiniti_i35.tscn",
+	"Zenith Stingray":"res://Cars/nissan_maxima_2002.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
 	"Berkshire Mark E":"res://Cars/jaguar_xkr_2008.tscn",
@@ -747,11 +752,13 @@ var car_scene_paths = {
 	"Schroder Blitz":"res://Cars/audi_s4_avant_b5.tscn",
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
-	"Berkshire Carbonblower":"res://Cars/jaguar_xf_27d.tscn",
+	"Berkshire Carbon":"res://Cars/jaguar_xf_27d.tscn",
 	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
 	"Brutus Captain":"res://Cars/lincoln_aviator.tscn",
 	"Eisenach Formula":"res://Cars/bmw_m5_e60.tscn",
 	"Berkshire Burmese":"res://Cars/jaguar_xj_2010.tscn",
+	"Kuro Workhorse":"res://Cars/toyota_tacoma_2006.tscn",
+	"Brutus Bodybuilder":"res://Cars/buick_regal_gs_2003.tscn",
 	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
@@ -770,7 +777,7 @@ var car_scene_paths = {
 	"Schroder Rally":"res://Cars/audi_s2.tscn",
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
-	"Zenith Centerback":"res://Cars/infiniti_m45_2003.tscn",
+	"Zenith Centerback":"res://Cars/infiniti_g35_2006.tscn",
 	"Bartoli Serpent":"res://Cars/alfa_romeo_gt.tscn",
 	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
@@ -1194,6 +1201,24 @@ var car_colors = {
 	Color8(70,76,82),  # Space Grey
 	Color8(128,98,64)   # Sepang Bronze
 ],
+"Kuro Workhorse":[
+	Color8(186,38,34),  # Radiant Red (default)
+	Color8(16,16,18),  # Black Sand
+	Color8(178,182,186),  # Silver Streak
+	Color8(238,238,234),  # Super White
+	Color8(38,72,122),  # Speedway Blue
+	Color8(86,90,84),  # Phantom Grey
+	Color8(150,132,98)   # Desert Sand
+],
+"Brutus Bodybuilder":[
+	Color8(34,52,44),  # Dark Spruce (default)
+	Color8(16,16,18),  # Black
+	Color8(176,180,184),  # Sterling Silver
+	Color8(236,234,226),  # Bright White
+	Color8(112,24,34),  # Cardinal Red
+	Color8(38,56,96),  # Ming Blue
+	Color8(164,146,112)   # Cashmere
+],
 "Berkshire Burmese":[
 	Color8(30,44,84),     # Indigo (default)
 	Color8(14,14,16),     # Ebony
@@ -1204,7 +1229,7 @@ var car_colors = {
 	Color8(24,56,42),     # Botanical Green
 	Color8(176,160,130)   # Cashmere
 ],
-"Berkshire Carbonblower":[
+"Berkshire Carbon":[
 	Color8(88,92,98),     # Lunar Grey (default)
 	Color8(14,14,16),     # Ebony Black
 	Color8(178,180,182),  # Liquid Silver
@@ -1948,7 +1973,8 @@ const RENAMED_CARS := {
 	"Zenith Panther": "Brutus Haymaker",      # QX56 dropped; owners get the pickup
 	"Brutus Grizzly": "Brutus Haymaker",      # Grand Cherokee dropped before release
 	"Brutus Dragster": "Schroder Habanero",  # Grand Prix GXP dropped; owners get the Cayenne
-	"Berkshire Ocelot": "Berkshire Carbonblower",   # never sold under that name
+	"Berkshire Carbonblower": "Berkshire Carbon",
+	"Berkshire Ocelot": "Berkshire Carbon",   # never sold under that name
 	"Kronstadt Vesper": "Kronstadt Regent",   # CLK500 dropped; owners get the SL500
 }
 

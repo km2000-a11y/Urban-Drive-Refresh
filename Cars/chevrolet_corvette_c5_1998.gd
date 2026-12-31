@@ -5,7 +5,7 @@ var def_car_name := "Zenith Stingray"
 var country := "Japan"
 var engine := "V6 3.5L"
 var weight_kg := 1475
-var zero_to_hundred_display := 6.30
+var zero_to_hundred_display := 5.9
 
 func _ready():
 	# GAMEPLAY STATS

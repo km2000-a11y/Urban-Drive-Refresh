@@ -10,6 +10,8 @@ def peanut(a, b, n=32):
     cx, cy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
     return sorted(pts, key=lambda p: math.atan2(p[1] - cy, p[0] - cx))
 def P(tag, u0, u1, s0, s1, ease=1.0): return ("patch", tag, u0, u1, s0, s1, ease)
+def N(tag, ln, y0, y1): return ("corner", tag, True, ln, y0, y1)     # lamp wrapping round the front corner; y as on the nose face
+def T(tag, ln, y0, y1): return ("corner", tag, False, ln, y0, y1)    # same for the tail
 def F(tag, poly, layer=1): return ("cap", tag, True, poly, layer)
 def R(tag, poly, layer=1): return ("cap", tag, False, poly, layer)
 """Per-car design specs. Real-world dimensions in metres (approximate), scaled into game units.
@@ -138,17 +140,33 @@ CARS = {
                 F("chrome", rrect(0, .62, .36, .36, .12), 1), F("grille", rrect(0, .62, .30, .30, .12), 2), F("trim", rrect(0, .22, 1.3, .12, .3)),
                 R("taillight", rrect(.66, .68, .62, .23, .15)), R("lit:5c0606", rrect(0, .68, .36, .19, .15), 1), R("chrome", rrect(0, .79, 1.6, .025, .2), 2),
                 R("lit:e0861c", rrect(.86, .68, .14, .23, .15), 2)])),
- # 2003 Q45 (F50): taller wedge body, high boot, swept headlamps with a row of small round
- # projector lenses, big chrome grille with horizontal bars, wraparound tail lamps, 18" wheels.
- "Zenith Centerback":    ("infiniti_m45_2003", "lux", 5.07, 1.84, 1.49, 2.87, 0.98, 0.68, dict(rho=.8, nose_top=.47, hood_f=.55, ws=.34, rf=.46, rr=.70, bw=.86, roof_drop=.05, deck=.70, tail_top=.66,
-        ws_curve=.4, rear_curve=.35, tumble=.31, wheel="spoke10", extras=[("grille_bars", 4, .44, .72, .20, "chrome"), ("exhaust", 1, .30, .06)],
-        decals=[F("chrome", [(.38, .585), (.95, .625), (.975, .765), (.42, .745)], 1), F("trim", [(.40, .60), (.94, .635), (.96, .75), (.43, .73)], 2),
-                F("headlight", ellipse(.50, .665, .07, .12, 12), 3), F("headlight", ellipse(.61, .673, .07, .12, 12), 3),
-                F("headlight", ellipse(.72, .681, .07, .12, 12), 3), F("headlight", ellipse(.83, .689, .07, .12, 12), 3), F("lit:e0861c", rrect(.92, .69, .04, .09, .4), 3),
-                F("chrome", rrect(0, .58, .50, .38, .22), 1), F("grille", rrect(0, .58, .42, .31, .22), 2),
-                F("trim", rrect(0, .24, 1.05, .12, .4)), F("headlight", ellipse(.80, .25, .07, .12, 10), 2),
-                R("taillight", rrect(.74, .68, .44, .25, .45)), R("headlight", rrect(.60, .655, .09, .08, .3), 2), R("chrome", rrect(0, .70, .58, .05, .3), 1),
-                P("taillight", .968, 1.0, (.40, .50), (.40, .52))])),
+ # 2006 Infiniti G35 saloon: short overhangs on a long wheelbase, arched cabin set well back, short high boot, L-shaped lamps
+ # and upright tail lamps. Own face: a slim full-width slot with level bars; no arched grille, no badge.
+ "Zenith Centerback":    ("infiniti_g35_2006", "sedan", 4.74, 1.753, 1.465, 2.85, 0.80, 0.69, dict(rho=.58, tumble=.28, ws=.335, rf=.475, rr=.735, bw=.895, ws_curve=.38, rear_curve=.20, roof_drop=.045, roof_crown=.025, side_glass_end=.50, nose_top=.53, hood_f=.59, hood_u=.055, hood_ridge=.03, cowl=.655, belt_r=.695,
+        deck=.745, tail_top=.71, nose_round=.10, tail_round=.07, nose_pinch=.08, tail_pinch=.05, flare=.026, flare_r=1.2, waist=.012, frame_tag="trim", chin="paint", dark_rocker=True, wheel="spoke5", tire_w=.29, extras=[("grille_bars", 2, .58, .69, .30, "chrome"), ("exhaust", 2, .32, .08)],
+        decals=[F("trim", [(.48, .58), (.94, .56), (.97, .86), (.80, .84), (.76, .73), (.50, .70)], 1), F("headlight", [(.51, .60), (.91, .585), (.94, .83), (.82, .81), (.78, .71), (.53, .68)], 2), F("lit:ffffff", ellipse(.62, .645, .12, .08, 12), 3), F("lit:ffffff", ellipse(.82, .67, .13, .12, 14), 3), F("lit:e0861c", rrect(.885, .78, .06, .05, .4), 3),
+                F("chrome", rrect(0, .635, .74, .15, .25), 1), F("grille", rrect(0, .635, .69, .11, .25), 2), F("grille", rrect(0, .27, .98, .20, .25), 2), F("trim", rrect(.76, .27, .26, .14, .3), 1), F("lit:fff2c8", ellipse(.76, .27, .13, .10, 12), 2),
+                P("taillight", .955, 1.0, (.30, .44), (.30, .44)),
+                R("taillight", [(.70, .52), (.95, .50), (.95, .90), (.76, .90)], 1), R("lit:ff4040", rrect(.84, .79, .13, .12, .3), 2), R("lit:ffffff", rrect(.83, .62, .14, .07, .3), 2), R("chrome", rrect(0, .72, .60, .03, .3), 1), R("trim", rrect(0, .20, 1.45, .17, .3), 1)])),
+ # 2006 Toyota Tacoma Double Cab with the factory supercharger: mid-size pickup, four-door cab on a short bed, blistered
+ # arches and a bonnet scoop. Own face: plain dark slot with level bars; no badge, no trapezoid grille.
+ "Kuro Workhorse":       ("toyota_tacoma_2006", "pickup", 5.286, 1.895, 1.78, 3.246, 0.90, 0.80, dict(rho=.45, tumble=.20, sill=.20, nose_bot=.20, tail_bot=.25, ws=.285, rf=.375, rr=.635, bw=.67, rear_end=.93, roof_drop=.02, ws_curve=.26, side_glass_end=0.0, bpillar=.505,
+        pillars=[(.64, .012, "paint")], nose_top=.57, hood_f=.61, hood_u=.05, hood_ridge=.03, cowl=.65, belt_r=.65, deck=.63, tail_top=.63, nose_round=.10, tail_round=.03, nose_pinch=.08, tail_pinch=.015,
+        bed=(.695, .965), bed_depth=.17, lift=False, flare=.055, flare_f=1.1, flare_r=1.1, chin="paint", rear_chin="trim", dark_rocker=True, frame_tag="trim", wheel="spoke5", tire_w=.32, plate_y=.24,
+        extras=[("scoop", True), ("grille_bars", 3, .58, .76, .40), ("exhaust", 1, .34, .08, .03)],
+        decals=[F("trim", rrect(0, .67, .98, .26, .2), 1), F("grille", rrect(0, .67, .92, .21, .2), 2),
+                F("trim", [(.55, .55), (.95, .57), (.96, .83), (.58, .79)], 1), F("headlight", [(.575, .575), (.93, .595), (.94, .805), (.60, .77)], 2), F("lit:ffffff", ellipse(.74, .685, .19, .14, 14), 3), F("lit:e0861c", [(.88, .61), (.92, .615), (.93, .79), (.88, .78)], 3),
+                F("grille", rrect(0, .29, 1.0, .18, .25), 2), F("trim", rrect(.76, .29, .26, .17, .4), 1), F("lit:fff2c8", ellipse(.76, .29, .15, .11, 14), 2),
+                P("taillight", .978, 1.0, (.30, .56), (.30, .56)),
+                R("taillight", rrect(.88, .68, .18, .42, .25), 1), R("lit:ffffff", rrect(.88, .62, .12, .08, .3), 2), R("lit:e0861c", rrect(.88, .79, .12, .09, .3), 2), R("trim", rrect(0, .80, .26, .06, .4), 1)])),
+ # 2003 Buick Regal GS: soft-edged full-size saloon with a long nose, sloping rear glass and one lamp bar across the boot.
+ # Own face: slim level slot between wide wrap-round lamps; no vertical-bar oval grille, no badge.
+ "Brutus Bodybuilder":   ("buick_regal_gs_2003", "sedan", 4.98, 1.847, 1.438, 2.769, 1.05, 0.66, dict(rho=.88, tumble=.34, ws=.345, rf=.475, rr=.685, bw=.865, ws_curve=.48, rear_curve=.14, roof_drop=.05, roof_crown=.03, side_glass_end=.42, nose_top=.50, hood_f=.565, hood_u=.06, hood_ridge=.022, cowl=.65, belt_r=.68,
+        deck=.705, tail_top=.665, nose_round=.16, tail_round=.14, nose_pinch=.13, tail_pinch=.10, flare=.012, waist=.012, frame_tag="chrome", glass_top=.90, chin="paint", wheel="multi", tire_w=.26, extras=[("grille_bars", 1, .60, .68, .26, "chrome"), ("exhaust", 2, .32, .07)],
+        decals=[F("trim", [(.40, .58), (.94, .60), (.97, .78), (.44, .74)], 1), F("headlight", [(.43, .60), (.91, .62), (.94, .755), (.46, .72)], 2), F("lit:ffffff", ellipse(.56, .665, .15, .10, 14), 3), F("lit:ffffff", ellipse(.74, .68, .15, .10, 14), 3), F("lit:e0861c", rrect(.885, .69, .06, .08, .4), 3),
+                F("chrome", rrect(0, .645, .58, .13, .6), 1), F("grille", rrect(0, .645, .53, .09, .6), 2), F("grille", rrect(0, .24, 1.0, .13, .5), 2), F("lit:fff2c8", ellipse(.74, .24, .14, .09, 12), 2),
+                P("trim", .31, .69, (.18, .21), (.18, .21)), P("taillight", .95, 1.0, (.32, .43), (.32, .43)),
+                R("taillight", rrect(0, .69, 1.86, .22, .5), 1), R("trim", rrect(0, .69, .62, .15, .4), 2), R("lit:ff4040", rrect(.56, .69, .30, .08, .4), 2), R("lit:ffffff", rrect(.36, .69, .10, .09, .3), 2), R("lit:e0861c", rrect(.82, .69, .12, .09, .3), 2), R("trim", rrect(0, .24, 1.6, .05, .3), 1)])),
  # 1997 Ford Taurus SHO: rounded "oval" body, sloping nose with a small oval grille, oval swept
  # headlamps, a big oval lower intake, rounded boot with oval tail lamps, dual exhaust.
  # 2004 MG ZT 260: an ordinary-looking Rover 75 saloon. Upright glasshouse, short boot, twin round
@@ -189,21 +207,20 @@ CARS = {
                 F("trim", rrect(0, .18, 1.3, .08, .5)),
                 R("taillight", rrect(.70, .70, .56, .24, .3), 1), R("lit:ffffff", rrect(.84, .70, .09, .09, .2), 2),
                 R("chrome", rrect(0, .70, .46, .035, .3), 1), R("trim", rrect(0, .26, 1.3, .10, .5))])),
- # 2008 Jaguar XF 2.7d (X250): low nose, long bonnet with a centre bulge, coupe-like arched roof running
- # into a short high boot, lamps with a big inner and small outer round lens, plain barred grille (no
- # badge or mesh oval), chrome blade across the boot between slim lamps, twin pipes.
- "Berkshire Carbonblower":     ("jaguar_xf_27d", "sedan", 4.96, 1.88, 1.44, 2.91, 0.91, 0.70, dict(rho=.90, nose_round=.13, tail_round=.11, nose_top=.51, hood_f=.56, hood_u=.05, hood_ridge=.025, cowl=.64, belt_r=.68,
-        ws=.335, rf=.49, rr=.70, bw=.89, rear_curve=.35, ws_curve=.35, roof_drop=.05, deck=.72, tail_top=.67, nose_pinch=.09, tail_pinch=.08, tumble=.34, flare=.018, waist=.010, side_glass_end=.50,
-        wheel="spoke10", tire_w=.27, extras=[("grille_bars", 4, .44, .68, .24), ("exhaust", 2, .32, .07)],
-        decals=[F("chrome", peanut((.56, .70, .30, .27), (.82, .73, .24, .20)), 1), F("headlight", peanut((.56, .70, .26, .23), (.82, .73, .20, .16)), 2),
-                F("chrome", ellipse(.56, .70, .17, .15, 14), 3), F("lit:ffffff", ellipse(.56, .70, .12, .11, 12), 4),
-                F("chrome", ellipse(.80, .73, .12, .11, 12), 3), F("lit:ffffff", ellipse(.80, .73, .08, .07, 12), 4),
-                F("chrome", rrect(0, .56, .58, .32, .45), 1), F("grille", rrect(0, .56, .52, .27, .45), 2),
-                F("grille", rrect(0, .24, .74, .13, .5), 2), F("grille", rrect(.72, .30, .24, .13, .5), 2), F("chrome", rrect(.72, .30, .20, .02, .3), 3), F("trim", rrect(0, .10, 1.4, .08, .4)),
-                P("chrome", .335, .350, (.42, .62), (.42, .62)),
-                P("taillight", .955, 1.0, (.30, .42), (.30, .44)),
-                R("taillight", [(.42, .66), (.96, .60), (.96, .78), (.46, .78)], 1), R("lit:ff4040", rrect(.70, .73, .40, .03, .3), 2),
-                R("chrome", rrect(0, .72, .84, .05, .3), 2), R("trim", rrect(0, .20, 1.4, .13, .5))])),
+ # 2009 Jaguar XF 2.7d (X250): the modern one. High waist, blunt nose, coupe roof over four doors, slim lamps swept back onto
+ # the wings, a vent behind each front wheel and slim tail lamps joined by a bright blade. Own face: wide low trapezoid
+ # intake with one blade across it; no upright mesh grille, no badge.
+ "Berkshire Carbon":     ("jaguar_xf_27d", "sedan", 4.96, 1.88, 1.46, 2.91, 0.91, 0.74, dict(rho=.52, tumble=.33, ws=.335, rf=.485, rr=.70, bw=.905, ws_curve=.38, rear_curve=.16, roof_drop=.055, roof_crown=.02, side_glass_end=.50, nose_top=.575, hood_f=.635, hood_u=.05, hood_ridge=.03, cowl=.69, belt_r=.745,
+        deck=.795, tail_top=.755, nose_round=.12, tail_round=.09, nose_pinch=.11, tail_pinch=.07, flare=.028, flare_r=1.3, waist=.014, frame_tag="chrome", glass_top=.90, chin="paint", dark_rocker=True, wheel="spoke10", tire_w=.30,
+        extras=[("exhaust", 2, .33, .08), "fin"],
+        decals=[F("trim", [(.47, .655), (.97, .69), (.985, .86), (.80, .845), (.50, .735)], 1), F("headlight", [(.50, .67), (.95, .705), (.965, .845), (.81, .83), (.525, .725)], 2), F("col:20242a", ellipse(.66, .745, .11, .075, 14), 3), F("lit:ffffff", ellipse(.66, .745, .075, .05, 12), 4), F("col:20242a", ellipse(.83, .775, .12, .085, 14), 3), F("lit:ffffff", ellipse(.83, .775, .08, .057, 12), 4),
+                N("trim", .085, (.69, .86), (.93, .99)), N("headlight", .076, (.705, .845), (.93, .975)), N("lit:e0861c", .030, (.705, .74), (.78, .81)),
+                F("chrome", [(-.33, .40), (.33, .40), (.42, .635), (-.42, .635)], 1), F("grille", [(-.31, .415), (.31, .415), (.395, .62), (-.395, .62)], 2), F("chrome", rrect(0, .52, .69, .022, .3), 3),
+                F("grille", [(.52, .20), (.92, .24), (.90, .44), (.58, .36)], 1), F("chrome", [(.56, .285), (.90, .315), (.90, .335), (.565, .305)], 2), F("grille", rrect(0, .245, .74, .13, .3), 1), F("trim", rrect(0, .09, 1.6, .06, .4), 1),
+                P("trim", .318, .336, (.27, .37), (.27, .37)), P("chrome", .321, .333, (.28, .295), (.28, .295)),
+                T("taillight", .075, (.70, .86), (.82, .87)), T("lit:ff4a3a", .060, (.74, .765), (.82, .84)),
+                R("taillight", [(.52, .74), (.97, .70), (.96, .86), (.56, .82)], 1), R("lit:ff4a3a", [(.55, .765), (.94, .74), (.94, .765), (.55, .785)], 2), R("lit:ffffff", rrect(.66, .80, .16, .025, .3), 2), R("chrome", rrect(0, .765, 1.06, .035, .3), 1),
+                R("trim", rrect(0, .20, 1.5, .18, .3), 1), R("lit:8a1010", rrect(.80, .36, .18, .03, .3), 1)])),
  # 2008 MKZ 3.5 V6: mid-size near-luxury saloon on the Fusion platform, tall flat flanks,
  # high boot, big swept projector lamps in chrome, a broad chrome-framed grille with fine
  # bars (not the brand's split-wing grille), round fogs, wide tail lamps joined by a chrome
@@ -458,9 +475,14 @@ CARS = {
                 R("taillight", rrect(.68, .68, .56, .26, .15), 1), R("lit:e0861c", rrect(.80, .755, .30, .07, .2), 2), R("lit:ffffff", rrect(.52, .755, .20, .07, .2), 2),
                 R("trim", rrect(.68, .705, .56, .018, .1), 3), R("trim", rrect(.68, .64, .56, .018, .1), 3), R("trim", rrect(0, .24, 1.3, .12, .3))])),
  "Strandberg Predator":  ("volvo_850r", "wagon", 4.71, 1.76, 1.43, 2.66, 0.92, 0.64, dict(wheel="spoke5", grille="wide")),
- "Zenith Stingray":      ("infiniti_i35", "sedan", 4.92, 1.78, 1.41, 2.70, 1.00, 0.66, dict(rho=.95, ws=.33, rf=.47, rr=.64, bw=.87, roof_drop=.06, rear_curve=.35, ws_curve=.45, deck=.67, tail_top=.62, wheel="spoke7",
-        decals=[F("headlight", rrect(.70, .70, .46, .32, .85), 2), F("chrome", rrect(0, .62, .48, .26, .5), 1), F("grille", rrect(0, .62, .42, .20, .5), 2),
-                F("trim", rrect(0, .22, 1.2, .14, .6)), P("taillight", .955, 1.0, (.26, .52), (.26, .54)), R("taillight", rrect(.76, .66, .34, .32, .9))])),
+ # 2002 Nissan Maxima SE: rounded front-drive saloon with a long bow of a roof, big swept one-piece lamps and tall corner
+ # tail lamps. Own face: a wide low slot with plain level bars; no badge.
+ "Zenith Stingray":      ("nissan_maxima_2002", "sedan", 4.87, 1.785, 1.435, 2.75, 0.96, 0.67, dict(rho=.72, tumble=.30, ws=.335, rf=.475, rr=.695, bw=.885, ws_curve=.42, rear_curve=.22, roof_drop=.05, roof_crown=.025, side_glass_end=.48, nose_top=.52, hood_f=.575, hood_u=.055, hood_ridge=.02, cowl=.65, belt_r=.685,
+        deck=.725, tail_top=.69, nose_round=.13, tail_round=.10, nose_pinch=.10, tail_pinch=.07, flare=.016, frame_tag="trim", chin="paint", dark_rocker=True, wheel="spoke7", tire_w=.26, extras=[("grille_bars", 2, .56, .70, .28), ("exhaust", 2, .32, .07)],
+        decals=[F("trim", [(.42, .56), (.92, .60), (.97, .84), (.76, .82), (.48, .72)], 1), F("headlight", [(.45, .585), (.89, .62), (.94, .81), (.77, .79), (.50, .70)], 2), F("lit:ffffff", ellipse(.60, .665, .12, .10, 14), 3), F("lit:ffffff", ellipse(.77, .705, .14, .13, 14), 3), F("lit:e0861c", rrect(.90, .72, .045, .10, .4), 3),
+                F("chrome", rrect(0, .63, .66, .18, .4), 1), F("grille", rrect(0, .63, .61, .14, .4), 2), F("grille", rrect(0, .25, 1.05, .16, .4), 2), F("lit:fff2c8", ellipse(.74, .25, .15, .11, 14), 2),
+                P("taillight", .945, 1.0, (.30, .44), (.30, .44)),
+                R("taillight", [(.62, .54), (.96, .52), (.96, .90), (.78, .88), (.66, .74)], 1), R("lit:ffffff", ellipse(.74, .64, .11, .10, 12), 2), R("lit:e0861c", ellipse(.86, .78, .12, .11, 12), 2), R("trim", rrect(0, .21, 1.4, .10, .3), 1)])),
  "Kronstadt Atrocity":   ("mercedes_ml55", "suv", 4.64, 1.84, 1.78, 2.82, 0.93, 0.72, dict(wheel="spoke5", tire_w=.28, rho=.22, crown=.004, roof_crown=.004, rr=.94, bw=.98, rear_end=.90, rear_curve=0.0, tumble=.10,
         roof_drop=.008, ws=.34, rf=.45, side_glass_end=.82, nose_top=.55, hood_f=.60, hood_u=.035, nose_pinch=.035, tail_pinch=.02, nose_round=.05, tail_round=.03, ws_curve=.05, sill=.25, glass_top=.87,
         extras=["roof_rails", ("grille_bars", 3, .58, .78, .40), ("exhaust", 2, .30, .06)],
@@ -876,7 +898,11 @@ KITS = {
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .08, .05, .88), ("stripes", C("f0f0ea"), .05, .03)]},
  "Berkshire Siamese":   {1: [("splitter",), ("skirts",), ("roof_wing", "trim", "rr", .68)],
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("roof_wing", "trim", "rr", .68), ("stripes", C("c8ccd0"), .05, .03)]},
- "Berkshire Carbonblower":    {1: [("splitter",), ("skirts",), ("ducktail",)],
+ "Kuro Workhorse":      {1: [("splitter",), ("skirts",)],
+                         2: [("pushbar",), ("skirts",), ("side_band", C("1a1a1a"), .12, .40, .30, .64)]},
+ "Brutus Bodybuilder":  {1: [("splitter",), ("skirts",), ("ducktail",)],
+                         2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("c8ccd0"), .05, .03)]},
+ "Berkshire Carbon":    {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",), ("wing", .93, .07, .05, .85), ("stripes", C("8a1018"), .05, .03)]},
  "Sochaux Mistral":     {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter", "trim", .012), ("skirts",), ("diffuser",)]},
@@ -891,6 +917,18 @@ KITS = {
 STEEL, GOLD = "col:6f757c", "col:8a8270"
 RUB = lambda tag, a=.31, b=.69, lo=.17, hi=.21: P(tag, a, b, (lo, hi), (lo, hi))
 LOOK = {
+ # --- lamps that wrap round onto the wings (the nose face alone made these look flat-fronted)
+ "Zenith Stingray":      {"+decals": [N("trim", .068, (.61, .84), (.86, .96)), N("headlight", .060, (.625, .82), (.86, .94)), N("lit:e0861c", .030, (.66, .78), (.77, .86))]},
+ "Zenith Centerback":    {"+extras": ["fin"], "+decals": [N("trim", .058, (.56, .86), (.84, .97)), N("headlight", .050, (.58, .84), (.84, .95)), N("lit:e0861c", .026, (.74, .82), (.84, .90))]},
+ "Kuro Workhorse":       {"+decals": [N("trim", .034, (.57, .83), (.62, .84)), N("lit:e0861c", .028, (.595, .805), (.64, .82))]},
+ "Brutus Bodybuilder":   {"+decals": [N("trim", .070, (.60, .78), (.74, .84)), N("headlight", .062, (.62, .76), (.74, .82)), N("lit:e0861c", .040, (.64, .74), (.70, .79))]},
+ "Eisenach Formula":     {"+extras": ["fin"], "+decals": [N("trim", .072, (.60, .80), (.88, .98)), N("headlight", .064, (.62, .78), (.88, .96)), N("lit:e0861c", .034, (.70, .77), (.83, .88))]},
+ "Strandberg Admiral":   {"+decals": [N("trim", .060, (.60, .77), (.78, .87)), N("lit:e0861c", .052, (.615, .75), (.78, .85))]},
+ "Kronstadt Kompressor": {"+decals": [N("trim", .036, (.55, .79), (.58, .80)), N("lit:e0861c", .030, (.57, .77), (.60, .78))]},
+ "Brutus Captain":       {"+decals": [N("chrome", .030, (.55, .83), (.57, .84)), N("lit:e0861c", .025, (.57, .81), (.59, .82))]},
+ "Eisenach Margay":      {"doors": 2},
+ "Schroder Touring":     {"doors": 2},
+ "Tsubasa Raiden":       {"doors": 2},
  # --- wagons
  "Strandberg Predator":  dict(rho=.10, tumble=.12, ws=.36, rf=.45, rr=.955, bw=.985, rear_end=.70, rear_curve=0.0, belt_r=.62, cowl=.61, deck=.62, tail_top=.62, hood_f=.58, nose_top=.54, nose_round=.05, tail_round=.03, side_glass_end=1.0,
                               pillars=[(.715, .012, "trim"), (.90, .012, "trim")], lower_tag="trim", belt_strip="trim", **{"+decals": [P("taillight", .965, 1.0, (.24, .46), (.24, .46)), F("trim", rrect(0, .36, 1.9, .07, .2), 3)]}),
@@ -911,7 +949,6 @@ LOOK = {
  "Berkshire Greyhound":  dict(rho=.40, ws=.35, rf=.475, rr=.745, bw=.84, rear_curve=.10, tumble=.20, frame_tag="trim", dark_rocker=True, sill=.11, chin="paint", wheel="spoke10", tire_w=.27, flare=.02, wing=(.945, .03, .05, .80)),
  "Brutus Matador":       dict(ws=.30, rf=.455, rr=.73, bw=.90, ws_curve=.45, rear_curve=.40, nose_round=.13, roof_drop=.04, frame_tag="trim", bpillar=.52, side_glass_end=.62, lower_tag=STEEL, chin=STEEL, **{"+extras": ["ducktail"], "+decals": [RUB("trim", .30, .70, .20, .235)]}),
  "Sochaux Mistral":      dict(ws=.315, rf=.465, rr=.68, bw=.925, ws_curve=.45, rear_curve=.30, roof_drop=.05, deck=.73, tail_top=.68, tail_round=.12, frame_tag="chrome", glass_top=.90, chin="paint", **{"+decals": [RUB("chrome", hi=.195)]}),
- "Zenith Stingray":      dict(ws=.32, rf=.49, rr=.655, bw=.90, roof_drop=.07, chin="paint", belt_strip="chrome", frame_tag="trim", tail_round=.12, dark_rocker=True),
  "Schroder Prince":      dict(ws=.325, rf=.46, rr=.63, bw=.89, roof_drop=.07, belt_strip="chrome", frame_tag="chrome", glass_top=.90, wheel="multi", chin="paint", **{"+decals": [RUB("chrome", hi=.195)]}),
  # --- everyman saloons
  "Hoshi Orion":          dict(rho=.50, ws=.35, rf=.475, rr=.755, bw=.865, rear_curve=.12, frame_tag="paint", side_glass_end=.70, chin="paint", dark_rocker=True, flare=.02, wing=(.93, .07, .05, .82), wheel="multi"),
@@ -921,14 +958,12 @@ LOOK = {
  # --- big saloons
  "Brutus Miami":         dict(belt_strip="chrome", chin="paint", rho=.35, tumble=.22, bpillar=.555, **{"+decals": [RUB("chrome", hi=.195)]}),
  "Zenith Diplomat":      dict(rho=.22, tumble=.18, ws=.37, rf=.465, rr=.76, bw=.835, rear_curve=0.0, belt_strip="chrome", frame_tag="chrome", glass_top=.90, lower_tag=STEEL, nose_round=.06, tail_round=.05),
- "Zenith Centerback":    dict(rho=1.0, ws=.32, rf=.485, rr=.665, bw=.90, ws_curve=.50, rear_curve=.40, roof_drop=.07, roof_crown=.04, frame_tag="chrome", glass_top=.90, chin="paint", deck=.72, tail_top=.67, tail_round=.12, nose_round=.15),
  "Brutus Ambassador":    dict(rho=.45, tumble=.22, ws=.365, rf=.475, rr=.735, bw=.815, rear_curve=0.0, side_glass_end=.0, pillars=[(.725, .030, "paint")], bpillar=.565, belt_strip="chrome", deck=.70, tail_top=.67, **{"+decals": [RUB("chrome", .30, .69, .09, .13)]}),
  "Kronstadt Baron":      dict(rho=.95, ws=.32, rf=.475, rr=.695, bw=.885, ws_curve=.45, rear_curve=.30, roof_drop=.06, belt_strip="chrome", chin="paint", tail_round=.14, tail_pinch=.10, tail_top=.58, frame_tag="trim", **{"+decals": [RUB("chrome", hi=.195)]}),
  "Brutus Matador II":    dict(rho=.35, tumble=.28, belt_r=.77, cowl=.71, deck=.78, tail_top=.73, ws=.355, rf=.49, rr=.70, bw=.89, rear_curve=.25, frame_tag="trim", dark_rocker=True, wheel="spoke10", tire_w=.30, flare=.022, **{"+extras": ["ducktail"]}),
  "Berkshire Mocha":      dict(ws=.38, rf=.50, rr=.70, bw=.82, rear_curve=.20, belt_strip="chrome", frame_tag="chrome", glass_top=.88, chin="paint", belt_r=.63, cowl=.60, tail_top=.46, **{"+decals": [RUB("chrome", hi=.19)]}),
  # --- sport coupes
  "Berkshire Blunt":      dict(ws=.355, rf=.50, rr=.65, bw=.86, rear_curve=.20, ws_curve=.45, roof_drop=.05, frame_tag="trim", chin="paint", sill=.10, dark_rocker=True, wheel="multi", tire_w=.30, **{"+extras": ["ducktail"]}),
- "Berkshire Carbonblower":     dict(ws=.355, rf=.53, rr=.665, bw=.935, ws_curve=.45, rear_curve=.22, roof_drop=.05, belt_r=.71, deck=.75, tail_top=.70, frame_tag="chrome", glass_top=.90, side_glass_end=.62, chin="paint", dark_rocker=True),
  "Zenith Horizon":       dict(ws=.345, rf=.51, rr=.57, bw=.95, rear_curve=.10, roof_drop=.04, flare=.055, tail_round=.12, side_glass_end=.16, deck=.68, chin="paint", dark_rocker=True, wheel="y5", tire_w=.30),
  "Kuro Serenity":        dict(ws=.385, rf=.525, rr=.655, bw=.845, rear_curve=.35, ws_curve=.50, side_glass_end=.05, lower_tag=GOLD, belt_strip="chrome", chin="paint", tail_top=.50, deck=.60),
  # --- grand tourers

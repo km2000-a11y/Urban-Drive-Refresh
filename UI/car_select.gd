@@ -53,14 +53,16 @@ var car_prices := {
 	"Schroder Blitz": 62000,
 	"Eisenach Caracal": 56000,
 	"Kronstadt Viscount": 72000,
-	"Berkshire Carbonblower": 58000,
+	"Berkshire Carbon": 58000,
 	"Berkshire Burmese": 110000,
+	"Brutus Bodybuilder": 40000,
+	"Kuro Workhorse": 52000,
 	"Eisenach Formula": 186000,
 	"Brutus Captain": 58000,
 	"Kronstadt Kompressor": 34000,
 	"Strandberg Persian": 88000,
 	"Brutus Mammoth": 90000,
-	"Zenith Stingray": 150000,
+	"Zenith Stingray": 58000,
 	"Strandberg Predator": 165000,
 	"Kronstadt Atrocity": 92000,
 
@@ -158,14 +160,16 @@ var car_sell_prices := {
 	"Schroder Blitz": 46500,
 	"Eisenach Caracal": 42000,
 	"Kronstadt Viscount": 54000,
-	"Berkshire Carbonblower": 43500,
+	"Berkshire Carbon": 43500,
 	"Berkshire Burmese": 82500,
+	"Brutus Bodybuilder": 30000,
+	"Kuro Workhorse": 39000,
 	"Eisenach Formula": 139500,
 	"Brutus Captain": 43500,
 	"Kronstadt Kompressor": 25500,
 	"Strandberg Persian": 66000,
 	"Brutus Mammoth": 67500,
-	"Zenith Stingray": 112500,
+	"Zenith Stingray": 43500,
 	"Strandberg Predator": 123750,
 	"Kronstadt Atrocity": 69000,
 
@@ -587,6 +591,24 @@ var car_colors = {
 	Color8(70,76,82),  # Space Grey
 	Color8(128,98,64)   # Sepang Bronze
 ],
+"Kuro Workhorse":[
+	Color8(186,38,34),  # Radiant Red (default)
+	Color8(16,16,18),  # Black Sand
+	Color8(178,182,186),  # Silver Streak
+	Color8(238,238,234),  # Super White
+	Color8(38,72,122),  # Speedway Blue
+	Color8(86,90,84),  # Phantom Grey
+	Color8(150,132,98)   # Desert Sand
+],
+"Brutus Bodybuilder":[
+	Color8(34,52,44),  # Dark Spruce (default)
+	Color8(16,16,18),  # Black
+	Color8(176,180,184),  # Sterling Silver
+	Color8(236,234,226),  # Bright White
+	Color8(112,24,34),  # Cardinal Red
+	Color8(38,56,96),  # Ming Blue
+	Color8(164,146,112)   # Cashmere
+],
 "Berkshire Burmese":[
 	Color8(30,44,84),     # Indigo (default)
 	Color8(14,14,16),     # Ebony
@@ -597,7 +619,7 @@ var car_colors = {
 	Color8(24,56,42),     # Botanical Green
 	Color8(176,160,130)   # Cashmere
 ],
-"Berkshire Carbonblower":[
+"Berkshire Carbon":[
 	Color8(88,92,98),     # Lunar Grey (default)
 	Color8(14,14,16),     # Ebony Black
 	Color8(178,180,182),  # Liquid Silver
@@ -1209,7 +1231,7 @@ var four_door_list = [
 	"Mir Cars Goblin",
 	"Berkshire Blunt",
 	"Zenith Centerback",
-	"Berkshire Carbonblower"
+	"Berkshire Carbon"
 ]
 
 var body_on_frame_list = [
@@ -1217,23 +1239,24 @@ var body_on_frame_list = [
 	"Kronstadt Atrocity",
 	"Brutus Kudu",
 	"Mir Cars Pillager",
+	"Kuro Workhorse",
 	"Brutus Haymaker"
 ]
 
 var sedans_list = [
 	"Schroder Prince",
-	"Zenith Stingray",
 	"Hoshi Orion",
 	"Sochaux Mistral",
 	"Berkshire Burmese",
-	"Strandberg Admiral"
+	"Strandberg Admiral",
+	"Brutus Bodybuilder"
 ]
 
 var everyman_list = [
 	"Kaze Typhoon",
 	"Schroder Rally",
+	"Zenith Stingray",
 	"Brutus Matador",
-	"Schroder Smokescreen",
 	"Kronstadt Kompressor"
 ]
 
@@ -1422,8 +1445,8 @@ var everyman = {
 	],
 
 	"Zenith Stingray": [
-	"", "Country: Japan", "HP: 255", "WEIGHT: 1475 KG",
-	"0-100 KM/H: 6.3s", "TOP SPEED: 252 KM/H",
+	"", "Country: Japan", "HP: 265", "WEIGHT: 1475 KG",
+	"0-100 KM/H: 5.9s", "TOP SPEED: 253 KM/H",
 	"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
 	"TRANSMISSION: FRONT-WHEEL DRIVE"
 ],
@@ -1504,7 +1527,7 @@ var sedans = {
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 
-	"Berkshire Carbonblower":[
+	"Berkshire Carbon":[
 		"", "Country: UK", "HP: 205", "WEIGHT: 1771 KG",
 		"0-100 KM/H: 7.9s", "TOP SPEED: 238 KM/H",
 		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 435 NM",
@@ -1542,10 +1565,24 @@ var urban_racers = {
 	],
 
 	"Zenith Centerback":[
-		"", "Country: Japan", "HP: 280", "WEIGHT: 1745 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 246 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 363 NM",
+		"", "Country: Japan", "HP: 298", "WEIGHT: 1585 KG",
+		"0-100 KM/H: 6.0s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 353 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
+	],
+
+	"Kuro Workhorse":[
+		"", "Country: Japan", "HP: 304", "WEIGHT: 1870 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 200 KM/H",
+		"ENGINE: V6 4.0L", "ASPIRATION: Supercharged", "TORQUE: 452 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+
+	"Brutus Bodybuilder":[
+		"", "Country: USA", "HP: 240", "WEIGHT: 1610 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 215 KM/H",
+		"ENGINE: V6 3.8L", "ASPIRATION: Supercharged", "TORQUE: 380 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
 
 	"Bartoli Serpent":[
@@ -2156,7 +2193,7 @@ var car_scene_paths = {
 
 	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
 	"Eisenach Roadstar":"res://Cars/bmw_z8.tscn",
-	"Zenith Stingray":"res://Cars/infiniti_i35.tscn",
+	"Zenith Stingray":"res://Cars/nissan_maxima_2002.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
 	"Berkshire Mark E":"res://Cars/jaguar_xkr_2008.tscn",
@@ -2171,11 +2208,13 @@ var car_scene_paths = {
 	"Schroder Blitz":"res://Cars/audi_s4_avant_b5.tscn",
 	"Eisenach Caracal":"res://Cars/bmw_530d_e61.tscn",
 	"Kronstadt Viscount":"res://Cars/mercedes_e500_s211.tscn",
-	"Berkshire Carbonblower":"res://Cars/jaguar_xf_27d.tscn",
+	"Berkshire Carbon":"res://Cars/jaguar_xf_27d.tscn",
 	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
 	"Brutus Captain":"res://Cars/lincoln_aviator.tscn",
 	"Eisenach Formula":"res://Cars/bmw_m5_e60.tscn",
 	"Berkshire Burmese":"res://Cars/jaguar_xj_2010.tscn",
+	"Kuro Workhorse":"res://Cars/toyota_tacoma_2006.tscn",
+	"Brutus Bodybuilder":"res://Cars/buick_regal_gs_2003.tscn",
 	"Strandberg Persian":"res://Cars/volvo_xc90.tscn",
 	"Mir Cars Meridian":"res://Cars/lincoln_mkz.tscn",
 	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
@@ -2193,7 +2232,7 @@ var car_scene_paths = {
 	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
 	"Kronstadt Crest":"res://Cars/mercedes_slk.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
-	"Zenith Centerback":"res://Cars/infiniti_m45_2003.tscn",
+	"Zenith Centerback":"res://Cars/infiniti_g35_2006.tscn",
 	"Bartoli Serpent":"res://Cars/alfa_romeo_gt.tscn",
 	"Brutus Matador":"res://Cars/ford_taurus_sho_1993.tscn",
 	"Strandberg Pilot":"res://Cars/saab_95.tscn",
@@ -3652,7 +3691,9 @@ func car_has_bodykits() -> bool:
 		"Mir Cars Meridian",
 		"Kuro Kitsune",
 		"Schroder Smokescreen",
-		"Berkshire Carbonblower",
+		"Berkshire Carbon",
+		"Kuro Workhorse",
+		"Brutus Bodybuilder",
 		"Kronstadt Kompressor",
 		"Brutus Captain",
 		"Eisenach Formula",

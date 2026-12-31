@@ -1,9 +1,9 @@
 extends CarController
 
-# 2008 Jaguar XF 2.7 Diesel (X250): 2.7 L twin-turbo diesel V6, 6-speed automatic, rear-wheel drive.
+# 2009 Jaguar XF 2.7 Diesel (X250): 2.7 L twin-turbo diesel V6, 6-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Berkshire Carbonblower"
+var def_car_name := "Berkshire Carbon"
 var country := "UK"
 var engine := "V6 2.7L TD"
 var weight_kg := 1771
