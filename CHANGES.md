@@ -294,6 +294,12 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Old saves are converted once: renamed cars keep their upgrades and body kit, a Brutus Sunstrike becomes the Mir Cars Sunstrike, and cars that left the roster are paid out at their sale price. The old files are kept next to the save as `*.old_roster`.
 - The scenes, scripts and models of the cars that left are deleted, with their rows in every table, the generator's entries and the unused class names. Only the save conversion still lists their names. That also clears the project check's 8 old failures (`audi_a4_tdi`, `bmw_635d_cab`).
 
+## Steering like a car, drifting like an arcade racer
+- The player's steering is new. The car follows its front wheels instead of turning on the spot: it needs to roll to turn, backs up the right way round, and the tail tracks behind the nose. The tyres slip a few degrees in a corner, more on the brakes or under power with rear-wheel drive.
+- The front wheels visibly turn. The body leans with cornering force (5 degrees at most) instead of 12 degrees whenever the wheel was turned. Full lock at speed no longer throws away as much speed, and nitro no longer halves the steering.
+- Drifting is part of the same model, so there is no jerk going in or out. Steer and tap the button, then hold the slide with steering and throttle; straighten up or lift off to end it. Bigger angles than before (about 30 degrees rear-wheel drive, 22 four-wheel drive, 14 front-wheel drive), it keeps its speed much better, and it still can't spin.
+- Tuning: the `STEER_`, `TYRE_` and `DRIFT_` numbers in `Cars/base_car.gd`. The AI cars drive exactly as before.
+
 ## Hands on the wheel, a mechanical gearbox, visible damage
 - I sits you inside and back out again (right stick click on a gamepad, IN on touch). Z only switches chase and windshield now.
 - Two hands hold the steering wheel and turn with it. Every dial moves: speed, revs, fuel, temperature, oil and volts; the LeMans has a live screen with shift lights.

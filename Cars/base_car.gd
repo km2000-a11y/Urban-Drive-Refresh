@@ -275,30 +275,49 @@ const SLIDE_SCRUB := 11.0         # m/s2 lost on top when asking for twice the g
 const NITRO_CHARGE_TIME := 5.0    # 5 sec drift = 1 bottle
 const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
 const DRIFT_MIN_SPEED_KMH := 35.0
-# --- DRIFTING (player only: the racing AI never drifts, so none of this changes it) ---
-# The car slides at an angle you steer: into the corner for more, the other way for less,
-# and all the way over to swing it into a drift the other way. The angle always heads for
-# a target, so the car can't spin out, and letting go of the button straightens it up.
+# --- STEERING (player only: the racing AI keeps its own, simpler steering) ---
+# Gripping and sliding are one model. The car's path turns first, and the body follows at a
+# small angle to it (the slip): the tail tracks round behind the nose at low speed and leans
+# on its tyres at high speed. A drift is the same thing with a big angle.
+const STEER_RATE_SLOW := 7.0          # how fast the front wheels swing over, 1/s, in town ...
+const STEER_RATE_FAST := 4.2          # ... and at 220 km/h
+const STEER_RETURN := 1.6             # quicker back to the middle, and for opposite lock
+const STEER_CIRCLE := 3.2             # tightest circle's radius, in wheelbases: no turning on the spot
+const STEER_TURN_MAX := 1.95          # rad/s, for a car with turn_speed 2.5
+const STEER_OVERASK := 1.4            # full lock asks for this much of the grip at most, so it washes wide a little
+const STEER_BITE := 14.0              # how quickly the path answers the front wheels
+const STEER_SETTLE := 13.0            # how quickly the body settles behind it
+const FRONT_WHEEL_LOCK := 0.55         # rad the front wheels are seen to turn
+const BODY_ROLL_DEG := 5.0            # at the limit of grip
+const TYRE_SLIP := 0.045              # rad of slip per rad/s of turning
+const TYRE_SLIP_BRAKING := 0.020      # more on the brakes: the tail goes light
+const TYRE_SLIP_POWER := 0.007        # more under power with rear-wheel drive, times the car's oversteer
+# --- DRIFTING (player only) ---
+# Steer and press the button: the tail steps out. From there steering and throttle hold the
+# slide, button or not. It ends when you straighten the wheel or lift off, and opposite lock
+# catches it, or swings it the other way while the button is down.
 # FOR MORE OR LESS DRIFT, CHANGE THIS ONE: 1.0 = as tuned, 0.7 = tamer, 1.2 = wilder.
 const DRIFT_AMOUNT := 1.0
-const DRIFT_ANGLE_DEG := {"Rear wheel drive": 24.0, "Four wheel drive": 16.0, "Front wheel drive": 12.0}
-const DRIFT_ANGLE_TAIL_HAPPY := 6.0   # extra degrees for the wildest cars in oversteer_values
-const DRIFT_BUILD := {"Rear wheel drive": 5.5, "Four wheel drive": 4.8, "Front wheel drive": 3.8}   # how eagerly the tail steps out
-const DRIFT_FWD_PROVOKE := 2.0        # front-wheel drive: that much quicker off the throttle or on the brake
+const DRIFT_ANGLE_DEG := {"Rear wheel drive": 30.0, "Four wheel drive": 23.0, "Front wheel drive": 16.0}
+const DRIFT_ANGLE_TAIL_HAPPY := 5.0   # extra degrees for the wildest cars in oversteer_values
+const DRIFT_ANGLE_FAST := 0.7         # share of the angle left at 260 km/h
+const DRIFT_BUILD := {"Rear wheel drive": 8.5, "Four wheel drive": 8.0, "Front wheel drive": 7.0}   # how briskly the tail moves
+const DRIFT_FWD_PROVOKE := 1.3        # front-wheel drive: that much quicker off the throttle or on the brake
 const DRIFT_FWD_MIN_SPEED_KMH := 50.0
-const DRIFT_KEEP_SPEED_KMH := 25.0    # a drift dies out below this
-const DRIFT_SWING_MAX := 1.3          # rad/s the tail can swing at most (its weight)
-const DRIFT_CATCH_RATE := 7.0         # how quickly it straightens once you let go
+const DRIFT_KEEP_SPEED_KMH := 30.0    # a drift dies out below this
+const DRIFT_CATCH := 8.5              # how briskly it straightens at the end
 const DRIFT_OFF_THROTTLE := 0.55      # share of the angle left off the gas: power holds the slide
-const DRIFT_HOLD_ANGLE := 0.55        # share of the full angle held with the wheel straight
-const DRIFT_TURN := 1.05              # cornering in a full drift, as a share of the tyres' grip
-const DRIFT_TURN_NEUTRAL := 0.50      # the same with the wheel straight
-const DRIFT_TURN_COUNTER := -0.25     # and on full opposite lock (runs wide)
-const DRIFT_SCRUB := 14.0             # m/s2 lost at 45 degrees and 100 km/h: sliding is slower than gripping
-const DRIFT_EXIT_PULL := 1.1          # how hard the car goes where its nose points when it grips again
-# The tyres let go and bite again quickly: slow numbers here make the car feel like it floats.
-const DRIFT_RESPONSE := 12.0          # how fast the slide starts and ends with the button
-const DRIFT_STEER_RESPONSE := 11.0    # how fast the front wheels answer in a slide (7 when gripping)
+const DRIFT_HOLD_ANGLE := 0.60        # share of the full angle held with the wheel straight
+const DRIFT_SUSTAIN_STEER := 0.2      # steering that keeps it going without the button ...
+const DRIFT_SUSTAIN_THROTTLE := 0.3   # ... together with this much gas
+const DRIFT_TURN := 1.0               # cornering in a full drift, as a share of the tyres' grip
+const DRIFT_TURN_NEUTRAL := 0.45      # the same with the wheel straight
+const DRIFT_TURN_COUNTER := -0.15     # and on full opposite lock (runs wide)
+const DRIFT_BITE := 8.0               # how quickly the path answers in a slide
+const DRIFT_SCRUB := 9.0              # m/s2 lost at 45 degrees and 100 km/h: sliding is slower than gripping
+const DRIFT_EXIT_PULL := 0.9          # how hard the car goes where its nose points when it grips again
+const DRIFT_RESPONSE := 12.0          # how fast the slide's effects fade in and out
+const DRIFT_OVER_DEG := 5.0           # below this angle the drift is over
 # --- What a drift pays ---
 const DRIFT_REWARD_ANGLE_DEG := 7.0   # a slide counts from this angle
 const DRIFT_COMBO_STEP := 2.0         # s of sliding per extra multiplier
@@ -577,6 +596,12 @@ var steering := 0.0
 var drifting := false
 var drift_factor := 0.0
 var slip_angle := 0.0          # rad, nose left of travel is positive (the chase camera uses it)
+var _path_rate := 0.0          # rad/s the car's path turns, left positive (player)
+var _slip_rate := 0.0          # rad/s the body swings against it
+var _drift_on := false         # sliding on purpose right now
+var _rear_axle := 0.5          # m from the middle of the car to its back wheels
+var _axle_gap := 1.0           # m between the axles, as modelled
+var _front_wheels: Array = []  # [node, its transform with the wheels straight]
 var _drift_side := 1.0         # +1 = drifting left, -1 = right
 # Drift points, shown by UI/race_overlay.gd.
 var drift_points := 0.0
@@ -1025,6 +1050,7 @@ func _physics_process(delta: float) -> void:
 			RevPlayer.bus = "Engine"
 		_setup_smoke()
 		if not is_ai:
+			_find_axles()
 			mechanical = SpeedSettings.MECHANICAL
 			Global.mechanical = mechanical
 		if not is_ai and is_multiplayer_authority():
@@ -1220,56 +1246,137 @@ func drift_angle_max() -> float:
 	return deg_to_rad(DRIFT_ANGLE_DEG.get(transmission, 33.0) + DRIFT_ANGLE_TAIL_HAPPY * wild) * DRIFT_AMOUNT
 
 
-## One tick of a drift: turns the car's path, and swings the body to its angle across it.
-func _drift_step(delta: float, accel: float, brake: float) -> void:
+## One tick of the player's steering, gripping or sliding: turns the car's path and swings the
+## body to its angle across it.
+func _steer_car(delta: float, accel: float, brake: float, speed_kmh: float) -> void:
 	var flat := Vector3(velocity.x, 0.0, velocity.z)
 	var speed := flat.length()
-	if speed < 1.0:
-		return
 	var nose := -transform.basis.z
 	nose.y = 0.0
-	var slip := flat.signed_angle_to(nose.normalized(), Vector3.UP)
-	if absf(slip) > deg_to_rad(100.0):     # knocked round backwards: not a drift any more
-		_stop_drift()
+	nose = nose.normalized()
+	var rolling := flat.dot(nose)
+	var circle := STEER_CIRCLE * _axle_gap * clampf(2.5 / turn_speed, 0.8, 1.3)
+	if rolling < 1.0 or absf(rolling) < speed * 0.2:
+		# Creeping, reversing, or knocked sideways: the car simply rolls along its wheels,
+		# so backing up with the wheel to the left swings the nose to the right.
+		var creep := clampf(steering * rolling / circle, -1.3, 1.3) * delta
+		var right := transform.basis.x.normalized()
+		var side := flat.dot(right) * exp(-8.0 * delta)
+		rotate_y(creep)
+		var rolled := -transform.basis.z.normalized() * rolling + transform.basis.x.normalized() * side
+		velocity = Vector3(rolled.x, velocity.y, rolled.z)
+		_path_rate = clampf(steering * maxf(rolling, 0.0) / circle, -1.3, 1.3)
+		_slip_rate = 0.0
+		slip_angle = move_toward(slip_angle, 0.0, delta * 2.0)
 		return
+	var slip := flat.signed_angle_to(nose, Vector3.UP)
+	var grip := corner_grip()
+	var turn_max := STEER_TURN_MAX * clampf(turn_speed / 2.5, 0.75, 1.25)
 
-	# u: 1 = steering into the drift, -1 = full opposite lock.
-	var u := steering * _drift_side
-	if u < -0.3 and slip * _drift_side < deg_to_rad(4.0):
-		_drift_side = -_drift_side         # swung right through: now drifting the other way
-		u = -u
-	var hold := lerpf(DRIFT_HOLD_ANGLE, 1.0, u) if u >= 0.0 else lerpf(DRIFT_HOLD_ANGLE, -0.15, -u)
-	var turn := lerpf(DRIFT_TURN_NEUTRAL, DRIFT_TURN, u) if u >= 0.0 else lerpf(DRIFT_TURN_NEUTRAL, DRIFT_TURN_COUNTER, -u)
+	# --- What the front wheels ask for, and what the tyres give ---
+	var agility := clampf(2.7 / wheelbase, 0.75, 1.40) * lerpf(1.0, 0.45, clampf(speed_kmh / 250.0, 0.0, 1.0))
+	if nitro_active:
+		agility *= 0.8
+	if car_name == "Kestrel Seabird":
+		agility *= 1.4
+	agility *= 1.0 - 0.45 * wheelspin          # spinning front tyres can't steer
+	var ask := steering * minf(turn_speed * agility, minf(speed / circle, turn_max))
+	var grip_load := minf(absf(ask) * speed / grip, STEER_OVERASK)
+	var turn := signf(ask) * minf(absf(ask), grip / speed * grip_load)
+	if grip_load > 1.0:
+		turn = signf(ask) * grip / speed * (1.0 + GRIP_OVERSHOOT * (1.0 - 1.0 / grip_load))
 
-	var build: float = DRIFT_BUILD.get(transmission, 4.5)
-	if transmission == "Front wheel drive":
-		if accel < 0.3 or brake > 0.1:
-			build *= DRIFT_FWD_PROVOKE     # lift off or dab the brake to throw the tail out
+	var path_target := turn
+	var path_bite := STEER_BITE
+	var slip_target := 0.0
+	var settle := STEER_SETTLE
+	var scrub := _corner_scrub(grip_load)
+	if _drift_on:
+		# u: 1 = steering into the drift, -1 = full opposite lock.
+		var u := steering * _drift_side
+		if u < -0.3 and slip * _drift_side < deg_to_rad(8.0):
+			_drift_side = -_drift_side         # swung right through: now drifting the other way
+			u = -u
+		var hold := lerpf(DRIFT_HOLD_ANGLE, 1.0, u) if u >= 0.0 else lerpf(DRIFT_HOLD_ANGLE, -0.2, -u)
+		var arc := lerpf(DRIFT_TURN_NEUTRAL, DRIFT_TURN, u) if u >= 0.0 else lerpf(DRIFT_TURN_NEUTRAL, DRIFT_TURN_COUNTER, -u)
+		settle = DRIFT_BUILD.get(transmission, 8.0)
+		if transmission == "Front wheel drive":
+			if accel < 0.3 or brake > 0.1:
+				settle *= DRIFT_FWD_PROVOKE    # lift off or dab the brake to throw the tail out
+			else:
+				hold *= 0.85                   # the driven front wheels pull it straight
 		else:
-			hold *= 0.8                    # the driven front wheels pull it straight
+			hold *= lerpf(DRIFT_OFF_THROTTLE, 1.0, clampf(accel, 0.0, 1.0))
+		hold *= lerpf(1.0, DRIFT_ANGLE_FAST, clampf((speed_kmh - 140.0) / 120.0, 0.0, 1.0))
+		path_target = _drift_side * arc * minf(grip / speed, turn_max)
+		path_bite = DRIFT_BITE
+		slip_target = _drift_side * hold * drift_angle_max()
+		scrub = DRIFT_SCRUB * sqrt(absf(slip) / deg_to_rad(45.0)) * (0.4 + speed / 46.0)
 	else:
-		hold *= lerpf(DRIFT_OFF_THROTTLE, 1.0, clampf(accel, 0.0, 1.0))
+		var tyres := TYRE_SLIP + TYRE_SLIP_BRAKING * brake
+		if transmission == "Rear wheel drive":
+			tyres += TYRE_SLIP_POWER * accel * minf(oversteer_factor, 5.0)
+		if car_name == "Kestrel Speedster":
+			tyres *= 1.4
+		slip_target = _path_rate * (tyres - _rear_axle / speed)
+		if drifting:
+			settle = DRIFT_CATCH
+		# Whatever knocked it out of line, the car goes back to where its nose points.
+		path_target += clampf((slip - slip_target) * 2.0, -1.0, 1.0) * minf(grip / speed, turn_max) * DRIFT_EXIT_PULL
 
-	var held := drift_factor if Input.is_action_pressed("drift") else 0.0
-	var target := _drift_side * hold * drift_angle_max() if held > 0.0 else 0.0
-	var swing := clampf((target - slip) * (build if held > 0.0 else DRIFT_CATCH_RATE), -DRIFT_SWING_MAX, DRIFT_SWING_MAX) * delta
-
-	# Where the car goes: the drift's own arc, or back to normal steering on the way out.
-	var grip_rate := minf(corner_grip() / speed, turn_speed * 0.9)
-	var arc := _drift_side * turn * grip_rate
-	var exit_arc := steering * grip_rate * 0.8 + clampf(slip * 2.0, -1.0, 1.0) * grip_rate * DRIFT_EXIT_PULL
-	var path := lerpf(exit_arc, arc, held) * delta
-
-	flat = flat.rotated(Vector3.UP, path)
-	var scrub := DRIFT_SCRUB * sqrt(absf(slip) / deg_to_rad(45.0)) * (0.4 + speed / 46.0)   # faster = costlier
-	flat = flat.move_toward(Vector3.ZERO, scrub * delta)
+	_path_rate += (path_target - _path_rate) * (1.0 - exp(-path_bite * delta))
+	# Heads for its angle without overshooting it.
+	_slip_rate += ((slip_target - slip) * settle * settle - 2.0 * settle * _slip_rate) * delta
+	flat = flat.rotated(Vector3.UP, _path_rate * delta).move_toward(Vector3.ZERO, scrub * delta)
 	velocity = Vector3(flat.x, velocity.y, flat.z)
-	rotate_y(path + swing)
-	slip_angle = slip + swing
+	rotate_y((_path_rate + _slip_rate) * delta)
+	slip_angle = slip + _slip_rate * delta
+
+
+## Is the player sliding on purpose this tick? The button starts it; steering into the slide
+## with the gas on keeps it going after that.
+func _wants_drift(button: bool, steer: float, accel: float) -> bool:
+	if not _can_drift(steer):
+		return false
+	if button:
+		return true
+	return _drift_on and accel > DRIFT_SUSTAIN_THROTTLE and steer * _drift_side > DRIFT_SUSTAIN_STEER
+
+
+func _find_axles() -> void:
+	var front := INF
+	var rear := -INF
+	var wheels: Array = []
+	for holder in $ModelRoot.get_children():
+		if holder.name.begins_with("WheelHolder") and holder.get_child_count() > 0:
+			var wheel := holder.get_child(0) as Node3D
+			var z := to_local(wheel.global_position).z
+			wheels.append([wheel, z])
+			front = minf(front, z)
+			rear = maxf(rear, z)
+	if rear - front < 0.3:
+		return
+	_rear_axle = maxf(rear, 0.2)
+	_axle_gap = rear - front
+	for w in wheels:
+		if w[1] < (front + rear) * 0.5:
+			_front_wheels.append([w[0], w[0].transform.basis])
+
+
+## The front wheels point where you steer.
+func _turn_front_wheels() -> void:
+	var angle := steering * lerpf(FRONT_WHEEL_LOCK, FRONT_WHEEL_LOCK * 0.35, clampf(current_speed / 200.0, 0.0, 1.0))
+	if drifting:
+		angle -= slip_angle * 0.8          # opposite lock in a slide
+	for w in _front_wheels:
+		var wheel: Node3D = w[0]
+		var up: Vector3 = (wheel.get_parent() as Node3D).global_basis.inverse() * global_basis.y
+		wheel.basis = Basis(up.normalized(), clampf(angle, -0.65, 0.65)) * (w[1] as Basis)
 
 
 func _stop_drift() -> void:
 	drifting = false
+	_drift_on = false
 	drift_factor = 0.0
 	if _drift_smoke:
 		_drift_smoke.emitting = false
@@ -1360,10 +1467,13 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	var target_drift := 0.0
 	# A drift needs some speed and some steering; otherwise the button does nothing.
-	if drift_input and _can_drift(steer):
-		target_drift = 1.0
-		if not drifting:
-			_drift_side = signf(steer) if absf(steer) > 0.2 else _drift_side
+	if not is_ai:
+		var sliding_on := _wants_drift(drift_input, steer, accel)
+		if sliding_on and not _drift_on:
+			# Steering picks the side; caught again half way out, the slide simply goes on.
+			_drift_side = signf(steer) if absf(steer) > 0.2 else signf(slip_angle)
+		_drift_on = sliding_on
+		target_drift = 1.0 if _drift_on else 0.0
 	if not nitro_active and not drifting and accel > 0.1:
 		clean_drive_timer += delta
 
@@ -1375,7 +1485,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	else:
 			clean_drive_timer = 0.0
 	drift_factor = lerp(drift_factor, target_drift, clampf(delta * DRIFT_RESPONSE, 0.0, 1.0))
-	drifting = drift_factor > 0.1
+	drifting = _drift_on or (drifting and absf(slip_angle) > deg_to_rad(DRIFT_OVER_DEG))
 	var sliding := drifting and absf(slip_angle) > deg_to_rad(DRIFT_REWARD_ANGLE_DEG)
 	if not is_ai:
 		_update_drift_points(delta, sliding)
@@ -1399,14 +1509,14 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	elif SkidPlayer.playing:
 		SkidPlayer.stop()
 
-	# Faster steering response for the player (was delta * 2.5, ~0.4 s to full lock).
-	# AI keeps its own smoothing in _update_ai_inputs().
-	var steer_response := 4.0 if is_ai else (DRIFT_STEER_RESPONSE if drifting else 7.0)
-	steering = lerp(
-		steering,
-		steer,
-		clampf(delta * steer_response, 0.0, 1.0)
-	)
+	if is_ai:
+		steering = lerp(steering, steer, clampf(delta * 4.0, 0.0, 1.0))
+	else:
+		var swing := lerpf(STEER_RATE_SLOW, STEER_RATE_FAST, clampf(current_speed / 220.0, 0.0, 1.0))
+		if absf(steer) < absf(steering) or steer * steering < 0.0 or drifting:
+			swing *= STEER_RETURN
+		steering = move_toward(steering, steer, swing * delta)
+		_turn_front_wheels()
 
 	var forward := -transform.basis.z
 	forward.y = 0.0
@@ -1433,7 +1543,9 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		1.40
 	)
 	# --- CAR ORIENTATION ---
-	if not drifting:
+	if not is_ai:
+		_steer_car(delta, accel, brake, speed_kmh)
+	else:
 		slip_angle = move_toward(slip_angle, 0.0, delta * 2.0)
 
 		var steering_factor := wheelbase_agility
@@ -1478,15 +1590,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		if car_name == "Kestrel Speedster" and abs(steering) > 0.6:
 			lateral_friction *= 0.75
 
-	else:
-
-		_drift_step(delta, accel, brake)
-
-	car_model.rotation_degrees.z = lerp(
-	car_model.rotation_degrees.z,
-	-steering * 12.0,
-	delta * 8.0
-)
+	# The body leans on its springs: outwards, as hard as the tyres are working.
+	var turning := _path_rate if not is_ai else wrapf(rotation.y - _yaw_start, -PI, PI) / delta
+	var lean := clampf(turning * speed / corner_grip(), -1.2, 1.2)
+	car_model.rotation_degrees.z = lerp(car_model.rotation_degrees.z, -lean * BODY_ROLL_DEG, minf(delta * 7.0, 1.0))
 
 	forward = -transform.basis.z
 	forward.y = 0.0
@@ -1495,9 +1602,9 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	var forward_speed := velocity.dot(forward)
 	if is_on_floor():
 
-		if drifting:
+		if not is_ai:
 
-			sideways_speed = velocity.dot(right)   # _drift_step() has already set the slide
+			sideways_speed = velocity.dot(right)   # _steer_car() has already set the slip
 
 		else:
 
@@ -1678,7 +1785,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			pass  # (removed: accel_rate was never used and grew every frame)
 
 		# Mild torque steer
-		if accel > 0.90 and speed_kmh < 100.0:
+		if is_ai and accel > 0.90 and speed_kmh < 100.0:
 
 			var steer_strength: float = clamp(
 				horsepower / 500.0,
@@ -1745,7 +1852,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			pass  # (removed: accel_rate was never used and grew every frame)
 
 		# Power oversteer
-		if accel > 0.55 and speed_kmh > 20.0:
+		if is_ai and accel > 0.55 and speed_kmh > 20.0:
 
 			var slide_strength :float = (
 				accel
@@ -1783,12 +1890,8 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		if accel > 0.75 and speed_kmh < 50.0:
 			
 			var launch_ratio := 1.0 - (speed_kmh / 50.0)
-			rotation.y += (
-				steering
-				* launch_ratio
-				* 0.12
-				* delta
-			)
+			if is_ai:
+				rotation.y += steering * launch_ratio * 0.12 * delta
 
 			var wheelspin_factor :float= clamp(
 				horsepower / 500.0,
