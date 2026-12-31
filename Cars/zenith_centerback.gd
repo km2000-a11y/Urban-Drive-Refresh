@@ -15,8 +15,8 @@ func _ready():
 	horsepower = 260
 	max_rpm = 6600.0
 	idle_rpm = 650.0
-	zero_to_hundred = 6.3
-	top_speed_kmh = 240
+	zero_to_hundred = 6.1
+	top_speed_kmh = 250
 
 	transmission = "Rear wheel drive"
 

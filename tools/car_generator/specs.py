@@ -597,9 +597,9 @@ CARS.update({
 })
 
 # ---------------------------------------------------------------- lamps that reach the edge of the nose carry on round the corner
-def _wrap_lamps():
+def _wrap_lamps(cars=CARS):
     boxy = ("box_suv", "suv", "pickup", "box_sedan")
-    for n, c in list(CARS.items()):
+    for n, c in list(cars.items()):
         ov = c[8]; dec = ov["decals"] if "decals" in ov else spec_decals(c[1], ov)
         if any(d[0] == "corner" and d[2] for d in dec): continue
         if any(d[0] == "patch" and d[2] < .03 and (d[1] == "headlight" or d[1].startswith("lit:")) for d in dec): continue
@@ -616,14 +616,14 @@ def _wrap_lamps():
         _, lo, hi = best; h = hi - lo; ln = .026 if c[1] in boxy else .046
         k = .06 if c[1] in boxy else .42                                                          # how far it tapers towards the back
         far = (min(lo + k * h + (0 if c[1] in boxy else .10), .90), min(hi + (.01 if c[1] in boxy else .08), .97))
-        CARS[n] = c[:8] + ({**ov, "decals": list(dec) + [N("trim", ln + .007, (lo - .015, hi + .015), (far[0] - .01, far[1] + .015)), N("headlight", ln, (lo, hi), far)]},)
+        cars[n] = c[:8] + ({**ov, "decals": list(dec) + [N("trim", ln + .007, (lo - .015, hi + .015), (far[0] - .01, far[1] + .015)), N("headlight", ln, (lo, hi), far)]},)
 _wrap_lamps()
 
 # ---------------------------------------------------------------- four-door proportions
-def _four_door_stance():
+def _four_door_stance(cars=CARS):
     """Put the cabin where a real one sits: screen base about 0.55 m behind the front axle, boot starting about 0.45 m
     behind the rear axle, and the middle pillar half way along the doors. Moves are capped so each car keeps its own shape."""
-    for n, c in list(CARS.items()):
+    for n, c in list(cars.items()):
         _, arch, L, W, H, WB, FO, D, ov = c
         p = {**BASE, **ARCH[arch], **ov}
         if not p.get("bpillar") or p.get("doors", 4) != 4: continue
@@ -638,13 +638,13 @@ def _four_door_stance():
         start = max(FO / L + 1.10 * ra, ws + .035)
         end = min(ur - .45 * ra, bw - .012)
         new["bpillar"] = start + .51 * (end - start)
-        CARS[n] = c[:8] + (new,)
+        cars[n] = c[:8] + (new,)
 _four_door_stance()
 
 # ---------------------------------------------------------------- low, sleek wagons
-def _sleek_wagons():
+def _sleek_wagons(cars=CARS):
     """Lower cabin on every estate: roof about 8% down and falling towards the back, faster windscreen and tailgate, slim rails."""
-    for n, c in list(CARS.items()):
+    for n, c in list(cars.items()):
         if c[1] != "wagon": continue
         ov = c[8]; p = {**BASE, **ARCH["wagon"], **ov}
         rr = max(min(p["rr"], .925) - .04, min(p["rr"], .875))          # still long enough to read as a wagon
@@ -652,5 +652,5 @@ def _sleek_wagons():
                "roof_drop": max(p["roof_drop"], .02) + .03, "tumble": max(p["tumble"], .20) + .04,
                "rail_h": .016, "rail_t": .016}
         if p.get("rear_end"): new["rear_end"] = .90 * p["rear_end"]
-        CARS[n] = c[:4] + (round(c[4] * .97, 3),) + c[5:8] + (new,)
+        cars[n] = c[:4] + (round(c[4] * .97, 3),) + c[5:8] + (new,)
 _sleek_wagons()

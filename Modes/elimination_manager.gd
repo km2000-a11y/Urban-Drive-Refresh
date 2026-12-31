@@ -13,7 +13,7 @@ var race_active: bool = false
 
 var elimination_interval: float = 25.0
 # The player starts 130 m behind the nearest opponent, so the first cut waits longer.
-const FIRST_ELIMINATION := 60.0
+const FIRST_ELIMINATION := 45.0
 var elimination_timer: float = 20.0
 
 var hud: Node = null

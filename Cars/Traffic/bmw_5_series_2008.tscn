@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" uid="uid://mfm3rvrotm1d" path="res://Cars/Traffic/traffic.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://Models/Traffic/bmw_5_series_2008/shell.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://Models/Traffic/bmw_5_series_2008/details.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="4"]
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(1, 1, 1.747)
+
+[node name="Bmw5Series2008" type="CharacterBody3D" groups=["traffic"]]
+script = ExtResource("1")
+paint_colors = PackedColorArray(0.082, 0.086, 0.098, 1, 0.725, 0.737, 0.753, 1, 0.925, 0.918, 0.894, 1, 0.122, 0.184, 0.322, 1, 0.365, 0.380, 0.404, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.141254, 0)
+shape = SubResource("Box")
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+
+[node name="Details" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3")
+
+[node name="Wheels" type="Node3D" parent="."]
+
+[node name="FL" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, -0.09936, 0, 0.1224, 0, 0, 0, 0, 0.1224, -0.29052, -0.24035, -0.57132)
+mesh = ExtResource("4")
+
+[node name="FR" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, 0.09936, 0, 0.1224, 0, 0, 0, 0, -0.1224, 0.29052, -0.24035, -0.57132)
+mesh = ExtResource("4")
+
+[node name="RL" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, -0.09936, 0, 0.1224, 0, 0, 0, 0, 0.1224, -0.29052, -0.24035, 0.46836)
+mesh = ExtResource("4")
+
+[node name="RR" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, 0.09936, 0, 0.1224, 0, 0, 0, 0, -0.1224, 0.29052, -0.24035, 0.46836)
+mesh = ExtResource("4")

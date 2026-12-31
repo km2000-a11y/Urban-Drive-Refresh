@@ -19,6 +19,8 @@ extends CharacterBody3D
 @export var base_speed := 15.0
 @export var turn_speed := 3.0
 @export var waypoint_reach_distance := 8.0
+## Each car of this model gets one of these at random.
+@export var paint_colors: PackedColorArray = []
 
 const GRAVITY := 30.0
 
@@ -56,6 +58,7 @@ const YIELD_LATERAL := 4.8          # pull this far over to let a cop by
 # glide along in between; nobody is close enough to notice.
 const FAR_DISTANCE := 160.0
 const FAR_THINK_EVERY := 3
+const WHEEL_RADIUS := 0.12          # near enough for every model; only sets how fast the wheels look
 
 # One list of cars per physics tick, shared by every commuter, instead of
 # each of them searching the scene tree several times a tick.
@@ -85,6 +88,10 @@ var _shaken_time := 0.0
 var _blocked_time := 0.0
 var _think_phase := 0
 var _skipped_delta := 0.0
+var _wheels: Array[MeshInstance3D] = []
+
+# One paint material per colour, shared by every commuter wearing it.
+static var _paints := {}
 
 
 func _ready() -> void:
@@ -94,6 +101,30 @@ func _ready() -> void:
 	_lane = LANE_OFFSET if randf() < 0.7 else -LANE_OFFSET
 	_lateral = _lane
 	_think_phase = randi() % FAR_THINK_EVERY
+	_dress()
+
+
+func _dress() -> void:
+	for wheel in $Wheels.get_children():
+		_wheels.append(wheel as MeshInstance3D)
+	if paint_colors.is_empty():
+		return
+	var colour := paint_colors[randi() % paint_colors.size()]
+	if not _paints.has(colour):
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = colour
+		paint.metallic = 0.12
+		paint.metallic_specular = 0.6
+		paint.roughness = 0.32
+		_paints[colour] = paint
+	($Shell as MeshInstance3D).material_override = _paints[colour]
+
+
+## Rolls the wheels. Their axle is the mesh's own Y axis, pointing outwards on both sides.
+func _spin_wheels(delta: float) -> void:
+	var angle := fmod(current_speed * delta / WHEEL_RADIUS, TAU)
+	for wheel in _wheels:
+		wheel.basis *= Basis(Vector3.UP, angle if wheel.position.x < 0.0 else -angle)
 
 
 static func _refresh_shared(tree: SceneTree, vp: Viewport) -> void:
@@ -271,6 +302,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_check_hits()
+	_spin_wheels(delta)
 
 
 # =========================================================

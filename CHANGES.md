@@ -275,6 +275,7 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - The pause menu lists all seven race songs; picking one plays it at once and is remembered. New Shuffle button (in all nine languages) goes back to a random song each race. A saved song that no longer exists falls back to shuffle.
 - Every song loops without a gap, has the same loudness (-14 LUFS) and doesn't clip. The files are OGG, used by desktop and web builds alike.
 - The 13 old MP3s and their web copies (`Audio/MusicWeb`) are gone, 123 MB in all, along with their export filters.
+- "Neon Claws" is rewritten: the melody, bass and stabs were in clashing keys. It keeps its tempo and prowling rhythm, now in F# minor with real chord changes, a cleaner bass and fewer parts at once.
 - To change or re-render them: `tools/music_generator` (`songs.py` has the notes, `synth.py` the instruments).
 
 ## Realistic drifting, and a horn
@@ -292,3 +293,9 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Every championship was refilled from the new roster and every car except the starter is a prize once; the other championships pay cash only. The Stingray Competition is now the Centerback Competition. The Sport Racing radar target is 230 km/h (was 250).
 - Old saves are converted once: renamed cars keep their upgrades and body kit, a Brutus Sunstrike becomes the Mir Cars Sunstrike, and cars that left the roster are paid out at their sale price. The old files are kept next to the save as `*.old_roster`.
 - The scenes, scripts and models of the cars that left are deleted, with their rows in every table, the generator's entries and the unused class names. Only the save conversion still lists their names. That also clears the project check's 8 old failures (`audi_a4_tdi`, `bmw_635d_cab`).
+
+## New traffic: 49 models, five or six per track
+- Every track has its own traffic: airport vans and big saloons in Bogota, a Volga and a 2107 in Chernobyl, yellow Crown Victorias in New York, small hatchbacks in Paris, stock cars on the USA Speedway, and so on. Miami, Paris and the Speedway had no list before and only got grey Camrys. The lists are `track_traffic` in `Race/main.gd`.
+- The bodies are made by the same generator as the player cars and replace the 13 cars built from boxes. Each model comes in several colours, picked at random, and the wheels turn. The Cadillac DeVille (Las Vegas and Miami) and the Jaguar X-Type (Las Vegas and London) are shared.
+- How traffic drives is unchanged. Its collision box is now centred on the car and as long as the car (it was the same short box for all, sitting too far back).
+- To change or add one: `tools/car_generator/traffic_specs.py`, then run `traffic.py`. Scenes are in `Cars/Traffic`, meshes in `Models/Traffic`.

@@ -16,7 +16,7 @@ SOUND = {
     "rattle_the_block": dict(tone=[-13, -10, -6, -7, -7, -9, -13, -14, -17, -19, -23, -26, -28, -29, -28, -29, -31, -33, -36, -41], width=-30),
     "steel_overpass": dict(tone=[-14, -9, -6, -5, -11, -12, -15, -21, -23, -18, -19, -19, -19, -20, -23, -27, -27, -29, -32, -37], width=-26),
     "scrapyard_carnival": dict(tone=[-13, -10, -10, -6, -6, -9, -15, -13, -13, -16, -20, -24, -25, -27, -28, -29, -30, -32, -35, -40], width=-29),
-    "neon_claws": dict(tone=[-13, -7, -4, -7, -13, -14, -13, -19, -22, -19, -20, -19, -22, -22, -25, -28, -28, -29, -32, -37], width=-27),
+    "neon_claws": dict(tone=[-13, -8, -6, -7, -8, -10, -13, -15, -16, -17, -20, -22, -24, -25, -27, -28, -29, -30, -33, -38], width=-27),
 }
 
 
@@ -224,24 +224,29 @@ def scrapyard_carnival():
 
 
 def neon_claws():
-    """Race. Brief: prowling electro: sixteenth-note bass and acid loops, chopped rave stabs. F# mixolydian, chromatic. Hook: a prowling chromatic line that always slinks back home."""
+    """Race. Brief: prowling night-time electro: steady kick, plucked arpeggio, dark chords. F# minor. Hook: a low line that creeps up, pounces, and slinks back home."""
     s = Song(142, 72, **SOUND["neon_claws"])
-    s.track("kick", -16); s.track("snare", -18.5, verb=.1); s.track("hats", -22, pan=.1); s.track("perc", -23, pan=-.3)
-    s.track("bass", -15.5, duck=.35); s.track("acid", -21.5, pan=-.1, duck=.2, hp=160); s.track("chop", -19, pan=.15, verb=.1, hp=200); s.track("lead", -17, echo=.15, hp=250); s.track("voice", -21, echo=.2, hp=140)
-    every = span(*range(9)); two = span(*range(9), step=2)
-    s.beat("snare", "clap", "....X.......X...", every); s.beat("snare", "snare", "....x..o....x.oo", every, .8); s.beat("snare", "snare", "........x.xxX.XX", last(*range(9)), .8)
-    s.beat("hats", "hat", "XoxoXoxoXoxoXoxo", every); s.beat("hats", "open", "......x.......x.", span(1, 3, 5, 7), .7); s.beat("perc", "rim", "x..x..x..x..x.x.", every); s.beat("perc", "tom", "..........x..x..", span(1, 2, 4, 6, 8), .9)
-    prowl = "0/1 12/1 0/1 4/1 _/1 0/1 10/1 0/1 13/1 12/1 _/1 0/1 7/1 4/1 0/1 1/1 | 0/1 12/1 0/1 4/1 _/1 0/1 10/1 0/1 16/1 12/1 _/1 10/1 7/1 6/1 4/1 1/1"
-    s.play("acid", acid, figure("F#3 F#3", prowl), span(0, 1, 2, 4, 5, 7, 8, step=2)); s.play("acid", acid, figure("B2 B2", prowl), span(3, 6, step=2))
+    s.track("kick", -16); s.track("snare", -19, verb=.12); s.track("hats", -23.5, pan=.1); s.track("perc", -25, pan=-.3)
+    s.track("bass", -16.5, duck=.45); s.track("arp", -22.5, pan=-.12, echo=.2, duck=.3, hp=180); s.track("pad", -22, verb=.3, duck=.4, hp=150)
+    s.track("chop", -22, pan=.15, verb=.15, hp=200); s.track("lead", -17.5, echo=.2, verb=.12, hp=220)
+    every = span(*range(9)); drums = span(0, 1, 2, 3, 5, 6, 7, 8); home, away = [b * 8 for b in (0, 1, 2, 4, 5, 7, 8)], [24, 48]
+    s.beat("kick", "kick", "X...x...X...x... X...x...X...x.x.", span(0, 1, 2, 3, 5, 6, 7, 8, step=2)); s.beat("kick", "kick", "X.......X.......", span(4))
+    s.beat("snare", "clap", "....X.......X...", drums); s.beat("snare", "snare", "....x.......x..o", span(1, 2, 3, 5, 6, 7), .7); s.beat("snare", "snare", "..........x.x.XX", last(1, 2, 4, 6, 8), .7)
+    s.beat("hats", "open", "..x...x...x...x.", span(1, 2, 3, 5, 6, 7), .8); s.beat("hats", "hat", "x.o.x.o.x.o.x.oo", every); s.beat("perc", "rim", "...x..x....x..x.", span(1, 2, 3, 5, 6, 7)); s.beat("perc", "shaker", "xoxoxoxoxoxoxoxo", span(2, 3, 6, 7))
+    # Everything follows these chords, one per bar
+    ca, ra = "F#3+A3+C#4 F#3+A3+C#4 F#3+A3+C#4 F#3+A3+C#4 F#3+A3+D4 F#3+A3+D4 E3+G#3+B3 E3+G#3+B3", "F#1 F#1 F#1 F#1 D2 D2 E2 E2"
+    cb, rb = "F#3+B3+D4 F#3+B3+D4 F#3+A3+C#4 F#3+A3+C#4 F#3+A3+D4 F#3+A3+D4 E3+G#3+B3 E3+G#3+B3", "B1 B1 F#1 F#1 D2 D2 E2 E2"
+    creep = "0/2 _/1 0/1 0/1 _/1 12/2 _/1 0/2 0/2 _/1 7/2 | 0/2 _/1 0/1 0/1 _/1 12/2 0/2 _/1 0/1 7/2 12/2"
+    for chords, roots, bars in ((ca, ra, home), (cb, rb, away)):
+        s.play("bass", bass, figure(roots, creep), bars, gate=.8); s.play("pad", pad, comp(chords, "x/16"), bars)
+        s.play("arp", pluck, comp(chords, "a/1 _/1 b/1 c/1 _/1 b/1 a/1 _/1 c/1 _/1 b/1 a/1 _/1 b/1 c/1 _/1"), [b for b in bars if b not in (0, 64)], shift=12)
+        s.play("chop", hit, comp(chords, "_/13 x/1 _/1 x/1 | x/1 _/15"), [b for b in bars if b not in (0, 32)])
     # Hook: X..XX.X..X.X.... X..XX.X.X.X.X...
-    s.beat("kick", "kick", "X..xx.X..x.X.... X..xx.X.X.x.x...", span(*range(9), step=2))
-    tune = "F#5/2 -/1 F#5/1 A#5/1 -/1 B5/2 -/1 A5/2 F#5/2 -/3 | F#5/2 -/1 F#5/1 A#5/1 -/1 C#6/2 B5/2 A5/2 G5/2 F#5/2"
-    s.play("lead", chip, tune, span(0, 1, 4, 5, step=2)); s.play("lead", lead, tune, span(2, 5, 7, 8, step=2)); s.play("lead", chip, tune, span(7, 8, step=2), .6, shift=-12)
-    s.play("lead", lead, "B4/2 -/1 B4/1 D#5/1 -/1 E5/2 -/1 D5/2 B4/2 -/3 | B4/2 -/1 B4/1 D#5/1 -/1 F#5/2 E5/2 D5/2 C5/2 B4/2", span(3, 6, step=2)); s.play("lead", chip, "B4/2 -/1 B4/1 D#5/1 -/1 E5/2 -/1 D5/2 B4/2 -/3 | B4/2 -/1 B4/1 D#5/1 -/1 F#5/2 E5/2 D5/2 C5/2 B4/2", span(3, 6, step=2), .7, shift=12)
-    prowlbass = "0/2 0/1 0/1 4/1 0/1 5/2 0/1 3/2 0/2 0/1 0/1 0/1 | 0/2 0/1 0/1 4/1 0/1 7/2 5/2 3/2 1/2 0/2"
-    s.play("bass", grit, figure("F#1 F#1", prowlbass), span(0, 1, 2, 4, 5, 7, 8, step=2)); s.play("bass", grit, figure("B1 B1", prowlbass), span(3, 6, step=2))
-    s.play("chop", hit, "A#3+C#4+E4/1 -/2 A#3+C#4+E4/1 A#3+C#4+E4/1 -/1 A#3+C#4+E4/1 -/2 A#3+C#4+E4/1 -/6 | A#3+C#4+E4/1 -/2 A#3+C#4+E4/1 A#3+C#4+E4/1 -/1 A#3+C#4+E4/1 -/9", span(1, 2, 4, 5, 7, 8, step=2)); s.play("chop", hit, "A3+B3+D#4/1 -/2 A3+B3+D#4/1 A3+B3+D#4/1 -/1 A3+B3+D#4/1 -/2 A3+B3+D#4/1 -/6 | A3+B3+D#4/1 -/2 A3+B3+D#4/1 A3+B3+D#4/1 -/1 A3+B3+D#4/1 -/9", span(3, 6, step=2))
-    s.play("voice", talk, "-/13 F#3/1 A#3/2 | -/16", span(1, 2, 4, 5, 7, 8, step=2), extra=("ai",))
+    tune = """F#4/2 -/1 F#4/1 A4/1 -/1 B4/2 -/1 A4/2 F#4/2 -/3 | F#4/2 -/1 F#4/1 A4/1 -/1 C#5/2 B4/2 A4/2 E4/2 F#4/2 | F#4/2 -/1 F#4/1 A4/1 -/1 B4/2 -/1 A4/2 F#4/2 -/3 | F#4/2 -/1 F#4/1 A4/1 -/1 C#5/2 E5/2 C#5/2 B4/2 A4/2
+        | F#4/2 -/1 F#4/1 A4/1 -/1 D5/2 -/1 A4/2 F#4/2 -/3 | F#4/2 -/1 F#4/1 A4/1 -/1 D5/2 C#5/2 A4/2 F#4/2 A4/2 | G#4/2 -/1 G#4/1 B4/1 -/1 E5/2 -/1 B4/2 G#4/2 -/3 | G#4/2 -/1 G#4/1 B4/1 -/1 E5/2 B4/2 G#4/2 E4/4"""
+    rise = """D5/2 -/1 D5/1 F#5/1 -/1 F#5/2 -/1 D5/2 B4/2 -/3 | D5/2 -/1 D5/1 F#5/1 -/1 F#5/2 E5/2 D5/2 B4/4 | C#5/2 -/1 C#5/1 F#5/1 -/1 F#5/2 -/1 C#5/2 A4/2 -/3 | C#5/2 -/1 C#5/1 F#5/1 -/1 F#5/2 E5/2 C#5/2 A4/4
+        | D5/2 -/1 D5/1 F#5/1 -/1 A5/2 -/1 F#5/2 D5/2 -/3 | D5/2 -/1 D5/1 F#5/1 -/1 A5/2 F#5/2 D5/2 A4/4 | E5/2 -/1 E5/1 G#5/1 -/1 B5/2 -/1 G#5/2 E5/2 -/3 | B4/2 -/1 B4/1 E5/1 -/1 G#5/2 E5/2 B4/2 G#4/4"""
+    s.play("lead", pluck, tune, [0, 32, 64]); s.play("lead", lead, tune, [8, 16, 40, 56]); s.play("lead", pluck, tune, [16, 40, 56], .5, shift=12); s.play("lead", lead, rise, away)
     return s
 
 

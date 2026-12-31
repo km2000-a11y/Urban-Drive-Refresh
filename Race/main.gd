@@ -18,49 +18,78 @@ var player_car: CarController
 var race_started: bool = false
 var is_lan := false
 
+# Built by tools/car_generator/traffic.py from the designs in traffic_specs.py.
 var track_traffic := {
 	"BogotaAirport": [
-		"res://Cars/Traffic/lincoln_town_car.tscn",
-		"res://Cars/Traffic/astro.tscn",
-		"res://Cars/Traffic/nissan_micra.tscn",
-		"res://Cars/Traffic/toyota_camry.tscn",
-		"res://Cars/Traffic/corolla.tscn"
+		"res://Cars/Traffic/honda_odyssey_2008.tscn",
+		"res://Cars/Traffic/ford_taurus_2001.tscn",
+		"res://Cars/Traffic/chevrolet_malibu_2004.tscn",
+		"res://Cars/Traffic/lincoln_town_car_2003.tscn",
+		"res://Cars/Traffic/gmc_safari_1996.tscn"
 	],
 	"Chernobyl": [
-		"res://Cars/Traffic/c250_turbodiesel.tscn",
-		"res://Cars/Traffic/lada_2107.tscn",
-		"res://Cars/Traffic/niva.tscn",
-		"res://Cars/Traffic/audi_100.tscn"
+		"res://Cars/Traffic/lada_2107_1989.tscn",
+		"res://Cars/Traffic/mercedes_230e_1982.tscn",
+		"res://Cars/Traffic/audi_100_avant_1992.tscn",
+		"res://Cars/Traffic/gaz_24_volga_1978.tscn",
+		"res://Cars/Traffic/volvo_240_1985.tscn"
 	],
 	"AbuDhabi": [
-		"res://Cars/Traffic/patrol.tscn",
-		"res://Cars/Traffic/corolla.tscn",
-		"res://Cars/Traffic/es350.tscn",
-		"res://Cars/Traffic/toyota_camry.tscn"
+		"res://Cars/Traffic/nissan_patrol_2004.tscn",
+		"res://Cars/Traffic/toyota_camry_2002.tscn",
+		"res://Cars/Traffic/lexus_es_2012.tscn",
+		"res://Cars/Traffic/bmw_5_series_2008.tscn",
+		"res://Cars/Traffic/toyota_land_cruiser_2009.tscn"
 	],
 	"Split": [
-		"res://Cars/Traffic/audi_100.tscn",
-		"res://Cars/Traffic/volvo_940.tscn",
-		"res://Cars/Traffic/c250_turbodiesel.tscn",
-		"res://Cars/Traffic/corolla.tscn"
+		"res://Cars/Traffic/vw_passat_2002.tscn",
+		"res://Cars/Traffic/vw_golf_1997.tscn",
+		"res://Cars/Traffic/audi_a4_1998.tscn",
+		"res://Cars/Traffic/bmw_5_touring_2001.tscn",
+		"res://Cars/Traffic/mercedes_e_class_1997.tscn"
 	],
 	"NewYork": [
-		"res://Cars/Traffic/lincoln_town_car.tscn",
-		"res://Cars/Traffic/toyota_camry.tscn",
-		"res://Cars/Traffic/es350.tscn",
-		"res://Cars/Traffic/corolla.tscn"
+		"res://Cars/Traffic/ford_fusion_2008.tscn",
+		"res://Cars/Traffic/ford_crown_victoria_2002.tscn",
+		"res://Cars/Traffic/chevrolet_silverado_2001.tscn",
+		"res://Cars/Traffic/lexus_ls_2004.tscn",
+		"res://Cars/Traffic/acura_tl_2009.tscn"
 	],
 	"LasVegas": [
-		"res://Cars/Traffic/sl500.tscn",
-		"res://Cars/Traffic/es350.tscn",
-		"res://Cars/Traffic/toyota_camry.tscn",
-		"res://Cars/Traffic/lincoln_town_car.tscn"
+		"res://Cars/Traffic/mercedes_sl_1996.tscn",
+		"res://Cars/Traffic/lexus_sc_2003.tscn",
+		"res://Cars/Traffic/lincoln_continental_1997.tscn",
+		"res://Cars/Traffic/jaguar_x_type_2002.tscn",
+		"res://Cars/Traffic/cadillac_deville_1999.tscn"
+	],
+	"Miami": [
+		"res://Cars/Traffic/cadillac_deville_1999.tscn",
+		"res://Cars/Traffic/porsche_boxster_1996.tscn",
+		"res://Cars/Traffic/mercedes_slk_2001.tscn",
+		"res://Cars/Traffic/ford_ranger_1998.tscn",
+		"res://Cars/Traffic/toyota_pickup_1991.tscn"
+	],
+	"Paris": [
+		"res://Cars/Traffic/peugeot_306_2002.tscn",
+		"res://Cars/Traffic/renault_clio_1998.tscn",
+		"res://Cars/Traffic/renault_9_1982.tscn",
+		"res://Cars/Traffic/peugeot_607_2003.tscn",
+		"res://Cars/Traffic/toyota_yaris_2006.tscn"
+	],
+	"USASpeedway": [
+		"res://Cars/Traffic/nascar_monte_carlo_2005.tscn",
+		"res://Cars/Traffic/nascar_taurus_1998.tscn",
+		"res://Cars/Traffic/nascar_intrepid_2000.tscn",
+		"res://Cars/Traffic/nascar_fusion_2007.tscn",
+		"res://Cars/Traffic/nascar_camry_1996.tscn"
 	],
 	"London": [
-		"res://Cars/Traffic/nissan_micra.tscn",
-		"res://Cars/Traffic/volvo_940.tscn",
-		"res://Cars/Traffic/c250_turbodiesel.tscn",
-		"res://Cars/Traffic/corolla.tscn"
+		"res://Cars/Traffic/ford_fiesta_2003.tscn",
+		"res://Cars/Traffic/rover_75_2001.tscn",
+		"res://Cars/Traffic/jaguar_x_type_2002.tscn",
+		"res://Cars/Traffic/ford_mondeo_2001.tscn",
+		"res://Cars/Traffic/toyota_avensis_2005.tscn",
+		"res://Cars/Traffic/audi_a6_1997.tscn"
 	]
 }
 
@@ -710,7 +739,7 @@ func get_random_traffic_path() -> String:
 	var track_name := TrackName.track_name
 
 	if not track_traffic.has(track_name):
-		return "res://Cars/Traffic/toyota_camry.tscn"
+		return "res://Cars/Traffic/toyota_camry_2002.tscn"
 
 	var cars: Array = track_traffic[track_name]
 

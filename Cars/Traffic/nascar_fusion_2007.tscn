@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://b25eetnb6a2gq"]
+
+[ext_resource type="Script" uid="uid://mfm3rvrotm1d" path="res://Cars/Traffic/traffic.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://Models/Traffic/nascar_fusion_2007/shell.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://Models/Traffic/nascar_fusion_2007/details.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_race.res" id="4"]
+
+[sub_resource type="BoxShape3D" id="Box"]
+size = Vector3(1, 1, 1.836)
+
+[sub_resource type="StandardMaterial3D" id="NumberMaterial"]
+albedo_color = Color(0.078, 0.086, 0.102, 1)
+
+[sub_resource type="TextMesh" id="Number"]
+material = SubResource("NumberMaterial")
+text = "31"
+font_size = 32
+depth = 0.004
+
+[node name="NascarFusion2007" type="CharacterBody3D" groups=["traffic"]]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.141254, 0)
+shape = SubResource("Box")
+
+[node name="Shell" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2")
+
+[node name="Details" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3")
+
+[node name="Wheels" type="Node3D" parent="."]
+
+[node name="FL" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, -0.12006, 0, 0.1278, 0, 0, 0, 0, 0.1278, -0.28644, -0.23495, -0.54)
+mesh = ExtResource("4")
+
+[node name="FR" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, 0.12006, 0, 0.1278, 0, 0, 0, 0, -0.1278, 0.28644, -0.23495, -0.54)
+mesh = ExtResource("4")
+
+[node name="RL" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, -0.12006, 0, 0.1278, 0, 0, 0, 0, 0.1278, -0.28644, -0.23495, 0.46584)
+mesh = ExtResource("4")
+
+[node name="RR" type="MeshInstance3D" parent="Wheels"]
+transform = Transform3D(0, 0.12006, 0, 0.1278, 0, 0, 0, 0, -0.1278, 0.28644, -0.23495, 0.46584)
+mesh = ExtResource("4")
+
+[node name="NumL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 0.663, 0, 0.663, 0, 0, -0.3634, -0.15365, -0.0738)
+mesh = SubResource("Number")
+
+[node name="NumR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 0.663, 0, -0.663, 0, 0, 0.3634, -0.15365, -0.0738)
+mesh = SubResource("Number")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.91368, 0, 0, 0, 0, 1, 0, 0.91368, 0, 0, 0.11602, 0.1377)
+mesh = SubResource("Number")
