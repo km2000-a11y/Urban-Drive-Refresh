@@ -128,11 +128,11 @@ mesh = SubResource("TextMesh_livery")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -1.42109e-14, 0, 0.9, -0.0110059, 0.341737, 1.02133)
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.194963, -0.0928054, -0.332731)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, 0.194963, -0.092809, -0.332731)
 script = ExtResource("3_e4t44")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="ModelRoot/MeshInstance3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.182951, -0.0928054, -0.332731)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.11111, -0.182951, -0.092809, -0.332731)
 script = ExtResource("3_e4t44")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

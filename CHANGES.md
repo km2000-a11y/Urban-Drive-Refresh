@@ -249,6 +249,15 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Kuro Vault moved to Luxury Boats.
 - Berkshire Mocha, Schroder Chancellor, Brutus Picador, Eisenach Caracal and Berkshire Mark E no longer appear in Car Select, races or cups; their files are still in the project. The Executive Express prize is now the Berkshire Siamese.
 
+## Car details and proportions
+- Every car now has door handles, door, bonnet and boot shut lines, a fuel flap, mirror glass and (closed cars) wipers.
+- Four-door cars: the cabin sits further forward and the middle pillar is half way along the doors, so the rear doors are full size.
+- Angular headlights now carry on round the corner onto the wings; round lamps stay on the nose.
+- Berkshire Carbon has a new, modern body: slim swept lamps, low wide intake, vents behind the front wheels, slim tail lamps and a roof aerial.
+- All seven wagons are lower and sleeker: the roof is about 8% down and falls towards the back, the windscreen and tailgate lean more, and the roof rails are slim.
+- Brutus Widowmaker: both body kits are now plain club-racer parts (front bumper, side skirts, diffuser and rear wing; kit 2 adds grille slats, a front splitter and a light side panel) instead of the bonnet scoop, twin stripes and ducktail.
+- The generator does all of this for new cars too (`features.details`, `_wrap_lamps` and `_four_door_stance` in `tools/car_generator`).
+
 ## Roster update: Workhorse, Bodybuilder and a G35
 - New cars, each with its own body, seven colours and two body kits: Kuro Workhorse (2006 Toyota Tacoma Double Cab, supercharged 4.0 V6, 304 hp, four-wheel drive, 0-100 6.9 s, 200 km/h; 52,000) in Body-on-Frame Brutes, and Brutus Bodybuilder (2003 Buick Regal GS, supercharged 3.8 V6, 240 hp, front-wheel drive, 6.9 s, 215 km/h; 40,000) in Executive Cars.
 - Zenith Centerback is now a 2006 G35 with a new body (298 hp, 1585 kg, 6-speed, 6.0 s, 250 km/h; was the M35).

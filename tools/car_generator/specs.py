@@ -91,7 +91,7 @@ CARS = {
                 P("taillight", .965, 1.0, (.08, .30), (.08, .30)),
                 R("taillight", rrect(.87, .66, .17, .40, .2), 1), R("lit:e0861c", rrect(.87, .78, .13, .10, .3), 2), R("lit:ffffff", rrect(.87, .55, .13, .08, .3), 2),
                 R("chrome", rrect(0, .60, .56, .05, .3), 1), R("trim", rrect(0, .20, 1.84, .28, .2), 1)])),
- "Brutus Widowmaker":         ("shelby_gt500_1967", "muscle_fb", 4.75, 1.83, 1.30, 2.74, 0.98, 0.66, dict(scoopless=True)),
+ "Brutus Widowmaker":         ("shelby_gt500_1967", "muscle_fb", 4.75, 1.83, 1.30, 2.74, 0.98, 0.66, dict(scoopless=True, text_out=.022)),
  "Mir Cars Hutch":       ("chevrolet_chevelle_ss", "muscle_co", 5.15, 1.92, 1.35, 2.84, 1.00, 0.68, dict(rr=.64, bw=.80, rear_curve=.3, side_glass_end=.1)),
  "Straeda Volant":       ("mini_cooper_s_cabrio", "roadster", 3.72, 1.68, 1.41, 2.47, 0.62, 0.61, dict(nose_top=.48, hood_f=.60, hood_u=.06, cowl=.66, belt_r=.68, deck=.68, tail_top=.62, ws=.36, bw=.80, cockpit=(.40, .86), rear_seats=True, drive="R", hoops_tag="trim", sill=.16, screen_h=.36, screen_len=.12, rho=.6, wheel="spoke5", nose_round=.15)),
  # 2000 Saab 9-3 Viggen: five-door hatch with a wraparound windscreen and long sloping tailgate,
@@ -144,7 +144,7 @@ CARS = {
  # and upright tail lamps. Own face: a slim full-width slot with level bars; no arched grille, no badge.
  "Zenith Centerback":    ("infiniti_g35_2006", "sedan", 4.74, 1.753, 1.465, 2.85, 0.80, 0.69, dict(rho=.58, tumble=.28, ws=.335, rf=.475, rr=.735, bw=.895, ws_curve=.38, rear_curve=.20, roof_drop=.045, roof_crown=.025, side_glass_end=.50, nose_top=.53, hood_f=.59, hood_u=.055, hood_ridge=.03, cowl=.655, belt_r=.695,
         deck=.745, tail_top=.71, nose_round=.10, tail_round=.07, nose_pinch=.08, tail_pinch=.05, flare=.026, flare_r=1.2, waist=.012, frame_tag="trim", chin="paint", dark_rocker=True, wheel="spoke5", tire_w=.29, extras=[("grille_bars", 2, .58, .69, .30, "chrome"), ("exhaust", 2, .32, .08)],
-        decals=[F("trim", [(.48, .58), (.94, .56), (.97, .86), (.80, .84), (.76, .73), (.50, .70)], 1), F("headlight", [(.51, .60), (.91, .585), (.94, .83), (.82, .81), (.78, .71), (.53, .68)], 2), F("lit:ffffff", ellipse(.62, .645, .12, .08, 12), 3), F("lit:ffffff", ellipse(.82, .67, .13, .12, 14), 3), F("lit:e0861c", rrect(.885, .78, .06, .05, .4), 3),
+        decals=[F("trim", [(.48, .58), (.97, .56), (.985, .86), (.80, .81), (.50, .70)], 1), F("headlight", [(.51, .60), (.955, .58), (.97, .84), (.81, .785), (.53, .68)], 2), F("lit:ffffff", ellipse(.62, .645, .12, .08, 12), 3), F("lit:ffffff", ellipse(.82, .67, .13, .12, 14), 3), F("lit:e0861c", rrect(.885, .78, .06, .05, .4), 3),
                 F("chrome", rrect(0, .635, .74, .15, .25), 1), F("grille", rrect(0, .635, .69, .11, .25), 2), F("grille", rrect(0, .27, .98, .20, .25), 2), F("trim", rrect(.76, .27, .26, .14, .3), 1), F("lit:fff2c8", ellipse(.76, .27, .13, .10, 12), 2),
                 P("taillight", .955, 1.0, (.30, .44), (.30, .44)),
                 R("taillight", [(.70, .52), (.95, .50), (.95, .90), (.76, .90)], 1), R("lit:ff4040", rrect(.84, .79, .13, .12, .3), 2), R("lit:ffffff", rrect(.83, .62, .14, .07, .3), 2), R("chrome", rrect(0, .72, .60, .03, .3), 1), R("trim", rrect(0, .20, 1.45, .17, .3), 1)])),
@@ -802,8 +802,9 @@ KITS = {
                          2: [("splitter",), ("skirts",), ("diffuser",), ("roof_wing",), ("stripes", C("1c3f94"), .035, .02), ("stripes", C("d62828"), .02, .11)]},
  "Schroder Prince":     {1: [("splitter",), ("skirts",), ("ducktail",)],
                          2: [("splitter",), ("skirts",), ("diffuser",), ("wing", .935, .06, .05, .85), ("stripes", C("b3121d"), .05, .03)]},
- "Brutus Widowmaker":        {1: [("splitter",), ("ducktail",), ("scoop",)],
-                         2: [("splitter",), ("ducktail",), ("scoop", "trim", True), ("stripes", C("0d2a73"), .07, .03)]},
+ # plain club-racer parts: no bonnet scoop, twin stripes or ducktail
+ "Brutus Widowmaker":        {1: [("front_bumper",), ("skirts",), ("diffuser",), ("wing", .925, .045, .045, .80)],
+                         2: [("front_bumper", "col:c9ccd0", 3), ("splitter",), ("skirts",), ("diffuser",), ("side_band", "col:c9ccd0", .08, .315), ("wing", .915, .17, .06, .88)]},
  "Mir Cars Hutch":      {1: [("splitter",), ("ducktail",), ("scoop",)],
                          2: [("ducktail",), ("scoop", "trim", True), ("stripes", C("151515"), .06, .03)]},
  "Kestrel Speedster":   {1: [("splitter",), ("skirts",), ("ducktail",)],
@@ -1091,6 +1092,8 @@ def _wrap_lamps():
             xs, ys = [q[0] for q in d[3]], [q[1] for q in d[3]]
             edge = [q[1] for q in d[3] if q[0] > max(xs) - .06]
             if max(xs) < .86 or max(edge) - min(edge) < .55 * (max(ys) - min(ys)): continue      # inboard or round lamps stay on the nose
+            side = [q[1] for q in d[3] if q[0] > max(xs) - .012]
+            if len(d[3]) > 8 and max(side) - min(side) < .45 * (max(ys) - min(ys)): continue             # round lamp
             if best is None or max(xs) > best[0]: best = (max(xs), min(edge), max(edge))
         if not best: continue
         _, lo, hi = best; h = hi - lo; ln = .026 if c[1] in boxy else .046
@@ -1120,3 +1123,17 @@ def _four_door_stance():
         new["bpillar"] = start + .51 * (end - start)
         CARS[n] = c[:8] + (new,)
 _four_door_stance()
+
+# ---------------------------------------------------------------- low, sleek wagons
+def _sleek_wagons():
+    """Lower cabin on every estate: roof about 8% down and falling towards the back, faster windscreen and tailgate, slim rails."""
+    for n, c in list(CARS.items()):
+        if c[1] != "wagon": continue
+        ov = c[8]; p = {**BASE, **ARCH["wagon"], **ov}
+        rr = max(min(p["rr"], .925) - .04, min(p["rr"], .875))          # still long enough to read as a wagon
+        new = {**ov, "roof": .945 * p.get("roof", 1.0), "rf": p["rf"] + .025, "ws_curve": max(p["ws_curve"], .30), "rr": rr,
+               "roof_drop": max(p["roof_drop"], .02) + .03, "tumble": max(p["tumble"], .20) + .04,
+               "rail_h": .016, "rail_t": .016}
+        if p.get("rear_end"): new["rear_end"] = .90 * p["rear_end"]
+        CARS[n] = c[:4] + (round(c[4] * .97, 3),) + c[5:8] + (new,)
+_sleek_wagons()

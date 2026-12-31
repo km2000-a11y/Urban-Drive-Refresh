@@ -190,7 +190,7 @@ def text_slots(car, p, D2R, Wm):
                                ("spon1", um, 0.30, 0.42 * L, 0.075 * H),
                                ("spon2", car.uf + car.Ra * 0.2, None, 0.20 * L, 0.05 * H)):
         y = (mid_lo + yf * (mid_hi - mid_lo)) if yf is not None else car.r + car.Ra + 0.07 * H
-        x = side_x(uc, y) + 0.004 * H
+        x = side_x(uc, y) + (0.004 + p.get("text_out", 0.0)) * H     # text_out: lifts the lettering clear of a side panel
         put(nm + "_R", np.array([[0, 0, 1.0], [0, 1.0, 0], [-1.0, 0, 0]]), (x, y, uc), mw, mh)
         put(nm + "_L", np.array([[0, 0, -1.0], [0, 1.0, 0], [1.0, 0, 0]]), (-x, y, uc), mw, mh)
     # number on top: roof for closed cars, bonnet for open cars

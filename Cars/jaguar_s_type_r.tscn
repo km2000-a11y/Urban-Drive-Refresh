@@ -177,11 +177,11 @@ transform = Transform3D(0, 0.1242, 0, 0.1224, 0, 0, 0, 0, -0.1224, 0.235623, 0.3
 mesh = ExtResource("ud_wheel")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.159742, 0.187432, 1.03453)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.159742, 0.18743, 1.03453)
 script = ExtResource("3_hckqp")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="ModelRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.349742, 0.187432, 1.03453)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.349742, 0.18743, 1.03453)
 script = ExtResource("3_hckqp")
 
 [node name="Body" type="Node3D" parent="ModelRoot"]
@@ -206,37 +206,37 @@ visible = false
 mesh = ExtResource("ud_kit2")
 
 [node name="Decal1" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.32175, 0, 0.32175, 0, -0.32175, 0, 0, 0.257054, 0.179398, 0.209436)
+transform = Transform3D(0, 0, 0.32175, 0, 0.32175, 0, -0.32175, 0, 0, 0.257058, 0.179903, 0.209436)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_8csix")
 
 [node name="Decal2" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.32175, 0, 0.32175, 0, 0.32175, 0, 0, -0.447054, 0.179398, 0.209436)
+transform = Transform3D(0, 0, -0.32175, 0, 0.32175, 0, 0.32175, 0, 0, -0.447058, 0.179903, 0.209436)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_8csix")
 
 [node name="Decal3" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0.802488, 1.21172e-07, 0, 0, 0, 0.802488, 1.21172e-07, -0.802488, 0, -0.095, 0.481202, 0.023514)
+transform = Transform3D(0.802488, 1.21172e-07, 0, 0, 0, 0.802488, 1.21172e-07, -0.802488, 0, -0.095, 0.481202, 0.0672621)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_8csix")
 
 [node name="Decal4" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.241312, 0, 0.241312, 0, -0.241312, 0, 0, 0.255078, 0.0905882, 0.174084)
+transform = Transform3D(0, 0, 0.241312, 0, 0.241312, 0, -0.241312, 0, 0, 0.255078, 0.0908326, 0.174084)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_ssfej")
 
 [node name="Decal5" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.241312, 0, 0.241312, 0, 0.241312, 0, 0, -0.445078, 0.0905882, 0.174084)
+transform = Transform3D(0, 0, -0.241312, 0, 0.241312, 0, 0.241312, 0, 0, -0.445078, 0.0908326, 0.174084)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_ssfej")
 
 [node name="Decal6" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, 0.2574, 0, 0.2574, 0, -0.2574, 0, 0, 0.265221, 0.251373, 0.670466)
+transform = Transform3D(0, 0, 0.2574, 0, 0.2574, 0, -0.2574, 0, 0, 0.265659, 0.251373, 0.670466)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_y3djm")
 
 [node name="Decal7" type="MeshInstance3D" parent="ModelRoot/BodyKit2"]
-transform = Transform3D(0, 0, -0.2574, 0, 0.2574, 0, 0.2574, 0, 0, -0.455221, 0.251373, 0.670466)
+transform = Transform3D(0, 0, -0.2574, 0, 0.2574, 0, 0.2574, 0, 0, -0.45566, 0.251373, 0.670466)
 material_override = SubResource("StandardMaterial3D_uddecal")
 mesh = SubResource("TextMesh_y3djm")
 
