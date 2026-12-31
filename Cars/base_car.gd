@@ -424,6 +424,32 @@ const SLIDE_SCRUB := 11.0         # m/s2 lost on top when asking for twice the g
 const NITRO_CHARGE_TIME := 5.0    # 5 sec drift = 1 bottle
 const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
 const DRIFT_MIN_SPEED_KMH := 35.0
+# --- DRIFTING (player only: the racing AI never drifts, so none of this changes it) ---
+# The car slides at an angle you steer: into the corner for more, the other way for less,
+# and all the way over to swing it into a drift the other way. The angle always heads for
+# a target, so the car can't spin out, and letting go of the button straightens it up.
+# FOR MORE OR LESS DRIFT, CHANGE THIS ONE: 1.0 = as tuned, 0.7 = tamer, 1.2 = wilder.
+const DRIFT_AMOUNT := 1.0
+const DRIFT_ANGLE_DEG := {"Rear wheel drive": 24.0, "Four wheel drive": 16.0, "Front wheel drive": 12.0}
+const DRIFT_ANGLE_TAIL_HAPPY := 6.0   # extra degrees for the wildest cars in oversteer_values
+const DRIFT_BUILD := {"Rear wheel drive": 3.0, "Four wheel drive": 2.5, "Front wheel drive": 2.0}   # how eagerly the tail steps out
+const DRIFT_FWD_PROVOKE := 2.0        # front-wheel drive: that much quicker off the throttle or on the brake
+const DRIFT_FWD_MIN_SPEED_KMH := 50.0
+const DRIFT_KEEP_SPEED_KMH := 25.0    # a drift dies out below this
+const DRIFT_SWING_MAX := 0.9          # rad/s the tail can swing at most (its weight)
+const DRIFT_CATCH_RATE := 4.0         # how quickly it straightens once you let go
+const DRIFT_OFF_THROTTLE := 0.55      # share of the angle left off the gas: power holds the slide
+const DRIFT_HOLD_ANGLE := 0.55        # share of the full angle held with the wheel straight
+const DRIFT_TURN := 0.95              # cornering in a full drift, as a share of the tyres' grip
+const DRIFT_TURN_NEUTRAL := 0.35      # the same with the wheel straight
+const DRIFT_TURN_COUNTER := -0.25     # and on full opposite lock (runs wide)
+const DRIFT_SCRUB := 14.0             # m/s2 lost at 45 degrees and 100 km/h: sliding is slower than gripping
+const DRIFT_EXIT_PULL := 0.6          # how hard the car goes where its nose points when it grips again
+# --- What a drift pays ---
+const DRIFT_REWARD_ANGLE_DEG := 7.0   # a slide counts from this angle
+const DRIFT_COMBO_STEP := 2.0         # s of sliding per extra multiplier
+const DRIFT_COMBO_MAX := 5
+const DRIFT_COMBO_GRACE := 1.3        # s to link the next drift before the points are banked
 const WALL_HIT_SPEED_KEPT := 0.55  # head-on wall hit keeps 55% of speed
 const WALL_SCRAPE_SPEED_KEPT := 0.8   # share of speed kept per SECOND of scraping
 const WALL_BOUNCE_SPEED := 3.0        # m/s pushed back off a wall after a head-on hit
@@ -798,6 +824,17 @@ var steering := 0.0
 
 var drifting := false
 var drift_factor := 0.0
+var slip_angle := 0.0          # rad, nose left of travel is positive (the chase camera uses it)
+var _drift_side := 1.0         # +1 = drifting left, -1 = right
+# Drift points, shown by UI/race_overlay.gd.
+var drift_points := 0.0
+var drift_multiplier := 1
+var drift_banked := 0          # points of the last finished run
+var drift_result_time := 0.0   # s the last result stays on screen
+var drift_lost := false        # the last run ended in a wall
+var _combo_time := 0.0
+var _combo_grace := 0.0
+var _drift_smoke: GPUParticles3D = null
 var boost := false
 var nitro_top_speed_multiplier := 1.07
 
@@ -1105,11 +1142,26 @@ func _setup_smoke() -> void:
 		if front.z < INF:
 			_tyre_smoke.position = Vector3(0.0, front.y - 0.08, front.z + 0.1)
 
+func _setup_drift_smoke() -> void:
+	_drift_smoke = _make_smoke(Color(0.88, 0.88, 0.9, 0.5), 48, 1.1, 0.95, Vector3(0.75, 0.02, 0.1))
+	add_child(_drift_smoke)
+	# Between the back wheels, at the road.
+	var rear := Vector3(0.0, 0.0, -INF)
+	for holder in $ModelRoot.get_children():
+		if holder.name.begins_with("WheelHolder") and holder.get_child_count() > 0:
+			var at: Vector3 = to_local((holder.get_child(0) as Node3D).global_position)
+			if at.z > rear.z:
+				rear = at
+	if rear.z > -INF:
+		_drift_smoke.position = Vector3(0.0, rear.y - 0.08, rear.z)
+
 ## Soot comes when a diesel gets more fuel than air: flooring it, pulling away
 ## and picking up after a gear change. Holding full throttle at speed burns clean.
 func _update_smoke(delta: float, accel: float) -> void:
 	if _tyre_smoke:
 		_tyre_smoke.emitting = wheelspin > 0.3
+	if _drift_smoke:
+		_drift_smoke.emitting = drifting and absf(slip_angle) > 0.12
 	if _soot == null:
 		return
 	if accel > 0.5 and _soot_last_accel <= 0.5:
@@ -1167,6 +1219,11 @@ func _physics_process(delta: float) -> void:
 		if RevPlayer and AudioServer.get_bus_index("Engine") != -1:
 			RevPlayer.bus = "Engine"
 		_setup_smoke()
+		if not is_ai and is_multiplayer_authority():
+			_setup_drift_smoke()
+			var horn: Node = preload("res://Cars/horn.gd").new()
+			horn.call("setup", mass)
+			add_child(horn)
 	if shift_timer > 0.0:
 		shift_timer -= delta
 
@@ -1178,6 +1235,7 @@ func _physics_process(delta: float) -> void:
 		update_position_label()
 	if race_finished:
 		wheelspin = 0.0
+		_stop_drift()
 		_update_smoke(delta, 0.0)
 
 	# Disable throttle but allow natural rolling
@@ -1234,6 +1292,7 @@ func _physics_process(delta: float) -> void:
 	avg_speed = sum / speed_samples.size()
 
 	if not controls_enabled:
+		_stop_drift()
 		throttle_input = 0.0
 		brake_input = 0.0
 
@@ -1336,6 +1395,107 @@ func _physics_process(delta: float) -> void:
 
 
 
+## May the player start (or keep) a drift right now?
+func _can_drift(steer: float) -> bool:
+	if reversing or velocity.dot(-transform.basis.z) <= 0.0:
+		return false
+	if drifting:
+		return current_speed > DRIFT_KEEP_SPEED_KMH
+	var least := DRIFT_FWD_MIN_SPEED_KMH if transmission == "Front wheel drive" else DRIFT_MIN_SPEED_KMH
+	return current_speed > least and absf(steer) > 0.2
+
+
+## The biggest angle (rad) this car slides at.
+func drift_angle_max() -> float:
+	var wild: float = clampf(oversteer_values.get(car_name, 1.0) / 10.0, 0.0, 1.0)
+	return deg_to_rad(DRIFT_ANGLE_DEG.get(transmission, 33.0) + DRIFT_ANGLE_TAIL_HAPPY * wild) * DRIFT_AMOUNT
+
+
+## One tick of a drift: turns the car's path, and swings the body to its angle across it.
+func _drift_step(delta: float, accel: float, brake: float) -> void:
+	var flat := Vector3(velocity.x, 0.0, velocity.z)
+	var speed := flat.length()
+	if speed < 1.0:
+		return
+	var nose := -transform.basis.z
+	nose.y = 0.0
+	var slip := flat.signed_angle_to(nose.normalized(), Vector3.UP)
+	if absf(slip) > deg_to_rad(100.0):     # knocked round backwards: not a drift any more
+		_stop_drift()
+		return
+
+	# u: 1 = steering into the drift, -1 = full opposite lock.
+	var u := steering * _drift_side
+	if u < -0.3 and slip * _drift_side < deg_to_rad(4.0):
+		_drift_side = -_drift_side         # swung right through: now drifting the other way
+		u = -u
+	var hold := lerpf(DRIFT_HOLD_ANGLE, 1.0, u) if u >= 0.0 else lerpf(DRIFT_HOLD_ANGLE, -0.15, -u)
+	var turn := lerpf(DRIFT_TURN_NEUTRAL, DRIFT_TURN, u) if u >= 0.0 else lerpf(DRIFT_TURN_NEUTRAL, DRIFT_TURN_COUNTER, -u)
+
+	var build: float = DRIFT_BUILD.get(transmission, 4.5)
+	if transmission == "Front wheel drive":
+		if accel < 0.3 or brake > 0.1:
+			build *= DRIFT_FWD_PROVOKE     # lift off or dab the brake to throw the tail out
+		else:
+			hold *= 0.8                    # the driven front wheels pull it straight
+	else:
+		hold *= lerpf(DRIFT_OFF_THROTTLE, 1.0, clampf(accel, 0.0, 1.0))
+
+	var held := drift_factor if Input.is_action_pressed("drift") else 0.0
+	var target := _drift_side * hold * drift_angle_max() if held > 0.0 else 0.0
+	var swing := clampf((target - slip) * (build if held > 0.0 else DRIFT_CATCH_RATE), -DRIFT_SWING_MAX, DRIFT_SWING_MAX) * delta
+
+	# Where the car goes: the drift's own arc, or back to normal steering on the way out.
+	var grip_rate := minf(corner_grip() / speed, turn_speed * 0.9)
+	var arc := _drift_side * turn * grip_rate
+	var exit_arc := steering * grip_rate * 0.8 + clampf(slip * 2.0, -1.0, 1.0) * grip_rate * DRIFT_EXIT_PULL
+	var path := lerpf(exit_arc, arc, held) * delta
+
+	flat = flat.rotated(Vector3.UP, path)
+	var scrub := DRIFT_SCRUB * sqrt(absf(slip) / deg_to_rad(45.0)) * (0.4 + speed / 46.0)   # faster = costlier
+	flat = flat.move_toward(Vector3.ZERO, scrub * delta)
+	velocity = Vector3(flat.x, velocity.y, flat.z)
+	rotate_y(path + swing)
+	slip_angle = slip + swing
+
+
+func _stop_drift() -> void:
+	drifting = false
+	drift_factor = 0.0
+	if _drift_smoke:
+		_drift_smoke.emitting = false
+	if SkidPlayer and SkidPlayer.playing:
+		SkidPlayer.stop()
+
+
+## Points for angle x speed; the multiplier climbs while you keep linking drifts.
+func _update_drift_points(delta: float, sliding: bool) -> void:
+	drift_result_time = maxf(drift_result_time - delta, 0.0)
+	if sliding:
+		drift_points += rad_to_deg(absf(slip_angle)) * current_speed * 0.1 * delta
+		_combo_time += delta
+		_combo_grace = DRIFT_COMBO_GRACE
+		drift_multiplier = mini(1 + int(_combo_time / DRIFT_COMBO_STEP), DRIFT_COMBO_MAX)
+	elif drift_points > 0.0:
+		_combo_grace -= delta
+		if _combo_grace <= 0.0:
+			_end_drift_run(false)
+
+
+func _lose_drift_points() -> void:
+	if drift_points > 0.0:
+		_end_drift_run(true)
+
+
+func _end_drift_run(lost: bool) -> void:
+	drift_lost = lost
+	drift_banked = int(drift_points) * drift_multiplier
+	drift_result_time = 1.6 if drift_banked >= 50 else 0.0   # a twitch isn't worth a message
+	drift_points = 0.0
+	drift_multiplier = 1
+	_combo_time = 0.0
+
+
 func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	
 	var drift_input := false
@@ -1391,8 +1551,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	var target_drift := 0.0
 	# A drift needs some speed and some steering; otherwise the button does nothing.
-	if drift_input and current_speed > DRIFT_MIN_SPEED_KMH and (abs(steer) > 0.2 or drifting):
+	if drift_input and _can_drift(steer):
 		target_drift = 1.0
+		if not drifting:
+			_drift_side = signf(steer) if absf(steer) > 0.2 else _drift_side
 	if not nitro_active and not drifting and accel > 0.1:
 		clean_drive_timer += delta
 
@@ -1405,9 +1567,12 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			clean_drive_timer = 0.0
 	drift_factor = lerp(drift_factor, target_drift, delta * 6.0)
 	drifting = drift_factor > 0.1
-	# DRIFT TO CHARGE NITRO
-	if drifting and current_speed > 40.0:
-		drift_charge_timer += delta
+	var sliding := drifting and absf(slip_angle) > deg_to_rad(DRIFT_REWARD_ANGLE_DEG)
+	if not is_ai:
+		_update_drift_points(delta, sliding)
+	# DRIFT TO CHARGE NITRO: only a real slide counts, and a bigger angle fills it faster.
+	if sliding and current_speed > 40.0:
+		drift_charge_timer += delta * clampf(rad_to_deg(absf(slip_angle)) / 16.0, 0.7, 1.5)
 
 		if drift_charge_timer >= NITRO_CHARGE_TIME:
 			drift_charge_timer = 0.0
@@ -1460,6 +1625,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	)
 	# --- CAR ORIENTATION ---
 	if not drifting:
+		slip_angle = move_toward(slip_angle, 0.0, delta * 2.0)
 
 		var steering_factor := wheelbase_agility
 		if nitro_active:
@@ -1511,69 +1677,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	else:
 
-		# Arcade drift mode
-		var drift_power :float= clamp(
-			oversteer_factor / 10.0,
-			0.25,
-			3.0
-		)
-
-		# Car rotates aggressively
-		rotation.y += (
-			steering
-			* turn_speed
-			* drift_power
-			* 1.4
-			* delta
-		)
-
-		# Preserve sideways momentum
-		var drift_sideways := velocity.dot(right)
-
-		drift_sideways = lerp(
-			drift_sideways,
-			drift_sideways * 1.15,
-			delta * 3.0
-		)
-
-		var drift_forward := velocity.dot(forward)
-
-		velocity = (
-			forward * drift_forward
-			+ right * drift_sideways
-		)
-
-		# Keep speed during drift
-		if accel > 0.3:
-			velocity += (
-				forward
-				* acceleration_calc
-				* 0.65
-				* delta
-			)
-
-		# A slide costs speed like any other turn past the grip limit.
-		velocity = velocity.move_toward(
-			Vector3.ZERO,
-			_corner_scrub(absf(steering) * turn_speed * drift_power * 1.4 * speed / corner_grip()) * delta
-		)
-
-		# Allow dramatic slip angles
-		lateral_friction = lerp(
-			1.2,
-			0.35,
-			drift_factor
-		)
-
-		# Push rear outward
-		velocity = velocity.rotated(
-			Vector3.UP,
-			steering
-			* drift_power
-			* 0.015
-			* delta
-	)
-		lateral_friction = lerp(1.2 * grip_multiplier, 0.12, drift_factor)
+		_drift_step(delta, accel, brake)
 
 	car_model.rotation_degrees.z = lerp(
 	car_model.rotation_degrees.z,
@@ -1590,7 +1694,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		if drifting:
 
-			sideways_speed *= 0.995
+			sideways_speed = velocity.dot(right)   # _drift_step() has already set the slide
 
 		else:
 
@@ -1753,7 +1857,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	var twitch_factor := 1.0 / (
 	stability_factor * stability_factor
 )
-	if transmission == "Front wheel drive":
+	if transmission == "Front wheel drive" and not drifting:
 
 		lateral_friction = lerp(
 			lateral_friction,
@@ -1801,7 +1905,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				forward * velocity.dot(forward),
 				0.20 * delta
 			)
-	if transmission == "Rear wheel drive":
+	if transmission == "Rear wheel drive" and not drifting:
 
 		lateral_friction = lerp(
 			lateral_friction,
@@ -1891,7 +1995,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			)
 
 			pass  # (removed: accel_rate was never used and grew every frame)
-	if transmission == "Four wheel drive":
+	if transmission == "Four wheel drive" and not drifting:
 
 		lateral_friction = lerp(
 			lateral_friction,
@@ -1929,7 +2033,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 			lateral_friction *= 1.20
 
 
-	if speed_kmh > 140.0:
+	if speed_kmh > 140.0 and not drifting:
 
 		var stability_strength :float= clamp(
 			(wheelbase - 2.4) * 0.15,
@@ -2192,7 +2296,9 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 			recovery_factor *= 0.45
 
-		velocity += forward * speed_difference * recovery_factor
+		# Not in a drift: it would hand back every bit of speed the slide costs, and more.
+		if not drifting:
+			velocity += forward * speed_difference * recovery_factor
 
 	else:
 
@@ -2303,6 +2409,11 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	var touching_wall := wall_normal.length_squared() > 0.0001
 	var wall_n := wall_normal.normalized() if touching_wall else Vector3.ZERO
+
+	if (wall_block or wall_scrape) and not was_wall_touching:
+		_lose_drift_points()
+	if wall_block:
+		_stop_drift()
 
 	if wall_block and not was_wall_blocked:
 		# A head-on wall hit costs speed and bounces you off. It used to point

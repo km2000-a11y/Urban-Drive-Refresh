@@ -2,6 +2,7 @@ extends CanvasLayer
 # Extra in-race UI added by main.gd in every mode:
 #  - mini-map (top-right)
 #  - WRONG WAY warning (top centre)
+#  - drift points (centre, under the warnings)
 #  - controls card during the countdown for a player's first few races
 
 const HudStyle = preload("res://UI/hud_style.gd")
@@ -16,6 +17,7 @@ var root_control: Control
 var minimap: Control
 var wrong_way_label: Label
 var controls_card: PanelContainer
+var drift_label: Label
 
 var _minimap_ready := false
 var _last_progress := 0.0
@@ -44,6 +46,13 @@ func _ready() -> void:
 	wrong_way_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	HudStyle.place(wrong_way_label, 0.5, 0.0, 640, 64, 0, 40)
 	wrong_way_label.visible = false
+
+	drift_label = Label.new()
+	root_control.add_child(drift_label)
+	HudStyle.style_label(drift_label, 40, HudStyle.TEXT, 10)
+	drift_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	HudStyle.place(drift_label, 0.5, 0.0, 640, 56, 0, 150)
+	drift_label.visible = false
 
 	controls_card = _build_controls_card()
 	root_control.add_child(controls_card)
@@ -83,6 +92,24 @@ func _process(delta: float) -> void:
 		Global.count_race_for_controls_hint()
 
 	_update_wrong_way(player, delta, started)
+	_update_drift(player)
+
+
+# Points climb while sliding, turn gold when banked, red when a wall takes them.
+func _update_drift(player: CarController) -> void:
+	var running := player.drift_points >= 10.0
+	drift_label.visible = (running or player.drift_result_time > 0.0) and not player.race_finished
+	if not drift_label.visible:
+		return
+	var title := Localization.translate("ctl_drift")
+	drift_label.modulate.a = 1.0
+	if running:
+		drift_label.text = "%s  %d  ×%d" % [title, int(player.drift_points), player.drift_multiplier]
+		drift_label.add_theme_color_override("font_color", HudStyle.ACCENT if player.drift_multiplier >= 3 else HudStyle.TEXT)
+	else:
+		drift_label.text = "%s  %s%d" % [title, "−" if player.drift_lost else "+", player.drift_banked]
+		drift_label.add_theme_color_override("font_color", HudStyle.DANGER if player.drift_lost else HudStyle.WARNING)
+		drift_label.modulate.a = clampf(player.drift_result_time * 2.0, 0.0, 1.0)
 
 
 # Wrong way = moving backwards along the waypoint loop for a second.
@@ -124,8 +151,8 @@ func _build_controls_card() -> PanelContainer:
 static func controls_text() -> String:
 	var t := func(k: String) -> String: return Localization.translate(k)
 	# Keyboard / gamepad (Xbox layout); see the input map in project.godot.
-	return "%s  W / RT     %s  S / LT     %s  A D / %s\n%s  Shift / A     %s  Space / B     %s  Z / Y     %s  X / LB     %s  R / View     %s  Esc / Start" % [
-		t.call("ctl_accelerate"), t.call("ctl_brake"), t.call("ctl_steer"), t.call("ctl_left_stick"),
+	return "%s  W / RT     %s  S / LT     %s  A D / %s     %s  H / X\n%s  Shift / A     %s  Space / B     %s  Z / Y     %s  X / LB     %s  R / View     %s  Esc / Start" % [
+		t.call("ctl_accelerate"), t.call("ctl_brake"), t.call("ctl_steer"), t.call("ctl_left_stick"), t.call("ctl_horn"),
 		t.call("ctl_nitro"), t.call("ctl_drift"), t.call("ctl_camera"), t.call("ctl_rear_view"),
 		t.call("ctl_reverse"), t.call("ctl_pause"),
 	]

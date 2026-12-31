@@ -276,3 +276,10 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Every song loops without a gap, has the same loudness (-14 LUFS) and doesn't clip. The files are OGG, used by desktop and web builds alike.
 - The 13 old MP3s and their web copies (`Audio/MusicWeb`) are gone, 123 MB in all, along with their export filters.
 - To change or re-render them: `tools/music_generator` (`songs.py` has the notes, `synth.py` the instruments).
+
+## Realistic drifting, and a horn
+- The drift button now really slides the car. Before, no car reached more than 3 degrees and it mostly added speed. Rear-wheel drive slides 22-28 degrees and needs the throttle to hold it, four-wheel drive about 15, front-wheel drive about 9 (more if you lift off or brake). Steering sets the angle, opposite lock catches it or swings it the other way, and letting go straightens the car in about 0.4 s.
+- Sliding costs speed, so a drift is no longer a free boost. Top speed, 0-100 and the AI's driving code are unchanged.
+- Drifts score points with a multiplier up to x5 (touching a wall loses them), and only a real slide charges nitro. The chase camera shows the slide and the rear tyres smoke.
+- One number, `DRIFT_AMOUNT` in `Cars/base_car.gd`, makes every car slide more or less.
+- Horn: H, X on a gamepad, or the touch button; heavier cars sound deeper. It follows the engine volume. Files: `Cars/horn.gd`, `project.godot` (input action), and the controls card in all nine languages.

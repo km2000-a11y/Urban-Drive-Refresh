@@ -17,6 +17,7 @@ Download the latest build from the [Releases](../../releases) page (Windows and 
 | Steer | A / D | Left stick |
 | Nitro | Shift | A |
 | Drift | Space | B |
+| Horn | H | X |
 | Change camera | Z | Y |
 | Rear view | X | LB |
 | Reverse toggle | R | View |

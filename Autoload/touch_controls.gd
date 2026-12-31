@@ -38,6 +38,7 @@ func _ready() -> void:
 	_define("nos",     "nos",        "NOS",   46, "")
 	_define("drift",   "drift",      "DRIFT", 46, "")
 	_define("reverse", "reverse",    "R",     36, "")
+	_define("horn",    "horn",       "",      36, "")
 	_define("cam",     "change_cam", "CAM",   32, "")
 	_define("rear",    "rear_view",  "REAR",  32, "")
 	_define("emp",     "emp",        "EMP",   40, "")
@@ -57,6 +58,7 @@ func _layout() -> void:
 		"left":    Vector2(105, s.y - 115),
 		"right":   Vector2(265, s.y - 115),
 		"reverse": Vector2(90, s.y - 270),
+		"horn":    Vector2(190, s.y - 255),
 		"gas":     Vector2(s.x - 110, s.y - 125),
 		"brake":   Vector2(s.x - 270, s.y - 95),
 		"nos":     Vector2(s.x - 105, s.y - 290),
@@ -239,6 +241,16 @@ func _draw_overlay() -> void:
 				b.pos + Vector2(dir * s, 0),
 				b.pos + Vector2(-dir * s * 0.7, -s),
 				b.pos + Vector2(-dir * s * 0.7, s)]), Color(1, 1, 1, 0.9))
+			continue
+		if id == "horn":
+			# A drawn horn, so there is no word to translate.
+			var c: Vector2 = b.pos
+			var ink := Color(1, 1, 1, 0.9)
+			_overlay.draw_colored_polygon(PackedVector2Array([
+				c + Vector2(-15, -5), c + Vector2(-6, -5), c + Vector2(5, -14),
+				c + Vector2(5, 14), c + Vector2(-6, 5), c + Vector2(-15, 5)]), ink)
+			_overlay.draw_arc(c + Vector2(5, 0), 7.0, -1.0, 1.0, 12, ink, 2.5, true)
+			_overlay.draw_arc(c + Vector2(5, 0), 13.0, -1.0, 1.0, 16, ink, 2.5, true)
 			continue
 		var size := int(clamp(b.r * 0.42, 14, 30))
 		var w := font.get_string_size(b.label, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x

@@ -32,6 +32,9 @@ var shake_strength := 0.0
 @export var fov_max_extra := 14.0     # extra degrees at FOV_FULL_SPEED_KMH
 @export var fov_nitro_extra := 6.0
 const FOV_FULL_SPEED_KMH := 260.0
+# In a drift the chase camera stays this far round towards where the car is going,
+# so you see it sideways and can see the road ahead (0 = glued behind the bumper).
+const DRIFT_VIEW := 0.45
 var base_fov := -1.0
 var impact_shake := 0.0
 
@@ -166,6 +169,8 @@ func _physics_process(delta):
 	# ---------------------------------------------------------
 	# NORMAL CHASE CAMERA
 	# ---------------------------------------------------------
+	if target is CarController:
+		forward = forward.rotated(Vector3.UP, -(target as CarController).slip_angle * DRIFT_VIEW)
 	var ideal_pos := car_pos - forward * chase_distance
 	ideal_pos.y += chase_height
 
