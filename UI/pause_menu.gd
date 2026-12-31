@@ -13,20 +13,9 @@ var volume := 40
 # Same file as the main menu, so both volume controls agree.
 # (This used to be settings.cfg, which Localization overwrites when saving the language.)
 const SETTINGS_FILE = "user://volume.cfg"
-var song_names := [
-	"After Dark",
-	"Afterlife City",
-	"Electroids",
-	"End of Mankind",
-	"Ephermal Reign",
-	"Incursion",
-	"Infected Euphoria",
-	"Queen of the Night",
-	"Sexergetic",
-	"Skirt Shaker",
-	"Summer Shade",
-	"They Found Us"
-]
+var song_buttons: Array[Button] = []
+var shuffle_button: Button
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
@@ -63,7 +52,7 @@ func _build_layout() -> void:
 
 	var card := Kit.card(26)
 	root.add_child(card)
-	HudStyle.place(card, 0.0, 0.0, 720, 330, 512, 130)
+	HudStyle.place(card, 0.0, 0.0, 720, 454, 512, 130)
 	var box := Kit.vbox(16)
 	card.add_child(box)
 	volume_label = Kit.label("", 20)
@@ -89,6 +78,20 @@ func _build_layout() -> void:
 	box.add_child(songs)
 	songs.add_child(_song_button("«   J", -1))
 	songs.add_child(_song_button("L   »", 1))
+	shuffle_button = Kit.button(Kit.tr_key("shuffle_songs"), _on_shuffle_pressed, 20)
+	shuffle_button.custom_minimum_size = Vector2(220, 46)
+	songs.add_child(shuffle_button)
+	var list := GridContainer.new()
+	list.columns = 3
+	list.add_theme_constant_override("h_separation", 12)
+	list.add_theme_constant_override("v_separation", 12)
+	box.add_child(list)
+	for i in MusicManager.race_tracks.size():
+		var b := Kit.button(MusicManager.song_title(i), _on_song_pressed.bind(i), 19)
+		b.custom_minimum_size.y = 46
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list.add_child(b)
+		song_buttons.append(b)
 
 	var controls := Kit.label(preload("res://UI/race_overlay.gd").controls_text(), 17, HudStyle.MUTED)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -105,6 +108,14 @@ func _change_song(step: int) -> void:
 		MusicManager.previous_track()
 	else:
 		MusicManager.next_track()
+	update_song_label()
+
+func _on_song_pressed(index: int) -> void:
+	MusicManager.play_track(index)
+	update_song_label()
+
+func _on_shuffle_pressed() -> void:
+	MusicManager.enable_random_music()
 	update_song_label()
 
 func _process(_delta: float) -> void:
@@ -218,13 +229,7 @@ func load_settings():
 	if err == OK:
 		volume = config.get_value("audio", "volume", 40)
 func update_song_label() -> void:
-
-	var index := MusicManager.current_track_index
-
-	if index < 0:
-		return
-
-	if index >= song_names.size():
-		return
-
-	song_label.text = "♪ " + song_names[index]
+	song_label.text = "♪ " + MusicManager.song_title(MusicManager.current_track_index)
+	for i in song_buttons.size():
+		Kit.mark_selected(song_buttons[i], i == MusicManager.current_track_index)
+	Kit.mark_selected(shuffle_button, not MusicManager.user_selected_track)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dh0b70wdaj8jd"
+path="res://.godot/imported/Scrapyard Carnival.ogg-826e016695da6960aa0b3e1bc087b9d2.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Music/Scrapyard Carnival.ogg"
+dest_files=["res://.godot/imported/Scrapyard Carnival.ogg-826e016695da6960aa0b3e1bc087b9d2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -6,7 +6,7 @@
     python tools/music_generator/generate.py --out some/folder
 
 Change notes and mixes in songs.py, instruments in synth.py. The same code always gives the
-same song. After rendering, let Godot import the files (loop is set in their .import files)."""
+same song. After rendering, open Godot so it imports the files. MusicManager turns looping on."""
 import argparse
 import os
 import time

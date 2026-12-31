@@ -264,3 +264,9 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Zenith Stingray is now a 2002 Maxima SE with a new body, and moves from Executive to Everyman Performance. It drives the same, costs 58,000 (was 150,000), and Car Select shows the figures it really has (265 hp, 5.9 s, 253 km/h).
 - Berkshire Carbonblower is now called Berkshire Carbon; saves are carried over.
 - Schroder Smokescreen no longer appears in Car Select, races or cups; its files are still in the project. The FWD Frenzy prize is now the Brutus Bodybuilder.
+
+## New soundtrack
+- Eight new original songs made in code: "Four on the Grid" in the menus, and "Hot Tarmac", "Mango Boulevard", "Kick the Kerb", "Rattle the Block", "Steel Overpass", "Scrapyard Carnival" and "Neon Claws" in races. They are after the mood and sound of a 2004 handheld racer (dark, bassy, nearly mono); no melodies, riffs or samples are taken from other games.
+- The pause menu lists all seven race songs; picking one plays it at once and is remembered. New Shuffle button (in all nine languages) goes back to a random song each race. A saved song that no longer exists falls back to shuffle.
+- Every song loops without a gap, has the same loudness (-14 LUFS) and doesn't clip. The files are OGG, used by desktop and web builds alike.
+- To change or re-render them: `tools/music_generator` (`songs.py` has the notes, `synth.py` the instruments).

@@ -9,9 +9,9 @@ from functools import lru_cache
 
 import numpy as np
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
-from scipy.signal import butter, oaconvolve, sosfilt
+from scipy.signal import butter, firwin2, oaconvolve, sosfilt
 
-from measure import lufs, true_peak_db
+from measure import lufs, tone_balance, true_peak_db, width_db
 
 SR = 44100
 NAMES = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
@@ -230,7 +230,24 @@ def solo(m, d):
     return filt(x, "low", 4200, 3) * .55 * env(n, .005, .1)
 
 
-CHORDAL = {chug, crunch}
+def chank(notes, d):
+    """Muted wah-guitar chop."""
+    n = int(.09 * SR)
+    x = sum(additive(hz(m), n, saw, key=i) for i, m in enumerate(notes)) + .5 * noise(n, "chank", notes)
+    x = np.tanh(filt(filt(x.astype(np.float32), "band", (700, 2600), 1), "high", 300) * 1.5)
+    return x * env(n, .001, .02, .03, .05)
+
+
+def hit(notes, d):
+    """Chopped chord sample: short, gritty, low sample rate."""
+    n = int((min(d, .22) + .02) * SR)
+    x = sum(additive(hz(m) * r, n, saw, sweep(n, 4200, 900, .07), 1.0, key=i * 3 + j)
+            for i, m in enumerate(notes) for j, r in enumerate((.996, 1.004)))
+    x = np.tanh(x * .8) * env(n, .001, .015, .1, .2)
+    return np.repeat(x[::3], 3)[:n]
+
+
+CHORDAL = {chug, crunch, chank, hit}
 
 
 # ---------------------------------------------------------------- drums
@@ -285,8 +302,8 @@ def _riser():
 
 
 DRUMS = {
-    "kick": lambda: np.tanh(1.7 * _mix(_tone(.38, 210, 47, .028, .16), .25 * _hiss(.02, "high", 2000, .004, "k"))),
-    "boom": lambda: np.tanh(1.8 * _mix(_tone(.7, 150, 41, .04, .3), .2 * _hiss(.02, "high", 1500, .004, "b"))),
+    "kick": lambda: np.tanh(1.7 * _mix(_tone(.38, 220, 60, .028, .16), .25 * _hiss(.02, "high", 2000, .004, "k"))),
+    "boom": lambda: np.tanh(1.8 * _mix(_tone(.7, 160, 53, .04, .3), .2 * _hiss(.02, "high", 1500, .004, "b"))),
     "rock": lambda: np.tanh(2.0 * _mix(_tone(.24, 190, 56, .018, .085), .5 * _hiss(.02, "high", 2600, .005, "r"))),
     "snare": lambda: np.tanh(1.5 * _mix(.8 * _tone(.2, 300, 185, .02, .07), .9 * _hiss(.28, "high", 1400, .075, "s"))),
     "crack": lambda: np.tanh(2.2 * _mix(.9 * _tone(.22, 380, 205, .02, .08), 1.0 * _hiss(.35, "high", 900, .1, "c"))),
@@ -316,8 +333,11 @@ DRUMS = {
 
 @lru_cache(None)
 def drum(name):
+    """Drums are played back like handheld-console samples: half sample rate, 8 bit."""
     x = np.asarray(DRUMS[name](), np.float32)
-    return x / np.abs(x).max()
+    x = filt(x / np.abs(x).max(), "low", 9500)
+    x = np.repeat(x[::2], 2)[:len(x)]
+    return (np.round(x * 127) / 127).astype(np.float32)
 
 
 @lru_cache(None)
@@ -373,7 +393,10 @@ def power(riff):
 
 # ---------------------------------------------------------------- song
 class Song:
-    def __init__(self, bpm, bars, swing=0.0):
+    def __init__(self, bpm, bars, swing=0.0, tone=None, width=-28):
+        """swing: how late the off 16ths are, as a share of a 16th (.33 = triplet shuffle).
+        tone: target balance of the 20 bands of measure.tone_balance; width: target width in dB."""
+        self.tone, self.width = tone, width
         self.bars, self.step, self.swing = bars, 60 / bpm / 4 * SR, swing
         self.n = round(bars * 16 * self.step)
         self.tracks, self.fx, self.kicks = {}, {}, []
@@ -439,7 +462,7 @@ class Song:
             g[i] = np.maximum(g[i], shape)
         return g[:, None]
 
-    def render(self, target=-13.0, ceiling=-1.8, verb_seconds=1.5):
+    def render(self, target=-14.0, ceiling=-1.8, verb_seconds=1.5):
         dry = np.zeros((self.n, 2), np.float32); echo, verb = dry.copy(), dry.copy()
         duck = self._duck()
         for name, buf in self.tracks.items():
@@ -465,7 +488,23 @@ class Song:
         ir /= np.sqrt((ir ** 2).sum(axis=0))
         wet += self._around(verb + wet * .3, lambda x: oaconvolve(x, ir.astype(np.float32), axes=0), m)
         x = self._around(dry + wet, lambda y: filt(y, "high", 30), SR)
-        return self.master(x, target, ceiling)
+        return self.master(self.colour(x), target, ceiling)
+
+    def colour(self, x):
+        """Narrow the stereo image and steer the overall tone to the song's target balance."""
+        mid, side = x.mean(axis=1, keepdims=True), (x[:, :1] - x[:, 1:]) / 2
+        side = side * min(1, 10 ** ((self.width - width_db(x)) / 20))
+        x = np.concatenate([mid + side, mid - side], 1)
+        if self.tone is None:
+            return x
+        centre = 40 * 400 ** ((np.arange(20) + .5) / 20); total = np.zeros(20); y = x
+        for _ in range(2):                                # second pass mops up what the filter smeared
+            total = np.clip(total + np.array(self.tone) - tone_balance(y, SR), -14, 9)
+            total -= total[:10].mean()
+            gain = 10 ** (total / 20)
+            eq = firwin2(8191, np.r_[0, 25, centre, SR / 2], np.r_[0, gain[0] * .5, gain, gain[-1] * .5], fs=SR)
+            y = np.roll(self._around(x, lambda v: oaconvolve(np.pad(v, ((0, 8190), (0, 0))), eq[:, None], axes=0)[:len(v)], 8191), -4095, axis=0)
+        return y
 
     def master(self, x, target, ceiling):
         """Gentle saturation, then a look-ahead limiter, repeated until loudness lands on target."""

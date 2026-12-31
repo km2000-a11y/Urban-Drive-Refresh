@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bvd4sgvow55wg"
+path="res://.godot/imported/Rattle the Block.ogg-851908ade9de8b319b2d43ab00b43138.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Music/Rattle the Block.ogg"
+dest_files=["res://.godot/imported/Rattle the Block.ogg-851908ade9de8b319b2d43ab00b43138.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
