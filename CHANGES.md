@@ -267,6 +267,7 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## New soundtrack
 - Eight new original songs made in code: "Four on the Grid" in the menus, and "Hot Tarmac", "Mango Boulevard", "Kick the Kerb", "Rattle the Block", "Steel Overpass", "Scrapyard Carnival" and "Neon Claws" in races. They are after the mood and sound of a 2004 handheld racer (dark, bassy, nearly mono); no melodies, riffs or samples are taken from other games.
+- Each song is built on its own two-bar hook: a rhythm the whole band plays together, with a gap that something answers.
 - The pause menu lists all seven race songs; picking one plays it at once and is remembered. New Shuffle button (in all nine languages) goes back to a random song each race. A saved song that no longer exists falls back to shuffle.
 - Every song loops without a gap, has the same loudness (-14 LUFS) and doesn't clip. The files are OGG, used by desktop and web builds alike.
 - To change or re-render them: `tools/music_generator` (`songs.py` has the notes, `synth.py` the instruments).
