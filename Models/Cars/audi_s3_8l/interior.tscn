@@ -1,9 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=10 format=3 uid="uid://b4gymsvhdaryd"]
 
-[ext_resource type="Script" path="res://Cars/interior.gd" id="1"]
+[ext_resource type="Script" uid="uid://co8g4aqmlpebs" path="res://Cars/interior.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s3_8l/interior.res" id="2"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s3_8l/interior_wheel.res" id="3"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/needle.res" id="4"]
+[ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s3_8l/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
@@ -14,8 +14,7 @@
 transform = Transform3D(-0.833333, 0, 1.2583e-07, 0, 1, 0, -1.20797e-07, 0, -0.8, -0.00500011, -0.044151, 0.722755)
 script = ExtResource("1")
 open_details = ExtResource("5")
-unit = 0.36
-wheel_radius = 0.06480
+wheel_radius = 0.0648
 driver = Vector3(-0.13011, 0.43597, 0.85536)
 seats = 5
 knob_height = 0.05292
