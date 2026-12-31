@@ -294,6 +294,12 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Old saves are converted once: renamed cars keep their upgrades and body kit, a Brutus Sunstrike becomes the Mir Cars Sunstrike, and cars that left the roster are paid out at their sale price. The old files are kept next to the save as `*.old_roster`.
 - The scenes, scripts and models of the cars that left are deleted, with their rows in every table, the generator's entries and the unused class names. Only the save conversion still lists their names. That also clears the project check's 8 old failures (`audi_a4_tdi`, `bmw_635d_cab`).
 
+## Interior view, a cabin for all 45 cars, firmer drifting
+- The camera button (Z) now goes chase, windshield, interior. The interior view shows the whole dash from door to door; the steering wheel turns and the rev counter and speedometer move. The rear-view button looks out of the back.
+- Every car has its own cabin, built inside its own body: dash shape, dials, vents, materials, gear lever, seats and driving side follow the kind of car it is. No badges, and no maker's signature dash shapes. They come from the table in `tools/car_generator/interiors.py`; only the car you drive loads one.
+- Drifting is less floaty: the tail steps out and comes back about twice as fast, the car holds a tighter line, and it grips sooner when you let go. The slide angles are the same. Tuning: the `DRIFT_` numbers in `Cars/base_car.gd`.
+- Brutus Supreme: one tail lamp a side instead of three bars.
+
 ## New traffic: 49 models, five or six per track
 - Every track has its own traffic: airport vans and big saloons in Bogota, a Volga and a 2107 in Chernobyl, yellow Crown Victorias in New York, small hatchbacks in Paris, stock cars on the USA Speedway, and so on. Miami, Paris and the Speedway had no list before and only got grey Camrys. The lists are `track_traffic` in `Race/main.gd`.
 - The bodies are made by the same generator as the player cars and replace the 13 cars built from boxes. Each model comes in several colours, picked at random, and the wheels turn. The Cadillac DeVille (Las Vegas and Miami) and the Jaguar X-Type (Las Vegas and London) are shared.

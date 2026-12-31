@@ -198,7 +198,7 @@ class Car:
         if k <= 2: return "under"
         if k == 3: return "under" if (p.get("dark_rocker") or any(abs(um - uw) < self.Ra * 1.3 for uw in (self.uf, self.ur))) else "paint"
         ck = p.get("cockpit")
-        if ck and ck[0] <= u <= ck[1] and k >= 8: return "interior"
+        if ck and min(ck[0], p["ws"] + .035) <= u <= ck[1] and k >= 8: return "interior"      # from the dash top back
         if k == 4 and p.get("lower_tag"): return p["lower_tag"]      # two-tone lower doors / cladding
         bed = p.get("bed")
         if bed and bed[0] <= u <= bed[1] and k >= 8: return "bedliner"
@@ -297,7 +297,10 @@ class Car:
             for k in range(n - 1):
                 a, b = rings[i][k], rings[i][k + 1]
                 c, d = rings[i + 1][k + 1], rings[i + 1][k]
-                mb.quad(a, b, c, d, self.body_tag(um, k), island=0)
+                if k >= 8 and p["kind"] != "roadster" and p["ws"] * L < um < p["bw"] * L: continue      # under the cabin: only the interior view could see it
+                tag = self.body_tag(um, k)
+                if tag == "interior" and p.get("cabin"): continue
+                mb.quad(a, b, c, d, tag, island=0)
         self._cap(mb, rings[0], front=True)
         self._cap(mb, rings[-1], front=False)
         if p["kind"] in ("closed", "wagon"):
@@ -330,7 +333,7 @@ class Car:
             if ex == "spare": features.spare_on_tailgate(self, full)
             if ex == "fin": features.shark_fin(self, full)
             if ex[0] == "lightbar": features.lightbar(self, full, *ex[1:])
-        if p["kind"] == "roadster" and p.get("driver", True):
+        if p["kind"] == "roadster" and p.get("driver", True) and not p.get("cabin"):
             features.driver(self, full)
         return full
 
@@ -451,6 +454,7 @@ class Car:
                     tag = p.get("frame_tag", "paint") if rf * 0.9 <= um <= max(sge_u, rr) else "paint"
                 else:
                     tag = p.get("roof_tag", "paint") if roofs <= um <= roofe else "glass"
+                if tag == "glass" and p.get("cabin"): continue
                 a, b = rings[i][k], rings[i][k + 1]
                 c2, d = rings[i + 1][k + 1], rings[i + 1][k]
                 mb.quad(a, b, c2, d, tag, island=20)
@@ -461,7 +465,7 @@ class Car:
                 a, b = rings[i][0], rings[i + 1][0]
                 features.beam(mb, (a[0], a[1] + 0.012 * H, a[2]), (b[0], b[1] + 0.012 * H, b[2]), 0.014 * self.W, 0.024 * H, p["belt_strip"], 23)
         last = rings[-1]
-        if last[-1][1] - last[0][1] > 0.03 * H:
+        if last[-1][1] - last[0][1] > 0.03 * H and not p.get("cabin"):
             u = last[0][2]
             yb = last[0][1]
             cy = 0.5 * (yb + last[-1][1])
@@ -490,8 +494,9 @@ class Car:
         for j in range(len(cols) - 1):
             a, b = pt(0, cols[j]), pt(0, cols[j + 1])
             c, d = pt(0.9, cols[j + 1]), pt(0.9, cols[j])
-            mb.quad(a, b, c, d, "glass", island=30)
-            mb.quad(a, d, c, b, "glass", island=31)
+            if not p.get("cabin"):
+                mb.quad(a, b, c, d, "glass", island=30)
+                mb.quad(a, d, c, b, "glass", island=31)
             e, f = pt(1.0, cols[j + 1]), pt(1.0, cols[j])
             mb.quad(d, c, e, f, "paint", island=32)
             mb.quad(d, f, e, c, "paint", island=33)
@@ -502,7 +507,7 @@ class Car:
         import features
         if not p.get("cockpit"):
             p["cockpit"] = (p["ws"] + 0.06, p["ws"] + 0.25)
-        features.seats(self, mb)
+        features.seats(self, MB() if p.get("cabin") else mb)
         if p.get("hoops", True):
             uh = self.seat_rows[-1] + 0.02 * L
             yh = self.top_y_at(uh, 0.2 * W)

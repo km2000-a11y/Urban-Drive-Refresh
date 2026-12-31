@@ -25,6 +25,7 @@ def tag_color(t):
 def tag_group(t):
     if t.startswith("lit:"): return "lights"
     if t.startswith("col:"): return "glossy"
+    if t.startswith("mat:"): return "matte"
     return GROUP.get(t, "paint")
 
 def detail_groups(tags):

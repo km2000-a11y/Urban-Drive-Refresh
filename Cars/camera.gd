@@ -19,7 +19,15 @@ var countdown_stage := 0
 @export var windshield_offset := Vector3(0, 1.2, -0.5)
 
 # --- Camera mode toggle ---
-var alt_cam_mode := false
+enum View { CHASE, WINDSHIELD, INTERIOR }
+var view := View.CHASE
+
+# --- Interior cam: sits in the car's own cabin (Models/Cars/<car>/interior.tscn) ---
+const INTERIOR_FOV := 68.0
+const INTERIOR_LEAN := 0.5     # how much of the body's roll the driver's head follows
+const INTERIOR_NEAR := 0.02
+var _interior: Node3D = null
+var _outside_near := -1.0
 
 # --- Rear view toggle ---
 var rear_view := false
@@ -48,9 +56,12 @@ func _update_speed_feel(delta: float, nitro_on: bool) -> void:
 	if target is CarController:
 		speed_kmh = (target as CarController).current_speed
 	var k := clampf(speed_kmh / FOV_FULL_SPEED_KMH, 0.0, 1.0)
-	var target_fov := base_fov + lerpf(fov_min_extra, fov_max_extra, k * k)
+	var extra := lerpf(fov_min_extra, fov_max_extra, k * k)
 	if nitro_on:
-		target_fov += fov_nitro_extra
+		extra += fov_nitro_extra
+	var target_fov := base_fov + extra
+	if view == View.INTERIOR:
+		target_fov = INTERIOR_FOV + extra * 0.4      # the dash shouldn't stretch away
 	fov = lerpf(fov, target_fov, clampf(delta * 3.0, 0.0, 1.0))
 	impact_shake = move_toward(impact_shake, 0.0, delta * 1.5)
 
@@ -58,6 +69,7 @@ func _update_speed_feel(delta: float, nitro_on: bool) -> void:
 func _physics_process(delta):
 	if target == null:
 		return
+	_show_interior(view == View.INTERIOR and current and not countdown_mode)
 	if countdown_mode:
 		var car_pos := target.global_transform.origin
 		var forward := -target.global_transform.basis.z.normalized()
@@ -85,9 +97,11 @@ func _physics_process(delta):
 		rear_view = not rear_view
 		front_cam_mode = !front_cam_mode
 
-	# Z switches between chase and windshield camera (the action existed but did nothing).
+	# Z goes round the views: chase, windshield, interior.
 	if Input.is_action_just_pressed("change_cam"):
-		alt_cam_mode = not alt_cam_mode
+		view = wrapi(view + 1, 0, View.size()) as View
+		if view == View.INTERIOR and not _load_interior():
+			view = View.CHASE
 
 	# ---------------------------------------------------------
 	# NITRO SHAKE (smooth sinusoidal)
@@ -114,6 +128,11 @@ func _physics_process(delta):
 		cos(t * 15.0) * shake_strength * 0.5,
 		0.0
 	)
+
+	if view == View.INTERIOR and current and _interior:
+		_show_interior(true)
+		_sit_inside(shake_offset * 0.25)
+		return
 
 	# ---------------------------------------------------------
 	# CAR POSITION + DIRECTIONS
@@ -146,7 +165,7 @@ func _physics_process(delta):
 		look_at(look_target, Vector3.UP)
 
 		return
-	if alt_cam_mode:
+	if view == View.WINDSHIELD:
 		var forward_dist := car_pos.distance_to(forward_ref.global_transform.origin)
 
 		var base := car_pos
@@ -205,3 +224,40 @@ func set_countdown_view(stage:int):
 
 func end_countdown_view():
 	countdown_mode = false
+
+
+## Only the car you sit in ever loads its cabin. False if it has none.
+func _load_interior() -> bool:
+	if _interior:
+		return true
+	if not current:
+		return false
+	var shell := target.get_node_or_null("ModelRoot/Body/Shell") as MeshInstance3D
+	if shell == null or shell.mesh == null:
+		return false
+	var path := shell.mesh.resource_path.get_base_dir() + "/interior.tscn"
+	if not ResourceLoader.exists(path):
+		return false
+	_interior = (load(path) as PackedScene).instantiate()
+	_interior.car = target
+	target.get_node("ModelRoot").add_child(_interior)
+	return true
+
+
+func _show_interior(on: bool) -> void:
+	if _interior == null or _interior.visible == on:
+		return
+	_interior.set_shown(on)
+	if on:
+		_outside_near = near
+		near = INTERIOR_NEAR
+	elif _outside_near > 0.0:
+		near = _outside_near
+
+
+func _sit_inside(shake: Vector3) -> void:
+	var eye: Transform3D = _interior.eye(rear_view)
+	var full := eye.basis.orthonormalized()
+	var level := Basis.looking_at(-full.z, Vector3.UP)
+	var head := level.slerp(full, INTERIOR_LEAN).orthonormalized()
+	global_transform = Transform3D(head, eye.origin + head * shake)

@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Cars/interior.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s3_8l/interior.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s3_8l/interior_wheel.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/needle.res" id="4"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/audi_s3_8l/details_open.res" id="5"]
+
+[node name="Interior" type="Node3D"]
+transform = Transform3D(-0.833333, 0, 1.2583e-07, 0, 1, 0, -1.20797e-07, 0, -0.8, -0.00500011, -0.044151, 0.722755)
+script = ExtResource("1")
+open_details = ExtResource("5")
+
+[node name="Cabin" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("2")
+
+[node name="Wheel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.913545, 0.406737, 0, -0.406737, 0.913545, -0.130109, 0.315367, 0.68616)
+cast_shadow = 0
+mesh = ExtResource("3")
+
+[node name="Tach" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.018, 0, 0, 0, 0.0174653, 0.00435459, 0, -0.00435459, 0.0174653, -0.150989, 0.335385, 0.616977)
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Speed" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.018, 0, 0, 0, 0.0174653, 0.00435459, 0, -0.00435459, 0.0174653, -0.109229, 0.335385, 0.616977)
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Eye" type="Marker3D" parent="."]
+transform = Transform3D(0.990268, 0.0313071, -0.135606, 0, 0.97437, 0.224951, 0.139173, -0.222762, 0.964888, -0.104088, 0.448567, 0.93456)
+
+[node name="EyeBack" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.443167, 0.86256)
