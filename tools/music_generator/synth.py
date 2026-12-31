@@ -439,7 +439,7 @@ class Song:
             g[i] = np.maximum(g[i], shape)
         return g[:, None]
 
-    def render(self, target=-12.0, ceiling=-1.3, verb_seconds=1.5):
+    def render(self, target=-13.0, ceiling=-1.8, verb_seconds=1.5):
         dry = np.zeros((self.n, 2), np.float32); echo, verb = dry.copy(), dry.copy()
         duck = self._duck()
         for name, buf in self.tracks.items():
@@ -470,12 +470,15 @@ class Song:
     def master(self, x, target, ceiling):
         """Gentle saturation, then a look-ahead limiter, repeated until loudness lands on target."""
         x = x * 10 ** ((target - lufs(x, SR)) / 20); push = 1.0; top = 10 ** (ceiling / 20)
-        for _ in range(4):
+        for _ in range(8):
             y = np.tanh(x * push * .8) / .8
             w = int(.004 * SR)
             need = maximum_filter1d(np.abs(y).max(axis=1), 2 * w + 1, mode="wrap")
             gain = uniform_filter1d(np.minimum(1, top / (need + 1e-9)), w, mode="wrap")
             y = y * gain[:, None]
-            push *= 10 ** ((target - lufs(y, SR)) / 20)
-        over = true_peak_db(y) - ceiling
-        return y * 10 ** (-max(0, over) / 20)
+            y = y * 10 ** (-max(0, true_peak_db(y) - ceiling) / 20)
+            miss = target - lufs(y, SR)
+            if abs(miss) < .1:
+                break
+            push *= 10 ** (miss * 1.3 / 20)
+        return y

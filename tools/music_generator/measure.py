@@ -2,7 +2,7 @@
 Run directly on audio files:  python measure.py song.ogg [more files]"""
 import sys
 import numpy as np
-from scipy.signal import lfilter, resample_poly
+from scipy.signal import resample_poly, sosfilt
 
 
 def _k_weight(x, sr):
@@ -11,10 +11,11 @@ def _k_weight(x, sr):
     k = np.tan(np.pi * fc / sr); vh = 10 ** (g / 20); vb = vh ** 0.4996667741545416
     a0 = 1 + k / q + k * k
     b = [(vh + vb * k / q + k * k) / a0, 2 * (k * k - vh) / a0, (vh - vb * k / q + k * k) / a0]
-    x = lfilter(b, [1, 2 * (k * k - 1) / a0, (1 - k / q + k * k) / a0], x, axis=0)
+    shelf = b + [1, 2 * (k * k - 1) / a0, (1 - k / q + k * k) / a0]
     q, fc = 0.5003270373238773, 38.13547087602444
     k = np.tan(np.pi * fc / sr); a0 = 1 + k / q + k * k
-    return lfilter([1, -2, 1], [1, 2 * (k * k - 1) / a0, (1 - k / q + k * k) / a0], x, axis=0)
+    high = [1, -2, 1, 1, 2 * (k * k - 1) / a0, (1 - k / q + k * k) / a0]
+    return sosfilt([shelf, high], x, axis=0)
 
 
 def lufs(x, sr):

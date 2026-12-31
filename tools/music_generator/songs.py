@@ -145,7 +145,7 @@ def kick_the_kerb():
     drops(s, 1, 2, 4, 5, level=-25)
 
     s.beat("kick", "boom", "X.x.......x..x.. X......x..x.....", span(1, 2, 3, 5, 6, step=2)); s.beat("kick", "boom", "X.........x.....", span(4))
-    s.beat("kick", "kick", "X...............", [4, 5, 6]);
+    s.beat("kick", "kick", "X...............", [4, 5, 6])
     s.beat("snare", "crack", "....X..o.o..X..o ....X..o.o..X.x.", span(1, 2, 3, 5, 6, step=2)); s.beat("snare", "clap", "....x.......x...", span(3, 4, 5, 6), .6)
     s.beat("snare", "crack", "x..x..x.x.xxXXXX", last(0, 4), .85); s.beat("snare", "crack", "..........xxX.xX", last(1, 2, 3, 5), .8)
     s.beat("hats", "hat", "x.x.x.xxx.x.x.x.", span(0, 1, 2, 3, 4, 5, 6)); s.beat("hats", "ride", "x...x...x...x...", span(3, 5, 6), .8)
@@ -189,7 +189,7 @@ def steel_overpass():
     c, h = power("""D2/1c D2/1c -/1 D2/1c D2/1c -/1 F2/2h D2/1c D2/1c -/1 D2/1c D2/1c -/1 D#2/2h | D2/1c D2/1c -/1 D2/1c D2/1c -/1 G2/2h -/1 F2/3h D2/4h |
         D2/1c D2/1c -/1 D2/1c D2/1c -/1 F2/2h D2/1c D2/1c -/1 D2/1c D2/1c -/1 A#2/2h | A2/3h G2/3h F2/2h D#2/4h C2/4h""")
     c2, h2 = power("""A#1/1c A#1/1c A#1/1c A#1/1c A#2/4h A#1/1c A#1/1c A#1/1c A#1/1c F2/4h | C2/1c C2/1c C2/1c C2/1c C3/4h C2/1c C2/1c C2/1c C2/1c G2/4h |
-        D2/1c D2/1c D2/1c D2/1c D3/4h D2/1c D2/1c D2/1c D2/1c A2/4h | F2/6h E2/6h C2/4h""")
+        D2/1c D2/1c D2/1c D2/1c D3/4h D2/1c D2/1c D2/1c D2/1c A2/4h | F2/10h C2/6h""")
     for name, inst, notes, bars in (("chug", chug, c, (8, 12, 16, 20, 40, 44, 72, 76)), ("guitar", crunch, h, (8, 12, 16, 20, 40, 44, 72, 76)),
                                     ("chug", chug, c2, (32, 36, 56, 60)), ("guitar", crunch, h2, (32, 36, 56, 60))):
         s.play(name, inst, notes, bars)
@@ -200,7 +200,7 @@ def steel_overpass():
     arp = "D4/1 A4/1 D5/1 A4/1 F4/1 A4/1 D5/1 E5/1 D4/1 A4/1 D5/1 A4/1 F5/1 E5/1 D5/1 A4/1"
     s.play("synth", acid, arp, span(0, 6)); s.play("synth", chip, arp, [*span(2), *range(72, 80)], .7)
     pads = "D3+F3+A3 " * 4 + "D3+F3+A#3 D3+F3+A#3 E3+G3+C4 E3+A3+C#4"
-    s.play("pad", pad, comp(pads, "x/16"), [0, 48]); s.play("pad", pad, comp("D3+F3+A#3 E3+G3+C4 F3+A3+D4 F3+A3+D4 D3+G3+A#3 D3+F3+A#3 E3+G3+C4 E3+A3+C#4", "x/16"), [24, 64])
+    s.play("pad", pad, comp(pads, "x/16"), [0, 48]); s.play("pad", pad, comp("D3+F3+A#3 E3+G3+C4 F3+A3+D4 E3+A3+D4 D3+G3+A#3 D3+F3+A#3 E3+G3+C4 E3+A3+C#4", "x/16"), [24, 64])
     s.play("solo", solo, """F5/6 E5/2 D5/4 A#4/4 | G5/6 F5/2 E5/4 C5/4 | A5/10 -/2 F5/2 G5/2 | A5/4 G5/4 E5/4 C5/4 |
         A#5/6 A5/2 G5/4 D5/4 | F5/6 G5/2 A5/4 F5/4 | G5/8 E5/4 C5/4 | E5/4 C#5/4 A4/4 E5/4""", [24, 64])
     s.play("solo", solo, """D5/1 F5/1 A5/1 F5/1 A#5/2 A5/2 F5/1 D5/1 F5/2 -/4 | E5/1 G5/1 C6/1 G5/1 E5/2 G5/2 C5/1 E5/1 G5/2 -/4 | A5/2 D6/4 C6/2 A5/2 F5/2 A5/4 | A5/6 G5/6 E5/4 |
@@ -232,9 +232,9 @@ def scrapyard_carnival():
     s.play("mallet", marimba, "C#4/1 G#4/1 C#5/1 G#4/1 B4/1 G#4/1 E4/1 G#4/1 C#4/1 G#4/1 E5/1 G#4/1 B4/1 G#4/1 F#4/1 E4/1", [*span(1, 5), *range(72, 80)], .7)
     s.play("mallet", marimba, comp("F#4+A4+C#5+E5 F#4+A4+C#5+F#5 E4+A4+C#5+E5 E4+A4+C#5+A5 E4+G#4+B4+E5 E4+G#4+B4+G#5 F#4+B4+D#5+F#5 G#4+B4+D#5+G#5", "a/1 b/1 c/1 d/1 c/1 b/1 c/1 d/1 b/1 c/1 d/1 c/1 a/1 c/1 b/1 d/1"), [24, 56], .7)
     s.play("chant", talk, "C#3+G#3/3 -/3 C#3+G#3/2 -/2 E3+B3/4 -/2 | -/16 | C#3+G#3/3 -/3 B2+F#3/2 -/2 C#3+G#3/4 -/2 | -/16", [8, 12, 32, 36, 40, 44, 72, 76], extra=("ea",))
-    s.play("chant", talk, "F#3+C#4/12 -/4 | E3/4 F#3/8 -/4 | A3+E4/12 -/4 | G#3/4 A3/8 -/4 | B3+E4/12 -/4 | G#3/4 B3/8 -/4 | D#4+B3/12 -/4 | D#4+G#3/8 -/8", [24, 56], extra=("oa",))
+    s.play("chant", talk, "F#3+C#4/12 -/4 | E3/4 F#3/8 -/4 | A3+E4/12 -/4 | E3/4 A3/8 -/4 | B3+E4/12 -/4 | G#3/4 B3/8 -/4 | D#4+B3/12 -/4 | D#4+G#3/8 -/8", [24, 56], extra=("oa",))
     s.play("pad", pad, "C#2+G#2+C#3/16 | C#2+G#2+C#3/16", [0, 2, 4, 6, 72, 74, 76, 78]); s.play("pad", pad, comp("F#3+A3+C#4 F#3+A3+C#4 E3+A3+C#4 E3+A3+C#4 E3+G#3+B3 E3+G#3+B3 F#3+B3+D#4 G#3+B3+D#4", "x/16"), [24, 56])
-    s.play("stab", brass, "C#4+G#4/2 -/4 C#4+G#4/2 -/2 B3+F#4/3 -/3 | -/16 | C#4+G#4/2 -/4 E4+B4/2 -/2 F#4+C#5/3 -/3 | -/16", [32, 36, 48, 52, 64, 68])
+    s.play("stab", brass, "C#4+G#4/2 -/4 C#4+G#4/2 -/2 B3+F#4/3 -/3 | -/16 | C#4+G#4/2 -/4 E4+B4/2 -/2 F#4+C#5/3 -/3 | -/16", [32, 36, 48, 64])
     return s
 
 
@@ -262,7 +262,7 @@ def neon_claws():
     run = "a/1 c/1 d/1 c/1 b/1 d/1 c/1 b/1 a/1 c/1 d/1 c/1 d/1 c/1 b/1 c/1"
     s.play("arp", pluck, comp(ca, run), [32, 40, 48], shift=12); s.play("arp", pluck, comp(cb, run), [24, 56], shift=12)
     s.play("pad", pad, comp(ca, "x/16"), [0, 32, 40]); s.play("pad", pad, comp(cb, "x/16"), [24, 56])
-    s.play("lead", lead, """F#5/6 A5/2 G#5/2 F#5/2 D5/4 | -/2 F#5/2 A5/2 B5/2 A5/4 F#5/4 | E5/6 A5/2 G#5/2 E5/2 C#5/4 | -/2 C#5/2 E5/2 A5/2 G#5/8 |
+    s.play("lead", lead, """F#5/6 A5/2 G#5/2 F#5/2 D5/4 | -/2 F#5/2 A5/2 B5/2 A5/4 F#5/4 | E5/6 A5/2 G#5/2 E5/2 C#5/4 | -/2 C#5/2 E5/2 A5/2 E5/8 |
         B5/6 G#5/2 E5/4 B4/4 | -/2 E5/2 G#5/2 B5/2 C#6/4 B5/4 | A5/6 G#5/2 F#5/4 C#5/4 | F5/4 G#5/4 C#6/8""", [24, 56])
     s.play("lead", chip, "F#5/2 -/1 C#5/2 -/1 E5/2 F#5/1 -/1 A5/2 G5/2 F#5/2 | -/16", [16, 18, 48, 50, 64, 66]); s.play("lead", chip, "D5/2 -/1 A4/2 -/1 C#5/2 D5/1 -/1 F#5/2 E5/2 D5/2 | -/16 | E5/2 -/1 B4/2 -/1 D5/2 E5/1 -/1 G#5/2 F#5/2 E5/2 | -/8 C#5/2 E5/2 F#5/2 G#5/2", [20, 52, 68])
     s.play("voice", talk, "-/16 | F#3/2 -/1 F#3/1 A3/2 -/2 F#3/4 -/4", [16, 18, 20, 48, 50, 52, 64, 66, 68], extra=("ai",)); s.play("voice", talk, "F#3/8 -/8 | -/16", [32, 36], extra=("ua",))
