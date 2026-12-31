@@ -21,11 +21,18 @@ var countdown_stage := 0
 # --- Camera mode toggle ---
 enum View { CHASE, WINDSHIELD, INTERIOR }
 var view := View.CHASE
+var _view_outside := View.CHASE     # where I takes you back to
 
 # --- Interior cam: sits in the car's own cabin (Models/Cars/<car>/interior.tscn) ---
 const INTERIOR_FOV := 68.0
 const INTERIOR_LEAN := 0.5     # how much of the body's roll the driver's head follows
 const INTERIOR_NEAR := 0.02
+# The dash is right in front of you, so the cabin gets its own small movements (real metres)
+# instead of the outside cameras' shake.
+const HEAD_PUSHED_BACK := 0.035    # nitro presses you into the seat
+const HEAD_TREMBLE := 0.0006       # nitro and very high speed
+const HEAD_JOLT := 0.03            # the hardest hit
+var _pushed_back := 0.0
 var _interior: Node3D = null
 var _outside_near := -1.0
 
@@ -97,11 +104,15 @@ func _physics_process(delta):
 		rear_view = not rear_view
 		front_cam_mode = !front_cam_mode
 
-	# Z goes round the views: chase, windshield, interior.
+	# Z switches between chase and windshield, I sits you inside and back out again.
 	if Input.is_action_just_pressed("change_cam"):
-		view = wrapi(view + 1, 0, View.size()) as View
-		if view == View.INTERIOR and not _load_interior():
-			view = View.CHASE
+		view = View.WINDSHIELD if view == View.CHASE else View.CHASE
+	if Input.is_action_just_pressed("interior_cam"):
+		if view == View.INTERIOR:
+			view = _view_outside
+		elif _load_interior():
+			_view_outside = view
+			view = View.INTERIOR
 
 	# ---------------------------------------------------------
 	# NITRO SHAKE (smooth sinusoidal)
@@ -131,7 +142,7 @@ func _physics_process(delta):
 
 	if view == View.INTERIOR and current and _interior:
 		_show_interior(true)
-		_sit_inside(shake_offset * 0.25)
+		_sit_inside(_head_movement(delta, nitro_on, speed_shake))
 		return
 
 	# ---------------------------------------------------------
@@ -253,6 +264,19 @@ func _show_interior(on: bool) -> void:
 		near = INTERIOR_NEAR
 	elif _outside_near > 0.0:
 		near = _outside_near
+
+
+## Where the driver's head has moved to, sideways, up and back.
+func _head_movement(delta: float, nitro_on: bool, speed_shake: float) -> Vector3:
+	_pushed_back = lerpf(_pushed_back, 1.0 if nitro_on else 0.0, 1.0 - exp(-delta * 4.0))
+	var t := Time.get_ticks_msec() * 0.001
+	var tremble := HEAD_TREMBLE * (_pushed_back + speed_shake / 0.03)
+	var jolt := HEAD_JOLT * pow(clampf(impact_shake, 0.0, 1.0), 2.0)
+	var metre: float = _interior.unit * _interior.global_basis.x.length()
+	return Vector3(
+		sin(t * 23.0) * tremble + sin(t * 21.0) * jolt,
+		cos(t * 31.0) * tremble + cos(t * 27.0) * jolt * 0.6,
+		HEAD_PUSHED_BACK * _pushed_back) * metre
 
 
 func _sit_inside(shake: Vector3) -> void:

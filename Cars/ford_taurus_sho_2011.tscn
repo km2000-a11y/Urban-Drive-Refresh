@@ -9,7 +9,7 @@
 [ext_resource type="ArrayMesh" uid="uid://binpn3tl0j0ma" path="res://Models/Cars/ford_taurus_sho_2011/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" uid="uid://on5nt547t35h" path="res://Models/Cars/ford_taurus_sho_2011/kit1.res" id="ud_kit1"]
 [ext_resource type="ArrayMesh" uid="uid://cplqypmc7as2o" path="res://Models/Cars/ford_taurus_sho_2011/kit2.res" id="ud_kit2"]
-[ext_resource type="ArrayMesh" uid="uid://d2lf6c6r407gj" path="res://Models/Cars/ford_taurus_sho_2011/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/ford_taurus_sho_2011/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://dqetdqr7jpg4r" path="res://Models/Cars/Wheels/wheel_spoke10.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]

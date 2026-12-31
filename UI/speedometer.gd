@@ -83,7 +83,7 @@ func _process(_delta: float) -> void:
 	if Global.gear == -1:
 		gear_label.text = "R"
 	else:
-		gear_label.text = str(Global.gear)
+		gear_label.text = ("M%d" if Global.mechanical else "%d") % Global.gear
 
 	# RPM bar, turning red near the limiter.
 	var max_rpm := 7000.0

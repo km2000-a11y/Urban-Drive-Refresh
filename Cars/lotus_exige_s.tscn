@@ -1,20 +1,13 @@
 [gd_scene load_steps=17 format=3 uid="uid://ciobh2eutx6vd"]
 
 [ext_resource type="Script" uid="uid://ctpsadvsf5375" path="res://Cars/lotus_exige_s_2007.gd" id="1_pl8jg"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_pl8jg"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_4xkfl"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_pl8jg"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_2nrql"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/lotus_exige_s/shell.res" id="ud_shell"]
-
 [ext_resource type="ArrayMesh" path="res://Models/Cars/lotus_exige_s/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/lotus_exige_s/shell.res" id="ud_shell"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.196078, 0.803922, 0.196078, 1)

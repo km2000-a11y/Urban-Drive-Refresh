@@ -1,15 +1,24 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://Cars/interior.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/interior.res" id="2"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/needle.res" id="4"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/forearm.res" id="8"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/nissan_350z/interior_lever.res" id="9"]
 
 [node name="Interior" type="Node3D"]
 transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -0.0830001, -0.044151, 0.931884)
 script = ExtResource("1")
 open_details = ExtResource("5")
+unit = 0.36
+wheel_radius = 0.06480
+driver = Vector3(-0.13432, 0.38422, 0.89932)
+seats = 2
+knob_height = 0.05292
 
 [node name="Cabin" type="MeshInstance3D" parent="."]
 cast_shadow = 0
@@ -20,13 +29,54 @@ transform = Transform3D(1, 0, 0, 0, 0.913545, 0.406737, 0, -0.406737, 0.913545, 
 cast_shadow = 0
 mesh = ExtResource("3")
 
-[node name="Tach" type="MeshInstance3D" parent="."]
+[node name="Lever" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.167616, 0.762516)
+cast_shadow = 0
+mesh = ExtResource("9")
+
+[node name="HandR" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("6")
+
+[node name="HandL" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("7")
+
+[node name="ArmR" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("8")
+
+[node name="ArmL" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("8")
+
+[node name="Needle_tach_1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.0144, 0, 0, 0, 0.0139723, 0.00348368, 0, -0.00348368, 0.0139723, -0.174636, 0.295475, 0.66163)
 cast_shadow = 0
 mesh = ExtResource("4")
 
-[node name="Speed" type="MeshInstance3D" parent="."]
+[node name="Needle_speed_1" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.0198, 0, 0, 0, 0.0192119, 0.00479005, 0, -0.00479005, 0.0192119, -0.134316, 0.297571, 0.661107)
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Needle_fuel_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0144, 0, 0, 0, 0.0139723, 0.00348368, 0, -0.00348368, 0.0139723, -0.093996, 0.295475, 0.66163)
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Needle_fuel_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.00936, 0, 0, 0, 0.00936, 0, 0, 0, 0.00936, 0.0108, 0.275563, 0.657396)
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Needle_temp_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.00936, 0, 0, 0, 0.00936, 0, 0, 0, 0.00936, 0.03528, 0.275563, 0.657396)
+cast_shadow = 0
+mesh = ExtResource("4")
+
+[node name="Needle_oil_1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.00936, 0, 0, 0, 0.00936, 0, 0, 0, 0.00936, 0.05976, 0.275563, 0.657396)
 cast_shadow = 0
 mesh = ExtResource("4")
 
@@ -34,4 +84,4 @@ mesh = ExtResource("4")
 transform = Transform3D(0.990268, 0.0313071, -0.135606, 0, 0.97437, 0.224951, 0.139173, -0.222762, 0.964888, -0.107453, 0.396817, 0.978516)
 
 [node name="EyeBack" type="Marker3D" parent="."]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.391417, 0.906516)
+transform = Transform3D(-1, 0, 0, 0, 0.987688, 0.156434, 0, 0.156434, -0.987688, 0, 0.395017, 0.884916)

@@ -294,6 +294,15 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Old saves are converted once: renamed cars keep their upgrades and body kit, a Brutus Sunstrike becomes the Mir Cars Sunstrike, and cars that left the roster are paid out at their sale price. The old files are kept next to the save as `*.old_roster`.
 - The scenes, scripts and models of the cars that left are deleted, with their rows in every table, the generator's entries and the unused class names. Only the save conversion still lists their names. That also clears the project check's 8 old failures (`audi_a4_tdi`, `bmw_635d_cab`).
 
+## Hands on the wheel, a mechanical gearbox, visible damage
+- I sits you inside and back out again (right stick click on a gamepad, IN on touch). Z only switches chase and windshield now.
+- Two hands hold the steering wheel and turn with it. Every dial moves: speed, revs, fuel, temperature, oil and volts; the LeMans has a live screen with shift lights.
+- The cabin view has its own calm head movement: nitro presses you back into the seat instead of shaking the view, and hits give a short jolt. Tuning: the `HEAD_` numbers in `Cars/camera.gd`.
+- Cars with a manual have a real gear lever: the hand reaches over and moves it through the gate at every change, automatic or not. Automatics and paddle-shift cars have none to move.
+- Mechanical gearbox: K changes up, N down (D-pad up and down). The first press takes over for that race; the pause menu makes it the standard, and the gear reads M1, M2 and so on. Hold a gear too long and the engine hits the limiter; too high a gear pulls badly; a change down that would over-rev is refused. Changed well it is about as quick as the automatic, with the same top speed. AI cars are unchanged.
+- Every cabin has as many seats as the real car, two to seven, and is closer to it in colours, trim and layout. The Berkshire Blunt has walnut across the dash and doors, cream leather, a wood and leather wheel, an arched centre stack and a stepped selector. Still no badges.
+- Hits leave marks: scratches and bare patches where the car was struck, bigger for harder hits, and up to three cracks in the windshield. Rubbing along a wall only wears the paint. It changes nothing about how the car drives, and a new race starts clean. Files: `Cars/damage.gd`, `Cars/scuffs.gdshader`, `Cars/cracks.gdshader`.
+
 ## Interior view, a cabin for all 45 cars, firmer drifting
 - The camera button (Z) now goes chase, windshield, interior. The interior view shows the whole dash from door to door; the steering wheel turns and the rev counter and speedometer move. The rear-view button looks out of the back.
 - Every car has its own cabin, built inside its own body: dash shape, dials, vents, materials, gear lever, seats and driving side follow the kind of car it is. No badges, and no maker's signature dash shapes. They come from the table in `tools/car_generator/interiors.py`; only the car you drive loads one.

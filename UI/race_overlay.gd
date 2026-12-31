@@ -151,8 +151,9 @@ func _build_controls_card() -> PanelContainer:
 static func controls_text() -> String:
 	var t := func(k: String) -> String: return Localization.translate(k)
 	# Keyboard / gamepad (Xbox layout); see the input map in project.godot.
-	return "%s  W / RT     %s  S / LT     %s  A D / %s     %s  H / X\n%s  Shift / A     %s  Space / B     %s  Z / Y     %s  X / LB     %s  R / View     %s  Esc / Start" % [
+	return "%s  W / RT     %s  S / LT     %s  A D / %s     %s  H / X\n%s  Shift / A     %s  Space / B     %s  Z / Y     %s  X / LB     %s  R / View     %s  Esc / Start\n%s  I / R3     %s  K / D-pad ↑     %s  N / D-pad ↓" % [
 		t.call("ctl_accelerate"), t.call("ctl_brake"), t.call("ctl_steer"), t.call("ctl_left_stick"), t.call("ctl_horn"),
 		t.call("ctl_nitro"), t.call("ctl_drift"), t.call("ctl_camera"), t.call("ctl_rear_view"),
 		t.call("ctl_reverse"), t.call("ctl_pause"),
+		t.call("ctl_interior"), t.call("ctl_gear_up"), t.call("ctl_gear_down"),
 	]

@@ -7,6 +7,7 @@ var resume_button: Button
 var volume_label: Label
 var song_label: Label
 var unit_buttons := {}
+var gearbox_buttons := {}
 
 var is_paused := false
 var volume := 40
@@ -72,6 +73,13 @@ func _build_layout() -> void:
 		units.add_child(b)
 		unit_buttons[unit] = b
 	_mark_unit()
+	units.add_child(VSeparator.new())
+	for mechanical in [false, true]:
+		var b := Kit.button(Kit.tr_key("gearbox_mechanical" if mechanical else "gearbox_automatic"), _set_gearbox.bind(mechanical), 20)
+		b.custom_minimum_size = Vector2(150, 46)
+		units.add_child(b)
+		gearbox_buttons[mechanical] = b
+	_mark_gearbox()
 	song_label = Kit.label("", 20)
 	box.add_child(song_label)
 	var songs := Kit.hbox(12)
@@ -133,6 +141,7 @@ func toggle_pause():
 
 	if is_paused:
 		update_song_label()
+		_mark_gearbox()          # K or N may have switched it
 		resume_button.grab_focus()
 func _on_resume_btn_pressed() -> void:
 	toggle_pause()
@@ -214,6 +223,19 @@ func _set_unit(unit: String) -> void:
 func _mark_unit() -> void:
 	for unit in unit_buttons:
 		Kit.mark_selected(unit_buttons[unit], SpeedSettings.SPEED_UNIT == unit)
+
+# Automatic or mechanical gearbox: for the car on the road now and for the next races.
+func _set_gearbox(mechanical: bool) -> void:
+	SpeedSettings.set_mechanical(mechanical)
+	Global.mechanical = mechanical
+	for car in get_tree().get_nodes_in_group("cars"):
+		if car is CarController and not car.is_ai:
+			car.mechanical = mechanical
+	_mark_gearbox()
+
+func _mark_gearbox() -> void:
+	for mechanical in gearbox_buttons:
+		Kit.mark_selected(gearbox_buttons[mechanical], Global.mechanical == mechanical)
 
 # --- SAVE & LOAD FUNCTIONS ---
 

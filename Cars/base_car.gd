@@ -23,6 +23,7 @@ var body_kit := 0
 var shift_timer := 0.0
 var shift_delay := 0.25
 var shifting := false
+var mechanical := false        # player only: change gear with K and N (see MECHANICAL GEARBOX)
 
 var torque_character_values := {
 	# 4x4 SUV
@@ -930,7 +931,60 @@ func _update_smoke(delta: float, accel: float) -> void:
 	if _soot.emitting:
 		_soot.amount_ratio = clampf(thick, 0.05, 1.0)
 
+# =========================================================
+# MECHANICAL GEARBOX
+# K changes up, N changes down. The first press takes over from the automatic for this
+# race; the pause menu makes it the standard. Every gear has its own reach: hold one too
+# long and the engine hits the limiter, change up too early and it bogs down.
+# =========================================================
+const LIMITER_FADE := 0.04           # share of the revs over which the limiter bites
+const LUGGING_REVS := 0.38           # below this share of the revs a high gear pulls poorly
+const LUGGING_PULL := 0.40
+const OVERREV_ALLOWED := 1.03        # a change down that would rev past this is refused
+const MECHANICAL_SHIFT_TIME := 0.16  # s without drive during a change
+
+func _read_gear_keys() -> void:
+	var step := int(Input.is_action_just_pressed("gear_up")) - int(Input.is_action_just_pressed("gear_down"))
+	if step == 0:
+		return
+	mechanical = true
+	if reversing or shifting:
+		return
+	var wanted := clampi(current_gear + step, 1, gear_count)
+	if wanted == current_gear or (step < 0 and _gear_revs(current_speed, wanted) > OVERREV_ALLOWED):
+		return
+	current_gear = wanted
+	shifting = true
+	shift_timer = MECHANICAL_SHIFT_TIME
+
+
+## Engine revs at this speed in this gear, as a share of the maximum. The ratios are stretched
+## where needed so that top gear reaches the car's top speed.
+func _gear_revs(speed_kmh: float, gear: int) -> float:
+	var top_ratio: float = gear_ratios[mini(gear_count, gear_ratios.size()) - 1]
+	var stretch := maxf(1.0, top_speed_kmh * 1.05 * top_ratio * 35.0 / max_rpm)
+	return speed_kmh * float(gear_ratios[clampi(gear - 1, 0, gear_ratios.size() - 1)]) * 35.0 / stretch / max_rpm
+
+
+## Share of the engine's push that reaches the road in the gear you picked.
+func _gear_pull(speed_kmh: float) -> float:
+	if not mechanical or reversing:
+		return 1.0
+	var revs := _gear_revs(speed_kmh, current_gear)
+	if current_gear < gear_count and revs > 1.0 - LIMITER_FADE:
+		return clampf((1.0 - revs) / LIMITER_FADE, 0.0, 1.0)
+	if current_gear > 1 and revs < LUGGING_REVS:
+		return lerpf(LUGGING_PULL, 1.0, revs / LUGGING_REVS)
+	return 1.0
+
+
 func update_gears(speed_kmh: float) -> void:
+
+	if mechanical:
+		if not reversing and speed_kmh < 3.0:
+			current_gear = 1               # standing still: ready to pull away
+		current_gear = clampi(current_gear, 1, gear_count)
+		return
 
 	if shifting:
 		return
@@ -970,6 +1024,9 @@ func _physics_process(delta: float) -> void:
 		if RevPlayer and AudioServer.get_bus_index("Engine") != -1:
 			RevPlayer.bus = "Engine"
 		_setup_smoke()
+		if not is_ai:
+			mechanical = SpeedSettings.MECHANICAL
+			Global.mechanical = mechanical
 		if not is_ai and is_multiplayer_authority():
 			_setup_drift_smoke()
 			var horn: Node = preload("res://Cars/horn.gd").new()
@@ -1122,6 +1179,7 @@ func _physics_process(delta: float) -> void:
 					current_gear = -1
 				else:
 					current_gear = 1
+			_read_gear_keys()
 			# Holding brake at a standstill also reverses (R still works).
 			_handle_brake_to_reverse(delta)
 			if auto_reverse:
@@ -1560,7 +1618,12 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 		var gear_index: int = clamp(current_gear - 1, 0, gear_ratios.size() - 1)
 		var wheel_rpm: float = speed_kmh * gear_ratios[gear_index] * 35.0
-		rpm = lerp(rpm, wheel_rpm, delta * 4.0)
+		if mechanical:
+			var revs := _gear_revs(speed_kmh, current_gear)
+			wheel_rpm = revs * max_rpm
+			if accel > 0.1 and current_gear < gear_count and revs > 1.0 - LIMITER_FADE:
+				wheel_rpm = max_rpm * (0.95 + 0.05 * absf(sin(race_time_sec * 38.0)))    # bouncing off the limiter
+		rpm = lerp(rpm, wheel_rpm, minf(delta * (12.0 if mechanical else 4.0), 1.0))
 	rpm = clamp(rpm, idle_rpm, max_rpm)
 	update_gears(speed_kmh)
 	if fwd_wheelspin > 0.0:
@@ -2005,6 +2068,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		accel_ms *= 1.0 + AI_PUSH_ACCEL * ai_push
 		if shifting:
 			accel_ms *= 0.15
+		accel_ms *= _gear_pull(speed_kmh)
 		accel_ms *= 1.0 - WHEELSPIN_ACCEL_LOSS * wheelspin
 
 		# Apply acceleration directly
@@ -2106,6 +2170,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	if not is_ai and controls_enabled:
 			Global.speed = SpeedSettings.convert_speed(speed_kmh)
 			Global.gear = current_gear
+			Global.mechanical = mechanical
 			Global.speed_unit = SpeedSettings.get_unit_label()
 			Global.tachometer = rpm # Added digital tachometer tracking
 			Global.nitro_bottles = nitro_bottles
@@ -2164,6 +2229,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		# A head-on wall hit costs speed and bounces you off. It used to point
 		# the remaining speed straight forward, i.e. back into the wall.
 		var hit_v := Vector3(velocity.x, 0.0, velocity.z)
+		take_damage(maxf(-_hit_velocity.dot(wall_n), 0.0), global_position - wall_n * 0.6)
 		var along_wall := hit_v - wall_n * hit_v.dot(wall_n)
 		var after_hit := along_wall * WALL_HIT_SPEED_KEPT + wall_n * WALL_BOUNCE_SPEED
 		velocity.x = after_hit.x
@@ -2176,6 +2242,11 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	if touching_wall:
 		_slide_off_wall(wall_n, delta)
 
+	if wall_scrape and not wall_block:
+		_scrape_time += delta
+		if _scrape_time > 0.25:             # rubbing along a wall wears that side
+			_scrape_time = 0.0
+			take_damage(minf(Vector2(velocity.x, velocity.z).length() * 0.12, 5.0), global_position - wall_n * 0.3 - global_basis.z * randf_range(-0.6, 0.6), true)
 	was_wall_blocked = wall_block
 	was_wall_touching = touching_wall
 ## Turning (steering, spins, drift kicks) rotates the car directly, with no
@@ -2319,6 +2390,22 @@ func _handle_brake_to_reverse(delta: float) -> void:
 			current_gear = 1
 
 
+# --- Damage you can see: scuffed paint and a cracked windshield. The car drives the same. ---
+const CarDamage = preload("res://Cars/damage.gd")
+var damage: Node = null
+var _scrape_time := 0.0
+
+## speed: m/s lost in the hit. at: where it landed, in the world.
+func take_damage(speed: float, at: Vector3, scrape := false) -> void:
+	if speed < CarDamage.LEAST_HIT:
+		return
+	if damage == null:
+		damage = CarDamage.new()
+		damage.name = "Damage"
+		add_child(damage)
+	damage.hit(speed, at, scrape)
+
+
 func camera_shake(amount: float) -> void:
 	var cam := get_node_or_null("Camera3D")
 	if cam and cam.has_method("add_impact_shake"):
@@ -2389,6 +2476,8 @@ func _trade_blows(other: CarController, col: KinematicCollision3D, delta: float)
 		var closing := maxf((_hit_velocity - other._hit_velocity).dot(into), SHOVE_LEAN)
 		var share := _hit_share(other)
 		var at := col.get_position()
+		take_damage(closing * (1.0 - share) * 1.6, at)
+		other.take_damage(closing * share * 1.6, at)
 		var other_forward := -other.global_basis.z
 		if absf(into.dot(other_forward)) > 0.7:
 			# Nose to tail (or head-on): the car in front is pushed along the road ...
@@ -2485,6 +2574,7 @@ func _knock_traffic(before: Vector3) -> void:
 		velocity.x = after.x
 		velocity.z = after.z
 		camera_shake(clampf((1.0 - kept) * square + 0.15, 0.15, 0.8))
+		take_damage(before.length() * (1.0 - share) * square * 1.6, col.get_position())
 		if not is_ai and CrashPlayer and not CrashPlayer.playing:
 			CrashPlayer.play()
 

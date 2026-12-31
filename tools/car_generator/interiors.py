@@ -24,51 +24,52 @@ WALNUT, MAPLE, ALU, CARBON, PIANO, STEEL = "5a3218", "93622f", "a9adb1", "1e2023
 #   dash: modern, luxury, sport, classic, truck, race      wheel: spokes, rim colour       dials: twin, trio, wide, five, single, digital
 #   vents: round, rect      shift: stick, auto, gate, column, paddle       seat: comfort, bucket, race, bench      rear: back seats
 STYLE = {
- "Colossus Titan Max":    ("truck", CHAR, GREY, TAN, STEEL, dict(wheel=3, dials="five", tunnel=.62, shift="auto", screen=False, span="none", grab=True)),
- "Colossus Behemoth":     ("truck", BLACK, GREY, BEIGE, ALU, dict(wheel=4, dials="twin", vents="round", shift="auto", grab=True, span="stack")),
- "Strandberg Haymaker":   ("modern", CHAR, BEIGE, BEIGE, WALNUT, dict(wheel=4, dials="twin", shift="auto", span="stack")),
- "Mir Cars Nightwolf":    ("truck", GREY, GREY, LGREY, CHAR, dict(wheel=4, dials="wide", screen=False, shift="auto", grab=True, span="none", low_range=True)),
- "Schroder Adventurer":   ("luxury", BLACK, TAN, TAN, WALNUT, dict(wheel=4, dials="twin", shift="auto", grab=True, low_range=True)),
- "Brutus Widowmaker":     ("classic", BLACK, BLACK, BLACK, ALU, dict(wheel=3, rim=WALNUT, dials="five", console=True, screen=False)),
- "Mir Cars Hutch":        ("classic", BLACK, RED, RED, PIANO, dict(wheel=2, shift="stick", seat="bench", dials="trio", span="full")),
- "Eisenach Margay":       ("sport", BLACK, CHAR, GREY, BLACK, dict(wheel=3, dials="twin", red=True, screen=False, stitch="b5342a", cant=True, span="none")),
- "Berkshire Classico":    ("classic", BLACK, BROWN, BROWN, ALU, dict(wheel=3, rim=WALNUT, dials="twin", row=4, rear=False, console=True, switches=True, screen=False)),
- "Schroder Compaque":     ("sport", BLACK, BLACK, "5b6068", ALU, dict(wheel=3, red=True, dials="five", span="stack", screen=False)),
- "Schroder Atrix Q32":    ("sport", BLACK, "7a3f22", "7a3f22", ALU, dict(wheel=3, dials="twin", vents="round", seat="bucket", rear=False, screen=False, span="stack")),
- "Strandberg Fastback":   ("modern", BLACK, NAVY, NAVY, CARBON, dict(wheel=3, dials="trio", upright=True, lit="3fae5a", screen=False, cant=True, key=True, span="stack")),
- "Kronstadt Kompressor":  ("luxury", CHAR, GREY, GREY, MAPLE, dict(wheel=4, dials="trio", screen=False, shift="auto", span="stack")),
- "Schroder Compaque Turbodiesel": ("modern", BLACK, CHAR, CHAR, ALU, dict(wheel=3, dials="twin", lit="4f7fd6", vents="round", span="stack")),
- "Brutus Miami":          ("luxury", BROWN, CREAM, CREAM, WALNUT, dict(wheel=4, dials="wide", shift="auto", screen=False)),
- "Zenith Centerback":     ("modern", CHAR, BEIGE, BEIGE, "8d8f86", dict(wheel=3, dials="trio", face="d9dad6", screen=False, span="stack")),
- "Kuro Vault":            ("luxury", CHAR, BEIGE, BEIGE, WALNUT, dict(wheel=4, dials="trio", shift="auto", screen=False, face="101418")),
- "Zenith Diplomat":       ("luxury", BLACK, LGREY, LGREY, MAPLE, dict(wheel=4, dials="trio", shift="auto", clock=True, screen=False)),
- "Brutus Hustler":        ("luxury", CHAR, TAN, TAN, WALNUT, dict(wheel=4, dials="twin", shift="auto")),
- "Hoshi Orion":           ("sport", BLACK, BLACK, CHAR, ALU, dict(wheel=3, dials="trio", lit="c8372c", seat="bucket", span="stack")),
- "Zenith Trumpet":        ("sport", BLACK, WINE, WINE, ALU, dict(wheel=3, dials="twin", clock=True, lit="d9742b", shift="auto", span="stack")),
- "Mir Cars Sunstrike":    ("modern", BLACK, RED, RED, ALU, dict(wheel=3, dials="trio", face="8e1a1e", vents="round", seat="bucket", span="stack", screen=False)),
- "Zenith Horizon":        ("sport", BLACK, BLACK, "a2502a", ALU, dict(wheel=3, dials="trio", seat="bucket", rear=False, lit="d9742b", screen=False, row=3, span="stack")),
- "Strandberg Brick":      ("modern", CHAR, CHAR, BLACK, WALNUT, dict(wheel=4, dials="trio", upright=True, screen=False, seat="bucket", cant=True, span="stack")),
- "Brutus Pillager":       ("modern", BLACK, BLACK, CHAR, PIANO, dict(wheel=4, dials="single", screen=True, shift="auto", lit="59b4d6", span="stack")),
- "Brutus Haymaker":       ("truck", BLACK, CHAR, CHAR, ALU, dict(wheel=3, dials="five", face="dfe0dc", seat="bucket", rear=False, start=True, screen=False, span="stack", tall=True)),
- "Eisenach Lynx":         ("luxury", BLACK, "7d2b22", "7d2b22", PIANO, dict(wheel=3, dials="twin", shift="auto", hood_screen=True)),
- "Kestrel Seabird":       ("race", BLACK, CHAR, RED, ALU, dict(wheel=3, rim="2b2b2d", dials="twin", cage=False, shift="stick", seat="race", harness=None)),
- "Kuro Serenity":         ("luxury", CHAR, CREAM, CREAM, MAPLE, dict(wheel=4, dials="trio", shift="auto", screen=False, cant=True, span="stack")),
- "Kestrel Speedster":     ("classic", GREEN, TAN, TAN, WALNUT, dict(wheel=3, rim=WALNUT, dials="twin", centre=True, row=3, rear=False, console=True, screen=False)),
- "Berkshire Blunt":       ("luxury", BLACK, BLACK, WINE, ALU, dict(wheel=4, dials="trio", shift="auto", seat="bucket")),
- "Berkshire Panther":     ("luxury", BROWN, CREAM, CREAM, WALNUT, dict(wheel=4, rim=WALNUT, dials="trio", row=3, shift="auto", full_wood=True, screen=False)),
- "Kronstadt Pillager":    ("luxury", BLACK, BLACK, LGREY, CARBON, dict(wheel=4, dials="trio", shift="auto", clock=True, seat="bucket")),
- "Berkshire L6-S":        ("luxury", GREEN, TAN, TAN, WALNUT, dict(wheel=3, dials="five", shift="stick", screen=False, start=True)),
- "Bartoli Cruiser":       ("luxury", NAVY, "b9854f", "b9854f", WALNUT, dict(wheel=3, dials="twin", clock=True, shift="paddle", vents="round")),
- "Kestrel Battleaxe":     ("race", BLACK, "3a3140", "4b3b66", ALU, dict(wheel=3, dials="single", pods=2, cage=True, seat="race", harness="b0262b", flow=True)),
- "Brutus Swinger":        ("modern", CHAR, GREY, GREY, BLACK, dict(wheel=4, dials="five", vents="round", screen=False, seat="bucket", span="none")),
- "Brutus Supreme":        ("sport", BLACK, CHAR, "6d6f72", ALU, dict(wheel=4, dials="five", face="e2e3df", vents="round", seat="bucket", screen=False, span="stack")),
- "Brutus R-1Z":           ("sport", BLACK, BLACK, RED, CARBON, dict(wheel=3, dials="five", seat="bucket", rear=False, hud=True, span="stack")),
- "Linetti Shepherd":      ("sport", BLACK, BLACK, "c4641f", ALU, dict(wheel=3, flat=True, dials="five", vents="round", shift="gate", seat="bucket", rear=False, switches=True, row=3, span="none")),
- "Linetti Firestorm":     ("sport", BLACK, "c9a227", "c9a227", CARBON, dict(wheel=3, dials="five", big_box=True, shift="gate", seat="bucket", rear=False, screen=False, row=2, span="none")),
- "Mir Cars Raptor":       ("race", BLACK, CHAR, TAN, CARBON, dict(wheel=3, flat=True, dials="twin", row=3, cage=False, seat="race", harness=None, drive="L", screen=True)),
- "Bartoli Track Cruiser": ("race", BLACK, "1d3a66", "1d3a66", CARBON, dict(wheel=3, flat=True, dials="single", clock=True, shift="paddle", seat="race", harness="1d4fa8", start=True)),
- "Mir Cars Athletic C70": ("classic", CARBON, "7a2320", "7a2320", ALU, dict(wheel=3, rim=WALNUT, dials="twin", row=4, vents="round", rear=False, seat="race", harness="7a2320", switches=True, console=True, pods=1)),
- "Kronstadt LeMans":      ("race", BLACK, CHAR, CHAR, CARBON, dict(wheel=3, flat=True, dials="digital", cage=True, shift="paddle", seat="race", harness="b9bcc0", switches=True)),
+ # seats = how many the real car has: 2, 4 (two single rear seats), 5 (rear bench) or 7 (bench and a third row)
+ "Colossus Titan Max":    ("truck", CHAR, GREY, TAN, STEEL, dict(seats=4, wheel=3, dials="five", tunnel=.62, shift="auto", low_range=True, screen=False, span="none", grab=True, rivets=True)),
+ "Colossus Behemoth":     ("truck", BLACK, GREY, BEIGE, ALU, dict(seats=5, wheel=4, dials="twin", vents="round", shift="auto", grab=True, grabs=True, span="stack", screen=False)),
+ "Strandberg Haymaker":   ("modern", CHAR, BEIGE, BEIGE, WALNUT, dict(seats=7, wheel=4, dials="twin", shift="auto", span="stack", vvents=True)),
+ "Mir Cars Nightwolf":    ("truck", GREY, GREY, LGREY, CHAR, dict(seats=7, wheel=4, dials="wide", shift="stick", grab=True, span="none", low_range=True, screen=False, lcd="4fd0b0")),
+ "Schroder Adventurer":   ("luxury", BLACK, TAN, TAN, WALNUT, dict(seats=5, wheel=4, dials="twin", shift="auto", grab=True, grabs=True, vvents=True, low_range=True)),
+ "Brutus Widowmaker":     ("classic", BLACK, BLACK, BLACK, ALU, dict(seats=4, wheel=3, rim=WALNUT, drilled=True, dials="five", console=True, console_row=2, hoop=True, screen=False)),
+ "Mir Cars Hutch":        ("classic", BLACK, "1b1b1d", "1b1b1d", PIANO, dict(seats=5, wheel=3, drilled=True, dials="wide", row=2, shift="stick", tall=True, console=True, screen=False, insert="2b2b2e")),
+ "Eisenach Margay":       ("sport", BLACK, CHAR, GREY, BLACK, dict(seats=4, wheel=3, dials="twin", red=True, screen=False, stitch="b5342a", cant=True, span="none", lit="d9742b", seat="bucket", insert="3a3d44")),
+ "Berkshire Classico":    ("classic", BLACK, "6b3a20", "6b3a20", "26282b", dict(seats=4, wheel=3, drilled=True, dials="twin", row=4, console=True, switches=True, screen=False)),
+ "Schroder Compaque":     ("sport", BLACK, BLACK, "5b6068", ALU, dict(seats=5, wheel=3, dials="five", red=True, lit="d0402c", span="stack", seat="bucket", insert="2a2c30", screen=False)),
+ "Schroder Atrix Q32":    ("sport", BLACK, "7a3f22", "7a3f22", ALU, dict(seats=2, wheel=3, dials="twin", vents="round", seat="bucket", lit="d0402c", grabs=True, screen=False, span="stack")),
+ "Strandberg Fastback":   ("modern", BLACK, NAVY, NAVY, CARBON, dict(seats=5, wheel=3, dials="trio", upright=True, lit="3fae5a", screen=False, cant=True, key=True, span="full", lcd="3fae5a", insert="1c1d20")),
+ "Kronstadt Kompressor":  ("luxury", CHAR, GREY, GREY, MAPLE, dict(seats=5, wheel=4, dials="trio", screen=False, shift="jgate", span="stack")),
+ "Schroder Compaque Turbodiesel": ("modern", BLACK, CHAR, CHAR, ALU, dict(seats=5, wheel=3, dials="twin", lit="4f7fd6", screen=False, span="stack", insert="4a4d55")),
+ "Brutus Miami":          ("luxury", BROWN, CREAM, CREAM, WALNUT, dict(seats=5, wheel=4, dials="wide", shift="auto", screen=False, full_wood=True, lcd="4fd0b0")),
+ "Zenith Centerback":     ("modern", CHAR, BEIGE, BEIGE, "8d8f86", dict(seats=5, wheel=3, dials="trio", face="d9dad6", screen=False, span="stack")),
+ "Kuro Vault":            ("luxury", CHAR, BEIGE, BEIGE, WALNUT, dict(seats=5, wheel=4, dials="trio", shift="auto", screen=False, face="101418", full_wood=True)),
+ "Zenith Diplomat":       ("luxury", BLACK, LGREY, LGREY, MAPLE, dict(seats=5, wheel=4, dials="trio", shift="auto", clock=True, screen=False)),
+ "Brutus Hustler":        ("luxury", CHAR, TAN, TAN, WALNUT, dict(seats=5, wheel=4, dials="twin", shift="auto", screen=False)),
+ "Hoshi Orion":           ("sport", BLACK, BLACK, CHAR, ALU, dict(seats=5, wheel=3, dials="trio", lit="c8372c", seat="bucket", span="stack", screen=False, insert="1b1c1f")),
+ "Zenith Trumpet":        ("sport", BLACK, "a99a7e", "a99a7e", ALU, dict(seats=5, wheel=3, dials="twin", clock=True, lit="d9742b", shift="auto", span="full")),
+ "Mir Cars Sunstrike":    ("modern", BLACK, RED, RED, ALU, dict(seats=4, wheel=3, dials="trio", face="8e1a1e", vents="round", seat="bucket", screen=False, span="stack")),
+ "Zenith Horizon":        ("sport", BLACK, BLACK, "a2502a", ALU, dict(seats=2, wheel=3, dials="trio", row=3, seat="bucket", lit="d9742b", screen=False, span="stack", brace=True)),
+ "Strandberg Brick":      ("modern", CHAR, CHAR, BLACK, WALNUT, dict(seats=5, wheel=4, dials="trio", upright=True, shift="auto", screen=False, seat="bucket", cant=True, span="stack", insert="55585c")),
+ "Brutus Pillager":       ("modern", BLACK, BLACK, CHAR, PIANO, dict(seats=5, wheel=4, dials="single", screen=True, shift="auto", lit="59b4d6", span="stack")),
+ "Brutus Haymaker":       ("truck", BLACK, CHAR, CHAR, ALU, dict(seats=5, wheel=3, dials="five", face="dfe0dc", seat="bucket", start=True, shift="auto", screen=False, span="stack", insert="55575b")),
+ "Eisenach Lynx":         ("luxury", BLACK, "7d2b22", "7d2b22", PIANO, dict(seats=4, wheel=3, dials="twin", shift="auto", hood_screen=True)),
+ "Kestrel Seabird":       ("race", BLACK, CHAR, RED, ALU, dict(seats=2, wheel=3, rim="2b2b2d", dials="twin", sill=True, shift="stick", seat="race")),
+ "Kuro Serenity":         ("luxury", CHAR, CREAM, CREAM, MAPLE, dict(seats=4, wheel=4, dials="trio", shift="auto", screen=False, cant=True, span="stack")),
+ "Kestrel Speedster":     ("classic", GREEN, TAN, TAN, WALNUT, dict(seats=2, wheel=3, rim=WALNUT, drilled=True, dials="twin", centre=True, row=3, console=True, screen=False)),
+ "Berkshire Blunt":       ("luxury", CHAR, "d3c6a4", "d3c6a4", WALNUT, dict(seats=5, wheel=4, dials="trio", shift="jgate", seat="bucket", full_wood=True, arch=True, lit="8fd6bd", lcd="8fd6bd", stitch="3a3020", insert="c4b48d", door_wood=True)),
+ "Berkshire Panther":     ("luxury", BROWN, CREAM, CREAM, WALNUT, dict(seats=4, wheel=4, rim=WALNUT, dials="trio", row=3, shift="jgate", full_wood=True, screen=False, lit="8fd6bd", door_wood=True)),
+ "Kronstadt Pillager":    ("luxury", BLACK, BLACK, LGREY, WALNUT, dict(seats=4, wheel=4, dials="trio", shift="auto", clock=True, seat="bucket", rear_console=True)),
+ "Berkshire L6-S":        ("luxury", GREEN, TAN, TAN, WALNUT, dict(seats=4, wheel=3, rim=WALNUT, dials="five", row=2, clock=True, shift="stick", screen=False, door_wood=True)),
+ "Bartoli Cruiser":       ("luxury", NAVY, "b9854f", "b9854f", WALNUT, dict(seats=4, wheel=3, dials="twin", clock=True, shift="paddle", vents="round", insert="a87443")),
+ "Kestrel Battleaxe":     ("race", BLACK, "3a3140", "4b3b66", ALU, dict(seats=2, wheel=3, dials="single", pods=2, cage=True, seat="race", harness="b0262b")),
+ "Brutus Swinger":        ("modern", CHAR, GREY, GREY, BLACK, dict(seats=4, wheel=4, dials="five", vents="round", screen=False, seat="bucket", span="none")),
+ "Brutus Supreme":        ("sport", BLACK, CHAR, "6d6f72", ALU, dict(seats=4, wheel=4, dials="five", face="e2e3df", vents="round", seat="bucket", screen=False, span="stack", insert="34363a")),
+ "Brutus R-1Z":           ("sport", BLACK, BLACK, RED, CARBON, dict(seats=2, wheel=3, dials="five", seat="bucket", hud=True, span="stack", insert="1b1b1d")),
+ "Linetti Shepherd":      ("sport", BLACK, BLACK, "c4641f", ALU, dict(seats=2, wheel=3, flat=True, dials="five", vents="round", shift="gate", seat="bucket", switches=True, row=3, span="none")),
+ "Linetti Firestorm":     ("sport", BLACK, "c9a227", "c9a227", CARBON, dict(seats=2, wheel=3, dials="five", big_box=True, shift="gate", seat="bucket", screen=False, row=2, span="none")),
+ "Mir Cars Raptor":       ("race", BLACK, CHAR, TAN, CARBON, dict(seats=2, wheel=3, flat=True, dials="twin", row=3, seat="race", tunnel=.30)),
+ "Bartoli Track Cruiser": ("race", BLACK, "1d3a66", "1d3a66", CARBON, dict(seats=2, wheel=3, flat=True, dials="single", clock=True, shift="paddle", seat="race", harness="1d4fa8", start=True)),
+ "Mir Cars Athletic C70": ("classic", CARBON, "7a2320", "7a2320", ALU, dict(seats=2, wheel=3, rim=WALNUT, drilled=True, dials="twin", row=4, vents="round", seat="race", harness="7a2320", switches=True, console=True, pods=1, screen=False)),
+ "Kronstadt LeMans":      ("race", BLACK, CHAR, CHAR, CARBON, dict(seats=2, wheel=3, flat=True, dials="digital", cage=True, shift="paddle", seat="race", harness="b9bcc0", switches=True)),
 }
 
 mat = lambda h: "mat:" + h
@@ -150,7 +151,7 @@ class Cabin:
                 pts = [(xo, yo + .004 * m), (xi, yi + .012 * m), (xi - .012 * m, yi - .03 * m), (xi - .015 * m, yi - .24 * h), (xi - .02 * m, yi - .34 * h), (xi - .035 * m, yi - .62 * h), (xi - .02 * m, self.floor)]
                 ring = [np.array([sd * x, y, u]) for x, y in pts]
                 if prev is not None:
-                    tags = [self.up, self.up, self.low, self.trim if self.dash != "race" else self.low, self.low, self.low_dark]
+                    tags = [self.up, self.up, self.low, self.trim if (self.dash != "race" and self.o.get('door_wood', self.dash != 'sport' or self.trim_hex == ALU)) else self.low, self.low, self.low_dark]
                     for i, t in enumerate(tags): self.q(prev[i], prev[i + 1], ring[i + 1], ring[i], t, 110 + i, to=(0, yi - .1 * m, u))
                 prev = ring
             # armrest, pull, release handle, window crank or switches, speaker
@@ -213,6 +214,8 @@ class Cabin:
         for s in (-1, 1):                                      # demister slots and a speaker at each end of the dash top
             self.bx(s * .45 * w, y1 + .002 * m, fu - .13 * m, .42 * w, .004 * m, .018 * m, mat("0b0b0c"), 237)
             for k in range(5): self.bx(s * .86 * w, y1 + .002 * m, fu - .07 * m - k * .012 * m, .07 * m, .003 * m, .004 * m, mat("0b0b0c"), 238)
+        if o.get("rivets"):
+            for i in range(15): self.bx((i / 7 - 1) * .92 * w, y1 - (lip + .012) * m, fu + .003 * m, .009 * m, .009 * m, .005 * m, col(LGREY), 239)
         if o.get("grab"):
             beam(self.mb, (px - .15 * m, self.trim_y, fu + .055 * m), (px + .15 * m, self.trim_y, fu + .055 * m), .026 * m, .026 * m, mat(BLACK), 239)
             for s in (-1, 1): beam(self.mb, (px + s * .15 * m, self.trim_y, fu + .06 * m), (px + s * .15 * m, self.trim_y, fu - .01 * m), .026 * m, .026 * m, mat(BLACK), 239)
@@ -230,10 +233,7 @@ class Cabin:
             t = "lit:c62a22" if (kind == "tach" and i > n - 3) else ink; w, r0 = r * (.035 if big else .022), r * (.74 if big else .82)
             p = c + Z * .002 * m
             self.mb.quad(p + d * r0 - s * w, p + d * r * .93 - s * w, p + d * r * .93 + s * w, p + d * r0 + s * w, t, 242)
-        if kind in ("speed", "tach"): self.needles.append((kind, c + Z * .004 * m, X, Y, Z, r))
-        else:
-            a = math.radians(225 - 270 * {"fuel": .72, "temp": .5}.get(kind, .4)); d = X * math.cos(a) + Y * math.sin(a); s = np.cross(Z, d); p = c + Z * .004 * m
-            self.mb.quad(p - d * r * .15 - s * r * .05, p + d * r * .75 - s * r * .02, p + d * r * .75 + s * r * .02, p - d * r * .15 + s * r * .05, "lit:d0402c", 243)
+        self.needles.append((kind, c + Z * .004 * m, X, Y, Z, r))
         self.disc(c, r * .11, mat("0b0b0c"), X, Y, 244, 8, .005 * m)
 
     def cluster(self):
@@ -272,8 +272,7 @@ class Cabin:
         else:                                                      # digital: a lit screen, shift lights above it
             self.bx(cx, c[1], c[2] + .006 * m, .21 * m, .085 * m, .010 * m, col(PIANO), 256)
             f = c[2] + .0125 * m
-            for i in range(10): self.bx(cx + (i - 4.5) * .019 * m, c[1] + .031 * m, f, .013 * m, .009 * m, .003 * m, "lit:" + ("2fbf4a" if i < 5 else "e8b21a" if i < 8 else "d02a22"), 257)
-            for x, w, y2, hx in ((-.055, .07, 0, "cfe6ff"), (.045, .08, 0, "cfe6ff"), (-.06, .05, -.026, "4f8f5a"), (.0, .04, -.026, "4f8f5a"), (.06, .05, -.026, "b89a2a")): self.bx(cx + x * m, c[1] + y2 * m, f, w * m, .016 * m, .003 * m, "lit:" + hx, 258)
+            self.display = frame(X, Y, Z, np.array([cx, c[1], f + .002 * m]))
             G(0, -.075, .022, "tach")
         # extra dials along the dash, in pods on top, a clock
         for i in range(o.get("row", 0)):
@@ -315,16 +314,34 @@ class Cabin:
         if o.get("switches"):
             for i in range(6): p = (-.055 + i * .022) * m; self.bx(p, self.trim_y - .035 * m - (.02 * m if race else 0), fu + .010 * m, .006 * m, .022 * m, .020 * m, col(ALU), 320 + i % 3)
         if o.get("start"): p = np.array([-self.side * .09 * m, self.trim_y - .03 * m, fu + .012 * m]); self.disc(p, .018 * m, "lit:b3221d", np.array([1., 0, 0]), np.array([0, 1., 0]), 324, 14, .004 * m); torus_ring(self.mb, p, (0, 0, 1), .020 * m, .004 * m, col(ALU), 325, 14, 4)
-        # gear lever
-        su = fu + .30 * m; kind = o.get("shift", "stick"); kx = 0
-        if kind in ("stick", "gate"):
+        if o.get("arch"):                                       # stack rises into the dash in a soft curve, veneered like the rest
+            n = 12; y0a = self.trim_y - self.trim_h * .5 - .014 * m; ua = fu + .058 * m; c0 = np.array([0, y0a, ua]); P = lambda a, k=1.0: c0 + np.array([math.cos(a) * .125 * m * k, math.sin(a) * .060 * m * k, -.012 * m * math.sin(a)])
+            for i in range(n):
+                a, b = math.pi * i / n, math.pi * (i + 1) / n
+                self.q(c0, P(a), P(b), c0, self.trim, 317); self.q(P(a), P(b), P(b) - (0, 0, .05 * m), P(a) - (0, 0, .05 * m), self.trim, 318, to=np.array([0, 99, ua])); beam(self.mb, P(a, 1.02) + (0, 0, .002 * m), P(b, 1.02) + (0, 0, .002 * m), .005 * m, .005 * m, col(ALU), 319)
+            self.bx(0, y0a + .020 * m, ua + .002 * m, .11 * m, .032 * m, .010 * m, mat("0b0b0c"), 319)
+            for q in (-.6, 0, .6): self.bx(0, y0a + (.020 + q * .014) * m, ua + .008 * m, .10 * m, .003 * m, .004 * m, mat(GREY), 319)
+        if o.get("lcd"): self.bx(0, self.dash_y - .018 * m, fu + .004 * m, .085 * m, .024 * m, .006 * m, col(PIANO), 326); self.bx(0, self.dash_y - .018 * m, fu + .0075 * m, .055 * m, .010 * m, .002 * m, "lit:" + o["lcd"], 327)
+        if o.get("vvents"):
+            for s in (-1, 1):
+                self.bx(s * .155 * m, self.trim_y - .085 * m, fu + .045 * m, .045 * m, .13 * m, .035 * m, mat("0b0b0c"), 328)
+                for k in range(4): self.bx(s * (.155 + (k - 1.5) * .010) * m, self.trim_y - .085 * m, fu + .064 * m, .003 * m, .12 * m, .004 * m, mat(GREY), 329)
+        if o.get("grabs"):
+            for s in (-1, 1): beam(self.mb, (s * tw * .56, top + .02 * m, fu + .30 * m), (s * tw * .56, self.trim_y - self.trim_h * .5 - .05 * m, fu + .09 * m), .022 * m, .028 * m, self.trim if self.dash == "sport" else mat(BLACK), 321)
+        for i in range(o.get("console_row", 0)): self.gauge(np.array([(i - .5) * .085 * m, top + .085 * m, fu + .135 * m]), .034 * m, ("oil", "volt")[i % 2], np.array([0, .94, -.34]), np.array([0, .34, .94]))
+        # gear lever: a manual's is its own mesh, so it can move through the gate
+        su = fu + .30 * m; kind = o.get("shift", "stick"); self.manual = kind in ("stick", "gate"); self.lever = MB(); self.lever_c = np.array([0, top + .004 * m, su]); self.knob = 0.0
+        if self.manual:
             if kind == "gate":
                 self.bx(0, top + .008 * m, su, .085 * m, .006 * m, .095 * m, col(ALU), 330)
                 for x in (-.022, 0, .022): self.bx(x * m, top + .012 * m, su, .007 * m, .002 * m, .075 * m, mat("050506"), 331)
                 self.bx(0, top + .012 * m, su, .050 * m, .002 * m, .007 * m, mat("050506"), 332)
-            else: ellipsoid(self.mb, (0, top + .008 * m, su), .045 * m, .035 * m, .055 * m, mat(BLACK), 333, 10, 6)
-            tall = .24 if o.get("tall") else .15 if self.dash in ("truck", "classic") else .115
-            beam(self.mb, (0, top, su), (.012 * m, top + tall * m, su + .02 * m), .010 * m, .010 * m, col(ALU), 334); ellipsoid(self.mb, (.012 * m, top + (tall + .014) * m, su + .021 * m), .022 * m, .024 * m, .022 * m, col(self.o.get("rim", ALU) if self.dash in ("sport", "race", "classic") else BLACK), 335, 10, 8)
+            else: ellipsoid(self.lever, (0, .004 * m, 0), .045 * m, .040 * m, .055 * m, mat(BLACK), 333, 10, 6)
+            tall = (.21 if o.get("tall") else .17 if self.dash in ("truck", "classic") else .135) * m; self.knob = tall + .012 * m
+            beam(self.lever, (0, 0, 0), (0, tall, 0), .011 * m, .011 * m, col(ALU), 334); ellipsoid(self.lever, (0, self.knob, 0), .023 * m, .025 * m, .023 * m, col(WALNUT if o.get("rim") == WALNUT else ALU if self.dash in ("sport", "race") else BLACK), 335, 10, 8)
+        elif kind == "jgate":                                   # automatic with a stepped, open selector slot
+            self.bx(0, top + .006 * m, su, .105 * m, .010 * m, .17 * m, self.trim, 336); self.bx(.016 * m, top + .012 * m, su, .010 * m, .002 * m, .13 * m, mat("050506"), 337); self.bx(-.018 * m, top + .012 * m, su + .02 * m, .010 * m, .002 * m, .075 * m, mat("050506"), 337); self.bx(0, top + .012 * m, su + .060 * m, .040 * m, .002 * m, .010 * m, mat("050506"), 337)
+            beam(self.mb, (.016 * m, top, su + .02 * m), (.016 * m, top + .085 * m, su + .02 * m), .010 * m, .010 * m, col(ALU), 338); ellipsoid(self.mb, (.016 * m, top + .095 * m, su + .02 * m), .022 * m, .024 * m, .028 * m, col(BLACK if self.trim_hex != WALNUT else WALNUT), 338, 10, 8)
         elif kind == "auto":
             self.bx(0, top + .006 * m, su, .085 * m, .010 * m, .16 * m, col(PIANO), 336); beam(self.mb, (0, top, su), (0, top + .085 * m, su - .012 * m), .014 * m, .018 * m, col(ALU), 337); self.bx(0, top + .10 * m, su - .014 * m, .045 * m, .040 * m, .055 * m, self.up, 338)
         else:
@@ -336,7 +353,7 @@ class Cabin:
         if not race and self.dash != "classic": self.bx(0, top + .06 * m, back - .10 * m, tw * .72, .10 * m, .26 * m, self.low, 350)
 
     # ---- seats
-    def seat(self, x, u, kind, w=.50):
+    def seat(self, x, u, kind, w=.50, depth=.48):
         """u = where the back meets the cushion"""
         m, t = self.m, self.seat_col; sew = mat(shade(self.seat_hex, .72)); yc = self.floor + (.30 if self.p["k"] < .5 else .36) * m
         yc = min(yc, self.eye_y - .72 * m) if self.eye_y - .72 * m > self.floor + .08 * m else self.floor + .03 * m
@@ -345,12 +362,14 @@ class Cabin:
             p0, p1 = np.array([x, *p0]), np.array([x, *p1]); d = p1 - p0; d /= np.linalg.norm(d); n = np.array([0, d[2], -d[1]]) if d[1] < .5 else np.array([0, -d[2], d[1]]); n = -n if d[1] >= .5 else n
             X = np.array([1., 0, 0]); A = [p0 - X * wa / 2, p0 + X * wa / 2, p1 + X * wb / 2, p1 - X * wb / 2]; B = [a - n * th for a in A]; mid = sum(A + B) / 8
             for f in ((A[0], A[1], A[2], A[3]), (B[0], B[1], B[2], B[3]), (A[0], A[1], B[1], B[0]), (A[1], A[2], B[2], B[1]), (A[2], A[3], B[3], B[2]), (A[3], A[0], B[0], B[3])): self.q(*f, tag, isl, to=mid + 40 * (sum(f) / 4 - mid))
-        slab((yc, u), (yc + .05 * m, u - .48 * m), W, W * .92, (.13 if yc - self.floor > .1 * m else .07) * m, t, 360)
+        slab((yc, u), (yc + .05 * m, u - depth * m), W, W * .92, (.13 if yc - self.floor > .1 * m else .07) * m, t, 360)
         slab((yc - .02 * m, u - .02 * m), (top, u + .13 * m), W, W * (.80 if kind != "race" else .62), .11 * m if kind != "race" else .06 * m, t, 366)
+        if self.o.get("insert"):                                # contrasting middle panel
+            ins = mat(self.o["insert"]); slab((yc + .012 * m, u - .02 * m), (yc + .058 * m, u - (depth - .05) * m), W * .56, W * .54, .02 * m, ins, 392); slab((yc + .02 * m, u - .032 * m), (top - .03 * m, u + .112 * m), W * .54, W * .44, .02 * m, ins, 398)
         for i in (-1, 0, 1): self.bx(x + i * W * .17, .5 * (yc + top), u + .040 * m, .006 * m, (top - yc) * .55, .006 * m, sew, 372)
         if kind in ("bucket", "race"):
             for sx in (-1, 1): beam(self.mb, (x + sx * W * .46, yc + .04 * m, u - .03 * m), (x + sx * W * .40, yc + .42 * m, u + .05 * m), .07 * m, .09 * m, t if kind == "bucket" else col(CARBON), 374); beam(self.mb, (x + sx * W * .46, yc + .03 * m, u - .04 * m), (x + sx * W * .44, yc + .07 * m, u - .42 * m), .07 * m, .07 * m, t if kind == "bucket" else col(CARBON), 380)
-        if self.side * x > 0 or w > 1: return              # the driver's own headrest would sit in front of the camera
+        if kind != "low" and self.side * x > 0: return              # the driver's own headrest would sit in front of the camera
         if kind == "race":
             for sx in (-1, 1): self.bx(x + sx * W * .22, top + .02 * m, u + .06 * m, .06 * m, .012 * m, .09 * m, mat("050506"), 386)
             if self.o.get("harness"):
@@ -359,16 +378,33 @@ class Cabin:
 
     def seats(self):
         m, o = self.m, self.o; kind = o.get("seat", "comfort"); u = self.eye_u + .13 * m
-        if kind == "bench": self.seat(0, u, "comfort", 1.24)
-        else:
-            for s in (-1, 1): self.seat(s * abs(self.eye_x), u, kind)
-        w = self.inner(min(self.eye_u + .5 * m, self.bw - .02 * m))[0][0]; ru = min(self.car.ur + .10 * m, self.bw - .30 * m); shelf_y = lambda uu: self.car.top(uu) + .006 * m
-        rear = o.get("rear", True) and ru - u > .52 * m
-        if rear:
-            keep, self.eye_y = self.eye_y, self.eye_y - .06 * m
-            self.seat(0, ru, "low", 2 * w / m * .90)
-            for s in (-1, 1): self.bx(s * .30 * m, min(self.eye_y - .06 * m, self.belt + .10 * m), ru + .16 * m, .22 * m, .10 * m, .06 * m, self.seat_col, 400)
-            self.eye_y = keep
+        for s in (-1, 1): self.seat(s * abs(self.eye_x), u, kind)
+        n = o["seats"]; w = self.inner(min(self.eye_u + .5 * m, self.bw - .02 * m))[0][0]; shelf_y = lambda uu: self.car.top(uu) + .006 * m
+        ru = min(self.car.ur + .10 * m, self.bw - .26 * m); rear = n > 2; self.count = 2; rests = self.dash != "classic"
+        if rear and ru - u < .36 * m: ru = min(u + .36 * m, self.bw - .16 * m)
+        if n == 7: ru = min(ru, u + .95 * m)
+        def row(ru, n, front):
+            keep, self.eye_y = self.eye_y, self.eye_y - .06 * m; depth = min(.48, max((ru - front) / m - .13, .20)); wr = self.inner(min(ru, self.bw - .02 * m))[0][0]; hy = max(min(self.eye_y - .03 * m, self.belt + .12 * m), self.eye_y - .07 * m)
+            if n == 3:
+                self.seat(0, ru, "low", 2 * wr / m * .90, depth); xs = (-.58, 0, .58)
+                for s in (-1, 1): self.bx(s * wr * .30, hy - .22 * m, ru + .03 * m, .010 * m, .30 * m, .010 * m, mat(shade(self.seat_hex, .6)), 401)         # three places
+            else:
+                sw = min(.50, wr / m * .86)
+                for s in (-1, 1): self.seat(s * wr * .49, ru, "low", sw, depth)
+                xs = (-.49, .49)
+                if o.get("rear_console"): self.bx(0, self.floor + .22 * m, ru - .16 * m, .12 * m, .44 * m, .60 * m, self.trim, 402)
+            if rests:
+                for x in xs: self.bx(x * wr, hy, ru + .16 * m, .21 * m, .11 * m, .06 * m, self.seat_col, 400)
+            self.count += n; self.eye_y = keep
+        if rear: row(ru, 2 if n == 4 else 3, u)
+        if n == 7: r3 = min(ru + .80 * m, self.bw - .20 * m); row(r3, 2, ru); ru = r3
+        assert self.count == n, (self.name, self.count, n)
+        if o.get("hoop") or o.get("brace"):
+            hu = (u + .30 * m) if o.get("hoop") else min(u + .55 * m, self.bw - .1 * m); hw = self.inner(hu)[0][0] - .05 * m; hy = self.car._gh_roof(hu) - .07 * m if o.get("hoop") else self.belt + .02 * m; wt = hw * (.74 if o.get("hoop") else 1); tag = mat(BLACK) if o.get("hoop") else col(ALU)
+            for s in (-1, 1): beam(self.mb, (s * hw, self.floor, hu), (s * wt, hy, hu), .04 * m, .04 * m, tag, 403)
+            beam(self.mb, (-wt, hy, hu), (wt, hy, hu), .04 * m, .04 * m, tag, 404)
+        if o.get("sill"):                                       # bare alloy tub: wide sills beside the seats
+            for s in (-1, 1): self.bx(s * (w - .06 * m), self.floor + .15 * m, .5 * (self.face_u + u), .13 * m, .30 * m, u - self.face_u + .2 * m, col(ALU), 405)
         u0 = ru + .10 * m if rear else u + .24 * m; u0 = min(u0, self.bw - .04 * m); us = np.linspace(u0, self.bw, 5)
         for a, b in zip(us, us[1:]):
             wa, wb = self.inner(a)[0][0], self.inner(b)[0][0]
@@ -385,7 +421,7 @@ class Cabin:
             d = np.array([math.cos(a), math.sin(a), 0]); ring = [np.array([x, y, 0]) + (d * math.cos(b) + np.array([0, 0, 1.]) * math.sin(b)) * r for b in np.linspace(0, 2 * math.pi, 7)]
             if prev:
                 tag = col(rim) if wood else mat(rim)
-                if o.get("full_wood") and (i % 16) > 10: tag = mat(BLACK)
+                if o.get("full_wood"): tag = col(WALNUT) if (i % 16) in (5, 6, 7, 8, 9, 10, 11, 12) else mat(BLACK)      # wood above and below, leather where the hands go
                 if o.get("stitch") and i in (8, 9): tag = mat(o["stitch"])
                 for j in range(6): mb.quad(prev[j], ring[j], ring[j + 1], prev[j + 1], tag, 500)
             prev = ring
@@ -393,7 +429,7 @@ class Cabin:
         if self.dash == "classic" and o.get("wheel") == 3: angles = (30, 150, 270)
         for a in angles:
             d = np.array([math.cos(math.radians(a)), math.sin(math.radians(a)), 0]); beam(mb, d * .04 * m - np.array([0, 0, .012 * m]), d * (R * (.80 if flat and a == 270 else .985)) - np.array([0, 0, .002 * m]), (.034 if not wood else .022) * m, .008 * m, spoke, 510)
-            if wood:
+            if wood or o.get('drilled'):
                 for k in (.45, .62, .78): c = d * R * k + np.array([0, 0, -.0 * m]); ellipsoid(mb, c, .006 * m, .006 * m, .006 * m, mat("0b0b0c"), 516, 6, 4)
         hub = {"classic": .034, "race": .034, "sport": .056, "modern": .064, "luxury": .066, "truck": .066}[self.dash] * m
         ellipsoid(mb, (0, 0, -.004 * m), hub, hub * (.92 if self.dash != "truck" else .75), .022 * m, mat(self.upper_hex), 520, 16, 8)
@@ -432,12 +468,36 @@ class Cabin:
 
     def build(self):
         self.shell(); self.dashboard(); self.cluster(); self.console(); self.seats(); wheel = self.steering(); self.overhead()
-        return self.mb, wheel
+        return self.mb, wheel, self.lever
 
+
+def hand(glove):
+    """a right hand closed round a rim that runs along y through the origin; the wrist leaves outwards (+x), down and back (+z). Metres"""
+    mb = MB(); skin = mat("9c6a4c") if not glove else mat("26272a"); back = skin if not glove else mat("b3261f"); R = .0265
+    for i, y in enumerate((-.034, -.0115, .011, .0325)):         # fingers go round the far side and come back on the inside
+        k = (.92, 1.0, 1.0, .94)[i]; pts = [np.array([math.cos(a) * R * k, y, math.sin(a) * R * k]) for a in np.radians([25, -30, -85, -140, -195, -235])]
+        for j, (a, b) in enumerate(zip(pts, pts[1:])): beam(mb, a, b + (b - a) * .12, .0205, .018 - .001 * j, skin, 700 + i * 10)
+        ellipsoid(mb, pts[0], .012, .0115, .012, back, 740 + i, 8, 6)
+    ellipsoid(mb, (.034, -.004, .020), .017, .043, .030, back, 750, 12, 8)
+    beam(mb, (.030, -.020, .034), (.012, .006, .034), .022, .020, skin, 760); beam(mb, (.013, .004, .034), (-.006, .036, .029), .019, .017, skin, 766); ellipsoid(mb, (-.007, .038, .029), .0095, .012, .0085, skin, 772, 8, 6)
+    beam(mb, (.036, -.022, .028), WRIST, .046, .034, skin, 780)
+    return mb
+
+WRIST = np.array([.058, -.050, .066])
+
+def forearm(glove):
+    """from the wrist (z = 0) to the elbow (z = 1); radius in metres"""
+    mb = MB(); lathe(mb, [(.026, -.10), (.029, .0), (.034, .12), (.036, .16)], 12, mat("9c6a4c") if not glove else mat("26272a"), island=790)
+    lathe(mb, [(.041, .14), (.043, .2), (.052, .8), (.054, 1.0)], 12, mat("20242c") if not glove else mat("8f1f1c"), island=791)
+    out = MB()
+    for P, t, s in zip(mb.P, mb.T, mb.S):
+        Q = np.stack([P[:, 0], -P[:, 2], P[:, 1]], 1); n = np.cross(Q[1] - Q[0], Q[2] - Q[0]); c = Q.mean(0) * (1, 1, 0)
+        out.P.append(Q if n @ c >= 0 else Q[[0, 2, 1]]); out.T.append(t); out.S.append(s)
+    return out
 
 def needle(m):
     """points along +x, unit = dial radius"""
-    mb = MB(); mb.quad((-.18, -.05, 0), (.80, -.018, 0), (.80, .018, 0), (-.18, .05, 0), "lit:e0452c", 1); return mb
+    mb = MB(); mb.quad((-.20, -.07, 0), (.88, -.030, 0), (.88, .030, 0), (-.20, .07, 0), "lit:ff5a2a", 1); return mb
 
 def xf(M): return "Transform3D(" + ", ".join(f"{v + 0.0:.6g}" for v in [*np.asarray(M)[:3, :3].ravel(), *np.asarray(M)[:3, 3]]) + ")"
 
@@ -446,33 +506,57 @@ def frame(X, Y, Z, c, s=1.0):
 
 def make(name, tmp):
     scene, p = gen.car_params(name); pl = gen.get_placement(name, scene)
-    cab = Cabin(name, p); body, wheel = cab.build(); I = np.eye(4); out = f"{tmp}/{scene}"; os.makedirs(out, exist_ok=True)
+    cab = Cabin(name, p); body, wheel, lever = cab.build(); I = np.eye(4); out = f"{tmp}/{scene}"; os.makedirs(out, exist_ok=True)
     def save(mb, fn, crease=38):
         b = mb.build(crease_deg=crease); json.dump({"surfaces": gen.export_mesh(b, gen.detail_groups(list(b)), I)}, open(f"{out}/{fn}.json", "w")); return sum(len(v[2]) // 3 for v in b.values())
     n = save(body, "interior") + save(wheel, "interior_wheel")
+    if cab.manual: save(lever, "interior_lever")
     cc, cs = np.array(pl["coll_c"]), np.array(pl["coll_s"]); D = np.eye(4); D[:3, 3] = (pl["xc"], cc[1] - cs[1] / 2 - .004, cc[2] - p["L"] / 2)
     root = np.linalg.inv(np.array(pl["Wm"])) @ D
     # the outside without its window glass, simple seats and driver
     q = dict(p); q["cabin"] = True; q["hoops"] = False; full = Car(q).build().build(crease_deg=p.get("crease", 38))
     json.dump({"surfaces": gen.export_mesh(full, gen.detail_groups([t for t in full if t != "paint"]), np.linalg.inv(np.array(pl["Wm"])) @ D)}, open(f"{out}/details_open.json", "w"))
+    # the windscreen glass alone, a hair outside the real one: cracks are drawn on it (Cars/damage.gd)
+    glass = MB(); src = Car(dict(p)); src = src.build()
+    for P, tg, isl in zip(src.P, src.T, src.S):
+        if tg != "glass": continue
+        nn = np.cross(P[1] - P[0], P[2] - P[0]); nn = nn / np.linalg.norm(nn)
+        if (isl == 30 and cab.open) or (isl == 20 and P[:, 2].mean() < p["rf"] * p["L"] and abs(nn[0]) < .62 and nn[1] > .2): glass.P.append(P + nn * .004 * p["k"]); glass.T.append("glass"); glass.S.append(1)
+    gb = glass.build(crease_deg=60); assert gb, name
+    json.dump({"surfaces": gen.export_mesh(gb, gen.detail_groups(list(gb)), np.linalg.inv(np.array(pl["Wm"])) @ D)}, open(f"{out}/windscreen.json", "w"))
     if cab.open: json.dump({"surfaces": gen.export_mesh(full, [("paint", ["paint"])], np.linalg.inv(np.array(pl["Wb"])) @ D)}, open(f"{out}/shell_open.json", "w"))
-    t = cab.wheel_t; res = f"res://Models/Cars/{scene}"
-    L = [f"[gd_scene load_steps={7 if cab.open else 6} format=3]", "", '[ext_resource type="Script" path="res://Cars/interior.gd" id="1"]', f'[ext_resource type="ArrayMesh" path="{res}/interior.res" id="2"]', f'[ext_resource type="ArrayMesh" path="{res}/interior_wheel.res" id="3"]',
-         '[ext_resource type="ArrayMesh" path="res://Models/Cars/needle.res" id="4"]'] + ([f'[ext_resource type="ArrayMesh" path="{res}/details_open.res" id="5"]'] + ([f'[ext_resource type="ArrayMesh" path="{res}/shell_open.res" id="6"]'] if cab.open else [])) + ["",
-         '[node name="Interior" type="Node3D"]', f"transform = {xf(root)}", 'script = ExtResource("1")'] + ['open_details = ExtResource("5")'] + (['open_shell = ExtResource("6")'] if cab.open else []) + ["",
-         '[node name="Cabin" type="MeshInstance3D" parent="."]', "cast_shadow = 0", 'mesh = ExtResource("2")', "",
-         '[node name="Wheel" type="MeshInstance3D" parent="."]', f"transform = {xf(frame((1, 0, 0), (0, math.cos(t), -math.sin(t)), (0, math.sin(t), math.cos(t)), cab.wheel_c))}", "cast_shadow = 0", 'mesh = ExtResource("3")', ""]
+    t = cab.wheel_t; res = f"res://Models/Cars/{scene}"; m = cab.m; glove = "_glove" if cab.dash == "race" or cab.o.get("seat") == "race" else ""
+    ext = [f"{res}/interior.res", f"{res}/interior_wheel.res", "res://Models/Cars/needle.res", f"{res}/details_open.res"] + [f"res://Models/Cars/{x}{glove}.res" for x in ("hand_r", "hand_l", "forearm")]
+    if cab.open: ext.append(f"{res}/shell_open.res"); so = len(ext) + 1
+    if cab.manual: ext.append(f"{res}/interior_lever.res"); sl = len(ext) + 1
+    mesh = lambda name, T, k: [f'[node name="{name}" type="MeshInstance3D" parent="."]'] + ([f"transform = {xf(T)}"] if T is not None else []) + ["cast_shadow = 0", f'mesh = ExtResource("{k}")', ""]
+    L = [f"[gd_scene load_steps={len(ext) + 2} format=3]", "", '[ext_resource type="Script" path="res://Cars/interior.gd" id="1"]'] + [f'[ext_resource type="ArrayMesh" path="{x}" id="{k + 2}"]' for k, x in enumerate(ext)] + ["",
+         '[node name="Interior" type="Node3D"]', f"transform = {xf(root)}", 'script = ExtResource("1")', 'open_details = ExtResource("5")'] + ([f'open_shell = ExtResource("{so}")'] if cab.open else []) + [
+         f"unit = {m}", f"wheel_radius = {cab.wheel_R:.5f}", f"driver = Vector3({cab.eye[0]:.5f}, {cab.eye[1]:.5f}, {cab.eye[2]:.5f})", f"seats = {cab.count}"] + ([f"knob_height = {cab.knob:.5f}"] if cab.manual else []) + [""]
+    L += mesh("Cabin", None, 2) + mesh("Wheel", frame((1, 0, 0), (0, math.cos(t), -math.sin(t)), (0, math.sin(t), math.cos(t)), cab.wheel_c), 3)
+    if cab.manual: L += mesh("Lever", frame((1, 0, 0), (0, 1, 0), (0, 0, 1), cab.lever_c), sl)
+    for x, k in (("HandR", 6), ("HandL", 7), ("ArmR", 8), ("ArmL", 8)): L += mesh(x, None, k)
+    seen = {}
     for kind, c, X, Y, Z, r in cab.needles:
-        L += [f'[node name="{kind.capitalize()}" type="MeshInstance3D" parent="."]', f"transform = {xf(frame(X, Y, Z, c, r))}", "cast_shadow = 0", 'mesh = ExtResource("4")', ""]
-    L += ['[node name="Eye" type="Marker3D" parent="."]', f"transform = {xf(frame(*cab.view.T, cab.cam))}", "", '[node name="EyeBack" type="Marker3D" parent="."]', f"transform = {xf(frame((-1, 0, 0), (0, 1, 0), (0, 0, -1), (0, cab.eye_y + .02 * cab.m, cab.eye_u + .02 * cab.m)))}", ""]
+        seen[kind] = seen.get(kind, 0) + 1; L += mesh(f"Needle_{kind}_{seen[kind]}", frame(X, Y, Z, c, r), 4)
+    if hasattr(cab, "display"): L += ['[node name="Display" type="Marker3D" parent="."]', f"transform = {xf(cab.display)}", ""]
+    a = math.radians(9); L += ['[node name="Eye" type="Marker3D" parent="."]', f"transform = {xf(frame(*cab.view.T, cab.cam))}", "", '[node name="EyeBack" type="Marker3D" parent="."]', f"transform = {xf(frame((-1, 0, 0), (0, math.cos(a), math.sin(a)), (0, math.sin(a), -math.cos(a)), (0, cab.eye_y + .03 * m, cab.eye_u - .04 * m)))}", ""]
     os.makedirs(f"{ROOT}/Models/Cars/{scene}", exist_ok=True)
     open(f"{ROOT}/Models/Cars/{scene}/interior.tscn", "w", encoding="utf-8", newline="\n").write("\n".join(L))
     return n
+
+def shared(tmp):
+    """meshes every cabin uses"""
+    for g in (False, True):
+        h = hand(g)
+        for fn, mb in (("hand_r", h), ("hand_l", h.mirrored_x()), ("forearm", forearm(g))):
+            b = mb.build(crease_deg=50); json.dump({"surfaces": gen.export_mesh(b, gen.detail_groups(list(b)), np.eye(4))}, open(f"{tmp}/{fn}{'_glove' if g else ''}.json", "w"))
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--godot", default=os.environ.get("GODOT", "godot")); ap.add_argument("cars", nargs="*"); a = ap.parse_args(); names = a.cars or list(STYLE)
     tmp = tempfile.mkdtemp(prefix="interior_json_"); b = needle(1).build()
     json.dump({"surfaces": gen.export_mesh(b, gen.detail_groups(list(b)), np.eye(4))}, open(f"{tmp}/needle.json", "w"))
+    shared(tmp)
     with ProcessPoolExecutor(4) as pool: tris = list(pool.map(make, names, [tmp] * len(names)))
     print(f"{len(names)} interiors, {min(tris)}-{max(tris)} triangles each")
     subprocess.run([a.godot, "--headless", "--path", ROOT, "-s", "res://tools/car_generator/build_meshes.gd", "--", tmp, "res://Models/Cars"], check=True, timeout=100)

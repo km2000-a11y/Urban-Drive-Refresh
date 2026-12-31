@@ -40,6 +40,9 @@ func _ready() -> void:
 	_define("reverse", "reverse",    "R",     36, "")
 	_define("horn",    "horn",       "",      36, "")
 	_define("cam",     "change_cam", "CAM",   32, "")
+	_define("inside",  "interior_cam", "IN",  32, "")
+	_define("up",      "gear_up",    "+",     36, "gears")
+	_define("down",    "gear_down",  "–",     36, "gears")
 	_define("rear",    "rear_view",  "REAR",  32, "")
 	_define("emp",     "emp",        "EMP",   40, "")
 	_define("pause",   "pause_menu", "II",    30, "always")
@@ -65,7 +68,10 @@ func _layout() -> void:
 		"drift":   Vector2(s.x - 235, s.y - 235),
 		"emp":     Vector2(s.x - 330, s.y - 245),
 		"cam":     Vector2(55, s.y * 0.5 - 40),
+		"inside":  Vector2(55, s.y * 0.5 - 120),
 		"rear":    Vector2(55, s.y * 0.5 + 40),
+		"up":      Vector2(s.x - 55, s.y * 0.5 - 60),
+		"down":    Vector2(s.x - 140, s.y * 0.5 - 60),
 		"pause":   Vector2(s.x * 0.5, 42),
 	}
 	for id in p:
@@ -112,6 +118,8 @@ func _usable(id: String) -> bool:
 		return true
 	if not _driving():
 		return false
+	if _buttons[id].group == "gears":
+		return Global.mechanical             # chosen in the pause menu
 	if id == "emp":
 		return _player.has_method("_start_emp")
 	return true
