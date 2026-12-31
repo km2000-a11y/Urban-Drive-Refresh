@@ -1,22 +1,14 @@
 [gd_scene load_steps=18 format=3 uid="uid://c5bt7wcqxjwiq"]
 
 [ext_resource type="Script" uid="uid://ddqp50volmiok" path="res://Cars/ford_cobra.gd" id="1_retiu"]
-
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_8okoc"]
-
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_8okoc"]
-
 [ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_retiu"]
-
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_lmgpc"]
-
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_dg5kn"]
-
+[ext_resource type="ArrayMesh" uid="uid://ksptf3gtk3hs" path="res://Models/Cars/shelby_cobra_concept/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_cobra_concept/shell.res" id="ud_shell"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/shelby_cobra_concept/details.res" id="ud_details"]
-
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
+[ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udpaint"]
 albedo_color = Color(0.752941, 0.752941, 0.752941, 1)

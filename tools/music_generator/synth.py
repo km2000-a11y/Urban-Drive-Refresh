@@ -327,6 +327,50 @@ def tone(inst, note, ms, extra):
     return x.astype(np.float32)
 
 
+# ---------------------------------------------------------------- phrase helpers
+def note_name(m):
+    return ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"][m % 12] + str(m // 12 - 1)
+
+
+def figure(roots, pattern):
+    """Bass figure: one root per bar, pattern in semitones above it ('0/2 _/2 12/4 ...').
+    A pattern of several bars is cycled along the roots."""
+    bars = pattern.split("|"); out = []
+    for i, root in enumerate(roots.split()):
+        out.append(" ".join("-/" + t.split("/")[1] if t[0] == "_" else
+                            note_name(midi(root) + int(t.split("/")[0])) + "/" + t.split("/")[1]
+                            for t in bars[i % len(bars)].split()))
+    return " | ".join(out)
+
+
+def comp(chords, pattern):
+    """Chord figure: one chord per bar; x = whole chord, a b c d = its notes from low to high."""
+    bars = pattern.split("|"); out = []
+    for i, chord in enumerate(chords.split()):
+        notes = chord.split("+"); toks = []
+        for t in bars[i % len(bars)].split():
+            p, length = t.split("/")
+            p = "-" if p == "_" else chord if p == "x" else "+".join(notes["abcdef".index(q)] for q in p.split("+"))
+            toks.append(p + "/" + length)
+        out.append(" ".join(toks))
+    return " | ".join(out)
+
+
+def power(riff):
+    """Guitar riff 'D2/1c F2/3h -/2': root/length, c = palm-muted, h = held. Returns both layers."""
+    layers = {"c": [], "h": []}
+    for t in riff.split():
+        if t == "|":
+            layers["c"].append(t); layers["h"].append(t); continue
+        root, length = t.rstrip("ch").split("/")
+        for kind, layer in layers.items():
+            if t.endswith(kind):
+                m = midi(root); layer.append(f"{root}+{note_name(m + 7)}+{note_name(m + 12)}/{length}")
+            else:
+                layer.append("-/" + length)
+    return " ".join(layers["c"]), " ".join(layers["h"])
+
+
 # ---------------------------------------------------------------- song
 class Song:
     def __init__(self, bpm, bars, swing=0.0):
@@ -334,9 +378,10 @@ class Song:
         self.n = round(bars * 16 * self.step)
         self.tracks, self.fx, self.kicks = {}, {}, []
 
-    def track(self, name, gain=1.0, pan=0.0, echo=0.0, verb=0.0, duck=0.0, hp=None):
-        """Declare a mixer channel. pan -1..1; echo/verb are send levels; duck = dip under the kick."""
-        self.fx[name] = (gain, pan, echo, verb, duck, hp)
+    def track(self, name, level, pan=0.0, echo=0.0, verb=0.0, duck=0.0, hp=None):
+        """Declare a mixer channel. level is the loudness (LUFS) the channel is set to while it
+        plays; pan -1..1; echo/verb are send levels; duck = dip under the kick; hp = high pass."""
+        self.fx[name] = (level, pan, echo, verb, duck, hp)
 
     def _put(self, name, step, x, vel):
         whole = int(np.floor(step))
@@ -351,6 +396,9 @@ class Song:
     def play(self, name, inst, notes, bars, vel=1.0, shift=0, gate=.92, extra=()):
         """notes: 'E4/2 -/2 A3+C4/4' (names, '+' for chords, '/length in 16ths', '-' rest, '!' accent).
         The phrase starts at every bar in bars."""
+        for i, bar in enumerate(notes.split("|")):
+            total = sum(float(tok.split("/")[1]) for tok in bar.split())
+            assert total == 16, f"{name}: bar {i + 1} of a phrase has {total} sixteenths: {bar}"
         at = 0
         for token in notes.replace("|", " ").split():
             pitch, length = token.split("/"); length = float(length)
@@ -367,7 +415,9 @@ class Song:
     def beat(self, name, sound, pattern, bars, vel=1.0):
         """pattern: X accent, x hit, o ghost, . rest; spaces ignored; may be several bars long.
         It restarts at every bar in bars."""
-        pattern = pattern.replace(" ", ""); r = rng(name, sound, pattern)
+        pattern = pattern.replace(" ", "")
+        assert len(pattern) % 16 == 0, (name, pattern)
+        r = rng(name, sound, pattern)
         for b in bars:
             for i, c in enumerate(pattern):
                 if c != ".":
@@ -393,9 +443,10 @@ class Song:
         dry = np.zeros((self.n, 2), np.float32); echo, verb = dry.copy(), dry.copy()
         duck = self._duck()
         for name, buf in self.tracks.items():
-            gain, pan, e, v, d, hp = self.fx[name]
+            level, pan, e, v, d, hp = self.fx[name]
             if hp:
                 buf = self._around(buf, lambda x: filt(x, "high", hp), SR // 4)
+            gain = 10 ** ((level - lufs(buf, SR)) / 20)
             buf = buf * np.array([min(1, 1 - pan), min(1, 1 + pan)], np.float32) * gain
             if d:
                 buf = buf * (1 - d * duck)
