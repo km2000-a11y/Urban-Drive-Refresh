@@ -198,7 +198,7 @@ class Car:
         if k <= 2: return "under"
         if k == 3: return "under" if (p.get("dark_rocker") or any(abs(um - uw) < self.Ra * 1.3 for uw in (self.uf, self.ur))) else "paint"
         ck = p.get("cockpit")
-        if ck and min(ck[0], p["ws"] + .035) <= u <= ck[1] and k >= 8: return "interior"      # from the dash top back
+        if ck and min(ck[0], p["ws"] + .035) <= u <= (p["bw"] if p.get("targa") else ck[1]) and k >= 8: return "interior"      # from the dash top back
         if k == 4 and p.get("lower_tag"): return p["lower_tag"]      # two-tone lower doors / cladding
         bed = p.get("bed")
         if bed and bed[0] <= u <= bed[1] and k >= 8: return "bedliner"
@@ -297,7 +297,7 @@ class Car:
             for k in range(n - 1):
                 a, b = rings[i][k], rings[i][k + 1]
                 c, d = rings[i + 1][k + 1], rings[i + 1][k]
-                if k >= 8 and p["kind"] != "roadster" and p["ws"] * L < um < p["bw"] * L: continue      # under the cabin: only the interior view could see it
+                if k >= 8 and p["kind"] != "roadster" and (not p.get("targa") or p.get("cabin")) and p["ws"] * L < um < p["bw"] * L: continue      # under the cabin: only the interior view could see it
                 tag = self.body_tag(um, k)
                 if tag == "interior" and p.get("cabin"): continue
                 mb.quad(a, b, c, d, tag, island=0)
@@ -305,6 +305,9 @@ class Car:
         self._cap(mb, rings[-1], front=False)
         if p["kind"] in ("closed", "wagon"):
             self._greenhouse(mb)
+            if p.get("targa"):
+                import features
+                features.seats(self, MB() if p.get("cabin") else mb)
         else:
             self._roadster(mb)
         self._mirrors(mb)
@@ -333,7 +336,7 @@ class Car:
             if ex == "spare": features.spare_on_tailgate(self, full)
             if ex == "fin": features.shark_fin(self, full)
             if ex[0] == "lightbar": features.lightbar(self, full, *ex[1:])
-        if p["kind"] == "roadster" and p.get("driver", True) and not p.get("cabin"):
+        if (p["kind"] == "roadster" or p.get("targa")) and p.get("driver", True) and not p.get("cabin"):
             features.driver(self, full)
         return full
 
@@ -411,6 +414,8 @@ class Car:
         c += [sge_u]
         bp = p.get("bpillar")
         if bp: c += [bp * L - 0.012 * L, bp * L + 0.012 * L]
+        targa = [x * L for x in p.get("targa", ())]   # roof off: open from, open to, back edge of the roll hoop
+        c += targa
         sgs = p.get("side_glass_start")
         if sgs: c += [sgs * L]
         pillars = p.get("pillars", [])          # extra side pillars: (u, half width, tag)
@@ -454,10 +459,21 @@ class Car:
                     tag = p.get("frame_tag", "paint") if rf * 0.9 <= um <= max(sge_u, rr) else "paint"
                 else:
                     tag = p.get("roof_tag", "paint") if roofs <= um <= roofe else "glass"
+                if targa:
+                    if targa[0] < um < targa[1] or (k <= 1 and um < targa[1]): continue     # no roof panel, side windows down
+                    if targa[1] < um < targa[2]: tag = "paint"
                 if tag == "glass" and p.get("cabin"): continue
                 a, b = rings[i][k], rings[i][k + 1]
                 c2, d = rings[i + 1][k + 1], rings[i + 1][k]
                 mb.quad(a, b, c2, d, tag, island=20)
+                if targa: mb.quad(*((q[0] * .985, q[1] - .008 * H, q[2]) for q in (a, d, c2, b)), tag if tag == "glass" else "trim", island=25)          # seen from inside through the open top
+        for e, ks, flip in ((0, (2, 3, 4), False), (1, range(5), True)) if targa else ():           # finished edges of the screen frame and the hoop
+            r = rings[min(range(len(st)), key=lambda i: abs(st[i] - targa[e]))]
+            for k in ks:
+                a, b = r[k], r[k + 1]
+                d, c2 = ((q[0] * .95, q[1] - (.030 * H if k2 > 1 else 0), q[2]) for q, k2 in ((a, k), (b, k + 1)))
+                mb.quad(*((a, b, c2, d) if flip else (a, d, c2, b)), "trim", island=26)
+                mb.quad(*((a, d, c2, b) if flip else (a, b, c2, d)), "trim", island=27)
         if p.get("belt_strip"):                  # bright or black moulding along the window sill
             import features
             for i in range(len(st) - 1):

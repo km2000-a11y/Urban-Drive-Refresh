@@ -330,7 +330,19 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## Engine sounds that match the real cars
 - Each car has its own engine sound. Before, every petrol car played one recording and every diesel another, only faster or slower, and the game treated every engine as the same V8.
-- The sounds are calculated from how each real engine is built: cylinders and firing order, displacement, exhaust, intake, how rough it idles, and its turbo, supercharger or diesel knock. So the big-block V8s burble, the boxer and the five-cylinder have their own uneven beat, the V10s and V12s howl and the luxury V8s stay quiet. The eight police cars have their own too.
-- They follow the real revs, sound different with your foot on or off the throttle, and go quiet for a moment in a gear change. Turbos whistle and let the boost go when you lift, superchargers whine with the revs, and loud exhausts crackle when you lift.
+- Each engine fires the way the real one does: its own firing order, the crank angle between firings, and which cylinders share a bank and exhaust. Cross-plane V8s gallop, the boxer thuds in pairs, the five-cylinder warbles, the big V10 is uneven and the V12s sing. Cars with the same layout differ in firing order, size, exhaust and tone.
+- The tone comes from the game's original recordings. Played as they were they sounded like a hair dryer (nearly all rushing air, hardly any beat), so each firing is now a separate hit and the air only comes with it. Diesels also knock, turbos have a faint whistle and superchargers whine.
+- The sound follows the real revs, is muffled with your foot off, and eases off for a moment in a gear change. The eight police cars have their own engines too.
 - In a browser the loops are played by the browser itself (`Cars/engine_web.gd`); Godot left a gap each time a sound repeated there. Other LAN players' cars now rev with their speed.
-- To change one: edit `tools/engine_generator/engines.py`, run `py render.py <work folder> <project folder>` (needs numpy, scipy and soundfile), then `build.gd` in Godot (the command is at the top of the file). Code: `Cars/engine_audio.gd`; the old recordings and the old pitch code are gone.
+- To change one: edit `tools/engine_sounds/engines.py`, run `py refine.py <work folder> <project folder>` (needs numpy, scipy and soundfile), then `build.gd` in Godot (the command is at the top of the file). The original recordings are in `tools/engine_sounds/recordings`. Code: `Cars/engine_audio.gd`.
+
+## Two new saloons
+- Berkshire Blunt II (2010 Jaguar XFR: 5.0 L supercharged V8, 503 hp, six-speed automatic, 0-100 4.9 s) replaces the Kronstadt Pillager (CLS55), and Kronstadt Suits (2004 Mercedes E55 AMG: 5.4 L supercharged V8, 469 hp, five-speed automatic, 0-100 4.7 s) replaces the Brutus Supreme (SVT Cobra). Both are in Sport Racing, each with its own body, cabin, engine sound, six colours and two body kits.
+- The Blunt II races in the British cups, and the Suits takes over the Pillager's German ones. American Thunder and Under 400 HP have one car fewer. The cups that gave the old cars as a prize now give the new ones.
+- Anyone who owned a Pillager or a Supreme gets the car that replaced it, upgrades included.
+
+## An open targa
+- Schroder Skylight (1997 Porsche 911 Carrera Targa: 3.6 L flat-six behind the rear wheels, 285 hp, six-speed manual, 0-100 5.5 s, 267 km/h) replaces the Berkshire Panther (XK8). Only the figures and the sound are the real car's: the body is a generic targa sports coupe of our own.
+- The roof panel is off and the side windows are down, so you see the driver and the front seats. Behind the roll hoop two rear seats sit under a fixed roof. The cabin view is open above too.
+- It races in the German cups, Nineties Heroes and Drop Top Challenge instead of the British cups. Anyone who owned a Panther gets it, upgrades included.
+- To give another car an open targa top, set `targa`, `cockpit`, `bed` and `seat_drop` in `tools/car_generator/specs.py`.

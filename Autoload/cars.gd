@@ -62,15 +62,15 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther"
+		"Schroder Skylight"
 	],
 	"sport_racing": [
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
 		"Kestrel Battleaxe",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	],
 	"supercars": [
 		"Brutus R-1Z",
@@ -148,7 +148,8 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Pillager",
 		"Hoshi Orion",
-		"Kronstadt Pillager"
+		"Berkshire Blunt II",
+		"Kronstadt Suits"
 	],
 	"wagon_wars": [
 		"Strandberg Brick",
@@ -185,7 +186,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Zenith Trumpet",
 		"Brutus Pillager",
-		"Kronstadt Pillager"
+		"Berkshire Blunt II",
+		"Kronstadt Suits"
 	],
 	"japanese_cup": [
 		"Mir Cars Nightwolf",
@@ -240,21 +242,21 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
 		"Bartoli Cruiser",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	],
 	"berkshire_cup": [
 		"Berkshire Classico",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Berkshire Blunt II",
 		"Berkshire L6-S"
 	],
 	"drop_top_challenge": [
 		"Schroder Atrix Q32",
-		"Kestrel Speedster"
+		"Kestrel Speedster",
+		"Schroder Skylight"
 	],
 	"under_400_hp": [
 		"Colossus Titan Max",
@@ -285,11 +287,10 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Kuro Serenity",
 		"Kestrel Speedster",
-		"Berkshire Panther",
+		"Schroder Skylight",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
-		"Brutus Swinger",
-		"Brutus Supreme"
+		"Brutus Swinger"
 	],
 	"low_displacement_challenge": [
 		"Kestrel Seabird",
@@ -312,8 +313,9 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
-		"Kronstadt Pillager",
+		"Schroder Skylight",
+		"Berkshire Blunt II",
+		"Kronstadt Suits",
 		"Berkshire L6-S",
 		"Bartoli Cruiser"
 	],
@@ -328,7 +330,6 @@ var class_lists: Dictionary = {
 		"Brutus Pillager",
 		"Brutus Haymaker",
 		"Brutus Swinger",
-		"Brutus Supreme",
 		"Brutus R-1Z",
 		"Mir Cars Raptor"
 	],
@@ -337,7 +338,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Berkshire Blunt II",
 		"Berkshire L6-S",
 		"Kestrel Battleaxe"
 	],
@@ -345,7 +346,7 @@ var class_lists: Dictionary = {
 		"Berkshire Classico",
 		"Eisenach Lynx",
 		"Kuro Serenity",
-		"Berkshire Panther",
+		"Schroder Skylight",
 		"Berkshire L6-S",
 		"Bartoli Cruiser"
 	],
@@ -357,7 +358,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
 		"Eisenach Lynx",
-		"Kronstadt Pillager"
+		"Schroder Skylight",
+		"Kronstadt Suits"
 	],
 	"kestrel_max": [
 		"Kestrel Seabird",
@@ -376,7 +378,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Berkshire Blunt II",
 		"Berkshire L6-S",
 		"Kestrel Battleaxe",
 		"Bartoli Cruiser",
@@ -400,7 +402,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
 		"Eisenach Lynx",
-		"Kronstadt Pillager"
+		"Schroder Skylight",
+		"Kronstadt Suits"
 	],
 	"colin_tribute": [
 		"Kestrel Seabird"
@@ -446,7 +449,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Eisenach Margay",
 		"Eisenach Lynx",
-		"Berkshire Panther"
+		"Schroder Skylight"
 	],
 	"nineties_heroes": [
 		"Mir Cars Nightwolf",
@@ -455,6 +458,7 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
+		"Schroder Skylight",
 		"Strandberg Brick"
 	],
 	"sleeper_showdown": [
@@ -474,13 +478,13 @@ var class_lists: Dictionary = {
 		"Mir Cars Hutch",
 		"Brutus Widowmaker",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Schroder Skylight",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
 		"Mir Cars Sunstrike",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	],
 	"stingray_competition": [
 		"Zenith Centerback"
@@ -512,12 +516,12 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
-		"Berkshire Panther"
+		"Berkshire Blunt"
 	],
 	"five_hundred_club": [
 		"Brutus Haymaker",
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
+		"Kronstadt Suits",
 		"Brutus R-1Z",
 		"Linetti Shepherd",
 		"Linetti Firestorm",
@@ -565,14 +569,14 @@ var car_scene_paths = {
 	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
-	"Berkshire Panther":"res://Cars/jaguar_xk8_convertible.tscn",
+	"Schroder Skylight":"res://Cars/porsche_911_targa_1997.tscn",
 	# Sport Racing
-	"Kronstadt Pillager":"res://Cars/mercedes_cls55.tscn",
+	"Berkshire Blunt II":"res://Cars/jaguar_xfr_2010.tscn",
 	"Berkshire L6-S":"res://Cars/aston_martin_db9.tscn",
 	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
 	"Kestrel Battleaxe":"res://Cars/tvr_sagaris.tscn",
 	"Brutus Swinger":"res://Cars/chevrolet_camaro_z28.tscn",
-	"Brutus Supreme":"res://Cars/ford_mustang_svt_cobra.tscn",
+	"Kronstadt Suits":"res://Cars/mercedes_e55_w211.tscn",
 	# Supercars
 	"Brutus R-1Z":"res://Cars/chevrolet_corvette_z06.tscn",
 	"Linetti Shepherd":"res://Cars/lamborghini_gallardo.tscn",
@@ -869,23 +873,22 @@ var car_colors = {
 		Color8(40,40,80),
 		Color8(160,160,160)
 	],
-	"Berkshire Panther":[
-		Color8(12,52,32),     # British Racing Green (default)
-		Color8(185,186,182),  # Platinum Silver
-		Color8(18,18,20),     # Ebony
-		Color8(28,40,78),     # Sapphire Blue
-		Color8(140,20,26),    # Phoenix Red
-		Color8(62,64,68),     # Anthracite
-		Color8(170,150,112)   # Topaz
+	"Schroder Skylight":[
+		Color8(176,180,184),   # Arctic Silver (default)
+		Color8(18,18,20),   # Black
+		Color8(168,22,28),   # Guards Red
+		Color8(26,58,50),   # Forest Green
+		Color8(34,46,96),   # Iris Blue
+		Color8(238,238,234)   # Glacier White
 	],
 	# Sport Racing
-	"Kronstadt Pillager":[
-		Color8(120,126,132),   # Tectite Grey (default)
-		Color8(178,182,186),   # Iridium Silver
-		Color8(18,18,20),   # Obsidian Black
-		Color8(28,40,72),   # Capri Blue
-		Color8(110,22,30),   # Barolo Red
-		Color8(236,236,232)   # Alabaster White
+	"Berkshire Blunt II":[
+		Color8(14,46,34),   # British Racing Green (default)
+		Color8(190,190,186),   # Liquid Silver
+		Color8(16,16,18),   # Ebony
+		Color8(24,40,88),   # Indigo Blue
+		Color8(112,16,26),   # Claret Red
+		Color8(240,240,236)   # Polaris White
 	],
 	"Berkshire L6-S":[
 		Color8(46,54,64),
@@ -924,13 +927,13 @@ var car_colors = {
 		Color8(20,20,22),   # Onyx Black
 		Color8(110,114,120)   # Light Pewter
 	],
-	"Brutus Supreme":[
-		Color8(38,74,140),   # Sonic Blue (default)
-		Color8(168,20,28),   # Torch Red
-		Color8(18,18,20),   # Black
-		Color8(206,86,24),   # Competition Orange
-		Color8(178,182,186),   # Silver
-		Color8(66,96,84)   # Mystic Green
+	"Kronstadt Suits":[
+		Color8(150,156,162),   # Brilliant Silver (default)
+		Color8(18,18,20),   # Obsidian Black
+		Color8(74,80,86),   # Flint Grey
+		Color8(34,48,80),   # Tanzanite Blue
+		Color8(96,20,28),   # Bordeaux Red
+		Color8(232,232,228)   # Alabaster White
 	],
 	# Supercars
 	"Brutus R-1Z":[
@@ -1201,6 +1204,9 @@ const RENAMED_CARS := {
 	"Berkshire Carbonblower": "Berkshire Carbon",
 	"Berkshire Ocelot": "Berkshire Carbon",   # never sold under that name
 	"Kronstadt Vesper": "Kronstadt Regent",   # CLK500 dropped; owners get the SL500
+	"Kronstadt Pillager": "Berkshire Blunt II",   # CLS55 dropped; owners get the XFR
+	"Brutus Supreme": "Kronstadt Suits",       # SVT Cobra dropped; owners get the E55
+	"Berkshire Panther": "Schroder Skylight",   # XK8 dropped; owners get the 911
 }
 
 # Moves save entries kept under an old car name to the car's current name.
@@ -1227,7 +1233,7 @@ const ROSTER_RENAMES := {
 	"Strandberg Predator": "Strandberg Brick",
 	"Schroder Smokescreen": "Schroder Compaque Turbodiesel",
 	"Strandberg Jetstream": "Strandberg Fastback",
-	"Berkshire Falcon": "Berkshire Panther",
+	"Berkshire Falcon": "Schroder Skylight",
 	"Brutus Matador II": "Brutus Pillager",
 	"Brutus Venom": "Brutus R-1Z",
 	"Brutus Sunstrike": "Mir Cars Sunstrike",

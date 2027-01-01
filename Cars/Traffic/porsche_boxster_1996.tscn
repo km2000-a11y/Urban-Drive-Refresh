@@ -1,16 +1,15 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=6 format=3 uid="uid://crdrmwf4pfg5t"]
 
 [ext_resource type="Script" uid="uid://mfm3rvrotm1d" path="res://Cars/Traffic/traffic.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://Models/Traffic/porsche_boxster_1996/shell.res" id="2"]
 [ext_resource type="ArrayMesh" path="res://Models/Traffic/porsche_boxster_1996/details.res" id="3"]
-[ext_resource type="ArrayMesh" path="res://Models/Cars/Wheels/wheel_y5.res" id="4"]
+[ext_resource type="ArrayMesh" uid="uid://daxi48c43bja8" path="res://Models/Cars/Wheels/wheel_y5.res" id="4"]
 
 [sub_resource type="BoxShape3D" id="Box"]
 size = Vector3(1, 1, 1.553)
 
 [node name="PorscheBoxster1996" type="CharacterBody3D" groups=["traffic"]]
 script = ExtResource("1")
-paint_colors = PackedColorArray(0.902, 0.722, 0.110, 1, 0.725, 0.737, 0.753, 1, 0.639, 0.094, 0.114, 1, 0.173, 0.365, 0.592, 1, 0.082, 0.086, 0.098, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.141254, 0)

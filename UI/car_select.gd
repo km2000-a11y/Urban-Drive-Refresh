@@ -54,14 +54,14 @@ var car_prices := {
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
-	"Berkshire Panther": 84000,
+	"Schroder Skylight": 92000,
 	# Sport Racing
-	"Kronstadt Pillager": 165000,
+	"Berkshire Blunt II": 172000,
 	"Berkshire L6-S": 160000,
 	"Bartoli Cruiser": 175000,
 	"Kestrel Battleaxe": 275000,
 	"Brutus Swinger": 98000,
-	"Brutus Supreme": 130000,
+	"Kronstadt Suits": 150000,
 	# Supercars
 	"Brutus R-1Z": 330000,
 	"Linetti Shepherd": 300000,
@@ -110,14 +110,14 @@ var car_sell_prices := {
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
-	"Berkshire Panther": 63000,
+	"Schroder Skylight": 69000,
 	# Sport Racing
-	"Kronstadt Pillager": 123750,
+	"Berkshire Blunt II": 129000,
 	"Berkshire L6-S": 120000,
 	"Bartoli Cruiser": 131250,
 	"Kestrel Battleaxe": 206250,
 	"Brutus Swinger": 73500,
-	"Brutus Supreme": 97500,
+	"Kronstadt Suits": 112500,
 	# Supercars
 	"Brutus R-1Z": 247500,
 	"Linetti Shepherd": 225000,
@@ -413,23 +413,22 @@ var car_colors = {
 		Color8(40,40,80),
 		Color8(160,160,160)
 	],
-	"Berkshire Panther":[
-		Color8(12,52,32),     # British Racing Green (default)
-		Color8(185,186,182),  # Platinum Silver
-		Color8(18,18,20),     # Ebony
-		Color8(28,40,78),     # Sapphire Blue
-		Color8(140,20,26),    # Phoenix Red
-		Color8(62,64,68),     # Anthracite
-		Color8(170,150,112)   # Topaz
+	"Schroder Skylight":[
+		Color8(176,180,184),   # Arctic Silver (default)
+		Color8(18,18,20),   # Black
+		Color8(168,22,28),   # Guards Red
+		Color8(26,58,50),   # Forest Green
+		Color8(34,46,96),   # Iris Blue
+		Color8(238,238,234)   # Glacier White
 	],
 	# Sport Racing
-	"Kronstadt Pillager":[
-		Color8(120,126,132),   # Tectite Grey (default)
-		Color8(178,182,186),   # Iridium Silver
-		Color8(18,18,20),   # Obsidian Black
-		Color8(28,40,72),   # Capri Blue
-		Color8(110,22,30),   # Barolo Red
-		Color8(236,236,232)   # Alabaster White
+	"Berkshire Blunt II":[
+		Color8(14,46,34),   # British Racing Green (default)
+		Color8(190,190,186),   # Liquid Silver
+		Color8(16,16,18),   # Ebony
+		Color8(24,40,88),   # Indigo Blue
+		Color8(112,16,26),   # Claret Red
+		Color8(240,240,236)   # Polaris White
 	],
 	"Berkshire L6-S":[
 		Color8(46,54,64),
@@ -468,13 +467,13 @@ var car_colors = {
 		Color8(20,20,22),   # Onyx Black
 		Color8(110,114,120)   # Light Pewter
 	],
-	"Brutus Supreme":[
-		Color8(38,74,140),   # Sonic Blue (default)
-		Color8(168,20,28),   # Torch Red
-		Color8(18,18,20),   # Black
-		Color8(206,86,24),   # Competition Orange
-		Color8(178,182,186),   # Silver
-		Color8(66,96,84)   # Mystic Green
+	"Kronstadt Suits":[
+		Color8(150,156,162),   # Brilliant Silver (default)
+		Color8(18,18,20),   # Obsidian Black
+		Color8(74,80,86),   # Flint Grey
+		Color8(34,48,80),   # Tanzanite Blue
+		Color8(96,20,28),   # Bordeaux Red
+		Color8(232,232,228)   # Alabaster White
 	],
 	# Supercars
 	"Brutus R-1Z":[
@@ -597,16 +596,16 @@ var sport_list = [
 	"Kuro Serenity",
 	"Kestrel Speedster",
 	"Berkshire Blunt",
-	"Berkshire Panther"
+	"Schroder Skylight"
 ]
 
 var sport_racing_list = [
-	"Kronstadt Pillager",
+	"Berkshire Blunt II",
 	"Berkshire L6-S",
 	"Bartoli Cruiser",
 	"Kestrel Battleaxe",
 	"Brutus Swinger",
-	"Brutus Supreme"
+	"Kronstadt Suits"
 ]
 
 var supercars_list = [
@@ -828,19 +827,19 @@ var sport = {
 		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Berkshire Panther":[
-		"", "Country: UK", "HP: 300", "WEIGHT: 1690 KG",
-		"0-100 KM/H: 6.4s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.2L", "ASPIRATION: NA", "TORQUE: 420 NM",
+	"Schroder Skylight":[
+		"", "Country: Germany", "HP: 285", "WEIGHT: 1400 KG",
+		"0-100 KM/H: 5.5s", "TOP SPEED: 267 KM/H",
+		"ENGINE: H6 3.6L", "ASPIRATION: NA", "TORQUE: 340 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
 
 var sport_racing = {
-	"Kronstadt Pillager":[
-		"", "Country: Germany", "HP: 469", "WEIGHT: 1920 KG",
-		"0-100 KM/H: 4.7s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 5.4L", "ASPIRATION: Supercharged", "TORQUE: 700 NM",
+	"Berkshire Blunt II":[
+		"", "Country: UK", "HP: 503", "WEIGHT: 1891 KG",
+		"0-100 KM/H: 4.9s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.0L", "ASPIRATION: Supercharged", "TORQUE: 625 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
 	"Berkshire L6-S":[
@@ -867,10 +866,10 @@ var sport_racing = {
 		"ENGINE: V8 5.7L", "ASPIRATION: NA", "TORQUE: 460 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Brutus Supreme":[
-		"", "Country: USA", "HP: 390", "WEIGHT: 1665 KG",
-		"0-100 KM/H: 4.9s", "TOP SPEED: 250 KM/H",
-		"ENGINE: V8 4.6L", "ASPIRATION: Supercharged", "TORQUE: 529 NM",
+	"Kronstadt Suits":[
+		"", "Country: Germany", "HP: 469", "WEIGHT: 1835 KG",
+		"0-100 KM/H: 4.7s", "TOP SPEED: 250 KM/H",
+		"ENGINE: V8 5.4L", "ASPIRATION: Supercharged", "TORQUE: 700 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -1082,14 +1081,14 @@ var car_scene_paths = {
 	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
-	"Berkshire Panther":"res://Cars/jaguar_xk8_convertible.tscn",
+	"Schroder Skylight":"res://Cars/porsche_911_targa_1997.tscn",
 	# Sport Racing
-	"Kronstadt Pillager":"res://Cars/mercedes_cls55.tscn",
+	"Berkshire Blunt II":"res://Cars/jaguar_xfr_2010.tscn",
 	"Berkshire L6-S":"res://Cars/aston_martin_db9.tscn",
 	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
 	"Kestrel Battleaxe":"res://Cars/tvr_sagaris.tscn",
 	"Brutus Swinger":"res://Cars/chevrolet_camaro_z28.tscn",
-	"Brutus Supreme":"res://Cars/ford_mustang_svt_cobra.tscn",
+	"Kronstadt Suits":"res://Cars/mercedes_e55_w211.tscn",
 	# Supercars
 	"Brutus R-1Z":"res://Cars/chevrolet_corvette_z06.tscn",
 	"Linetti Shepherd":"res://Cars/lamborghini_gallardo.tscn",
@@ -2454,8 +2453,8 @@ func car_has_bodykits() -> bool:
 		"Eisenach Lynx",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
-		"Kronstadt Pillager",
+		"Schroder Skylight",
+		"Berkshire Blunt II",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	]

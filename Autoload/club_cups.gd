@@ -110,15 +110,15 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther"
+		"Schroder Skylight"
 	],
 	"sport_racing": [
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
 		"Kestrel Battleaxe",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	],
 	"supercars": [
 		"Brutus R-1Z",
@@ -196,7 +196,8 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Pillager",
 		"Hoshi Orion",
-		"Kronstadt Pillager"
+		"Berkshire Blunt II",
+		"Kronstadt Suits"
 	],
 	"wagon_wars": [
 		"Strandberg Brick",
@@ -233,7 +234,8 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt",
 		"Zenith Trumpet",
 		"Brutus Pillager",
-		"Kronstadt Pillager"
+		"Berkshire Blunt II",
+		"Kronstadt Suits"
 	],
 	"japanese_cup": [
 		"Mir Cars Nightwolf",
@@ -288,21 +290,21 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
 		"Bartoli Cruiser",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	],
 	"berkshire_cup": [
 		"Berkshire Classico",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Berkshire Blunt II",
 		"Berkshire L6-S"
 	],
 	"drop_top_challenge": [
 		"Schroder Atrix Q32",
-		"Kestrel Speedster"
+		"Kestrel Speedster",
+		"Schroder Skylight"
 	],
 	"under_400_hp": [
 		"Colossus Titan Max",
@@ -333,11 +335,10 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Kuro Serenity",
 		"Kestrel Speedster",
-		"Berkshire Panther",
+		"Schroder Skylight",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
-		"Brutus Swinger",
-		"Brutus Supreme"
+		"Brutus Swinger"
 	],
 	"low_displacement_challenge": [
 		"Kestrel Seabird",
@@ -360,8 +361,9 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
-		"Kronstadt Pillager",
+		"Schroder Skylight",
+		"Berkshire Blunt II",
+		"Kronstadt Suits",
 		"Berkshire L6-S",
 		"Bartoli Cruiser"
 	],
@@ -376,7 +378,6 @@ var class_lists: Dictionary = {
 		"Brutus Pillager",
 		"Brutus Haymaker",
 		"Brutus Swinger",
-		"Brutus Supreme",
 		"Brutus R-1Z",
 		"Mir Cars Raptor"
 	],
@@ -385,7 +386,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Berkshire Blunt II",
 		"Berkshire L6-S",
 		"Kestrel Battleaxe"
 	],
@@ -393,7 +394,7 @@ var class_lists: Dictionary = {
 		"Berkshire Classico",
 		"Eisenach Lynx",
 		"Kuro Serenity",
-		"Berkshire Panther",
+		"Schroder Skylight",
 		"Berkshire L6-S",
 		"Bartoli Cruiser"
 	],
@@ -405,7 +406,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
 		"Eisenach Lynx",
-		"Kronstadt Pillager"
+		"Schroder Skylight",
+		"Kronstadt Suits"
 	],
 	"kestrel_max": [
 		"Kestrel Seabird",
@@ -424,7 +426,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Berkshire Blunt II",
 		"Berkshire L6-S",
 		"Kestrel Battleaxe",
 		"Bartoli Cruiser",
@@ -448,7 +450,8 @@ var class_lists: Dictionary = {
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
 		"Eisenach Lynx",
-		"Kronstadt Pillager"
+		"Schroder Skylight",
+		"Kronstadt Suits"
 	],
 	"colin_tribute": [
 		"Kestrel Seabird"
@@ -494,7 +497,7 @@ var class_lists: Dictionary = {
 		"Kestrel Seabird",
 		"Eisenach Margay",
 		"Eisenach Lynx",
-		"Berkshire Panther"
+		"Schroder Skylight"
 	],
 	"nineties_heroes": [
 		"Mir Cars Nightwolf",
@@ -503,6 +506,7 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
+		"Schroder Skylight",
 		"Strandberg Brick"
 	],
 	"sleeper_showdown": [
@@ -522,13 +526,13 @@ var class_lists: Dictionary = {
 		"Mir Cars Hutch",
 		"Brutus Widowmaker",
 		"Berkshire Blunt",
-		"Berkshire Panther",
+		"Schroder Skylight",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
 		"Mir Cars Sunstrike",
 		"Brutus Swinger",
-		"Brutus Supreme"
+		"Kronstadt Suits"
 	],
 	"stingray_competition": [
 		"Zenith Centerback"
@@ -560,12 +564,12 @@ var class_lists: Dictionary = {
 		"Eisenach Lynx",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
-		"Berkshire Panther"
+		"Berkshire Blunt"
 	],
 	"five_hundred_club": [
 		"Brutus Haymaker",
-		"Kronstadt Pillager",
+		"Berkshire Blunt II",
+		"Kronstadt Suits",
 		"Brutus R-1Z",
 		"Linetti Shepherd",
 		"Linetti Firestorm",
@@ -608,13 +612,13 @@ var cup_rewards: Dictionary = {
 	"drop_top_challenge": "Mir Cars Sunstrike",   # -> Coupe Clash
 	"kuro_cup": "Brutus Pillager",   # -> Sleeper Showdown
 	"nineties_heroes": "Berkshire Blunt",   # -> British Invasion
-	"sport_coupe_masters": "Berkshire Panther",   # -> British Invasion / Berkshire Cup
+	"sport_coupe_masters": "Schroder Skylight",   # -> German Cup / Nineties Heroes
 	"british_invasion": "Berkshire L6-S",   # -> Berkshire Cup
-	"berkshire_cup": "Kronstadt Pillager",   # -> German Cup / Kronstadt Cup
+	"berkshire_cup": "Berkshire Blunt II",   # -> England vs Italy
 	"under_400_hp": "Brutus Swinger",   # -> Transatlantic
 	"swedish_cup": "Bartoli Cruiser",   # -> England vs Italy
 	"england_vs_italy": "Kestrel Battleaxe",   # -> Kestrel Max
-	"millennium_cup": "Brutus Supreme",   # -> Brutus Brawl
+	"millennium_cup": "Kronstadt Suits",   # -> Transatlantic
 	"gentleman_racers": "Linetti Shepherd",   # -> Supercars
 	"transatlantic": "Mir Cars Raptor",   # -> Supercars
 	"american_thunder": "Brutus R-1Z",   # -> 430 HP Club / Supercars

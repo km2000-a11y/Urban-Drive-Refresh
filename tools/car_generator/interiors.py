@@ -22,7 +22,7 @@ WALNUT, MAPLE, ALU, CARBON, PIANO, STEEL = "5a3218", "93622f", "a9adb1", "1e2023
 
 # car: dash shape, upper, lower, seats, trim, options
 #   dash: modern, luxury, sport, classic, truck, race      wheel: spokes, rim colour       dials: twin, trio, wide, five, single, digital
-#   vents: round, rect      shift: stick, auto, gate, column, paddle       seat: comfort, bucket, race, bench      rear: back seats
+#   vents: round, rect      shift: stick, auto, jgate, dial, gate, column, paddle       seat: comfort, bucket, race, bench      rear: back seats
 STYLE = {
  # seats = how many the real car has: 2, 4 (two single rear seats), 5 (rear bench) or 7 (bench and a third row)
  "Colossus Titan Max":    ("truck", CHAR, GREY, TAN, STEEL, dict(seats=4, wheel=3, dials="five", tunnel=.62, shift="auto", low_range=True, screen=False, span="none", grab=True, rivets=True)),
@@ -56,13 +56,13 @@ STYLE = {
  "Kuro Serenity":         ("luxury", CHAR, CREAM, CREAM, MAPLE, dict(seats=4, wheel=4, dials="trio", shift="auto", screen=False, cant=True, span="stack")),
  "Kestrel Speedster":     ("classic", GREEN, TAN, TAN, WALNUT, dict(seats=2, wheel=3, rim=WALNUT, drilled=True, dials="twin", centre=True, row=3, console=True, screen=False)),
  "Berkshire Blunt":       ("luxury", CHAR, "d3c6a4", "d3c6a4", WALNUT, dict(seats=5, wheel=4, dials="trio", shift="jgate", seat="bucket", full_wood=True, arch=True, lit="8fd6bd", lcd="8fd6bd", stitch="3a3020", insert="c4b48d", door_wood=True)),
- "Berkshire Panther":     ("luxury", BROWN, CREAM, CREAM, WALNUT, dict(seats=4, wheel=4, rim=WALNUT, dials="trio", row=3, shift="jgate", full_wood=True, screen=False, lit="8fd6bd", door_wood=True)),
- "Kronstadt Pillager":    ("luxury", BLACK, BLACK, LGREY, WALNUT, dict(seats=4, wheel=4, dials="trio", shift="auto", clock=True, seat="bucket", rear_console=True)),
+ "Schroder Skylight":     ("sport", BLACK, CHAR, "8f6f4e", ALU, dict(seats=4, wheel=3, dials="trio", shift="stick", seat="bucket", insert="7a5d40", screen=False, span="stack")),
+ "Berkshire Blunt II":     ("luxury", BLACK, CHAR, CHAR, "3a2a20", dict(seats=5, wheel=3, dials="twin", shift="dial", seat="bucket", lit="8fdcd8", stitch="8a8d90", insert="26282b", start=True)),
  "Berkshire L6-S":        ("luxury", GREEN, TAN, TAN, WALNUT, dict(seats=4, wheel=3, rim=WALNUT, dials="five", row=2, clock=True, shift="stick", screen=False, door_wood=True)),
  "Bartoli Cruiser":       ("luxury", NAVY, "b9854f", "b9854f", WALNUT, dict(seats=4, wheel=3, dials="twin", clock=True, shift="paddle", vents="round", insert="a87443")),
  "Kestrel Battleaxe":     ("race", BLACK, "3a3140", "4b3b66", ALU, dict(seats=2, wheel=3, dials="single", pods=2, cage=True, seat="race", harness="b0262b")),
  "Brutus Swinger":        ("modern", CHAR, GREY, GREY, BLACK, dict(seats=4, wheel=4, dials="five", vents="round", screen=False, seat="bucket", span="none")),
- "Brutus Supreme":        ("sport", BLACK, CHAR, "6d6f72", ALU, dict(seats=4, wheel=4, dials="five", face="e2e3df", vents="round", seat="bucket", screen=False, span="stack", insert="34363a")),
+ "Kronstadt Suits":       ("luxury", BLACK, CHAR, BLACK, "2b2622", dict(seats=5, wheel=4, dials="trio", shift="jgate", clock=True, seat="bucket", span="stack", insert="3a3c40")),
  "Brutus R-1Z":           ("sport", BLACK, BLACK, RED, CARBON, dict(seats=2, wheel=3, dials="five", seat="bucket", hud=True, span="stack", insert="1b1b1d")),
  "Linetti Shepherd":      ("sport", BLACK, BLACK, "c4641f", ALU, dict(seats=2, wheel=3, flat=True, dials="five", vents="round", shift="gate", seat="bucket", switches=True, row=3, span="none")),
  "Linetti Firestorm":     ("sport", BLACK, "c9a227", "c9a227", CARBON, dict(seats=2, wheel=3, dials="five", big_box=True, shift="gate", seat="bucket", screen=False, row=2, span="none")),
@@ -342,6 +342,8 @@ class Cabin:
         elif kind == "jgate":                                   # automatic with a stepped, open selector slot
             self.bx(0, top + .006 * m, su, .105 * m, .010 * m, .17 * m, self.trim, 336); self.bx(.016 * m, top + .012 * m, su, .010 * m, .002 * m, .13 * m, mat("050506"), 337); self.bx(-.018 * m, top + .012 * m, su + .02 * m, .010 * m, .002 * m, .075 * m, mat("050506"), 337); self.bx(0, top + .012 * m, su + .060 * m, .040 * m, .002 * m, .010 * m, mat("050506"), 337)
             beam(self.mb, (.016 * m, top, su + .02 * m), (.016 * m, top + .085 * m, su + .02 * m), .010 * m, .010 * m, col(ALU), 338); ellipsoid(self.mb, (.016 * m, top + .095 * m, su + .02 * m), .022 * m, .024 * m, .028 * m, col(BLACK if self.trim_hex != WALNUT else WALNUT), 338, 10, 8)
+        elif kind == "dial":                                    # automatic picked with a round knob
+            self.bx(0, top + .006 * m, su, .105 * m, .010 * m, .17 * m, self.trim, 336); ellipsoid(self.mb, (0, top + .012 * m, su), .036 * m, .026 * m, .036 * m, col(ALU), 337, 14, 8); self.bx(0, top + .039 * m, su - .012 * m, .004 * m, .002 * m, .018 * m, col(BLACK), 338)
         elif kind == "auto":
             self.bx(0, top + .006 * m, su, .085 * m, .010 * m, .16 * m, col(PIANO), 336); beam(self.mb, (0, top, su), (0, top + .085 * m, su - .012 * m), .014 * m, .018 * m, col(ALU), 337); self.bx(0, top + .10 * m, su - .014 * m, .045 * m, .040 * m, .055 * m, self.up, 338)
         else:
@@ -454,7 +456,7 @@ class Cabin:
             u = max(self.p["rf"] * self.L - .02 * m, self.ws + .2 * m); y = car._gh_roof(u) - .035 * m
         y -= .045 * m; u += .05 * m
         self.bx(0, y, u, .235 * m, .064 * m, .022 * m, mat(BLACK), 600); self.bx(0, y, u + .0125 * m, .215 * m, .048 * m, .002 * m, col("93a6b4"), 606); beam(self.mb, (0, y + .02 * m, u), (0, y + .075 * m, u - .05 * m), .014 * m, .014 * m, mat(BLACK), 612)
-        if not self.open and self.dash != "race":
+        if not self.open and self.dash != "race" and not self.p.get("targa"):
             for s in (-1, 1): self.bx(s * abs(self.eye_x), car._gh_roof(u + .02 * m) - .012 * m, u + .03 * m, .36 * m, .014 * m, .13 * m, self.lining, 618)
             self.bx(0, car._gh_roof(self.eye_u) + .006 * m, self.eye_u - .02 * m, .16 * m, .016 * m, .09 * m, "lit:cfcabb", 624)
         if self.o.get("cage"):

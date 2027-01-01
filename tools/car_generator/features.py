@@ -84,13 +84,13 @@ def seats(car, mb):
         rows.append((ck[0] + 0.84 * (ck[1] - ck[0]), 0.15))
     for i, (uf, hb) in enumerate(rows):
         us = uf * L
-        yb = car.top_y_at(us, 0.2 * W) - 0.06 * H
+        yb = car.top_y_at(us, 0.2 * W) + p.get("seat_drop", -0.06) * H
         # cushion + backrest
-        box(mb, (x0, yb - 0.04 * H, us - 0.06 * L), (x1, yb + 0.03 * H, us + 0.005 * L), "interior", 360 + 10 * i)
-        box(mb, (x0 + 0.01 * W, yb, us - 0.005 * L), (x1 - 0.01 * W, yb + hb * H, us + 0.02 * L), "interior", 362 + 10 * i)
+        box(mb, (x0, yb - 0.04 * H, us - 0.06 * L), (x1, yb + 0.03 * H, us + 0.005 * L), p.get("seat_tag", "interior"), 360 + 10 * i)
+        box(mb, (x0 + 0.01 * W, yb, us - 0.005 * L), (x1 - 0.01 * W, yb + hb * H, us + 0.02 * L), p.get("seat_tag", "interior"), 362 + 10 * i)
         if i == 0:
             # headrest
-            box(mb, (x0 + 0.06 * W, yb + hb * H, us), (x1 - 0.06 * W, yb + (hb + 0.07) * H, us + 0.018 * L), "interior", 364)
+            box(mb, (x0 + 0.06 * W, yb + hb * H, us), (x1 - 0.06 * W, yb + (hb + 0.07) * H, us + 0.018 * L), p.get("seat_tag", "interior"), 364)
     car.seat_rows = [(r[0] * L) for r in rows]
     car.seat_x = 0.5 * (x0 + x1)
 
@@ -100,7 +100,7 @@ def driver(car, mb):
     side = -1 if p.get("drive", "L") == "L" else 1      # +x is the car's right
     xs = side * car.seat_x
     us = car.seat_rows[0]
-    yb = car.top_y_at(us, 0.2 * W) - 0.06 * H          # seat cushion
+    yb = car.top_y_at(us, 0.2 * W) + p.get("seat_drop", -0.06) * H          # seat cushion
     hip = np.array([xs, yb + 0.02 * H, us - 0.01 * L])
     sh_y = yb + 0.31 * H
     sh = np.array([xs, sh_y, us - 0.005 * L])
