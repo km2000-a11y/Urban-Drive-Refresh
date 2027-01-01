@@ -47,6 +47,8 @@ const GATE_ARM := 3.6                # m, parking barrier's arm before SIZE
 const RAMP_LENGTH := 7.0
 const RAMP_WIDTH := 2.3
 const RAMP_HEIGHT := 1.55
+const TRUCK_AXLES := [-2.75, -3.45, -6.15]
+const TRUCK_WHEEL := 0.26            # radius
 
 static var _cache := {}
 static var _material: StandardMaterial3D
@@ -497,12 +499,6 @@ static func truck(paint: Color) -> ArrayMesh:
 		p.box(Vector3(0.25, 0.1, 0.05), Vector3(side * 0.8, 0.36, -2.25), RED)
 		p.box(Vector3(0.05, 0.16, 1.7), Vector3(side * 0.95, 0.38, -4.3), STEEL)      # side guard
 	p.box(Vector3(1.9, 0.1, 0.08), Vector3(0, 0.36, -2.3), DARK)
-	# Wheels: twin axles at the back, one under the cab.
-	var across := Basis(Vector3.BACK, PI * 0.5)
-	for z: float in [-2.75, -3.45, -6.15]:
-		for side: float in [-1.0, 1.0]:
-			p.rod(0.26, 0.26, Vector3(side * 0.88, 0.26, z), BLACK, across, 12)
-			p.rod(0.14, 0.03, Vector3(side * 1.02, 0.26, z), STEEL, across, 8)
 	# Cab: tall flat face, big windscreen, black slatted grille, deep bumper.
 	var back := -5.45
 	var front := -l + 0.06
@@ -524,6 +520,19 @@ static func truck(paint: Color) -> ArrayMesh:
 	# Orange beacons either side of the top of the ramp.
 	for side: float in [-1.0, 1.0]:
 		p.rod(0.05, 0.1, Vector3(side * (w * 0.5 - 0.05), h + 0.04, -l + 0.1), ORANGE, Basis.IDENTITY, 6)
+	return p.mesh(Vector3.ZERO, 1.0)
+
+
+## One pair of the truck's wheels, turning about the X axis.
+static func truck_axle() -> ArrayMesh:
+	var p := Piece.new()
+	var across := Basis(Vector3.BACK, PI * 0.5)
+	for side: float in [-1.0, 1.0]:
+		p.rod(TRUCK_WHEEL, 0.26, Vector3(side * 0.88, 0, 0), BLACK, across, 12)
+		p.rod(0.15, 0.03, Vector3(side * 1.02, 0, 0), STEEL, across, 8)
+		for k in 4:
+			var turn := Basis(Vector3.RIGHT, k * PI * 0.5)
+			p.box(Vector3(0.02, 0.06, 0.06), Vector3(side * 1.035, 0, 0) + turn * Vector3(0, 0.09, 0), DARK, turn)
 	return p.mesh(Vector3.ZERO, 1.0)
 
 

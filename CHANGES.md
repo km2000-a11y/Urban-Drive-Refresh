@@ -322,7 +322,8 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - To change or add one: `tools/car_generator/traffic_specs.py`, then run `traffic.py`. Scenes are in `Cars/Traffic`, meshes in `Models/Traffic`.
 
 ## Ramp trucks and things to smash
-- Car transporters with their ramp down stand against the wall on the long straights of every track (two to five each). Drive up one and you jump, further the faster you go: about 40 m at 180 km/h. In the air there is no throttle or brake and only a little steering, and invisible walls keep you over the road. None stand near the finish line, and there are none in Radar Race.
+- Car transporters with their ramp down drive round every track with the race (two to five each), at about 36 km/h and slower in bends. Catch one up, drive up it and you jump, further the faster you go: about 35 m at 180 km/h. In the air there is no throttle or brake and only a little steering, and invisible walls keep you over the road. There are none in Radar Race.
+- The trucks brake for cars in front of them, traffic leaves them their lane and AI racers go round them. In LAN the host says where they are. The lap line counts cars that fly over it.
 - Breakable obstacles along the edges of the road: barriers, turn signs and car park barriers (red and white arms that snap off) in Bogota, road blocks, crates and Russian "Entry is forbidden" signs in Chernobyl, stop signs and crates in Abu Dhabi, cafe tables, chairs and stalls in Split, crates and stalls in New York and London, beach chairs, parasols and turn signs in Miami, tyre stacks and pit stands at the speedway. Las Vegas and Paris have only the trucks.
 - Hitting one costs a little speed (less in a heavy car), scuffs the paint and never breaks the windshield. You can jump over them. AI cars, police and traffic smash them too.
 - The layout is the same every race, so LAN players see the same one (`Race/obstacles.gd`, models in `Race/prop_models.gd`).

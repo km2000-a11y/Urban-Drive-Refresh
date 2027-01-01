@@ -166,7 +166,7 @@ func _ready():
 		var obstacles := ObstaclesScript.new()
 		obstacles.name = "Obstacles"
 		add_child(obstacles)
-		obstacles.setup(track_instance, track_name, Modes.mode != "Radar Race")
+		obstacles.setup(track_instance, track_name, Modes.mode != "Radar Race", is_lan)
 
 		# Трафик только в одиночной игре: в LAN он не синхронизируется
 		if not is_lan and Modes.mode != "Radar Race":

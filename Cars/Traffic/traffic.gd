@@ -28,6 +28,8 @@ const GRAVITY := 30.0
 const CRUISE_MIN := 11.0            # m/s (40 km/h)
 const CRUISE_MAX := 17.0            # m/s (61 km/h)
 const LANE_OFFSET := 3.0            # metres from the centre line
+const TRUCK_AHEAD := 70.0           # m: a ramp truck this close in front, or ...
+const TRUCK_BEHIND := 25.0          # ... this close behind, gets the lane to itself
 const LANE_CHANGE_RATE := 1.4       # m/s sideways when changing lanes calmly
 const FOLLOW_GAP_SECONDS := 1.8     # time gap kept to the car ahead
 const MIN_GAP := 6.0
@@ -65,6 +67,7 @@ const WHEEL_RADIUS := 0.12          # near enough for every model; only sets how
 static var _shared_frame := -1
 static var _shared_traffic: Array = []
 static var _shared_racers: Array = []
+static var _shared_trucks: Array = []
 static var _shared_focus := Vector3.INF
 
 var cruise_speed := 15.0
@@ -134,6 +137,7 @@ static func _refresh_shared(tree: SceneTree, vp: Viewport) -> void:
 	_shared_frame = frame
 	_shared_traffic = tree.get_nodes_in_group("traffic")
 	_shared_racers = tree.get_nodes_in_group("cars")
+	_shared_trucks = tree.get_nodes_in_group("ramps")
 	var cam := vp.get_camera_3d()
 	_shared_focus = cam.global_position if cam else Vector3.INF
 
@@ -237,6 +241,7 @@ func _physics_process(delta: float) -> void:
 	if _scan_timer <= 0.0:
 		_scan_timer = THREAT_SCAN_INTERVAL
 		_scan_for_threats(forward, right)
+		_leave_truck_lane(seg)
 
 	if _pending_threat_time >= 0.0:
 		_pending_threat_time -= delta
@@ -350,6 +355,18 @@ func _scan_for_threats(forward: Vector3, right: Vector3) -> void:
 
 	if soonest < INF and _panic_time <= 0.0 and _pending_threat_time < 0.0:
 		_pending_threat_time = _reaction_delay
+
+
+## Ramp trucks (Race/obstacles.gd) are slow and people jump off them: use the other lane near one.
+func _leave_truck_lane(seg: Vector3) -> void:
+	for truck in _shared_trucks:
+		if not is_instance_valid(truck):
+			continue
+		var ahead: float = (truck.global_position - global_position).dot(seg)
+		if ahead < TRUCK_AHEAD and ahead > -TRUCK_BEHIND and truck.get_meta("side") * _lane > 0.0 \
+				and truck.global_position.distance_to(global_position) < TRUCK_AHEAD:
+			_lane = -_lane
+			return
 
 
 func _start_panic(right: Vector3) -> void:

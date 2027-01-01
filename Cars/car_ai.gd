@@ -877,7 +877,8 @@ func _is_vehicle(o) -> bool:
 	if o == null or not (o is Node):
 		return false
 	var nd := o as Node
-	return nd.is_in_group("cars") or nd.is_in_group("traffic") or nd is CharacterBody3D or nd is RigidBody3D
+	return nd.is_in_group("cars") or nd.is_in_group("traffic") or nd.is_in_group("ramps") \
+			or nd is CharacterBody3D or nd is RigidBody3D
 
 
 ## Steering correction from the whiskers and the side probes (+ = left).

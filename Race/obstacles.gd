@@ -3,8 +3,9 @@ extends Node3D
 ##
 ## The layout is worked out from the track's waypoints when a race starts, always the
 ## same way, so LAN players see the same things in the same places.
-##   Ramp trucks: against the wall on long straights, with room to land, never near
-##     the finish line. base_car.gd does the jumping.
+##   Ramp trucks: drive round the track with the race, spread out along it, each keeping
+##     to its own side of the road. base_car.gd does the jumping. In LAN the host says
+##     where they are.
 ##   Props: along the edges of the road, outside the lanes traffic and racers use.
 ##     They have no physics body: this script notices a car reaching one, takes a
 ##     little of its speed and lets the prop fly apart.
@@ -51,17 +52,20 @@ const SIGN_TURN := 0.35              # rad of bend within SIGN_LOOK that deserve
 const SIGN_LOOK := 45.0
 const SEEN_FROM := 230.0             # m: props further away aren't drawn
 
-const TRUCK_INNER := 3.8            # m: the same for the trucks; traffic keeps to 3 m from the middle
-const TRUCK_WALL_GAP := 0.1
+const TRUCK_SPEED := 10.0            # m/s (36 km/h) ...
+const TRUCK_BEND_SPEED := 6.5        # ... and in a tight bend
+const TRUCK_PULL := 3.0              # m/s2
+const TRUCK_BRAKE := 9.0
+const TRUCK_LANE := 2.7              # m from the centre line: clear of the props, with room to pass
+const TRUCK_LOOK := 24.0             # m in front of its nose it watches for cars
+const TRUCK_GAP := 3.0               # m it stops short of one
+const TRUCK_FIRST := 165.0           # m from the lap line to the first truck at the start
+const TRUCK_GRID_GAP := 12.0         # m it keeps from a car's place on the start grid
 const RAMP_EVERY := 850.0            # m of track per truck
 const RAMP_MIN := 2
 const RAMP_MAX := 5
-const RAMP_APART := 260.0
-const RAMP_RUN_UP := 45.0            # m of straight road before a truck ...
-const RAMP_LANDING := 90.0           # ... and after it
-const RAMP_STRAIGHT := 2.2           # m the road may wander off a straight line over that stretch
-const RAMP_STRAIGHT_LOOSE := 6.0     # the same on a track that is nearly all bends (Miami)
-const RAMP_LINE_CLEAR := 130.0       # m before the lap line with no truck, so nobody flies over it
+const LAP_LINE_HEIGHT := 12.0        # m: a car flying off a truck still crosses it
+const LAN_EVERY := 14                # ticks between the host's reports
 
 const CELL := 8.0                    # m, size of the squares props are looked up by
 const HIT_SPEED := 1.5               # m/s: slower than this nothing breaks
@@ -70,6 +74,9 @@ const PIECE_LIFE := 5.0
 const GRAVITY := 22.0
 
 var ramps: Array[StaticBody3D] = []
+var _trucks: Array[Truck] = []       # the same trucks, in the same order
+var _rolling := false                # they set off when the race does
+var _lan := false
 var props: Array[Dictionary] = []    # {node, kind, at, reach, height, on, arm}; on = index it stands on, -1 = the road;
                                      # arm = how far a parking barrier reaches over the road, from `at`
 
@@ -84,8 +91,20 @@ var _cum := PackedFloat32Array()
 var _ground := 0.0
 
 
+class Truck:
+	var body: StaticBody3D
+	var path: PackedVector3Array     # the centre line moved over to its lane, one point per waypoint
+	var side := 1.0                  # 1 = right of the centre line
+	var s := 0.0                     # m along the centre line to its back end
+	var speed := 0.0
+	var behind := 0.0                # LAN: m still to make up on what the host said
+	var axles: Array[MeshInstance3D] = []
+	var decoys: Array[CharacterBody3D] = []
+
+
 ## Call once the track is in the tree and its collision is ready.
-func setup(track: Node3D, track_name: String, with_ramps: bool) -> void:
+func setup(track: Node3D, track_name: String, with_ramps: bool, lan := false) -> void:
+	_lan = lan
 	process_physics_priority = 10        # after the cars have moved
 	var wp_root := track.find_child("Waypoints", true, false)
 	if wp_root == null or not LAYOUT.has(track_name):
@@ -111,7 +130,8 @@ func setup(track: Node3D, track_name: String, with_ramps: bool) -> void:
 	var line := track.find_child("LapLine", true, false) as Node3D
 	var line_s := _along(line.global_position) if line else 0.0
 	if with_ramps:
-		_place_ramps(layout["truck"], line_s, taken)
+		_place_trucks(track, layout["truck"], line_s)
+		_raise_lap_line(line)
 	var spawn := track.get_node_or_null("SpawnPoint") as Node3D
 	if spawn:
 		var s := _along(spawn.global_position)
@@ -168,81 +188,114 @@ func _free(s: float, before: float, after: float, side: float, taken: Array[Vect
 	return true
 
 
-func _straight(s: float, wander: float) -> bool:
-	var spot := _spot(s)
-	var d := -RAMP_RUN_UP
-	while d <= RAMP_LANDING:
-		var p := _spot(s + d).origin
-		if absf((p - spot.origin).dot(spot.basis.x)) > wander:
-			return false
-		d += STEP
-	return true
-
-
-## Places straight enough for a truck, in metres from the lap line.
-func _ramp_spots(line_s: float, wander: float) -> PackedFloat32Array:
-	var good := PackedFloat32Array()
-	var d := 30.0
-	while d < _length() - RAMP_LINE_CLEAR:
-		if _straight(line_s + d, wander):
-			good.append(d)
-		d += STEP
-	return good
-
-
-func _place_ramps(paint: Color, line_s: float, taken: Array[Vector3]) -> void:
+func _place_trucks(track: Node3D, paint: Color, line_s: float) -> void:
 	var total := _length()
-	var wanted := clampi(roundi(total / RAMP_EVERY), RAMP_MIN, RAMP_MAX)
-	var good := _ramp_spots(line_s, RAMP_STRAIGHT)
-	# Spread them: aim for even spacing and take the nearest good spot each time.
+	var count := clampi(roundi(total / RAMP_EVERY), RAMP_MIN, RAMP_MAX)
+	var grid := PackedFloat32Array()
+	for spot in track.get_children():
+		if spot is Node3D and "SpawnPoint" in spot.name:
+			grid.append(_along((spot as Node3D).global_position))
 	var mesh := Models.truck(paint)
+	var axle := Models.truck_axle()
 	var shape := Models.truck_shape()
-	var used := PackedFloat32Array()
-	for i in wanted:
-		var aim := 190.0 + i * total / wanted
-		var near := Array(good)
-		var nearer := func(a: float, b: float) -> bool: return absf(a - aim) < absf(b - aim)
-		near.sort_custom(nearer)
-		if ramps.size() < RAMP_MIN:
-			var loose := Array(_ramp_spots(line_s, RAMP_STRAIGHT_LOOSE))
-			loose.sort_custom(nearer)
-			near.append_array(loose)
-		var side := 1.0 if i % 2 == 0 else -1.0
-		var s := INF
-		var edge := INF
-		for g: float in near:
+	var lanes := {1.0: _lane_path(TRUCK_LANE), -1.0: _lane_path(-TRUCK_LANE)}
+	for i in count:
+		var truck := Truck.new()
+		truck.side = 1.0 if i % 2 == 0 else -1.0
+		truck.path = lanes[truck.side]
+		truck.s = line_s + TRUCK_FIRST + i * total / count
+		for attempt in 20:
 			var clear := true
-			for u in used:
-				clear = clear and minf(absf(g - u), total - absf(g - u)) >= RAMP_APART
-			if not clear:
-				continue
-			for way: float in [side, -side]:
-				# The tighter end of the truck decides how far out it can stand.
-				edge = minf(_edge(_spot(line_s + g), way), _edge(_spot(line_s + g + Models.RAMP_LENGTH), way))
-				if edge != INF and edge - TRUCK_WALL_GAP - Models.RAMP_WIDTH >= TRUCK_INNER:
-					s = line_s + g
-					side = way
-					used.append(g)
-					break
-			if s != INF:
+			for g in grid:
+				clear = clear and _ahead(truck.s - TRUCK_GRID_GAP, g) > Models.RAMP_LENGTH + TRUCK_GRID_GAP * 2.0
+			if clear:
 				break
-		if s == INF:
-			break
-		var spot := _spot(s)
+			truck.s += 5.0
 		var body := StaticBody3D.new()
-		body.name = "RampTruck%d" % (ramps.size() + 1)
+		body.name = "RampTruck%d" % (i + 1)
+		body.set_meta("side", truck.side)
 		body.add_to_group("ramps")
 		var look := MeshInstance3D.new()
 		look.mesh = mesh
 		look.material_override = Models.material()
 		body.add_child(look)
+		for z: float in Models.TRUCK_AXLES:
+			var wheels := MeshInstance3D.new()
+			wheels.mesh = axle
+			wheels.material_override = Models.material()
+			wheels.position = Vector3(0.0, Models.TRUCK_WHEEL, z)
+			body.add_child(wheels)
+			truck.axles.append(wheels)
 		var solid := CollisionShape3D.new()
 		solid.shape = shape
 		body.add_child(solid)
+		# Commuters and AI racers steer round the cars in the "traffic" group. Two bodies
+		# without a shape stand in for the truck there, one for each half of its length.
+		for z: float in [-0.22, -0.78]:
+			var decoy := CharacterBody3D.new()
+			decoy.position = Vector3(0.0, 0.4, z * Models.RAMP_LENGTH)
+			decoy.add_to_group("traffic")
+			body.add_child(decoy)
+			truck.decoys.append(decoy)
+		truck.body = body
 		add_child(body)
-		body.global_transform = spot.translated(spot.basis.x * side * (edge - TRUCK_WALL_GAP - Models.RAMP_WIDTH * 0.5))
 		ramps.append(body)
-		taken.append(Vector3(s - 70.0, s + 30.0, side))      # a clear run at it
+		_trucks.append(truck)
+		_put(truck)
+
+
+## The centre line moved `lat` metres to the right, mitred so it has no jumps at the waypoints,
+## and swung wide in the bends: a truck is long, and would cut across the inside of them.
+func _lane_path(lat: float) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var n := _pts.size()
+	for i in n:
+		var before := (_pts[i] - _pts[(i - 1 + n) % n]).cross(Vector3.UP).normalized()
+		var after := (_pts[(i + 1) % n] - _pts[i]).cross(Vector3.UP).normalized()
+		var right := (before + after).normalized()
+		# On the inside of a hairpin it keeps to the middle of the road.
+		var bend := (-_spot(_cum[i] - 10.0).basis.z).signed_angle_to(-_spot(_cum[i] + 10.0).basis.z, Vector3.UP)
+		var inside := maxf(-bend * signf(lat) - 0.5, 0.0)       # + bend = left
+		var keep := maxf(absf(lat) - inside * 4.0, -0.5) * signf(lat)
+		out.append(_pts[i] + right * keep / maxf(right.dot(after), 0.5))
+	var lane := out.duplicate()
+	var half := Models.RAMP_LENGTH * 0.5
+	for again in 4:
+		var moved := out.duplicate()
+		for i in n:
+			var middle := (_lane_point(out, _cum[i] - half) + _lane_point(out, _cum[i] + half)) * 0.5
+			moved[i] += (lane[i] - middle) * 0.8
+		out = moved
+	return out
+
+
+## A point on a lane path, its corners rounded off.
+func _lane_point(path: PackedVector3Array, s: float) -> Vector3:
+	var sum := Vector3.ZERO
+	for k: float in [-4.0, -2.0, 0.0, 2.0, 4.0]:
+		var at := fposmod(s + k, _length())
+		var i := clampi(_cum.bsearch(at, false) - 1, 0, path.size() - 1)
+		sum += path[i].lerp(path[(i + 1) % path.size()], (at - _cum[i]) / maxf(_cum[i + 1] - _cum[i], 0.01))
+	return sum / 5.0
+
+
+func _put(truck: Truck) -> void:
+	var back := _lane_point(truck.path, truck.s)
+	var nose := _lane_point(truck.path, truck.s + Models.RAMP_LENGTH)
+	truck.body.global_transform = Transform3D(Basis.looking_at(nose - back, Vector3.UP), back)
+
+
+## Trucks can be anywhere, also just before the line.
+func _raise_lap_line(line: Node3D) -> void:
+	if line == null:
+		return
+	for child in line.get_children():
+		var cs := child as CollisionShape3D
+		if cs and cs.shape is BoxShape3D:
+			var box := cs.shape.duplicate() as BoxShape3D
+			cs.position.y += maxf(LAP_LINE_HEIGHT - box.size.y, 0.0) * 0.5
+			box.size.y = maxf(box.size.y, LAP_LINE_HEIGHT)
+			cs.shape = box
 
 
 func _place_turn_signs(taken: Array[Vector3]) -> void:
@@ -371,10 +424,72 @@ func _cell(p: Vector3) -> Vector2i:
 
 
 # =========================================================
+# TRUCKS
+# =========================================================
+
+func _drive_trucks(delta: float) -> void:
+	if not _rolling:
+		_rolling = get_parent().get("race_started") == true
+		return
+	var others := get_tree().get_nodes_in_group("cars") + get_tree().get_nodes_in_group("traffic")
+	for truck in _trucks:
+		var ahead := _lane_point(truck.path, truck.s + 32.0) - _lane_point(truck.path, truck.s + 25.0)
+		var bend := (-truck.body.global_basis.z).angle_to(ahead)
+		var wanted := lerpf(TRUCK_SPEED, TRUCK_BEND_SPEED, clampf(bend / 0.8, 0.0, 1.0))
+		wanted = minf(wanted, _clear_speed(truck, others))
+		truck.speed = move_toward(truck.speed, wanted, (TRUCK_PULL if wanted > truck.speed else TRUCK_BRAKE) * delta)
+		var catch_up := clampf(truck.behind, -4.0 * delta, 4.0 * delta)
+		truck.behind -= catch_up
+		truck.s = fposmod(truck.s + truck.speed * delta + catch_up, _length())
+		_put(truck)
+		var velocity := -truck.body.global_basis.z * truck.speed
+		for decoy in truck.decoys:
+			decoy.velocity = velocity
+		for axle in truck.axles:
+			axle.rotate_x(-truck.speed * delta / Models.TRUCK_WHEEL)
+	if _lan and Engine.get_physics_frames() % LAN_EVERY == 0 and multiplayer.has_multiplayer_peer() \
+			and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED \
+			and multiplayer.is_server():
+		var report := PackedFloat32Array()
+		for truck in _trucks:
+			report.append_array([truck.s, truck.speed])
+		_trucks_at.rpc(report)
+
+
+## How fast it may go without running into whatever is in front of it.
+func _clear_speed(truck: Truck, others: Array) -> float:
+	var allowed := INF
+	var at := truck.body.global_transform
+	for other in others:
+		if not other is CharacterBody3D or other in truck.decoys:
+			continue
+		var car := other as CharacterBody3D
+		var p := (car.global_position - at.origin) * at.basis
+		var gap := -p.z - Models.RAMP_LENGTH
+		if gap < -1.0 or gap > TRUCK_LOOK or absf(p.x) > Models.RAMP_WIDTH * 0.5 + 0.6 or p.y > 1.2:
+			continue
+		allowed = minf(allowed, maxf(car.velocity.dot(-at.basis.z) + (gap - TRUCK_GAP) / 1.2, 0.0))
+	return allowed
+
+
+## LAN: where the host's trucks are. Small differences are made up gently, big ones at once.
+@rpc("authority", "call_remote", "unreliable_ordered")
+func _trucks_at(report: PackedFloat32Array) -> void:
+	for i in mini(_trucks.size(), report.size() / 2):
+		var truck := _trucks[i]
+		truck.behind = wrapf(report[i * 2] - truck.s, -_length() * 0.5, _length() * 0.5)
+		truck.speed = report[i * 2 + 1]
+		if absf(truck.behind) > 15.0:
+			truck.s += truck.behind
+			truck.behind = 0.0
+
+
+# =========================================================
 # SMASHING
 # =========================================================
 
 func _physics_process(delta: float) -> void:
+	_drive_trucks(delta)
 	if not props.is_empty():
 		for group in ["cars", "traffic"]:
 			for car in get_tree().get_nodes_in_group(group):
