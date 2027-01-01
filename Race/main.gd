@@ -2,6 +2,7 @@ extends Node
 
 const LAN_LAPS_TO_WIN := 2
 const TrafficDirectorScript := preload("res://Race/traffic_director.gd")
+const ObstaclesScript := preload("res://Race/obstacles.gd")
 const SolidWalls := preload("res://Race/solid_walls.gd")
 const StartGrid := preload("res://Race/start_grid.gd")
 
@@ -160,6 +161,12 @@ func _ready():
 
 		await get_tree().process_frame
 		await get_tree().process_frame
+
+		# Ramp trucks and things to smash. A radar run is a clean straight: no ramps there.
+		var obstacles := ObstaclesScript.new()
+		obstacles.name = "Obstacles"
+		add_child(obstacles)
+		obstacles.setup(track_instance, track_name, Modes.mode != "Radar Race")
 
 		# Трафик только в одиночной игре: в LAN он не синхронизируется
 		if not is_lan and Modes.mode != "Radar Race":

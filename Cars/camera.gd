@@ -207,6 +207,7 @@ func _physics_process(delta):
 	var space := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(car_pos, ideal_pos)
 	query.exclude = [target]
+	query.collision_mask &= ~CarController.HIGH_WALLS      # those can't be seen
 
 	var hit := space.intersect_ray(query)
 	var final_pos := ideal_pos

@@ -320,3 +320,9 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - The bodies are made by the same generator as the player cars and replace the 13 cars built from boxes. Each model comes in several colours, picked at random, and the wheels turn. The Cadillac DeVille (Las Vegas and Miami) and the Jaguar X-Type (Las Vegas and London) are shared.
 - How traffic drives is unchanged. Its collision box is now centred on the car and as long as the car (it was the same short box for all, sitting too far back).
 - To change or add one: `tools/car_generator/traffic_specs.py`, then run `traffic.py`. Scenes are in `Cars/Traffic`, meshes in `Models/Traffic`.
+
+## Ramp trucks and things to smash
+- Car transporters with their ramp down stand against the wall on the long straights of every track (two to five each). Drive up one and you jump, further the faster you go: about 40 m at 180 km/h. In the air there is no throttle or brake and only a little steering, and invisible walls keep you over the road. None stand near the finish line, and there are none in Radar Race.
+- Breakable obstacles along the edges of the road: barriers, turn signs and car park barriers (red and white arms that snap off) in Bogota, road blocks, crates and Russian "Entry is forbidden" signs in Chernobyl, stop signs and crates in Abu Dhabi, cafe tables, chairs and stalls in Split, crates and stalls in New York and London, beach chairs, parasols and turn signs in Miami, tyre stacks and pit stands at the speedway. Las Vegas and Paris have only the trucks.
+- Hitting one costs a little speed (less in a heavy car), scuffs the paint and never breaks the windshield. You can jump over them. AI cars, police and traffic smash them too.
+- The layout is the same every race, so LAN players see the same one (`Race/obstacles.gd`, models in `Race/prop_models.gd`).

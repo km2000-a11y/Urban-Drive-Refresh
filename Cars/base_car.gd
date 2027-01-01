@@ -1099,6 +1099,9 @@ func _physics_process(delta: float) -> void:
 
 		velocity.x = flat.x
 		velocity.z = flat.z
+		if not is_on_floor():              # crossed the line in the air
+			velocity.y -= GRAVITY * delta
+		_tilt_on_ramp(delta)
 
 		move_and_slide()
 
@@ -1213,6 +1216,10 @@ func _physics_process(delta: float) -> void:
 				throttle_input = brake_input
 				brake_input = held_throttle
 
+	if airborne:
+		throttle_input = 0.0               # the wheels have nothing to push against
+		brake_input = 0.0
+		steer_input *= AIR_STEER
 	_drive(delta, throttle_input, brake_input, steer_input)
 	# Accumulate in float seconds: int(delta * 1000) dropped ~0.29 ms per tick (about 2%).
 	race_time_sec += delta
@@ -2287,7 +2294,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	current_speed = speed_kmh
 
-	if not is_on_floor():
+	if _take_off > 0.0:
+		velocity.y = _take_off
+		_take_off = 0.0
+	elif not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	else:
 		velocity.y = -0.01
@@ -2308,7 +2318,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	velocity.z += shove.z
 	var intended_flat := Vector3(velocity.x, 0.0, velocity.z)
 	_hit_velocity = intended_flat
+	var falling := -velocity.y
 	move_and_slide()
+	_ride_ramp(falling)
+	_tilt_on_ramp(delta)
 	# If something stopped us, our speed is what we actually moved, not what
 	# we wanted. Otherwise a car held by a wall or a road seam keeps "doing"
 	# 50 km/h, and the gearbox has to brake that phantom speed away before
@@ -2373,6 +2386,72 @@ func _keep_out_of_walls() -> void:
 	global_position += push
 
 
+# =========================================================
+# JUMPS
+# The ramp trucks (Race/obstacles.gd) are the only slopes in the game. The car's
+# body stays level for the physics and climbs on its nose; only the model tilts.
+# =========================================================
+
+const AIR_STEER := 0.35              # share of the steering left in the air
+const JUMP_MAX := 10.5               # m/s upwards at most, or a fast car would fly for ever
+const JUMP_MIN := 1.0                # slower than this it just drops off the end
+const HIGH_WALLS := 16               # collision layer of the walls above the walls (solid_walls.gd)
+const TILT_RATE := 14.0
+
+var airborne := false                # from leaving a ramp until the wheels are down again
+var _take_off := 0.0                 # m/s upwards, used by the next tick
+var _climb := 0.0                    # m/s the car was going up the ramp on the last tick
+var _air_ticks := 0
+var _tilt := 0.0                     # rad, nose up
+var _ride_front := 0.5               # m from the car's middle to where its nose and tail rest
+var _ride_back := 0.5
+var _model_y := INF                  # the model's own height
+
+
+## Notices the top of a ramp and turns the climb into a jump. falling: m/s down before the move.
+func _ride_ramp(falling: float) -> void:
+	if airborne:
+		_air_ticks += 1
+		if is_on_floor() and _air_ticks > 2:
+			airborne = false
+			collision_mask &= ~HIGH_WALLS
+			camera_shake(clampf(falling * 0.022, 0.05, 0.3))
+		return
+	var rise := get_real_velocity().y
+	if _climb > JUMP_MIN and rise < _climb * 0.5:
+		_take_off = minf(_climb, JUMP_MAX)
+		_climb = 0.0
+		airborne = true
+		_air_ticks = 0
+		collision_mask |= HIGH_WALLS        # nobody flies out of the track
+		return
+	_climb = rise if is_on_floor() and get_floor_normal().y < 0.998 else 0.0
+
+
+## Lays the model along the slope it is on, or along its flight.
+func _tilt_on_ramp(delta: float) -> void:
+	var nose := -global_basis.z
+	var wanted := 0.0
+	if not is_on_floor():
+		if airborne:
+			wanted = clampf(atan2(velocity.y, maxf(velocity.dot(nose), 8.0)) * 0.8, -0.3, 0.3)
+	elif get_floor_normal().y < 0.998:
+		wanted = clampf(asin(clampf(-get_floor_normal().dot(nose), -1.0, 1.0)), -0.4, 0.4)
+	if wanted == 0.0 and absf(_tilt) < 0.002:
+		if _tilt != 0.0:
+			_tilt = 0.0
+			car_model.rotation.x = 0.0
+			car_model.position.y = _model_y
+		return
+	if _model_y == INF:
+		_model_y = car_model.position.y
+	_tilt = lerpf(_tilt, wanted, 1.0 - exp(-TILT_RATE * delta))
+	car_model.rotation.x = -_tilt             # the models are turned to face -Z
+	# On a slope the level body rests on its nose (or tail), so its middle hangs above it.
+	var gap := tan(absf(_tilt)) * (_ride_front if _tilt > 0.0 else _ride_back) if is_on_floor() else 0.0
+	car_model.position.y = lerpf(car_model.position.y, _model_y - gap, 1.0 - exp(-TILT_RATE * 2.0 * delta))
+
+
 ## The car scenes use one flat-bottomed box for collision. Its bottom edges
 ## wedge into the seams between road triangles, and Godot then blocks the car
 ## in every direction. Split it into: the same box raised a little (it still
@@ -2406,6 +2485,8 @@ func _round_collision_bottom() -> void:
 			Basis(Vector3.RIGHT, PI * 0.5),     # lie it along the car
 			Vector3(centre.x, centre.y - size.y * 0.5 + radius, centre.z))
 		add_child(ride)
+		_ride_front = maxf(size.z * 0.5 - radius, 0.0) - centre.z
+		_ride_back = maxf(size.z * 0.5 - radius, 0.0) + centre.z
 		return
 
 

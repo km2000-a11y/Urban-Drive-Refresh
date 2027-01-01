@@ -13,6 +13,8 @@ extends RefCounted
 
 const MIN_WALL_HEIGHT := 0.3   # top faces lower than this are ignored (kerbs, caps)
 const BELOW_ROAD := 0.5        # how far the blocks reach below the lowest vertex
+const HIGH := 8.0              # invisible wall above the walls, only for cars in the air ...
+const HIGH_LAYER := 16         # ... which are the only ones that look at this layer (base_car.gd)
 
 
 static func solidify(track: Node) -> void:
@@ -33,6 +35,10 @@ static func _solidify_shape(cs: CollisionShape3D) -> void:
 	var bottom := min_y - BELOW_ROAD
 
 	var body := cs.get_parent()
+	var high := StaticBody3D.new()
+	high.name = "HighWalls"
+	high.collision_layer = HIGH_LAYER
+	high.collision_mask = 0
 	var made := 0
 	for i in range(0, faces.size() - 2, 3):
 		var a := faces[i]
@@ -55,11 +61,20 @@ static func _solidify_shape(cs: CollisionShape3D) -> void:
 		piece.shape = block
 		piece.transform = cs.transform
 		body.add_child(piece)
+		var up := Vector3.UP * HIGH
+		var upper := ConvexPolygonShape3D.new()
+		upper.points = PackedVector3Array([a, b, c, a + up, b + up, c + up])
+		var upper_piece := CollisionShape3D.new()
+		upper_piece.shape = upper
+		upper_piece.transform = cs.transform
+		high.add_child(upper_piece)
 		made += 1
 
 	if made > 0:
+		body.add_child(high)
 		body.remove_child(cs)
 		cs.queue_free()
 	else:
+		high.free()
 		# Not the usual wall layout: at least make the faces solid from both sides.
 		mesh.backface_collision = true
