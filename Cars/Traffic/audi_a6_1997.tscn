@@ -10,6 +10,7 @@ size = Vector3(1, 1, 1.728)
 
 [node name="AudiA61997" type="CharacterBody3D" groups=["traffic"]]
 script = ExtResource("1")
+paint_colors = PackedColorArray(0.725, 0.737, 0.753, 1, 0.122, 0.290, 0.216, 1, 0.082, 0.086, 0.098, 1, 0.122, 0.184, 0.322, 1, 0.639, 0.094, 0.114, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.141254, 0)
