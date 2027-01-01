@@ -1,0 +1,71 @@
+# Builds the web version and publishes it at https://km2000-a11y.github.io/Urban-Drive-Refresh/
+# on every push to master. The build is never stored in the repo.
+name: Website
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ["**.md", "docs/**", "previews/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: true
+
+env:
+  RELEASE: https://github.com/godotengine/godot/releases/download/4.4.1-stable
+  EDITOR_SHA: ef4e76880a514257175544952c61191106fdef3095b909bafed9fcbeb230c3e5533920a0f3012882dd4bbde83028a67549825794e2d2c3cf76eba7918b71370e
+  TEMPLATES_SHA: 8f461c7d6e91a0fbabfc95b1e4ca70ff1732c6f2920956a16b086ec2a85b5f7e238baf4dbce60dcc5630fae3bcb9a1fa2ae2027b92cb495c02d082705715e441
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        id: godot
+        with:
+          path: ~/godot
+          key: godot-4.4.1-web
+
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o editor.zip "$RELEASE/Godot_v4.4.1-stable_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o templates.tpz "$RELEASE/Godot_v4.4.1-stable_export_templates.tpz"
+          echo "$EDITOR_SHA  editor.zip" | sha512sum -c
+          echo "$TEMPLATES_SHA  templates.tpz" | sha512sum -c
+          mkdir -p ~/godot
+          unzip -q editor.zip -d ~/godot
+          mv ~/godot/Godot_v4.4.1-stable_linux.x86_64 ~/godot/godot
+          unzip -q -j templates.tpz templates/version.txt 'templates/web_nothreads_*.zip' -d ~/godot/templates
+
+      - name: Export the web version
+        shell: bash
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates "$RUNNER_TEMP/site"
+          ln -s ~/godot/templates ~/.local/share/godot/export_templates/4.4.1.stable
+          ~/godot/godot --headless --path . --import
+          ~/godot/godot --headless --path . --export-release Web "$RUNNER_TEMP/site/index.html" 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -E "SCRIPT ERROR|Parse Error|Failed loading resource" "$RUNNER_TEMP/export.log"; then exit 1; fi
+          for f in index.html index.js index.wasm index.pck; do test -s "$RUNNER_TEMP/site/$f"; done
+          test "$(stat -c %s "$RUNNER_TEMP/site/index.pck")" -gt 40000000
+          ls -la "$RUNNER_TEMP/site"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v4
+        id: publish

@@ -346,3 +346,6 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - The roof panel is off and the side windows are down, so you see the driver and the front seats. Behind the roll hoop two rear seats sit under a fixed roof. The cabin view is open above too.
 - It races in the German cups, Nineties Heroes and Drop Top Challenge instead of the British cups. Anyone who owned a Panther gets it, upgrades included.
 - To give another car an open targa top, set `targa`, `cockpit`, `bed` and `seat_drop` in `tools/car_generator/specs.py`.
+
+## The game has its own web page
+- https://km2000-a11y.github.io/Urban-Drive-Refresh/ plays the latest version in the browser. GitHub builds and publishes it a few minutes after every push to `master` (`.github/workflows/website.yml`), so no build goes in the repo.
