@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cag5fqlyv3xbh"]
+[gd_scene load_steps=17 format=3 uid="uid://cag5fqlyv3xbh"]
 
 [ext_resource type="Script" uid="uid://tgp7ybtiia1d" path="res://Cars/tvr_sagaris_2005.gd" id="1_wd8om"]
 
@@ -8,7 +8,6 @@
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_hl1en"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_wd8om"]
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_6ln2i"]
 
@@ -191,7 +190,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_wd8om")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://72uh2jduq10m"]
+[gd_scene load_steps=25 format=3 uid="uid://72uh2jduq10m"]
 
 [ext_resource type="Script" uid="uid://b0isf7hyx4jdo" path="res://Cars/audi_tt_roadster_32_2004.gd" id="1_j8p6p"]
 
@@ -8,7 +8,6 @@
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_epe3n"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_s0kkr"]
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_6d3fy"]
 
@@ -266,7 +265,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_s0kkr")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

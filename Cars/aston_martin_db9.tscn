@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bh6i0v8m5aont"]
+[gd_scene load_steps=17 format=3 uid="uid://bh6i0v8m5aont"]
 
 [ext_resource type="Script" uid="uid://c7j4r626feeqh" path="res://Cars/aston_db9_2007.gd" id="1_mmf8n"]
 
@@ -6,7 +6,6 @@
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_ati5w"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_mmf8n"]
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_tf7do"]
 
@@ -191,7 +190,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_mmf8n")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

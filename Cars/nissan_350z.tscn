@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cl3tdjoybhwnw"]
+[gd_scene load_steps=25 format=3 uid="uid://cl3tdjoybhwnw"]
 
 [ext_resource type="Script" uid="uid://c78vxo6ksjklv" path="res://Cars/nissan_350z_2005.gd" id="1_ayexn"]
 
@@ -6,7 +6,6 @@
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_1j0v3"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_ayexn"]
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_jqp17"]
 
@@ -265,7 +264,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_ayexn")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

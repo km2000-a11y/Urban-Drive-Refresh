@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dlc6oqmrde38i"]
+[gd_scene load_steps=17 format=3 uid="uid://dlc6oqmrde38i"]
 
 [ext_resource type="Script" uid="uid://buuv7r6y7yjab" path="res://Cars/lamborghini_gallardo_2004.gd" id="1_m0tue"]
 
@@ -6,7 +6,6 @@
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_gdwfo"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_m0tue"]
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_mgqut"]
 
@@ -191,7 +190,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_m0tue")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

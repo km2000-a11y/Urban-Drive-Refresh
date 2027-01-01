@@ -1,11 +1,10 @@
-[gd_scene load_steps=19 format=3 uid="uid://ct88qpvry4g1s"]
+[gd_scene load_steps=18 format=3 uid="uid://ct88qpvry4g1s"]
 
 [ext_resource type="Script" uid="uid://cb7ye4dcfpcpe" path="res://Cars/schroder_compaque_turbodiesel.gd" id="1_vrity"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_e4t44"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_e4t44"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_ki686"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_bgsmp"]
-[ext_resource type="AudioStream" uid="uid://d2xqdma33ld30" path="res://Audio/SFX/diesel.mp3" id="9_7jj6u"]
 [ext_resource type="ArrayMesh" uid="uid://caxgutudrmwd" path="res://Models/Cars/vw_golf_mk5/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/vw_golf_mk5/kit1.res" id="ud_kit1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/vw_golf_mk5/kit2.res" id="ud_kit2"]
@@ -140,7 +139,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("9_7jj6u")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

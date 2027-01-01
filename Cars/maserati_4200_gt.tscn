@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://igmi87l80e4c"]
+[gd_scene load_steps=17 format=3 uid="uid://igmi87l80e4c"]
 
 [ext_resource type="Script" uid="uid://cikjntu0khfsj" path="res://Cars/granturismo_s_2009.gd" id="1_pgbem"]
 
@@ -6,7 +6,6 @@
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_3bwa2"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_lnxes"]
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_xx64w"]
 
@@ -191,7 +190,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_lnxes")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

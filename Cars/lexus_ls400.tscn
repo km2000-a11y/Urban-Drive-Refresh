@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://cfm7jcsshwba6"]
+[gd_scene load_steps=16 format=3 uid="uid://cfm7jcsshwba6"]
 
 [ext_resource type="Script" uid="uid://6dd5tko82okh" path="res://Cars/lexus_ls_430_2003.gd" id="1_a8qu4"]
 
@@ -8,7 +8,6 @@
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_7x6qs"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_75rkg"]
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_3b2v4"]
 
@@ -130,7 +129,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_75rkg")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bnsxtjfepabvf"]
+[gd_scene load_steps=24 format=3 uid="uid://bnsxtjfepabvf"]
 
 [ext_resource type="Script" uid="uid://bgysrb1eh8kea" path="res://Cars/chevelle_ss_454_1970.gd" id="1_webrg"]
 
@@ -8,7 +8,6 @@
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_n3hin"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_webrg"]
 
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="4_wh84s"]
 
@@ -271,7 +270,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_webrg")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

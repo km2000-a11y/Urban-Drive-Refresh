@@ -1,10 +1,9 @@
-[gd_scene load_steps=18 format=3 uid="uid://c6dshl7noinxk"]
+[gd_scene load_steps=17 format=3 uid="uid://c6dshl7noinxk"]
 
 [ext_resource type="Script" uid="uid://57lc1ws0njq3" path="res://Cars/saleen_s_7.gd" id="1_bgnp7"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_o0ipi"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_bgnp7"]
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_o0ipi"]
 
@@ -191,7 +190,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_bgnp7")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

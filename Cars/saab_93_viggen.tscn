@@ -1,9 +1,8 @@
-[gd_scene load_steps=21 format=3 uid="uid://c72axf13hi7ei"]
+[gd_scene load_steps=20 format=3 uid="uid://c72axf13hi7ei"]
 
 [ext_resource type="Script" uid="uid://bmn0n8w384ko3" path="res://Cars/strandberg_jetstream.gd" id="1_v7ldy"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_1vobb"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_1vobb"]
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_v7ldy"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="4_sowlc"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_kohbc"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/saab_93_viggen/details.res" id="ud_details"]
@@ -154,7 +153,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_v7ldy")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

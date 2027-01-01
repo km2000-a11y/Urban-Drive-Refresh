@@ -1,7 +1,6 @@
 class_name CarController
 extends CharacterBody3D
 var wall_recovery_timer := 0.0
-var engine_type: EngineType = EngineType.V8_LUXURY
 var wall_hit := false
 var was_wall_blocked := false
 var was_wall_touching := false
@@ -232,33 +231,6 @@ var max_nitro_bottles := 5
 
 var drift_charge_timer := 0.0
 var nitro_burn_timer := 0.0
-enum EngineType {
-	I4_NA,
-	I4_TURBO,
-
-	I5_TURBO,
-
-	I6_NA,
-	I6_TURBO,
-
-	V6_NA,
-	V6_SUPERCHARGED,
-
-	V8_LUXURY,
-	V8_MUSCLE,
-	V8_EXOTIC,
-	V8_SUPERCHARGED,
-
-	V10_EXOTIC,
-	V10_MUSCLE,
-
-	V12_GT,
-	V12_EXOTIC,
-
-	DIESEL_I6,
-	DIESEL_V6,
-	DIESEL_V8
-}
 # Racing speeds: power fades as a car nears its top speed (air drag), so the last
 # stretch takes a long clear straight, and tyres only hold so much cornering force.
 # Asking for more runs the car wide and scrubs speed off, drifting included.
@@ -333,9 +305,6 @@ const RIDE_LIFT := 0.15               # m the body box is raised above the road
 const RIDE_RADIUS := 0.3              # m radius of the capsule the car rides on
 const NITRO_BURN_TIME := 4.0      # 1 bottle lasts 4 sec
 var position_label: Label3D = null
-var engine_pitch_smoothed := 1.0
-var engine_volume_smoothed := -24.0
-var engine_time := 0.0
 var race_position: int = 1
 # --- ROLE FLAGS ---
 var is_ai: bool = false
@@ -374,92 +343,23 @@ var finished_time: int = -1
 var reversing: bool = false
 var reverse_speed_limit := 40.0 / 3.6  # 40 km/h in m/s
 var has_turbo := false
-# --- ENGINE AUDIO PROFILE VARIABLES ---
-@export_category("Engine Audio Profile")
-@export var audio_base_pitch: float = 1.0       # Starting pitch scale for the engine
-@export var audio_pitch_range: float = 1.8      # How much the pitch climbs across RPM range
-@export var audio_volume_offset: float = 0.0    # Fine-tunes individual car loudness (in dB)
-	  # 0 = Normal/Standard, 1 = Deep V8/Diesel Growl, 2 = High-Rev VTEC/Exotic
 @onready var front_left := $ModelRoot/WheelHolder
 @onready var rear_left := $ModelRoot/WheelHolder3
-var engine_type_values = {
-	# 4x4 SUV
-	"Colossus Titan Max": EngineType.V8_MUSCLE,
-	"Colossus Behemoth": EngineType.V8_MUSCLE,
-	"Strandberg Haymaker": EngineType.V8_LUXURY,
-	"Mir Cars Nightwolf": EngineType.DIESEL_I6,
-	"Schroder Adventurer": EngineType.DIESEL_V8,
-	# Classic
-	"Brutus Widowmaker": EngineType.V8_MUSCLE,
-	"Mir Cars Hutch": EngineType.V8_MUSCLE,
-	"Eisenach Margay": EngineType.I4_NA,
-	"Berkshire Classico": EngineType.V12_GT,
-	# Compact Cars
-	"Schroder Compaque": EngineType.I4_TURBO,
-	"Schroder Atrix Q32": EngineType.V6_NA,
-	"Strandberg Fastback": EngineType.I4_TURBO,
-	"Kronstadt Kompressor": EngineType.I4_TURBO,
-	"Schroder Compaque Turbodiesel": EngineType.DIESEL_I6,
-	# Executive Cars
-	"Brutus Miami": EngineType.V8_LUXURY,
-	"Zenith Centerback": EngineType.V6_NA,
-	"Kuro Vault": EngineType.V8_LUXURY,
-	"Zenith Diplomat": EngineType.V8_LUXURY,
-	"Brutus Hustler": EngineType.V8_LUXURY,
-	"Hoshi Orion": EngineType.I4_TURBO,
-	# Urban Performance
-	"Zenith Trumpet": EngineType.V6_NA,
-	"Mir Cars Sunstrike": EngineType.V8_MUSCLE,
-	"Zenith Horizon": EngineType.V6_NA,
-	"Strandberg Brick": EngineType.I5_TURBO,
-	"Brutus Pillager": EngineType.I6_TURBO,
-	"Brutus Haymaker": EngineType.V10_MUSCLE,
-	# Sport Coupe
-	"Eisenach Lynx": EngineType.DIESEL_I6,
-	"Kestrel Seabird": EngineType.I4_TURBO,
-	"Kuro Serenity": EngineType.V8_LUXURY,
-	"Kestrel Speedster": EngineType.V8_MUSCLE,
-	"Berkshire Blunt": EngineType.V8_SUPERCHARGED,
-	"Berkshire Panther": EngineType.V8_LUXURY,
-	# Sport Racing
-	"Kronstadt Pillager": EngineType.V8_SUPERCHARGED,
-	"Berkshire L6-S": EngineType.I6_TURBO,
-	"Bartoli Cruiser": EngineType.V8_EXOTIC,
-	"Kestrel Battleaxe": EngineType.I6_NA,
-	"Brutus Swinger": EngineType.V8_MUSCLE,
-	"Brutus Supreme": EngineType.V8_SUPERCHARGED,
-	# Supercars
-	"Brutus R-1Z": EngineType.V8_SUPERCHARGED,
-	"Linetti Shepherd": EngineType.V10_EXOTIC,
-	"Linetti Firestorm": EngineType.V12_EXOTIC,
-	"Mir Cars Raptor": EngineType.V8_SUPERCHARGED,
-	# Track Cars
-	"Bartoli Track Cruiser": EngineType.V12_EXOTIC,
-	"Mir Cars Athletic C70": EngineType.V12_EXOTIC,
-	"Kronstadt LeMans": EngineType.V12_EXOTIC,
-}
-
 var wheelbase := 2.5
 @export var sync_velocity: Vector3
 @export var sync_transform: Transform3D
 # --- AUDIO NODES ---
-@onready var RevPlayer = $RevPlayer
+@onready var RevPlayer = $RevPlayer      # only marks where the engine is heard from; see engine_audio.gd
 @onready var BrakePlayer = $BrakePlayer
 @onready var CrashPlayer = $CrashPlayer
 @onready var SkidPlayer = $SkidPlayer
-var TurboPlayer: AudioStreamPlayer
+var engine_audio: EngineAudio = null
 
 
 # --- SFX PRELOADS ---
-const PETROL_AUDIO = preload("res://Audio/SFX/petrol.mp3")
-const DIESEL_AUDIO = preload("res://Audio/SFX/diesel.mp3")
-const TURBO_AUDIO = preload("res://Audio/SFX/turbo.mp3")
 const CRASH_AUDIO = preload("res://Audio/SFX/crash.mp3")
 
 # Assign preloads to streams automatically
-var petrol_stream: AudioStream = PETROL_AUDIO
-var diesel_stream: AudioStream = DIESEL_AUDIO
-var turbo_stream: AudioStream = TURBO_AUDIO
 var crash_stream: AudioStream = CRASH_AUDIO
 
 
@@ -741,17 +641,7 @@ func apply_handling_profile() -> void:
 			mass *= 0.9
 		"balanced":
 			pass
-var generator_playback: AudioStreamGeneratorPlayback = null
-var procedural_generator: AudioStreamGenerator = null
-var phase: float = 0.0
-# Change this at the top if your old RevPlayer was a node variable, 
-# we will now override it safely as a standard AudioStreamPlayer object:
-
 func _ready() -> void:
-	var bus_index := AudioServer.get_bus_index("Engine")
-
-	if bus_index != -1:
-		RevPlayer.bus = "Engine"
 	# Add this so cars don't block each other via Godot's rigid physics walls
 	# --- CAR-TO-CAR COLLISION EXCEPTION ---
 	# Automatically tell Godot's physics engine to ignore default solid-wall blocking 
@@ -772,24 +662,6 @@ func _ready() -> void:
 	)
 	# SUVs
 	
-	# --- REV PLAYER SETUP ---
-	# --- REV PLAYER SETUP ---
-	if RevPlayer:
-		# Choose the correct bus for this car's engine type.
-		# Set the engine recording.
-		RevPlayer.stream = diesel_stream if is_diesel else petrol_stream
-
-		# Start the engine.
-		RevPlayer.play()
-
-	# --- TURBO PLAYER SETUP ---
-	if turbo_stream:
-		TurboPlayer = AudioStreamPlayer.new()
-		TurboPlayer.name = "TurboPlayer"
-		TurboPlayer.stream = turbo_stream
-		TurboPlayer.bus = "Master"
-		add_child(TurboPlayer)
-
 	# --- CRASH SETUP ---
 	if crash_stream and CrashPlayer: 
 		CrashPlayer.stream = crash_stream
@@ -812,10 +684,6 @@ func _ready() -> void:
 		# The player doesn't get a floating position label (AI cars create
 		# theirs lazily in ensure_position_label()).
 				
-# --- BULLETPROOF RESTART HANDLER ---
-func _on_rev_finished() -> void:
-	if RevPlayer and RevPlayer.stream:
-		RevPlayer.play()	
 ## Too much power for the front tyres: they spin, and the wheel gets wrenched
 ## left and right while they do. Lift off or counter-steer to keep it straight.
 func _update_wheelspin(delta: float, accel: float, speed_kmh: float) -> void:
@@ -901,8 +769,7 @@ func _make_smoke(color: Color, amount: int, life: float, puff_size: float, sprea
 	return p
 
 func _setup_smoke() -> void:
-	# Most diesels are only marked by the engine sound picked in their scene.
-	if is_diesel or (RevPlayer and RevPlayer.stream == DIESEL_AUDIO):
+	if is_diesel or (engine_audio and engine_audio.sound and engine_audio.sound.diesel):
 		_soot = _make_smoke(Color(0.02, 0.02, 0.02, 0.85), 56, 1.2, 0.55, Vector3(0.04, 0.02, 0.02))
 		$Exhaust.add_child(_soot)
 		_soot.position = nitro.position
@@ -1045,9 +912,9 @@ func _physics_process(delta: float) -> void:
 		# AI's car-ahead check, the finish freeze and the mini-map couldn't see them.
 		if not is_in_group("cars"):
 			add_to_group("cars")
-		# Engine sound on its own bus so it has its own volume slider.
-		if RevPlayer and AudioServer.get_bus_index("Engine") != -1:
-			RevPlayer.bus = "Engine"
+		engine_audio = EngineAudio.new()
+		engine_audio.setup(self, is_ai or not is_multiplayer_authority())
+		add_child(engine_audio)
 		_setup_smoke()
 		if not is_ai:
 			_find_axles()
@@ -1071,6 +938,8 @@ func _physics_process(delta: float) -> void:
 		wheelspin = 0.0
 		_stop_drift()
 		_update_smoke(delta, 0.0)
+		engine_audio.throttle = 0.0
+		rpm = lerpf(rpm, idle_rpm, minf(delta * 1.5, 1.0))
 
 	# Disable throttle but allow natural rolling
 		throttle_input = 0.0
@@ -1117,7 +986,9 @@ func _physics_process(delta: float) -> void:
 		global_transform = sync_transform
 		# The other player's throttle isn't sent, so go by whether they speed up.
 		_soot_ref_speed = lerpf(_soot_ref_speed, velocity.length(), clampf(delta * 4.0, 0.0, 1.0))
-		_update_smoke(delta, 1.0 if velocity.length() > _soot_ref_speed + 0.4 else 0.0)
+		var pulling := velocity.length() > _soot_ref_speed + 0.4
+		_update_smoke(delta, 1.0 if pulling else 0.0)
+		_guess_revs(delta, pulling)
 		return
 	speed_samples.append(current_speed)
 	if speed_samples.size() > 60: # last 1 second
@@ -1161,6 +1032,7 @@ func _physics_process(delta: float) -> void:
 			launch_boost = 1.0
 
 		_update_smoke(delta, fake_throttle)
+		engine_audio.throttle = fake_throttle
 
 		if not is_ai:
 			Global.speed = 0
@@ -1748,21 +1620,8 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	_update_smoke(delta, accel)
 	var rpm_ratio := rpm / max_rpm
 
-	# UPDATE ENGINE AUDIO HERE
-	update_engine_audio(delta, accel, speed_kmh)
+	engine_audio.throttle = accel
 
-	# --- CODE REV PLAYER UPDATE ---
-	# --- CODE REV PLAYER UPDATE ---
-	# --- REV PLAYER UPDATE ---
-	# --- REV PLAYER & TURBO BLEND UPDATE ---
-	# --- DYNAMIC VOLUME SCALING (RPM, Gearing, Nitro) ---
-	# --- REVPLAYER AUDIO UPDATE (RPM, Gearing, Nitro, Turbo, Supercharger) ---
-	# --- REVPLAYER AUDIO UPDATE (Music-Friendly Balance) ---
-	# --- REVPLAYER AUDIO UPDATE (Realistic Cruise & Hum) ---
-	# --- REVPLAYER AUDIO UPDATE (With Idle Rumble) ---
-	# --- REVPLAYER AUDIO UPDATE (Crackling Fixed & True Highway Cruise) ---
-	# --- REVPLAYER AUDIO UPDATE (For Idle-to-Rev Audio Files) ---
-	# --- REVPLAYER AUDIO UPDATE (Handling Full Throttle at Top Speed) ---
 	var torque_factor := (
 		0.5
 		+ sin(rpm_ratio * PI * 0.5) * 0.5
@@ -3052,207 +2911,16 @@ func ensure_position_label():
 	add_child(position_label)
 
 
-func update_engine_audio(delta: float, accel: float, speed_kmh: float) -> void:
+## Another player's revs aren't sent either: take the gear that suits the speed.
+func _guess_revs(delta: float, pulling: bool) -> void:
+	var kmh := velocity.length() * 3.6
+	var gear := 1
+	while gear < gear_count and _gear_revs(kmh, gear) > 0.92:
+		gear += 1
+	rpm = lerpf(rpm, clampf(_gear_revs(kmh, gear) * max_rpm, idle_rpm, max_rpm), minf(delta * 8.0, 1.0))
+	engine_audio.throttle = 1.0 if pulling else 0.3
 
-	if not is_instance_valid(RevPlayer):
-		return
 
-	if not RevPlayer.playing:
-		RevPlayer.play()
-
-	engine_time += delta
-
-	var p := get_engine_profile()
-
-	var rpm_ratio: float = clamp((rpm - idle_rpm) / max(max_rpm - idle_rpm, 1.0), 0.0, 1.0)
-	var load: float = clamp(accel, 0.0, 1.0)
-
-	var target_pitch: float = audio_base_pitch * (0.55 + pow(rpm_ratio, p["curve"]) * p["pitch_range"])
-	var target_db: float = lerp(p["idle_db"], p["load_db"], load)
-
-	var idle_note: float = 0.0
-	var combustion_note: float = 0.0
-	var intake_note: float = 0.0
-	var turbo_note: float = 0.0
-	var blower_note: float = 0.0
-	var flutter_note: float = 0.0
-
-	var firing_rate: float = (rpm / 60.0) * (p["cylinders"] / 2.0)
-
-	var fire: float = sin(engine_time * TAU * firing_rate)
-
-	fire = sign(fire) * pow(abs(fire), 0.25)
-
-	fire *= p["pulse_strength"]
-	fire *= (1.0 - p["smoothness"] * 0.5)
-
-	combustion_note += fire * 0.15
-
-	match engine_type:
-
-		EngineType.I4_NA:
-
-			idle_note += sin(engine_time * 10.0) * 0.03
-			intake_note += sin(engine_time * 35.0) * 0.04
-
-		EngineType.I4_TURBO:
-
-			idle_note += sin(engine_time * 12.0) * 0.04
-
-			intake_note += sin(engine_time * 40.0) * 0.06
-			intake_note += sin(engine_time * 20.0) * 0.04
-
-		EngineType.I5_TURBO:
-
-			idle_note += sin(engine_time * 11.0) * 0.08
-
-			combustion_note += sin(engine_time * 43.0) * 0.18
-			combustion_note += sin(engine_time * 23.0) * 0.15
-			combustion_note += sin(engine_time * 11.0) * 0.12
-
-		EngineType.I6_NA:
-
-			idle_note += sin(engine_time * 18.0) * 0.01
-
-			intake_note += sin(engine_time * 55.0) * 0.08
-			intake_note += sin(engine_time * 90.0) * 0.04
-
-		EngineType.I6_TURBO:
-
-			intake_note += sin(engine_time * 60.0) * 0.10
-			intake_note += sin(engine_time * 30.0) * 0.04
-
-		EngineType.V6_NA:
-
-			idle_note += sin(engine_time * 7.0) * 0.04
-
-		EngineType.V6_SUPERCHARGED:
-
-			idle_note += sin(engine_time * 8.0) * 0.05
-			blower_note += rpm_ratio * 0.12
-
-		EngineType.V8_LUXURY:
-
-			idle_note += sin(engine_time * 4.0) * 0.01
-
-		EngineType.V8_MUSCLE:
-
-			idle_note += sin(engine_time * 4.0) * 0.15
-
-			combustion_note += sin(engine_time * 6.0) * 0.25
-			combustion_note += sin(engine_time * 3.0) * 0.20
-
-		EngineType.V8_EXOTIC:
-
-			combustion_note += sin(engine_time * 35.0) * 0.10
-			combustion_note += sin(engine_time * 70.0) * 0.08
-
-			intake_note += sin(engine_time * 120.0) * 0.05
-
-		EngineType.V8_SUPERCHARGED:
-
-			combustion_note += sin(engine_time * 14.0) * 0.10
-			blower_note += rpm_ratio * 0.25
-
-		EngineType.V10_EXOTIC:
-
-			intake_note += sin(engine_time * 100.0) * 0.12
-			intake_note += sin(engine_time * 180.0) * 0.08
-
-		EngineType.V10_MUSCLE:
-
-			idle_note += sin(engine_time * 3.5) * 0.20
-
-			combustion_note += sin(engine_time * 5.0) * 0.22
-			combustion_note += sin(engine_time * 2.5) * 0.18
-
-		EngineType.V12_GT:
-
-			intake_note += sin(engine_time * 120.0) * 0.02
-
-		EngineType.V12_EXOTIC:
-
-			intake_note += sin(engine_time * 150.0) * 0.06
-			intake_note += sin(engine_time * 240.0) * 0.03
-
-		EngineType.DIESEL_I6:
-
-			idle_note += sin(engine_time * 2.8) * 0.12
-
-			combustion_note += sin(engine_time * 2.8) * 0.18
-
-		EngineType.DIESEL_V6:
-
-			idle_note += sin(engine_time * 2.2) * 0.15
-
-			combustion_note += sin(engine_time * 2.2) * 0.22
-
-		EngineType.DIESEL_V8:
-
-			idle_note += sin(engine_time * 1.7) * 0.20
-
-			combustion_note += sin(engine_time * 1.7) * 0.30
-
-	if has_turbo:
-
-		var turbo_factor: float = pow(rpm_ratio, 2.0) * load
-
-		turbo_note += turbo_factor * 0.45
-
-		target_db += turbo_factor * 6.0
-
-		if load < 0.05 and rpm_ratio > 0.60:
-			flutter_note += sin(engine_time * 110.0) * 0.10
-			flutter_note += sin(engine_time * 170.0) * 0.06
-
-	if has_supercharger:
-
-		var blower_factor: float = rpm_ratio
-
-		blower_note += blower_factor * 0.60
-		blower_note += sin(engine_time * 180.0) * blower_factor * 0.08
-
-		target_db += blower_factor * 5.0
-
-	target_pitch += load * p["throttle_response"] * (0.35 + rpm_ratio)
-
-	target_pitch += combustion_note
-	target_pitch += idle_note
-	target_pitch += intake_note
-	target_pitch += turbo_note
-	target_pitch += blower_note
-	target_pitch += flutter_note
-
-	target_db += abs(combustion_note) * 4.0
-	target_db += abs(idle_note) * 2.0
-	target_db += abs(intake_note) * 2.0
-	target_db += abs(turbo_note) * 2.0
-	target_db += abs(blower_note) * 2.0
-
-	if load > 0.90:
-		target_pitch += pow(rpm_ratio, 1.5) * 0.20
-
-	if load < 0.05:
-		target_pitch -= rpm_ratio * 0.10
-
-	if shifting:
-		target_pitch *= 0.85
-
-	if nitro_active:
-		target_pitch += 0.35
-		target_db += 4.0
-
-	target_pitch = clamp(target_pitch, 0.50, 3.50)
-
-	engine_pitch_smoothed = lerp(engine_pitch_smoothed, target_pitch, 1.0 - exp(-delta * 5.0))
-	engine_volume_smoothed = lerp(engine_volume_smoothed, target_db, 1.0 - exp(-delta * 7.0))
-
-	RevPlayer.pitch_scale = engine_pitch_smoothed
-
-	if engine_type == EngineType.DIESEL_I6 or engine_type == EngineType.DIESEL_V6 or engine_type == EngineType.DIESEL_V8:
-		RevPlayer.volume_db = clamp(engine_volume_smoothed, -40.0, 8.0)
-	else:
-		RevPlayer.volume_db = clamp(engine_volume_smoothed, -40.0, 6.0)
 func _find_and_add_car_exceptions(node: Node) -> void:
 
 	if Modes.mode == "Cop Chase":
@@ -3306,224 +2974,3 @@ func apply_material_recursive(node: Node) -> void:
 					child.set_surface_override_material(i, new_mat)
 
 		apply_material_recursive(child)
-func get_engine_profile() -> Dictionary:
-
-	match engine_type:
-
-		EngineType.I4_NA:
-			return {
-				"curve": 1.2,
-				"pitch_range": 1.2,
-				"idle_db": -22.0,
-				"load_db": -5.0,
-				"throttle_response": 0.45,
-				"cylinders": 4,
-				"pulse_strength": 0.25,
-				"smoothness": 0.70
-			}
-
-		EngineType.I4_TURBO:
-			return {
-				"curve": 1.0,
-				"pitch_range": 1.6,
-				"idle_db": -20.0,
-				"load_db": -2.0,
-				"throttle_response": 0.75,
-				"cylinders": 4,
-				"pulse_strength": 0.40,
-				"smoothness": 0.55
-			}
-
-		EngineType.I5_TURBO:
-			return {
-				"curve": 0.9,
-				"pitch_range": 1.8,
-				"idle_db": -18.0,
-				"load_db": 0.0,
-				"throttle_response": 0.90,
-				"cylinders": 5,
-				"pulse_strength": 0.80,
-				"smoothness": 0.30
-			}
-
-		EngineType.I6_NA:
-			return {
-				"curve": 1.5,
-				"pitch_range": 1.9,
-				"idle_db": -22.0,
-				"load_db": -3.0,
-				"throttle_response": 0.55,
-				"cylinders": 6,
-				"pulse_strength": 0.05,
-				"smoothness": 1.00
-			}
-
-		EngineType.I6_TURBO:
-			return {
-				"curve": 1.3,
-				"pitch_range": 2.0,
-				"idle_db": -20.0,
-				"load_db": -1.0,
-				"throttle_response": 0.75,
-				"cylinders": 6,
-				"pulse_strength": 0.15,
-				"smoothness": 0.90
-			}
-
-		EngineType.V6_NA:
-			return {
-				"curve": 1.1,
-				"pitch_range": 1.5,
-				"idle_db": -20.0,
-				"load_db": -2.0,
-				"throttle_response": 0.55,
-				"cylinders": 6,
-				"pulse_strength": 0.25,
-				"smoothness": 0.80
-			}
-
-		EngineType.V6_SUPERCHARGED:
-			return {
-				"curve": 1.0,
-				"pitch_range": 1.6,
-				"idle_db": -18.0,
-				"load_db": 1.0,
-				"throttle_response": 0.90,
-				"cylinders": 6,
-				"pulse_strength": 0.25,
-				"smoothness": 0.75
-			}
-
-		EngineType.V8_LUXURY:
-			return {
-				"curve": 2.0,
-				"pitch_range": 0.40,
-				"idle_db": -28.0,
-				"load_db": -10.0,
-				"throttle_response": 0.10,
-				"cylinders": 8,
-				"pulse_strength": 0.01,
-				"smoothness": 1.00
-			}
-
-		EngineType.V8_MUSCLE:
-			return {
-				"curve": 0.8,
-				"pitch_range": 0.9,
-				"idle_db": -14.0,
-				"load_db": 2.0,
-				"throttle_response": 0.35,
-				"cylinders": 8,
-				"pulse_strength": 1.00,
-				"smoothness": 0.15
-			}
-
-		EngineType.V8_EXOTIC:
-			return {
-				"curve": 1.5,
-				"pitch_range": 2.4,
-				"idle_db": -18.0,
-				"load_db": 3.0,
-				"throttle_response": 0.80,
-				"cylinders": 8,
-				"pulse_strength": 0.08,
-				"smoothness": 0.95
-			}
-
-		EngineType.V8_SUPERCHARGED:
-			return {
-				"curve": 1.2,
-				"pitch_range": 1.8,
-				"idle_db": -16.0,
-				"load_db": 4.0,
-				"throttle_response": 0.90,
-				"cylinders": 8,
-				"pulse_strength": 0.20,
-				"smoothness": 0.70
-			}
-
-		EngineType.V10_EXOTIC:
-			return {
-				"curve": 2.0,
-				"pitch_range": 3.0,
-				"idle_db": -16.0,
-				"load_db": 6.0,
-				"throttle_response": 1.00,
-				"cylinders": 10,
-				"pulse_strength": 0.03,
-				"smoothness": 1.00
-			}
-
-		EngineType.V10_MUSCLE:
-			return {
-				"curve": 0.8,
-				"pitch_range": 1.1,
-				"idle_db": -10.0,
-				"load_db": 5.0,
-				"throttle_response": 0.40,
-				"cylinders": 10,
-				"pulse_strength": 1.20,
-				"smoothness": 0.15
-			}
-
-		EngineType.V12_GT:
-			return {
-				"curve": 1.8,
-				"pitch_range": 1.8,
-				"idle_db": -22.0,
-				"load_db": -1.0,
-				"throttle_response": 0.30,
-				"cylinders": 12,
-				"pulse_strength": 0.01,
-				"smoothness": 1.00
-			}
-
-		EngineType.V12_EXOTIC:
-			return {
-				"curve": 2.2,
-				"pitch_range": 3.2,
-				"idle_db": -15.0,
-				"load_db": 7.0,
-				"throttle_response": 0.95,
-				"cylinders": 12,
-				"pulse_strength": 0.02,
-				"smoothness": 1.00
-			}
-
-		EngineType.DIESEL_I6:
-			return {
-				"curve": 0.6,
-				"pitch_range": 0.50,
-				"idle_db": -10.0,
-				"load_db": 2.0,
-				"throttle_response": 0.10,
-				"cylinders": 6,
-				"pulse_strength": 0.80,
-				"smoothness": 0.25
-			}
-
-		EngineType.DIESEL_V6:
-			return {
-				"curve": 0.5,
-				"pitch_range": 0.45,
-				"idle_db": -9.0,
-				"load_db": 3.0,
-				"throttle_response": 0.10,
-				"cylinders": 6,
-				"pulse_strength": 1.00,
-				"smoothness": 0.15
-			}
-
-		EngineType.DIESEL_V8:
-			return {
-				"curve": 0.4,
-				"pitch_range": 0.25,
-				"idle_db": -7.0,
-				"load_db": 4.0,
-				"throttle_response": 0.08,
-				"cylinders": 8,
-				"pulse_strength": 1.50,
-				"smoothness": 0.05
-			}
-
-	return {}

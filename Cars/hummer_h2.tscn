@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dsw58u40tvuob"]
+[gd_scene load_steps=18 format=3 uid="uid://dsw58u40tvuob"]
 
 [ext_resource type="Script" uid="uid://c5oleqv1hg6ua" path="res://Cars/hummer_h2_2004.gd" id="1_fcoua"]
 
@@ -6,7 +6,6 @@
 
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_2o1hv"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_bh44a"]
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_qb1gu"]
 
@@ -134,7 +133,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_bh44a")
 volume_db = -10.0
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]

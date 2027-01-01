@@ -1,10 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://m0va0y76eir6"]
+[gd_scene load_steps=18 format=3 uid="uid://m0va0y76eir6"]
 
 [ext_resource type="Script" uid="uid://ecvlg6mr0mkv" path="res://Cars/brutus_haymaker.gd" id="1_remb6"]
 
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_ut3kc"]
 
-[ext_resource type="AudioStream" uid="uid://b74orx6rrqevj" path="res://Audio/SFX/petrol.mp3" id="3_rxx1t"]
 
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_ut3kc"]
 
@@ -146,7 +145,6 @@ process_material = SubResource("ParticleProcessMaterial_sibdw")
 draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("3_rxx1t")
 max_polyphony = 4
 
 [node name="BrakePlayer" type="AudioStreamPlayer3D" parent="."]
