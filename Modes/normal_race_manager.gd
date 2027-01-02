@@ -53,7 +53,7 @@ func spawn_race(scene: Node) -> void:
 	ai_cars.clear()
 	
 	# Career lap rules
-	if Cars.selected_class in ["suv", "colossus"]:
+	if Cars.selected_class in ["tier1", "colossus"]:
 		total_laps = 2
 	else:
 		total_laps = 3

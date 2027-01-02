@@ -20,376 +20,401 @@ var upgrades_save_path := "user://car_upgrades.json"
 var money_save_path := "user://money.save"
 
 var class_lists: Dictionary = {
-	"suv": [
+	"tier1": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
 		"Mir Cars Nightwolf",
-		"Schroder Adventurer"
-	],
-	"muscle": [
-		"Brutus Widowmaker",
-		"Mir Cars Hutch",
-		"Eisenach Margay",
-		"Berkshire Classico"
-	],
-	"compact": [
-		"Schroder Compaque",
-		"Schroder Atrix Q32",
-		"Strandberg Fastback",
-		"Kronstadt Kompressor",
-		"Schroder Compaque Turbodiesel"
-	],
-	"sedans": [
-		"Brutus Miami",
-		"Kuro Vault",
-		"Zenith Diplomat",
-		"Brutus Hustler",
-		"Hoshi Orion",
-		"Strandberg Aero"
-	],
-	"everyman": [
 		"Schroder 4Terrain",
-		"Zenith Centerback",
-		"Brutus Haymaker",
-		"Sochaux Mistral"
+		"Schroder Smokescreen",
+		"Strandberg Artifact",
+		"Brutus Eurocar"
 	],
-	"urban": [
-		"Zenith Trumpet",
-		"Mir Cars Sunstrike",
-		"Zenith Horizon",
+	"tier2": [
+		"Berkshire Siamese",
+		"Strandberg Fastback",
+		"Schroder Compaque",
 		"Strandberg Brick",
+		"Eisenach Margay",
+		"Schroder Atrix Q32",
+		"Brutus Matador",
+		"Kronstadt Kompressor",
+		"Zenith Centerback"
+	],
+	"tier3": [
+		"Brutus Viper",
+		"Mir Cars Hutch",
 		"Brutus Pillager",
-		"Brutus Coupe"
+		"Brutus Haymaker",
+		"Brutus Haymaker Mini",
+		"Brutus Monstertruck"
 	],
-	"sport": [
-		"Eisenach Lynx",
-		"Kestrel Seabird",
+	"tier4": [
+		"Brutus Miami",
+		"Zenith Diplomat",
+		"Brutus BR9",
+		"Sochaux Mistral",
+		"Kuro Vault",
+		"Strandberg Colosso",
+		"Brutus Matador II"
+	],
+	"tier5": [
+		"Zenith Horizon",
+		"Strandberg Turbo",
+		"Hoshi Orion",
 		"Kuro Serenity",
-		"Kestrel Speedster",
+		"Bartoli Serpent",
+		"Brutus Hustler",
+		"Zenith Trumpet",
 		"Berkshire Blunt",
-		"Schroder Comet"
+		"Kronstadt Atrocity",
+		"Brutus Swinger"
 	],
-	"sport_racing": [
-		"Berkshire Blunt II",
+	"tier6": [
 		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet",
+		"Berkshire Blunt II",
 		"Bartoli Cruiser",
+		"Kestrel Seabird",
+		"Kestrel Speedster"
+	],
+	"tier7": [
+		"Kronstadt President",
+		"Schroder Predator",
+		"Eisenach Formula",
 		"Kestrel Battleaxe",
-		"Brutus Swinger",
-		"Kronstadt Suits"
-	],
-	"supercars": [
-		"Brutus R-1Z",
-		"Linetti Shepherd",
-		"Linetti Firestorm",
-		"Mir Cars Raptor"
-	],
-	"track_cars": [
-		"Bartoli Track Cruiser",
-		"Mir Cars Athletic C70",
-		"Kronstadt LeMans"
+		"Kronstadt Trackster"
 	],
 	"colossus": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
 		"Mir Cars Nightwolf",
-		"Schroder Adventurer"
+		"Strandberg Colosso"
 	],
 	"street_tuners": [
+		"Schroder Smokescreen",
+		"Brutus Eurocar",
+		"Strandberg Artifact",
 		"Schroder Compaque",
-		"Schroder Atrix Q32",
 		"Strandberg Fastback",
-		"Kronstadt Kompressor",
-		"Schroder Compaque Turbodiesel"
+		"Schroder Atrix Q32",
+		"Kronstadt Kompressor"
 	],
 	"muscle_hustle": [
-		"Brutus Widowmaker",
+		"Brutus Viper",
 		"Mir Cars Hutch",
-		"Eisenach Margay",
-		"Berkshire Classico"
+		"Brutus Pillager",
+		"Brutus Swinger"
 	],
 	"everyman_open": [
-		"Schroder Compaque",
-		"Schroder Compaque Turbodiesel",
+		"Schroder Smokescreen",
+		"Strandberg Artifact",
+		"Brutus Eurocar",
 		"Schroder 4Terrain",
+		"Schroder Compaque",
 		"Strandberg Fastback",
 		"Kronstadt Kompressor",
 		"Strandberg Brick",
 		"Zenith Centerback",
-		"Brutus Haymaker",
-		"Sochaux Mistral",
+		"Brutus Matador",
+		"Berkshire Siamese",
 		"Eisenach Margay"
 	],
 	"goblin_grand_prix": [
+		"Schroder Smokescreen",
+		"Brutus Eurocar",
 		"Schroder Compaque",
-		"Schroder Compaque Turbodiesel",
 		"Eisenach Margay",
-		"Kestrel Seabird",
 		"Kronstadt Kompressor",
-		"Strandberg Fastback"
+		"Strandberg Fastback",
+		"Kestrel Seabird"
 	],
 	"executive_express": [
 		"Brutus Miami",
-		"Kuro Vault",
 		"Zenith Diplomat",
+		"Brutus BR9",
+		"Kuro Vault",
+		"Sochaux Mistral",
 		"Brutus Hustler",
 		"Hoshi Orion",
-		"Strandberg Aero"
+		"Strandberg Turbo"
 	],
 	"luxury_liners": [
 		"Brutus Miami",
-		"Kuro Vault",
 		"Zenith Diplomat",
+		"Brutus BR9",
+		"Kuro Vault",
 		"Brutus Hustler"
 	],
 	"brute_force": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
 		"Mir Cars Nightwolf",
-		"Schroder Adventurer",
-		"Brutus Haymaker"
+		"Brutus Haymaker",
+		"Brutus Haymaker Mini",
+		"Brutus Monstertruck",
+		"Strandberg Colosso"
 	],
 	"four_door_derby": [
-		"Berkshire Blunt",
-		"Zenith Trumpet",
+		"Berkshire Siamese",
+		"Brutus Matador",
+		"Kronstadt Kompressor",
 		"Zenith Centerback",
-		"Brutus Pillager",
-		"Hoshi Orion",
-		"Strandberg Aero",
-		"Schroder 4Terrain",
 		"Sochaux Mistral",
-		"Berkshire Blunt II",
-		"Kronstadt Suits"
+		"Brutus Matador II",
+		"Strandberg Turbo",
+		"Hoshi Orion",
+		"Brutus Hustler",
+		"Zenith Trumpet",
+		"Berkshire Blunt",
+		"Kronstadt Atrocity",
+		"Berkshire Blunt II"
 	],
 	"wagon_wars": [
 		"Strandberg Brick",
-		"Strandberg Haymaker",
-		"Schroder Adventurer",
-		"Mir Cars Nightwolf"
+		"Strandberg Colosso",
+		"Mir Cars Nightwolf",
+		"Brutus Haymaker Mini"
 	],
 	"roadster_rally": [
 		"Schroder Atrix Q32",
+		"Brutus Pillager",
 		"Kestrel Speedster",
 		"Zenith Horizon",
 		"Kestrel Seabird"
 	],
 	"v6_engines": [
-		"Schroder Atrix Q32",
-		"Zenith Horizon",
-		"Zenith Centerback",
-		"Zenith Trumpet",
-		"Brutus Pillager",
 		"Schroder 4Terrain",
-		"Sochaux Mistral"
+		"Brutus Eurocar",
+		"Berkshire Siamese",
+		"Schroder Atrix Q32",
+		"Brutus Matador",
+		"Zenith Centerback",
+		"Brutus Haymaker Mini",
+		"Sochaux Mistral",
+		"Brutus Matador II",
+		"Zenith Horizon",
+		"Bartoli Serpent",
+		"Zenith Trumpet"
 	],
 	"zenith_competition": [
-		"Zenith Trumpet",
-		"Zenith Horizon",
+		"Zenith Centerback",
 		"Zenith Diplomat",
-		"Zenith Centerback"
+		"Zenith Horizon",
+		"Zenith Trumpet"
 	],
 	"businessman_racers": [
-		"Brutus Miami",
+		"Berkshire Siamese",
+		"Brutus Matador",
 		"Zenith Centerback",
-		"Kuro Vault",
+		"Brutus Miami",
 		"Zenith Diplomat",
-		"Brutus Hustler",
-		"Hoshi Orion",
-		"Strandberg Aero",
+		"Brutus BR9",
 		"Sochaux Mistral",
-		"Berkshire Blunt",
+		"Kuro Vault",
+		"Brutus Matador II",
+		"Strandberg Turbo",
+		"Hoshi Orion",
+		"Brutus Hustler",
 		"Zenith Trumpet",
-		"Brutus Pillager",
-		"Berkshire Blunt II",
-		"Kronstadt Suits"
+		"Berkshire Blunt",
+		"Kronstadt Atrocity",
+		"Berkshire Blunt II"
 	],
 	"japanese_cup": [
 		"Mir Cars Nightwolf",
-		"Hoshi Orion",
-		"Zenith Trumpet",
 		"Zenith Centerback",
-		"Kuro Vault",
 		"Zenith Diplomat",
+		"Kuro Vault",
 		"Zenith Horizon",
-		"Kuro Serenity"
+		"Hoshi Orion",
+		"Kuro Serenity",
+		"Zenith Trumpet"
 	],
 	"diesel_masters": [
 		"Colossus Titan Max",
-		"Schroder Adventurer",
 		"Mir Cars Nightwolf",
-		"Schroder Compaque Turbodiesel",
 		"Schroder 4Terrain",
-		"Sochaux Mistral",
-		"Eisenach Lynx"
+		"Schroder Smokescreen",
+		"Sochaux Mistral"
 	],
 	"all_wheel_grip": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
 		"Mir Cars Nightwolf",
-		"Schroder Adventurer",
+		"Schroder 4Terrain",
+		"Berkshire Siamese",
 		"Schroder Compaque",
 		"Schroder Atrix Q32",
-		"Hoshi Orion",
-		"Schroder 4Terrain",
 		"Brutus Haymaker",
-		"Brutus Pillager"
+		"Brutus Haymaker Mini",
+		"Strandberg Colosso",
+		"Brutus Matador II",
+		"Hoshi Orion"
 	],
 	"urban_performance_cars": [
-		"Zenith Trumpet",
-		"Mir Cars Sunstrike",
-		"Zenith Horizon",
 		"Strandberg Brick",
 		"Brutus Pillager",
-		"Brutus Coupe"
+		"Brutus Matador II",
+		"Zenith Horizon",
+		"Zenith Trumpet",
+		"Bartoli Serpent",
+		"Brutus Swinger"
 	],
 	"eisenach_cup": [
 		"Eisenach Margay",
-		"Eisenach Lynx"
+		"Eisenach Batwing"
 	],
 	"v8_fury": [
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
-		"Brutus Widowmaker",
+		"Brutus Viper",
 		"Mir Cars Hutch",
-		"Brutus Miami",
-		"Kuro Vault",
-		"Zenith Diplomat",
-		"Brutus Hustler",
-		"Mir Cars Sunstrike",
-		"Brutus Coupe",
+		"Brutus Pillager",
 		"Brutus Haymaker",
+		"Brutus Miami",
+		"Zenith Diplomat",
+		"Brutus BR9",
+		"Kuro Vault",
+		"Strandberg Colosso",
 		"Kuro Serenity",
-		"Kestrel Speedster",
+		"Brutus Hustler",
 		"Berkshire Blunt",
+		"Kronstadt Atrocity",
+		"Brutus Swinger",
 		"Berkshire Blunt II",
 		"Bartoli Cruiser",
-		"Brutus Swinger",
-		"Kronstadt Suits"
+		"Kestrel Speedster"
 	],
 	"berkshire_cup": [
-		"Berkshire Classico",
+		"Berkshire Siamese",
 		"Berkshire Blunt",
-		"Berkshire Blunt II",
-		"Berkshire L6-S"
+		"Berkshire L6-S",
+		"Berkshire Blunt II"
 	],
 	"drop_top_challenge": [
 		"Schroder Atrix Q32",
+		"Brutus Pillager",
 		"Kestrel Speedster",
 		"Schroder Comet"
 	],
 	"under_400_hp": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
 		"Mir Cars Nightwolf",
-		"Schroder Adventurer",
-		"Brutus Widowmaker",
-		"Mir Cars Hutch",
-		"Eisenach Margay",
-		"Berkshire Classico",
-		"Schroder Compaque",
-		"Schroder Atrix Q32",
-		"Strandberg Fastback",
-		"Kronstadt Kompressor",
-		"Schroder Compaque Turbodiesel",
-		"Brutus Miami",
-		"Zenith Centerback",
-		"Kuro Vault",
-		"Zenith Diplomat",
-		"Brutus Hustler",
-		"Hoshi Orion",
-		"Strandberg Aero",
 		"Schroder 4Terrain",
-		"Brutus Haymaker",
-		"Sochaux Mistral",
-		"Zenith Trumpet",
-		"Zenith Horizon",
+		"Schroder Smokescreen",
+		"Strandberg Artifact",
+		"Brutus Eurocar",
+		"Berkshire Siamese",
+		"Strandberg Fastback",
+		"Schroder Compaque",
 		"Strandberg Brick",
+		"Eisenach Margay",
+		"Schroder Atrix Q32",
+		"Brutus Matador",
+		"Kronstadt Kompressor",
+		"Zenith Centerback",
+		"Brutus Viper",
+		"Mir Cars Hutch",
 		"Brutus Pillager",
-		"Brutus Coupe",
-		"Eisenach Lynx",
-		"Kestrel Seabird",
+		"Brutus Haymaker",
+		"Brutus Haymaker Mini",
+		"Brutus Miami",
+		"Zenith Diplomat",
+		"Brutus BR9",
+		"Sochaux Mistral",
+		"Kuro Vault",
+		"Strandberg Colosso",
+		"Brutus Matador II",
+		"Zenith Horizon",
+		"Strandberg Turbo",
+		"Hoshi Orion",
 		"Kuro Serenity",
-		"Kestrel Speedster",
-		"Schroder Comet",
+		"Bartoli Serpent",
+		"Brutus Hustler",
+		"Zenith Trumpet",
+		"Kronstadt Atrocity",
 		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet",
 		"Bartoli Cruiser",
-		"Brutus Swinger"
+		"Kestrel Seabird",
+		"Kestrel Speedster"
 	],
 	"low_displacement_challenge": [
-		"Kestrel Seabird",
-		"Schroder Compaque",
-		"Schroder Compaque Turbodiesel",
-		"Kronstadt Kompressor",
+		"Schroder Smokescreen",
+		"Strandberg Artifact",
+		"Brutus Eurocar",
 		"Strandberg Fastback",
+		"Schroder Compaque",
 		"Strandberg Brick",
 		"Eisenach Margay",
-		"Hoshi Orion"
+		"Kronstadt Kompressor",
+		"Strandberg Turbo",
+		"Hoshi Orion",
+		"Kestrel Seabird"
 	],
 	"swedish_cup": [
-		"Strandberg Haymaker",
+		"Strandberg Artifact",
 		"Strandberg Fastback",
-		"Strandberg Aero",
-		"Strandberg Brick"
+		"Strandberg Brick",
+		"Strandberg Colosso",
+		"Strandberg Turbo"
 	],
 	"gentleman_racers": [
-		"Berkshire Classico",
-		"Eisenach Lynx",
 		"Kuro Serenity",
-		"Kestrel Speedster",
 		"Berkshire Blunt",
+		"Kronstadt Atrocity",
+		"Bartoli Serpent",
+		"Berkshire L6-S",
+		"Eisenach Batwing",
 		"Schroder Comet",
 		"Berkshire Blunt II",
-		"Kronstadt Suits",
-		"Berkshire L6-S",
-		"Bartoli Cruiser"
+		"Bartoli Cruiser",
+		"Kestrel Speedster",
+		"Kronstadt President"
 	],
 	"american_thunder": [
-		"Mir Cars Hutch",
-		"Brutus Widowmaker",
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Brutus Miami",
-		"Brutus Hustler",
-		"Mir Cars Sunstrike",
+		"Brutus Viper",
+		"Mir Cars Hutch",
 		"Brutus Pillager",
-		"Brutus Coupe",
 		"Brutus Haymaker",
-		"Brutus Swinger",
-		"Brutus R-1Z",
-		"Mir Cars Raptor"
+		"Brutus Monstertruck",
+		"Brutus Miami",
+		"Brutus BR9",
+		"Brutus Hustler",
+		"Brutus Swinger"
 	],
 	"british_invasion": [
-		"Berkshire Classico",
+		"Berkshire Siamese",
+		"Berkshire Blunt",
+		"Berkshire L6-S",
+		"Berkshire Blunt II",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
-		"Berkshire Blunt II",
-		"Berkshire L6-S",
 		"Kestrel Battleaxe"
 	],
 	"grand_touring": [
-		"Berkshire Classico",
-		"Eisenach Lynx",
 		"Kuro Serenity",
-		"Schroder Comet",
+		"Bartoli Serpent",
 		"Berkshire L6-S",
-		"Bartoli Cruiser"
+		"Eisenach Batwing",
+		"Schroder Comet",
+		"Bartoli Cruiser",
+		"Kronstadt President"
 	],
 	"german_cup": [
-		"Schroder Adventurer",
-		"Eisenach Margay",
+		"Schroder 4Terrain",
+		"Schroder Smokescreen",
 		"Schroder Compaque",
+		"Eisenach Margay",
 		"Schroder Atrix Q32",
 		"Kronstadt Kompressor",
-		"Schroder Compaque Turbodiesel",
-		"Schroder 4Terrain",
-		"Eisenach Lynx",
-		"Schroder Comet",
-		"Kronstadt Suits"
+		"Kronstadt Atrocity",
+		"Eisenach Batwing",
+		"Schroder Comet"
 	],
 	"kestrel_max": [
 		"Kestrel Seabird",
@@ -397,44 +422,39 @@ var class_lists: Dictionary = {
 		"Kestrel Battleaxe"
 	],
 	"v12_engines": [
-		"Berkshire Classico",
-		"Linetti Firestorm",
-		"Bartoli Track Cruiser",
-		"Mir Cars Athletic C70",
-		"Kronstadt LeMans"
+		"Eisenach Batwing",
+		"Kronstadt President",
+		"Kronstadt Trackster"
 	],
 	"england_vs_italy": [
-		"Berkshire Classico",
+		"Berkshire Siamese",
+		"Bartoli Serpent",
+		"Berkshire Blunt",
+		"Berkshire L6-S",
+		"Berkshire Blunt II",
+		"Bartoli Cruiser",
 		"Kestrel Seabird",
 		"Kestrel Speedster",
-		"Berkshire Blunt",
-		"Berkshire Blunt II",
-		"Berkshire L6-S",
-		"Kestrel Battleaxe",
-		"Bartoli Cruiser",
-		"Linetti Shepherd",
-		"Linetti Firestorm",
-		"Bartoli Track Cruiser"
+		"Kestrel Battleaxe"
 	],
 	"japan_vs_germany": [
 		"Mir Cars Nightwolf",
-		"Hoshi Orion",
-		"Zenith Trumpet",
-		"Zenith Centerback",
-		"Kuro Vault",
-		"Zenith Diplomat",
-		"Zenith Horizon",
-		"Kuro Serenity",
-		"Schroder Adventurer",
-		"Eisenach Margay",
+		"Schroder 4Terrain",
+		"Schroder Smokescreen",
 		"Schroder Compaque",
+		"Eisenach Margay",
 		"Schroder Atrix Q32",
 		"Kronstadt Kompressor",
-		"Schroder Compaque Turbodiesel",
-		"Schroder 4Terrain",
-		"Eisenach Lynx",
-		"Schroder Comet",
-		"Kronstadt Suits"
+		"Zenith Centerback",
+		"Zenith Diplomat",
+		"Kuro Vault",
+		"Zenith Horizon",
+		"Hoshi Orion",
+		"Kuro Serenity",
+		"Zenith Trumpet",
+		"Kronstadt Atrocity",
+		"Eisenach Batwing",
+		"Schroder Comet"
 	],
 	"colin_tribute": [
 		"Kestrel Seabird"
@@ -442,234 +462,286 @@ var class_lists: Dictionary = {
 	"speedster_tournament": [
 		"Kestrel Speedster"
 	],
+	"stingray_competition": [
+		"Zenith Centerback"
+	],
 	"boost_club": [
 		"Colossus Titan Max",
 		"Mir Cars Nightwolf",
-		"Schroder Adventurer",
-		"Schroder Compaque",
-		"Strandberg Fastback",
-		"Strandberg Aero",
-		"Kronstadt Kompressor",
-		"Schroder Compaque Turbodiesel",
 		"Schroder 4Terrain",
-		"Sochaux Mistral",
-		"Hoshi Orion",
+		"Schroder Smokescreen",
+		"Strandberg Artifact",
+		"Strandberg Fastback",
+		"Schroder Compaque",
 		"Strandberg Brick",
-		"Brutus Pillager",
-		"Eisenach Lynx",
+		"Kronstadt Kompressor",
+		"Brutus Haymaker Mini",
+		"Sochaux Mistral",
+		"Brutus Matador II",
+		"Strandberg Turbo",
+		"Hoshi Orion",
 		"Berkshire Blunt",
-		"Berkshire L6-S"
+		"Berkshire L6-S",
+		"Berkshire Blunt II"
 	],
 	"rally_legends": [
 		"Schroder Compaque",
 		"Hoshi Orion",
 		"Strandberg Fastback",
 		"Strandberg Brick",
+		"Strandberg Artifact",
 		"Eisenach Margay"
 	],
 	"featherweights": [
-		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Eisenach Margay",
+		"Schroder Smokescreen",
+		"Strandberg Artifact",
+		"Brutus Eurocar",
 		"Schroder Compaque",
-		"Schroder Compaque Turbodiesel",
-		"Kronstadt Kompressor"
+		"Eisenach Margay",
+		"Kronstadt Kompressor",
+		"Schroder Comet",
+		"Kestrel Seabird",
+		"Kestrel Speedster"
 	],
 	"coupe_clash": [
-		"Berkshire Classico",
-		"Zenith Horizon",
-		"Mir Cars Sunstrike",
-		"Brutus Coupe",
-		"Kuro Serenity",
-		"Kestrel Seabird",
 		"Eisenach Margay",
-		"Eisenach Lynx",
+		"Brutus Viper",
+		"Mir Cars Hutch",
+		"Zenith Horizon",
+		"Kuro Serenity",
+		"Bartoli Serpent",
+		"Brutus Swinger",
+		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Bartoli Cruiser",
+		"Kestrel Seabird",
 		"Schroder Comet"
 	],
 	"nineties_heroes": [
 		"Mir Cars Nightwolf",
-		"Kronstadt Kompressor",
+		"Brutus Eurocar",
 		"Schroder Compaque",
-		"Kuro Vault",
+		"Strandberg Brick",
+		"Brutus Matador",
+		"Kronstadt Kompressor",
+		"Brutus Haymaker Mini",
 		"Zenith Diplomat",
+		"Brutus BR9",
+		"Kuro Vault",
 		"Kuro Serenity",
-		"Schroder Comet",
-		"Strandberg Brick"
+		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet"
 	],
 	"sleeper_showdown": [
-		"Strandberg Brick",
-		"Strandberg Fastback",
-		"Strandberg Aero",
+		"Strandberg Artifact",
+		"Brutus Eurocar",
 		"Schroder 4Terrain",
-		"Brutus Haymaker",
-		"Strandberg Haymaker",
+		"Strandberg Fastback",
+		"Strandberg Brick",
+		"Brutus Matador",
 		"Zenith Centerback",
-		"Zenith Trumpet",
-		"Hoshi Orion",
-		"Brutus Pillager",
-		"Brutus Hustler",
+		"Brutus Haymaker",
+		"Brutus Haymaker Mini",
 		"Brutus Miami",
-		"Mir Cars Sunstrike",
-		"Schroder Compaque"
+		"Strandberg Colosso",
+		"Brutus Matador II",
+		"Strandberg Turbo",
+		"Hoshi Orion",
+		"Brutus Hustler",
+		"Zenith Trumpet",
+		"Kronstadt Atrocity"
 	],
 	"transatlantic": [
+		"Brutus Viper",
 		"Mir Cars Hutch",
-		"Brutus Widowmaker",
+		"Brutus Pillager",
+		"Bartoli Serpent",
+		"Brutus Hustler",
 		"Berkshire Blunt",
-		"Schroder Comet",
-		"Berkshire L6-S",
-		"Bartoli Cruiser",
-		"Berkshire Blunt II",
-		"Mir Cars Sunstrike",
-		"Brutus Coupe",
+		"Kronstadt Atrocity",
 		"Brutus Swinger",
-		"Kronstadt Suits"
-	],
-	"stingray_competition": [
-		"Zenith Centerback"
+		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet",
+		"Berkshire Blunt II",
+		"Bartoli Cruiser",
+		"Kestrel Seabird",
+		"Kestrel Speedster"
 	],
 	"fwd_frenzy": [
+		"Schroder Smokescreen",
+		"Brutus Eurocar",
 		"Strandberg Fastback",
-		"Strandberg Aero",
-		"Sochaux Mistral",
-		"Schroder Compaque Turbodiesel",
-		"Brutus Miami",
+		"Strandberg Brick",
+		"Brutus Matador",
 		"Zenith Centerback",
-		"Strandberg Brick"
+		"Brutus Miami",
+		"Brutus BR9",
+		"Sochaux Mistral",
+		"Strandberg Turbo",
+		"Bartoli Serpent"
 	],
 	"millennium_cup": [
 		"Colossus Titan Max",
 		"Colossus Behemoth",
-		"Strandberg Haymaker",
-		"Schroder Adventurer",
-		"Schroder Atrix Q32",
-		"Strandberg Fastback",
-		"Strandberg Aero",
-		"Schroder Compaque Turbodiesel",
 		"Schroder 4Terrain",
-		"Sochaux Mistral",
-		"Brutus Miami",
+		"Schroder Smokescreen",
+		"Berkshire Siamese",
+		"Strandberg Fastback",
+		"Schroder Atrix Q32",
 		"Zenith Centerback",
-		"Brutus Hustler",
-		"Hoshi Orion",
-		"Zenith Trumpet",
-		"Mir Cars Sunstrike",
-		"Zenith Horizon",
-		"Brutus Coupe",
-		"Brutus Haymaker",
 		"Brutus Pillager",
-		"Eisenach Lynx",
+		"Brutus Haymaker",
+		"Brutus Monstertruck",
+		"Brutus Miami",
+		"Sochaux Mistral",
+		"Strandberg Colosso",
+		"Zenith Horizon",
+		"Strandberg Turbo",
+		"Hoshi Orion",
+		"Bartoli Serpent",
+		"Brutus Hustler",
+		"Zenith Trumpet",
+		"Berkshire Blunt",
+		"Kronstadt Atrocity",
+		"Brutus Swinger",
+		"Bartoli Cruiser",
 		"Kestrel Seabird",
-		"Kestrel Speedster",
-		"Berkshire Blunt"
+		"Kestrel Speedster"
 	],
 	"five_hundred_club": [
+		"Brutus Monstertruck",
 		"Berkshire Blunt II",
-		"Kronstadt Suits",
-		"Brutus R-1Z",
-		"Linetti Shepherd",
-		"Linetti Firestorm",
-		"Mir Cars Raptor",
-		"Bartoli Track Cruiser",
-		"Mir Cars Athletic C70",
-		"Kronstadt LeMans"
+		"Kronstadt President",
+		"Eisenach Formula",
+		"Kronstadt Trackster"
+	],
+	"sport_coupe_masters": [
+		"Zenith Horizon",
+		"Kuro Serenity",
+		"Bartoli Serpent",
+		"Brutus Swinger",
+		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet",
+		"Bartoli Cruiser",
+		"Kestrel Seabird",
+		"Kestrel Speedster"
+	],
+	"sport_racing": [
+		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet",
+		"Berkshire Blunt II",
+		"Bartoli Cruiser",
+		"Kestrel Seabird",
+		"Kestrel Speedster"
+	],
+	"supercars": [
+		"Kronstadt President",
+		"Schroder Predator",
+		"Eisenach Formula",
+		"Kestrel Battleaxe",
+		"Kronstadt Trackster"
+	],
+	"world_grand_prix": [
+		"Berkshire L6-S",
+		"Eisenach Batwing",
+		"Schroder Comet",
+		"Berkshire Blunt II",
+		"Bartoli Cruiser",
+		"Kestrel Seabird",
+		"Kestrel Speedster",
+		"Kronstadt President",
+		"Schroder Predator",
+		"Eisenach Formula",
+		"Kestrel Battleaxe",
+		"Kronstadt Trackster"
 	]
 }
 var car_scene_paths = {
-	# 4x4 SUV
-	"Colossus Titan Max":"res://Cars/hummer_h1.tscn",
-	"Colossus Behemoth":"res://Cars/hummer_h2.tscn",
-	"Strandberg Haymaker":"res://Cars/volvo_xc90.tscn",
-	"Mir Cars Nightwolf":"res://Cars/toyota_land_cruiser_80.tscn",
-	"Schroder Adventurer":"res://Cars/vw_touareg.tscn",
-	# Classic
-	"Brutus Widowmaker":"res://Cars/shelby_gt500_1967.tscn",
-	"Mir Cars Hutch":"res://Cars/chevrolet_chevelle_ss.tscn",
-	"Eisenach Margay":"res://Cars/bmw_m3_e30.tscn",
-	"Berkshire Classico":"res://Cars/jaguar_e_type_v12.tscn",
-	# Compact Cars
-	"Schroder Compaque":"res://Cars/audi_s3_8l.tscn",
-	"Schroder Atrix Q32":"res://Cars/audi_tt_roadster.tscn",
-	"Strandberg Fastback":"res://Cars/saab_93_viggen.tscn",
-	"Kronstadt Kompressor":"res://Cars/mercedes_c230_w202.tscn",
-	"Schroder Compaque Turbodiesel":"res://Cars/vw_golf_mk5.tscn",
-	# Executive Cars
-	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
-	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
-	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
-	"Brutus Hustler":"res://Cars/lincoln_ls.tscn",
-	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
-	"Strandberg Aero":"res://Cars/saab_95_aero_2003.tscn",
-	# Everyman Performance Cars
-	"Schroder 4Terrain":"res://Cars/vw_passat_tdi_2003.tscn",
-	"Zenith Centerback":"res://Cars/nissan_maxima_2002.tscn",
-	"Brutus Haymaker":"res://Cars/chevrolet_silverado_ss_2003.tscn",
-	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
-	# Urban Performance
-	"Zenith Trumpet":"res://Cars/infiniti_g35_2006.tscn",
-	"Mir Cars Sunstrike":"res://Cars/pontiac_gto_2006.tscn",
-	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
-	"Strandberg Brick":"res://Cars/volvo_850r.tscn",
-	"Brutus Pillager":"res://Cars/ford_taurus_sho_2011.tscn",
-	"Brutus Coupe":"res://Cars/ford_mustang_gt_2003.tscn",
-	# Sport Coupe
-	"Eisenach Lynx":"res://Cars/bmw_635d.tscn",
-	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
-	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
-	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
-	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
-	"Schroder Comet":"res://Cars/porsche_911_targa_1997.tscn",
-	# Sport Racing
-	"Berkshire Blunt II":"res://Cars/jaguar_xfr_2010.tscn",
-	"Berkshire L6-S":"res://Cars/aston_martin_db9.tscn",
-	"Bartoli Cruiser":"res://Cars/maserati_4200_gt.tscn",
-	"Kestrel Battleaxe":"res://Cars/tvr_sagaris.tscn",
-	"Brutus Swinger":"res://Cars/chevrolet_camaro_z28.tscn",
-	"Kronstadt Suits":"res://Cars/mercedes_e55_w211.tscn",
-	# Supercars
-	"Brutus R-1Z":"res://Cars/chevrolet_corvette_z06.tscn",
-	"Linetti Shepherd":"res://Cars/lamborghini_gallardo.tscn",
-	"Linetti Firestorm":"res://Cars/lamborghini_diablo_roadster.tscn",
-	"Mir Cars Raptor":"res://Cars/saleen_s7.tscn",
-	# Track Cars
-	"Bartoli Track Cruiser":"res://Cars/maserati_mc12.tscn",
-	"Mir Cars Athletic C70":"res://Cars/pagani_zonda_c12s.tscn",
-	"Kronstadt LeMans":"res://Cars/mercedes_clk_gtr.tscn",
+	# Tier 1
+	"Colossus Titan Max": "res://Cars/hummer_h1.tscn",
+	"Colossus Behemoth": "res://Cars/hummer_h2.tscn",
+	"Mir Cars Nightwolf": "res://Cars/toyota_land_cruiser_80.tscn",
+	"Schroder 4Terrain": "res://Cars/vw_passat_tdi_2003.tscn",
+	"Schroder Smokescreen": "res://Cars/vw_golf_mk4.tscn",
+	"Strandberg Artifact": "res://Cars/volvo_740_turbo.tscn",
+	"Brutus Eurocar": "res://Cars/ford_contour_svt.tscn",
+	# Tier 2
+	"Berkshire Siamese": "res://Cars/jaguar_x_type.tscn",
+	"Strandberg Fastback": "res://Cars/saab_93_viggen.tscn",
+	"Schroder Compaque": "res://Cars/audi_s3_8l.tscn",
+	"Strandberg Brick": "res://Cars/volvo_850r.tscn",
+	"Eisenach Margay": "res://Cars/bmw_m3_e30.tscn",
+	"Schroder Atrix Q32": "res://Cars/audi_tt_roadster.tscn",
+	"Brutus Matador": "res://Cars/ford_taurus_sho_1993.tscn",
+	"Kronstadt Kompressor": "res://Cars/mercedes_c230_w202.tscn",
+	"Zenith Centerback": "res://Cars/nissan_maxima_2002.tscn",
+	# Tier 3
+	"Brutus Viper": "res://Cars/shelby_gt500_1967.tscn",
+	"Mir Cars Hutch": "res://Cars/chevrolet_chevelle_ss.tscn",
+	"Brutus Pillager": "res://Cars/ford_mustang_gt_2005.tscn",
+	"Brutus Haymaker": "res://Cars/chevrolet_silverado_ss_2003.tscn",
+	"Brutus Haymaker Mini": "res://Cars/gmc_typhoon.tscn",
+	"Brutus Monstertruck": "res://Cars/dodge_ram_srt10.tscn",
+	# Tier 4
+	"Brutus Miami": "res://Cars/cadillac_seville_sts.tscn",
+	"Zenith Diplomat": "res://Cars/infiniti_q45t_1997.tscn",
+	"Brutus BR9": "res://Cars/lincoln_continental.tscn",
+	"Sochaux Mistral": "res://Cars/peugeot_607.tscn",
+	"Kuro Vault": "res://Cars/lexus_ls400.tscn",
+	"Strandberg Colosso": "res://Cars/volvo_xc90.tscn",
+	"Brutus Matador II": "res://Cars/ford_taurus_sho_2011.tscn",
+	# Tier 5
+	"Zenith Horizon": "res://Cars/nissan_350z.tscn",
+	"Strandberg Turbo": "res://Cars/saab_95_aero_2003.tscn",
+	"Hoshi Orion": "res://Cars/subaru_legacy_gt.tscn",
+	"Kuro Serenity": "res://Cars/lexus_sc400.tscn",
+	"Bartoli Serpent": "res://Cars/alfa_romeo_gt.tscn",
+	"Brutus Hustler": "res://Cars/lincoln_ls.tscn",
+	"Zenith Trumpet": "res://Cars/infiniti_g35_2006.tscn",
+	"Berkshire Blunt": "res://Cars/jaguar_s_type_r.tscn",
+	"Kronstadt Atrocity": "res://Cars/mercedes_e55_w210.tscn",
+	"Brutus Swinger": "res://Cars/pontiac_gto_2006.tscn",
+	# Tier 6
+	"Berkshire L6-S": "res://Cars/aston_martin_db7.tscn",
+	"Eisenach Batwing": "res://Cars/bmw_850ci.tscn",
+	"Schroder Comet": "res://Cars/porsche_911_targa_1997.tscn",
+	"Berkshire Blunt II": "res://Cars/jaguar_xfr_2010.tscn",
+	"Bartoli Cruiser": "res://Cars/maserati_4200_gt.tscn",
+	"Kestrel Seabird": "res://Cars/lotus_exige_s.tscn",
+	"Kestrel Speedster": "res://Cars/morgan_aero_8.tscn",
+	# Tier 7
+	"Kronstadt President": "res://Cars/mercedes_cl600.tscn",
+	"Schroder Predator": "res://Cars/porsche_911_turbo_996.tscn",
+	"Eisenach Formula": "res://Cars/bmw_m5_e60.tscn",
+	"Kestrel Battleaxe": "res://Cars/tvr_sagaris.tscn",
+	"Kronstadt Trackster": "res://Cars/mercedes_sl65_black.tscn",
 }
 var radar_target_speeds := {
-	"suv": 160,
-	"compact": 185,
-	"muscle": 200,
-	"sedans": 195,
-	"everyman": 190,
-	"urban": 200,
-	"sport": 210,
-	"sport_racing": 230,
-	"supercars": 270,
-	"track_cars": 280   # 300 was out of reach without nitro
+	"tier1": 160,
+	"tier2": 185,
+	"tier3": 195,
+	"tier4": 195,
+	"tier5": 205,
+	"tier6": 215,
+	"tier7": 240,
 }
 var car_colors = {
-	# 4x4 SUV
-	"Colossus Titan Max":[
+	# Tier 1
+	"Colossus Titan Max": [
 		Color8(255,0,0),
 		Color8(255,255,0),
 		Color8(0,0,0)
 	],
-	"Colossus Behemoth":[
+	"Colossus Behemoth": [
 		Color8(255,255,0),
 		Color8(255,0,0),
 		Color8(0,0,0)
 	],
-	"Strandberg Haymaker":[
-		Color8(74,28,34),     # Ruby Red (default)
-		Color8(16,16,18),     # Black Sapphire
-		Color8(176,180,182),  # Silver
-		Color8(58,64,70),     # Titanium Grey
-		Color8(34,52,84),     # Barents Blue
-		Color8(236,236,232),  # Ice White
-		Color8(150,136,112)   # Ash Gold
-	],
-	"Mir Cars Nightwolf":[
+	"Mir Cars Nightwolf": [
 		Color8(20,58,46),     # Dark Green Mica (default)
 		Color8(236,236,232),  # Super White
 		Color8(172,174,176),  # Silver Metallic
@@ -678,52 +750,54 @@ var car_colors = {
 		Color8(110,24,30),    # Dark Red Mica
 		Color8(176,162,132)   # Beige Metallic
 	],
-	"Schroder Adventurer": [
-		Color8(178, 180, 182), # Reflex Silver (default)
-		Color8(15, 15, 17),    # Black
-		Color8(236, 236, 232), # Campanella White
-		Color8(95, 98, 100),   # Offroad Grey
-		Color8(30, 45, 80),    # Shadow Blue
-		Color8(110, 20, 30),   # Wild Cherry Red
-		Color8(85, 95, 80)     # Galapagos
+	"Schroder 4Terrain": [
+		Color8(28,46,84),   # Indigo Blue (default)
+		Color8(178,182,186),   # Reflex Silver
+		Color8(18,18,20),   # Black Magic
+		Color8(40,66,52),   # Fresco Green
+		Color8(110,24,34),   # Colorado Red
+		Color8(228,226,216)   # Candy White
 	],
-	# Classic
-	"Brutus Widowmaker":[
-		Color8(0,0,128),
-		Color8(255,255,255),
-		Color8(200,200,200),
-		Color8(160,0,0),
-		Color8(0,0,0),
-		Color8(255,140,0),
-		Color8(255,215,0),
-		Color8(0,70,40)
+	"Schroder Smokescreen": [
+		Color8(118,122,126),  # Platinum Grey (default)
+		Color8(178,181,185),  # Reflex Silver
+		Color8(20,20,22),  # Black
+		Color8(150,24,30),  # Tornado Red
+		Color8(30,50,100),  # Indigo Blue
+		Color8(236,236,232),  # White
 	],
-	"Mir Cars Hutch":[
-		Color8(228,31,36),
-		Color8(255,255,255),
-		Color8(160,160,160),
-		Color8(0,40,120),
-		Color8(20,20,20),
-		Color8(255,140,0)
+	"Strandberg Artifact": [
+		Color8(132,30,34),  # Wine Red (default)
+		Color8(236,232,220),  # Polar White
+		Color8(24,26,30),  # Black
+		Color8(44,62,88),  # Dark Blue
+		Color8(150,140,112),  # Gold Beige
+		Color8(160,164,168),  # Silver
 	],
-	"Eisenach Margay":[
-		Color8(196,30,34),    # Henna Red (default)
-		Color8(238,238,234),  # Alpine White
-		Color8(18,18,20),     # Diamond Black
-		Color8(176,180,184),  # Salmon Silver
-		Color8(38,58,104),    # Royal Blue
-		Color8(236,196,40)    # Dakar Yellow
+	"Brutus Eurocar": [
+		Color8(168,172,176),  # Silver Frost (default)
+		Color8(22,22,24),  # Black
+		Color8(150,22,30),  # Toreador Red
+		Color8(236,236,234),  # White
+		Color8(34,62,110),  # Tropic Blue
 	],
-	"Berkshire Classico":[
-		Color8(150,20,28),   # Signal Red (default)
-		Color8(18,58,40),   # Racing Green
-		Color8(236,230,212),   # Old English White
-		Color8(150,172,190),   # Pale Blue
-		Color8(196,168,60),   # Primrose
-		Color8(16,16,18)   # Black
+	# Tier 2
+	"Berkshire Siamese": [
+		Color8(26,62,46),  # Racing Green (default)
+		Color8(176,180,184),  # Platinum Silver
+		Color8(18,18,20),  # Anthracite
+		Color8(30,44,84),  # Pacific Blue
+		Color8(120,26,34),  # Carnival Red
+		Color8(206,196,172),  # Topaz
 	],
-	# Compact Cars
-	"Schroder Compaque":[
+	"Strandberg Fastback": [
+		Color8(35,85,165),     # Lightning Blue (default)
+		Color8(235,190,20),    # Monte Carlo Yellow
+		Color8(15,15,17),      # Black
+		Color8(175,178,182),   # Silver
+		Color8(95,98,104)      # Steel Grey
+	],
+	"Schroder Compaque": [
 		Color8(214,170,24),   # Imola Yellow (default)
 		Color8(24,58,130),   # Nogaro Blue
 		Color8(176,180,184),   # Silver
@@ -731,7 +805,25 @@ var car_colors = {
 		Color8(16,16,18),   # Brilliant Black
 		Color8(236,236,232)   # White
 	],
-	"Schroder Atrix Q32":[
+	"Strandberg Brick": [
+		Color8(235,235,235), # Arctic White (default)
+		Color8(15,15,15),    # Jet Black
+		Color8(185,185,185), # Silver Metallic
+		Color8(235,210,95), # 850R Cream Yellow
+		Color8(0,35,85),     # Nautic Blue
+		Color8(15,45,120),   # Dark Sapphire Blue
+		Color8(135,15,15),   # Garnet Red
+		Color8(25,90,45)     # Dark Olive Green
+	],
+	"Eisenach Margay": [
+		Color8(196,30,34),    # Henna Red (default)
+		Color8(238,238,234),  # Alpine White
+		Color8(18,18,20),     # Diamond Black
+		Color8(176,180,184),  # Salmon Silver
+		Color8(38,58,104),    # Royal Blue
+		Color8(236,196,40)    # Dakar Yellow
+	],
+	"Schroder Atrix Q32": [
 		Color8(192,192,192),
 		Color8(255,255,255),
 		Color8(140,0,255),
@@ -741,14 +833,15 @@ var car_colors = {
 		Color8(255,140,0),
 		Color8(255,215,0)
 	],
-	"Strandberg Fastback":[
-		Color8(35,85,165),     # Lightning Blue (default)
-		Color8(235,190,20),    # Monte Carlo Yellow
-		Color8(15,15,17),      # Black
-		Color8(175,178,182),   # Silver
-		Color8(95,98,104)      # Steel Grey
+	"Brutus Matador": [
+		Color8(140,26,34),  # Electric Red (default)
+		Color8(22,22,24),  # Ebony
+		Color8(236,236,232),  # Oxford White
+		Color8(40,64,104),  # Twilight Blue
+		Color8(128,132,136),  # Titanium
+		Color8(40,74,62),  # Deep Emerald
 	],
-	"Kronstadt Kompressor":[
+	"Kronstadt Kompressor": [
 		Color8(20,60,50),  # Tourmaline Green (default)
 		Color8(16,16,18),  # Obsidian Black
 		Color8(182,186,190),  # Brilliant Silver
@@ -757,16 +850,63 @@ var car_colors = {
 		Color8(112,22,34),  # Almandine Red
 		Color8(92,96,102)   # Pearl Grey
 	],
-	"Schroder Compaque Turbodiesel":[
-		Color8(170,172,176),   # Light Silver (default)
-		Color8(16,16,18),      # Brilliant Black
-		Color8(160,20,26),     # Laser Red
-		Color8(28,44,92),      # Santorin Blue
-		Color8(225,180,30),    # Imola Yellow
-		Color8(236,236,232)    # Casablanca White
+	"Zenith Centerback": [
+		Color8(255,255,255),   # Pearl White (default)
+		Color8(15,15,15),      # Obsidian Black
+		Color8(95,95,105),     # Gunmetal Grey
+		Color8(125,0,0)        # Deep Burgundy
 	],
-	# Executive Cars
-	"Brutus Miami":[
+	# Tier 3
+	"Brutus Viper": [
+		Color8(0,0,128),
+		Color8(255,255,255),
+		Color8(200,200,200),
+		Color8(160,0,0),
+		Color8(0,0,0),
+		Color8(255,140,0),
+		Color8(255,215,0),
+		Color8(0,70,40)
+	],
+	"Mir Cars Hutch": [
+		Color8(228,31,36),
+		Color8(255,255,255),
+		Color8(160,160,160),
+		Color8(0,40,120),
+		Color8(20,20,20),
+		Color8(255,140,0)
+	],
+	"Brutus Pillager": [
+		Color8(200,28,32),  # Torch Red (default)
+		Color8(22,22,24),  # Black
+		Color8(232,186,44),  # Screaming Yellow
+		Color8(34,58,116),  # Sonic Blue
+		Color8(176,180,184),  # Satin Silver
+		Color8(236,236,232),  # Performance White
+		Color8(70,76,82),  # Mineral Grey
+	],
+	"Brutus Haymaker": [
+		Color8(16,16,18),   # Black (default)
+		Color8(168,18,24),   # Victory Red
+		Color8(150,153,157),   # Silver Birch
+		Color8(26,48,98)   # Arrival Blue
+	],
+	"Brutus Haymaker Mini": [
+		Color8(20,20,22),  # Black (default)
+		Color8(138,24,32),  # Apple Red
+		Color8(236,236,232),  # Frost White
+		Color8(34,60,112),  # Bright Blue
+		Color8(112,116,120),  # Forest Grey
+		Color8(28,98,98),  # Bright Teal
+	],
+	"Brutus Monstertruck": [
+		Color8(176,24,30),  # Flame Red (default)
+		Color8(20,20,22),  # Black
+		Color8(176,180,184),  # Bright Silver
+		Color8(236,236,232),  # White
+		Color8(232,188,40),  # Solar Yellow
+	],
+	# Tier 4
+	"Brutus Miami": [
 		Color8(245,245,240),   # White Diamond (default)
 		Color8(20,20,20),      # Jet Black
 		Color8(185,185,175),   # Silver Frost
@@ -778,68 +918,22 @@ var car_colors = {
 		Color8(150,150,170),   # Platinum Mist
 		Color8(0,66,37)        # Emerald Green
 	],
-	"Kuro Vault":[
-		Color8(123,3,35),
-		Color8(255,255,255),
-		Color8(60,60,60),
-		Color8(0,70,120),
-		Color8(180,180,180),
-		Color8(20,40,60)
-	],
-	"Zenith Diplomat":[
+	"Zenith Diplomat": [
 		Color8(0,0,0),        # Black (default)
 		Color8(255,255,255),  # White
 		Color8(128,128,128),  # Silver
 		Color8(25,35,80),     # Midnight Blue
 		Color8(80,20,20)      # Burgundy
 	],
-	"Brutus Hustler":[
-		Color8(20,20,20),     # Black
-		Color8(255,255,255),  # White
-		Color8(180,180,180),  # Silver
-		Color8(60,80,130),    # Executive Blue
-		Color8(120,30,30),    # Burgundy Red
-		Color8(90,100,80)     # Sage Green
+	"Brutus BR9": [
+		Color8(206,200,186),  # Ivory Pearl (default)
+		Color8(24,24,26),  # Black
+		Color8(150,154,158),  # Silver Frost
+		Color8(62,24,32),  # Autumn Red
+		Color8(44,58,86),  # Pearl Blue
+		Color8(74,90,78),  # Spruce Green
 	],
-	"Hoshi Orion":[
-		Color8(20,35,90),      # Regal Blue Pearl (default)
-		Color8(110,15,25),     # Garnet Red Pearl
-		Color8(175,178,182),   # Brilliant Silver
-		Color8(15,15,17),      # Obsidian Black Pearl
-		Color8(235,235,228),   # Satin White Pearl
-		Color8(180,160,120),   # Champagne Gold Opal
-		Color8(90,94,100)      # Diamond Gray
-	],
-	"Strandberg Aero":[
-		Color8(150,154,158),   # Steel Gray (default)
-		Color8(20,20,22),   # Black
-		Color8(170,20,30),   # Laser Red
-		Color8(22,34,66),   # Midnight Blue
-		Color8(205,207,208),   # Silver
-		Color8(150,142,120)   # Parchment
-	],
-	# Everyman Performance Cars
-	"Schroder 4Terrain":[
-		Color8(28,46,84),   # Indigo Blue (default)
-		Color8(178,182,186),   # Reflex Silver
-		Color8(18,18,20),   # Black Magic
-		Color8(40,66,52),   # Fresco Green
-		Color8(110,24,34),   # Colorado Red
-		Color8(228,226,216)   # Candy White
-	],
-	"Zenith Centerback":[
-		Color8(255,255,255),   # Pearl White (default)
-		Color8(15,15,15),      # Obsidian Black
-		Color8(95,95,105),     # Gunmetal Grey
-		Color8(125,0,0)        # Deep Burgundy
-	],
-	"Brutus Haymaker":[
-		Color8(16,16,18),   # Black (default)
-		Color8(168,18,24),   # Victory Red
-		Color8(150,153,157),   # Silver Birch
-		Color8(26,48,98)   # Arrival Blue
-	],
-	"Sochaux Mistral":[
+	"Sochaux Mistral": [
 		Color8(74,76,80),   # Manitoba Grey (default)
 		Color8(18,18,22),   # Obsidian Black
 		Color8(188,191,194),   # Aluminium
@@ -847,44 +941,24 @@ var car_colors = {
 		Color8(92,28,36),   # Dark Garnet
 		Color8(186,176,150)   # Champagne
 	],
-	# Urban Performance
-	"Zenith Trumpet":[
-		Color8(15,15,18),     # Black Obsidian (default)
-		Color8(235,232,220),  # Ivory Pearl
-		Color8(165,168,172),  # Liquid Platinum
-		Color8(70,72,78),     # Diamond Graphite
-		Color8(30,40,70),     # Midnight Blue
-		Color8(90,25,30)      # Garnet
-	],
-	"Mir Cars Sunstrike":[
-	Color8(196,54,24),   # Brazen Orange (default)
-	Color8(26,60,128),   # Impulse Blue
-	Color8(160,18,26),   # Torrid Red
-	Color8(176,180,184),   # Quicksilver
-	Color8(16,16,18),   # Phantom Black
-	Color8(74,24,72)   # Cosmos Purple
-],
-	"Zenith Horizon":[
-		Color8(255,116,49),
+	"Kuro Vault": [
+		Color8(123,3,35),
 		Color8(255,255,255),
-		Color8(0,90,180),
+		Color8(60,60,60),
+		Color8(0,70,120),
 		Color8(180,180,180),
-		Color8(20,20,20),
-		Color8(200,40,40),
-		Color8(120,0,180),
-		Color8(255,215,0)
+		Color8(20,40,60)
 	],
-	"Strandberg Brick":[
-		Color8(235,235,235), # Arctic White (default)
-		Color8(15,15,15),    # Jet Black
-		Color8(185,185,185), # Silver Metallic
-		Color8(235,210,95), # 850R Cream Yellow
-		Color8(0,35,85),     # Nautic Blue
-		Color8(15,45,120),   # Dark Sapphire Blue
-		Color8(135,15,15),   # Garnet Red
-		Color8(25,90,45)     # Dark Olive Green
+	"Strandberg Colosso": [
+		Color8(74,28,34),     # Ruby Red (default)
+		Color8(16,16,18),     # Black Sapphire
+		Color8(176,180,182),  # Silver
+		Color8(58,64,70),     # Titanium Grey
+		Color8(34,52,84),     # Barents Blue
+		Color8(236,236,232),  # Ice White
+		Color8(150,136,112)   # Ash Gold
 	],
-	"Brutus Pillager":[
+	"Brutus Matador II": [
 		Color8(20,20,22),     # Tuxedo Black (default)
 		Color8(170,172,175),  # Ingot Silver
 		Color8(95,98,102),    # Sterling Grey
@@ -894,37 +968,35 @@ var car_colors = {
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
 	],
-	"Brutus Coupe":[
-		Color8(168,24,30),   # Torch Red (default)
-		Color8(18,18,20),   # Black
-		Color8(40,72,136),   # Sonic Blue
-		Color8(178,181,185),   # Silver
-		Color8(84,88,92),   # Mineral Grey
-		Color8(232,230,222)   # Oxford White
-	],
-	# Sport Coupe
-	"Eisenach Lynx":[
-		Color8(25,40,75),      # Monaco Blue (default)
-		Color8(240,240,236),   # Alpine White
-		Color8(20,22,26),      # Black Sapphire
-		Color8(180,183,186),   # Titanium Silver
-		Color8(80,82,88),      # Space Grey
-		Color8(150,20,25),     # Vermilion Red
-		Color8(130,105,80)     # Mojave
-	],
-	"Kestrel Seabird":[
-		Color8(50,205,50),
-		Color8(255,80,20),
+	# Tier 5
+	"Zenith Horizon": [
+		Color8(255,116,49),
 		Color8(255,255,255),
-		Color8(255,200,0),
-		Color8(0,120,200),
-		Color8(200,40,40),
-		Color8(20,20,20),
+		Color8(0,90,180),
 		Color8(180,180,180),
-		Color8(140,0,255),
-		Color8(0,70,40)
+		Color8(20,20,20),
+		Color8(200,40,40),
+		Color8(120,0,180),
+		Color8(255,215,0)
 	],
-	"Kuro Serenity":[
+	"Strandberg Turbo": [
+		Color8(150,154,158),   # Steel Gray (default)
+		Color8(20,20,22),   # Black
+		Color8(170,20,30),   # Laser Red
+		Color8(22,34,66),   # Midnight Blue
+		Color8(205,207,208),   # Silver
+		Color8(150,142,120)   # Parchment
+	],
+	"Hoshi Orion": [
+		Color8(20,35,90),      # Regal Blue Pearl (default)
+		Color8(110,15,25),     # Garnet Red Pearl
+		Color8(175,178,182),   # Brilliant Silver
+		Color8(15,15,17),      # Obsidian Black Pearl
+		Color8(235,235,228),   # Satin White Pearl
+		Color8(180,160,120),   # Champagne Gold Opal
+		Color8(90,94,100)      # Diamond Gray
+	],
+	"Kuro Serenity": [
 		Color8(20,40,60),
 		Color8(255,255,255),
 		Color8(180,180,180),
@@ -932,17 +1004,31 @@ var car_colors = {
 		Color8(0,0,0),
 		Color8(90,70,50)
 	],
-	"Kestrel Speedster":[
-		Color8(180,180,180),
-		Color8(255,255,255),
-		Color8(20,20,20),
-		Color8(0,70,40),
-		Color8(0,90,180),
-		Color8(255,140,0),
-		Color8(255,220,0),
-		Color8(90,90,90)
+	"Bartoli Serpent": [
+		Color8(150,18,26),  # Alfa Red (default)
+		Color8(20,20,22),  # Black
+		Color8(96,104,110),  # Steel Grey
+		Color8(36,52,92),  # Misano Blue
+		Color8(176,180,184),  # Silver
+		Color8(236,236,232),  # White
 	],
-	"Berkshire Blunt":[
+	"Brutus Hustler": [
+		Color8(20,20,20),     # Black
+		Color8(255,255,255),  # White
+		Color8(180,180,180),  # Silver
+		Color8(60,80,130),    # Executive Blue
+		Color8(120,30,30),    # Burgundy Red
+		Color8(90,100,80)     # Sage Green
+	],
+	"Zenith Trumpet": [
+		Color8(15,15,18),     # Black Obsidian (default)
+		Color8(235,232,220),  # Ivory Pearl
+		Color8(165,168,172),  # Liquid Platinum
+		Color8(70,72,78),     # Diamond Graphite
+		Color8(30,40,70),     # Midnight Blue
+		Color8(90,25,30)      # Garnet
+	],
+	"Berkshire Blunt": [
 		Color8(0,66,37),
 		Color8(173,69,67),
 		Color8(180,180,180),
@@ -954,24 +1040,24 @@ var car_colors = {
 		Color8(40,40,80),
 		Color8(160,160,160)
 	],
-	"Schroder Comet":[
-		Color8(176,180,184),   # Arctic Silver (default)
-		Color8(18,18,20),   # Black
-		Color8(168,22,28),   # Guards Red
-		Color8(26,58,50),   # Forest Green
-		Color8(34,46,96),   # Iris Blue
-		Color8(238,238,234)   # Glacier White
+	"Kronstadt Atrocity": [
+		Color8(172,176,180),  # Brilliant Silver (default)
+		Color8(18,18,20),  # Obsidian Black
+		Color8(38,44,62),  # Tanzanite Blue
+		Color8(84,90,94),  # Tectite Grey
+		Color8(236,236,232),  # Alabaster White
+		Color8(96,24,32),  # Bordeaux
 	],
-	# Sport Racing
-	"Berkshire Blunt II":[
-		Color8(14,46,34),   # British Racing Green (default)
-		Color8(190,190,186),   # Liquid Silver
-		Color8(16,16,18),   # Ebony
-		Color8(24,40,88),   # Indigo Blue
-		Color8(112,16,26),   # Claret Red
-		Color8(240,240,236)   # Polaris White
+	"Brutus Swinger": [
+		Color8(196,54,24),   # Brazen Orange (default)
+		Color8(26,60,128),   # Impulse Blue
+		Color8(160,18,26),   # Torrid Red
+		Color8(176,180,184),   # Quicksilver
+		Color8(16,16,18),   # Phantom Black
+		Color8(74,24,72)   # Cosmos Purple
 	],
-	"Berkshire L6-S":[
+	# Tier 6
+	"Berkshire L6-S": [
 		Color8(46,54,64),
 		Color8(255,255,255),
 		Color8(80,120,160),
@@ -979,7 +1065,31 @@ var car_colors = {
 		Color8(0,0,0),
 		Color8(120,0,0)
 	],
-	"Bartoli Cruiser":[
+	"Eisenach Batwing": [
+		Color8(28,42,88),  # Mauritius Blue (default)
+		Color8(128,20,28),  # Calypso Red
+		Color8(20,20,22),  # Jet Black
+		Color8(168,172,176),  # Arctic Silver
+		Color8(70,76,80),  # Granite
+		Color8(28,66,56),  # Oxford Green
+	],
+	"Schroder Comet": [
+		Color8(176,180,184),   # Arctic Silver (default)
+		Color8(18,18,20),   # Black
+		Color8(168,22,28),   # Guards Red
+		Color8(26,58,50),   # Forest Green
+		Color8(34,46,96),   # Iris Blue
+		Color8(238,238,234)   # Glacier White
+	],
+	"Berkshire Blunt II": [
+		Color8(14,46,34),   # British Racing Green (default)
+		Color8(190,190,186),   # Liquid Silver
+		Color8(16,16,18),   # Ebony
+		Color8(24,40,88),   # Indigo Blue
+		Color8(112,16,26),   # Claret Red
+		Color8(240,240,236)   # Polaris White
+	],
+	"Bartoli Cruiser": [
 		Color8(0,157,196),
 		Color8(180,180,180),
 		Color8(255,255,255),
@@ -988,7 +1098,55 @@ var car_colors = {
 		Color8(0,70,120),
 		Color8(90,90,90)
 	],
-	"Kestrel Battleaxe":[
+	"Kestrel Seabird": [
+		Color8(50,205,50),
+		Color8(255,80,20),
+		Color8(255,255,255),
+		Color8(255,200,0),
+		Color8(0,120,200),
+		Color8(200,40,40),
+		Color8(20,20,20),
+		Color8(180,180,180),
+		Color8(140,0,255),
+		Color8(0,70,40)
+	],
+	"Kestrel Speedster": [
+		Color8(180,180,180),
+		Color8(255,255,255),
+		Color8(20,20,20),
+		Color8(0,70,40),
+		Color8(0,90,180),
+		Color8(255,140,0),
+		Color8(255,220,0),
+		Color8(90,90,90)
+	],
+	# Tier 7
+	"Kronstadt President": [
+		Color8(20,22,26),  # Obsidian Black (default)
+		Color8(178,180,182),  # Brilliant Silver
+		Color8(40,48,74),  # Capri Blue
+		Color8(112,104,90),  # Cubanite
+		Color8(232,232,228),  # Diamond White
+		Color8(74,26,34),  # Bordeaux
+	],
+	"Schroder Predator": [
+		Color8(184,188,192),  # Arctic Silver (default)
+		Color8(20,20,22),  # Black
+		Color8(188,24,30),  # Guards Red
+		Color8(236,198,40),  # Speed Yellow
+		Color8(32,52,104),  # Lapis Blue
+		Color8(72,80,84),  # Seal Grey
+		Color8(236,236,232),  # White
+	],
+	"Eisenach Formula": [
+		Color8(66,80,112),  # Interlagos Blue (default)
+		Color8(92,96,100),  # Space Grey
+		Color8(20,20,24),  # Carbon Black
+		Color8(112,24,30),  # Indianapolis Red
+		Color8(174,178,182),  # Silverstone
+		Color8(236,236,232),  # Alpine White
+	],
+	"Kestrel Battleaxe": [
 		Color8(180,20,35),
 		Color8(255,255,255),
 		Color8(255,140,0),
@@ -1000,94 +1158,18 @@ var car_colors = {
 		Color8(0,90,180),
 		Color8(180,180,180)
 	],
-	"Brutus Swinger":[
-		Color8(166,18,26),   # Bright Red (default)
-		Color8(230,232,232),   # Arctic White
-		Color8(24,48,112),   # Navy Blue
-		Color8(206,80,28),   # Sunset Orange
-		Color8(20,20,22),   # Onyx Black
-		Color8(110,114,120)   # Light Pewter
-	],
-	"Kronstadt Suits":[
-		Color8(150,156,162),   # Brilliant Silver (default)
-		Color8(18,18,20),   # Obsidian Black
-		Color8(74,80,86),   # Flint Grey
-		Color8(34,48,80),   # Tanzanite Blue
-		Color8(96,20,28),   # Bordeaux Red
-		Color8(232,232,228)   # Alabaster White
-	],
-	# Supercars
-	"Brutus R-1Z":[
-		Color8(255,0,0),
-		Color8(255,255,255),
-		Color8(180,180,180),
-		Color8(0,0,0),
-		Color8(0,40,120),
-		Color8(255,140,0),
-		Color8(255,215,0),
-		Color8(140,0,255)
-	],
-	"Linetti Shepherd":[
-		Color8(50,220,40),
-		Color8(255,255,255),
-		Color8(255,200,0),
-		Color8(0,160,80),
-		Color8(255,120,0),
-		Color8(20,20,20),
-		Color8(255,215,0),
-		Color8(180,180,180),
-		Color8(0,90,180),
-		Color8(200,40,40)
-	],
-	"Linetti Firestorm":[
-		Color8(225,220,40),
-		Color8(255,255,255),
-		Color8(255,80,0),
-		Color8(200,160,0),
-		Color8(200,20,20),
-		Color8(20,20,20),
-		Color8(180,180,180),
-		Color8(0,90,180),
-		Color8(140,0,255),
-		Color8(0,70,40)
-	],
-	"Mir Cars Raptor":[
-		Color8(225,20,40),
-		Color8(255,255,255),
-		Color8(160,160,160),
-		Color8(0,40,80),
-		Color8(0,0,0),
-		Color8(0,90,180),
-	],
-	# Track Cars
-	"Bartoli Track Cruiser":[
-		Color8(0,157,192),
-		Color8(255,255,255),
-		Color8(180,180,180),
-		Color8(0,90,160)
-	],
-	"Mir Cars Athletic C70":[
-		Color8(255,80,20),
-		Color8(255,255,255),
-		Color8(60,60,60),
-		Color8(0,90,160),
-		Color8(255,215,0),
-		Color8(140,0,255),
-		Color8(200,40,40),
-		Color8(20,20,20)
-	],
-	"Kronstadt LeMans":[
-		Color8(180,184,190),   # Racing Silver (default)
-		Color8(20,20,22),   # Black
-		Color8(236,236,234),   # White
-		Color8(28,48,96),   # Dark Blue
-		Color8(150,20,28),   # Red
-		Color8(206,170,36)   # Signal Yellow
+	"Kronstadt Trackster": [
+		Color8(226,226,222),  # Arctic White (default)
+		Color8(20,20,22),  # Black
+		Color8(170,174,178),  # Iridium Silver
+		Color8(58,62,66),  # Magno Grey
+		Color8(156,22,28),  # Fire Opal
 	],
 }
 
 func _ready() -> void:
 	load_color()
+	_load_roster_version()
 	load_unlocked_cars()
 	load_money()
 	initialize_upgrades()
@@ -1303,9 +1385,9 @@ func _migrate_renamed(data: Dictionary) -> bool:
 			changed = true
 	return changed
 
-# The roster was rebuilt once. A name can mean another car now ("Zenith Centerback" was the G35,
-# today it is the Maxima), so this runs a single time per save and leaves a version file behind.
-const ROSTER_VERSION := 2
+# The roster was rebuilt twice. A name can mean another car now ("Zenith Centerback" was the G35,
+# today it is the Maxima), so each step runs a single time per save and leaves a version file behind.
+const ROSTER_VERSION := 3
 const ROSTER_RENAMES := {
 	"Zenith Centerback": "Zenith Trumpet",
 	"Zenith Stingray": "Zenith Centerback",
@@ -1370,33 +1452,80 @@ const RETIRED_CARS := {
 	"Kuro Kitsune": 36000,
 	"Tsubasa Raiden": 22500,
 }
+# The seven tiers (roster 3). A name can mean another car here too: today's Brutus Swinger is the
+# old Mir Cars Sunstrike, and the car once called Brutus Swinger is gone.
+const TIER_RENAMES := {
+	"Brutus Widowmaker": "Brutus Viper",
+	"Strandberg Haymaker": "Strandberg Colosso",
+	"Brutus Pillager": "Brutus Matador II",
+	"Strandberg Aero": "Strandberg Turbo",
+	"Mir Cars Sunstrike": "Brutus Swinger",
+	"Schroder Compaque Turbodiesel": "Schroder Smokescreen",
+}
+const TIER_RETIRED := {
+	"Schroder Adventurer": 46500,
+	"Berkshire Classico": 58500,
+	"Brutus Coupe": 46500,
+	"Eisenach Lynx": 69000,
+	"Brutus Swinger": 73500,
+	"Kronstadt Suits": 112500,
+	"Brutus R-1Z": 247500,
+	"Linetti Shepherd": 225000,
+	"Linetti Firestorm": 270000,
+	"Mir Cars Raptor": 307500,
+	"Bartoli Track Cruiser": 450000,
+	"Mir Cars Athletic C70": 525000,
+	"Kronstadt LeMans": 487500,
+}
 var roster_save_path := "user://roster.json"
+var roster_version := 1   # what this save was made with
+
+func _load_roster_version() -> void:
+	if FileAccess.file_exists(roster_save_path):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(roster_save_path))
+		roster_version = int(data.get("version", 2)) if data is Dictionary else 2
+	elif not FileAccess.file_exists(unlocked_save_path):
+		roster_version = ROSTER_VERSION   # a new player: nothing to carry over
 
 func _update_roster() -> void:
-	if FileAccess.file_exists(roster_save_path):
-		return
-	for path: String in [unlocked_save_path, upgrades_save_path, money_save_path]:
-		if FileAccess.file_exists(path):
-			DirAccess.copy_absolute(path, path + ".old_roster")
-	unlocked_cars = _to_new_roster(unlocked_cars)
-	upgrades = _to_new_roster(upgrades)
-	for car_name: String in unlocked_cars.keys():
-		if RETIRED_CARS.has(car_name):
-			player_money += RETIRED_CARS[car_name]
-			unlocked_cars.erase(car_name)
-	initialize_upgrades()
-	save_unlocked_cars()
-	save_upgrades()
-	save_money()
-	var file := FileAccess.open(roster_save_path, FileAccess.WRITE)
-	if file:
-		file.store_string(JSON.stringify({"version": ROSTER_VERSION}))
-		file.close()
+	if roster_version < ROSTER_VERSION:
+		for path: String in [unlocked_save_path, upgrades_save_path, money_save_path]:
+			if FileAccess.file_exists(path):
+				DirAccess.copy_absolute(path, path + ".old_roster%d" % roster_version)
+		if roster_version < 2:
+			_to_new_roster(ROSTER_RENAMES, RETIRED_CARS, false)
+		_to_new_roster(TIER_RENAMES, TIER_RETIRED, true)
+		initialize_upgrades()
+		save_unlocked_cars()
+		save_upgrades()
+		save_money()
+		roster_version = ROSTER_VERSION
+	if not FileAccess.file_exists(roster_save_path) or JSON.parse_string(FileAccess.get_file_as_string(roster_save_path)).get("version", 0) != ROSTER_VERSION:
+		var file := FileAccess.open(roster_save_path, FileAccess.WRITE)
+		if file:
+			file.store_string(JSON.stringify({"version": ROSTER_VERSION}))
+			file.close()
 
-func _to_new_roster(data: Dictionary) -> Dictionary:
+# Renamed cars keep their upgrades; for cars that left, the owner gets their sale price.
+# retire_first: the retired names are the old ones (a renamed car may take a retired car's name).
+func _to_new_roster(renames: Dictionary, retired: Dictionary, retire_first: bool) -> void:
+	if retire_first:
+		_retire(retired)
+	unlocked_cars = _renamed(unlocked_cars, renames)
+	upgrades = _renamed(upgrades, renames)
+	if not retire_first:
+		_retire(retired)
+
+func _retire(retired: Dictionary) -> void:
+	for car_name: String in retired:
+		if unlocked_cars.erase(car_name):
+			player_money += retired[car_name]
+		upgrades.erase(car_name)
+
+func _renamed(data: Dictionary, renames: Dictionary) -> Dictionary:
 	var result := {}
 	for car_name: String in data:
-		result[ROSTER_RENAMES.get(car_name, car_name)] = data[car_name]
+		result[renames.get(car_name, car_name)] = data[car_name]
 	return result
 
 func load_unlocked_cars() -> void:
@@ -1414,7 +1543,7 @@ func load_unlocked_cars() -> void:
 		if typeof(data) == TYPE_DICTIONARY:
 			unlocked_cars = data
 		file.close()
-		if _migrate_renamed(unlocked_cars):
+		if roster_version < ROSTER_VERSION and _migrate_renamed(unlocked_cars):
 			save_unlocked_cars()
 
 	# Ensure starter car is always present
@@ -1483,9 +1612,7 @@ func reset_all_progress():
 	ClubCups.reset_career()
 
 	# Reset Road Challenge
-	RoadChallengeSave.unlocked.clear()
-	RoadChallengeSave.progress.clear()
-	RoadChallengeSave.save_progress()
+	RoadChallengeSave.reset_progress()
 
 	print("🔥 ALL PROGRESS RESET — Fresh start!")
 func initialize_upgrades():
@@ -1516,7 +1643,7 @@ func load_upgrades():
 		if typeof(data) == TYPE_DICTIONARY:
 			upgrades = data
 		file.close()
-		if _migrate_renamed(upgrades):
+		if roster_version < ROSTER_VERSION and _migrate_renamed(upgrades):
 			save_upgrades()
 
 	print("Upgrades loaded:", upgrades.keys())

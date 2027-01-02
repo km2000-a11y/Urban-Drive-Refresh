@@ -383,14 +383,26 @@ def build_kit(car, items):
     return full
 
 
+def pipe(mb, c, r, u0, u1, isl, n=14):
+    """a round pipe along the car, hollow at the back end"""
+    ring = lambda r, u: [(c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n), u) for k in range(n)]
+    out0, out1, in1, in0 = ring(r, u0), ring(r, u1), ring(.80 * r, u1), ring(.80 * r, u1 - 1.6 * r)
+    for k in range(n):
+        j = (k + 1) % n
+        mb.quad(out0[k], out0[j], out1[j], out1[k], "chrome", isl)
+        mb.quad(out1[k], out1[j], in1[j], in1[k], "chrome", isl + 1)
+        mb.quad(in1[k], in1[j], in0[j], in0[k], "under", isl + 2)
+        mb.tri(in0[k], in0[j], (c[0], c[1], u1 - 1.6 * r), "under", isl + 3)
+
 def exhausts(car, mb, n=1, x0=0.30, gap=0.07, r=0.028):
-    """round-ish tail pipes poking out under the rear bumper (right half; mirrored)."""
+    """round tail pipes poking out under the rear bumper (right half; mirrored)."""
     L, H, W = car.L, car.H, car.W
     yb = car.bottoms(L)[1] + 0.05 * H
+    car.pipe_r = 1.15 * r * H
     for i in range(n):
         x = (x0 - i * gap) * W
-        beam(mb, (x, yb, L - 0.03 * L), (x, yb, L + 0.025 * L), 2.2 * r * H, 2.2 * r * H, "chrome", 960 + i * 8)
-        box(mb, (x - 0.8 * r * H, yb - 0.8 * r * H, L + 0.0255 * L), (x + 0.8 * r * H, yb + 0.8 * r * H, L + 0.026 * L), "under", 975 + i)
+        pipe(mb, (x, yb), car.pipe_r, L - 0.03 * L, L + 0.025 * L, 960 + i * 4)
+        car.pipes += [(x, yb, L + 0.025 * L), (-x, yb, L + 0.025 * L)]
 
 def side_exhaust(car, mb):
     """pipes exiting the sill just ahead of the rear wheel (Sagaris style)."""

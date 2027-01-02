@@ -78,4 +78,10 @@ func _build(path: String) -> ArrayMesh:
 		var si := mesh.get_surface_count() - 1
 		mesh.surface_set_name(si, s["name"])
 		mesh.surface_set_material(si, _mat(s["name"]))
+	if data.has("exhaust_tips"):
+		var tips := PackedVector3Array()
+		for tip: Array in data["exhaust_tips"]:
+			tips.append(Vector3(tip[0], tip[1], tip[2]))
+		mesh.set_meta("exhaust_tips", tips)
+		mesh.set_meta("exhaust_radius", data["exhaust_radius"])
 	return mesh

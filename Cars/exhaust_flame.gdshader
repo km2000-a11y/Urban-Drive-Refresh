@@ -1,6 +1,6 @@
 shader_type spatial;
 // One nitrous flame: a soft cone, blue at the pipe and orange where fuel is still burning in the air.
-render_mode blend_mix, cull_disabled, depth_draw_never, unshaded, shadows_disabled;
+render_mode blend_mix, cull_back, depth_draw_never, unshaded, shadows_disabled;
 
 uniform float heat = 0.0;    // 0 = out, 1 = burning
 uniform float rich = 0.0;    // 1 = a burst of unburnt fuel: orange all the way
@@ -24,7 +24,7 @@ void vertex() {
 	pointing = (MODELVIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz;
 	float t = TIME * 26.0 + seed * 17.0;
 	// The further from the pipe, the more the air throws it about.
-	VERTEX.xy *= 0.75 + 0.5 * noise(vec2(UV.y * 3.0 - t * 0.5, UV.x * 4.0));
+	VERTEX.xy *= 0.88 + 0.24 * noise(vec2(UV.y * 2.0 - t * 0.5, UV.x * 4.0));
 	VERTEX.x += (noise(vec2(t * 0.6, seed)) - 0.5) * along * along * 0.9;
 	VERTEX.y += (noise(vec2(t * 0.5, seed + 9.0)) - 0.4) * along * along * 0.9;
 }
@@ -34,9 +34,9 @@ void fragment() {
 	// From straight behind you look down the flame: its whole glow lies in front of you.
 	float end_on = abs(dot(normalize(pointing), normalize(VIEW)));
 	float wisps = noise(vec2(UV.x * 6.0, along * 4.0 - TIME * 17.0 + seed));
-	vec3 blue = mix(vec3(0.80, 0.90, 1.0), vec3(0.20, 0.38, 1.0), smoothstep(0.0, 0.35, along));
+	vec3 blue = mix(vec3(0.92, 0.97, 1.0), vec3(0.16, 0.42, 1.0), smoothstep(0.05, 0.45, along));
 	vec3 orange = mix(vec3(1.0, 0.86, 0.50), vec3(1.0, 0.36, 0.06), smoothstep(0.1, 0.9, along));
-	ALBEDO = mix(blue, orange, max(rich, smoothstep(0.30, 0.65, along + (wisps - 0.5) * 0.3)));
-	float body = mix(pow(facing, 1.4), 0.75, end_on * end_on) * (1.0 - smoothstep(0.35, 1.0, along + (wisps - 0.5) * 0.5));
-	ALPHA = clamp(body * heat * (1.0 + 0.4 * rich), 0.0, 1.0);
+	ALBEDO = mix(blue, orange, max(min(rich * 1.5, 1.0), smoothstep(0.45, 0.80, along + (wisps - 0.5) * 0.3)));
+	float body = mix(smoothstep(0.0, 0.85, facing), 0.95, end_on * end_on) * (1.0 - smoothstep(0.50, 1.0, along + (wisps - 0.5) * 0.45));
+	ALPHA = clamp(body * heat * (1.3 + 0.4 * rich), 0.0, 1.0);
 }

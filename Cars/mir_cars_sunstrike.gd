@@ -3,8 +3,8 @@ extends CarController
 # 2006 Pontiac GTO: 6.0 L LS2 V8, 6-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Mir Cars Sunstrike"
-var country := "UAE"
+var def_car_name := "Brutus Swinger"
+var country := "USA"
 var engine := "V8 6.0L"
 var weight_kg := 1690
 var zero_to_hundred_display := 5.0

@@ -386,3 +386,17 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - The outside cameras get one short kick when it hits instead of shaking all the time.
 - On LAN, other players see your flames. Both need this version.
 - Tuning: the `NITRO_` numbers in `Cars/base_car.gd`, the flames in `Cars/exhaust_flames.gd`. Pipe positions are metadata (`exhaust_tips`, `exhaust_radius`) on each car's `details.res`.
+
+## Seven tiers and 51 cars
+- The ten classes are replaced by Tier 1 to Tier 7, each with its own colour in car select.
+- 17 new cars, each with its own body, cabin, engine sound, paints and two body kits: Schroder Smokescreen (2002 VW Golf GT TDI), Strandberg Artifact (1986 Volvo 740 Turbo), Brutus Eurocar (1995 Ford Contour SVT), Berkshire Siamese (2002 Jaguar X-Type 3.0), Brutus Matador (1993 Ford Taurus SHO), Brutus Pillager (2005 Ford Mustang GT Convertible), Brutus Haymaker Mini (1992 GMC Typhoon), Brutus Monstertruck (2005 Dodge Ram SRT-10 Quad Cab), Brutus BR9 (1999 Lincoln Continental), Bartoli Serpent (2006 Alfa Romeo GT 3.2), Kronstadt Atrocity (2000 Mercedes E55 AMG), Berkshire L6-S (1996 Aston Martin DB7, new body), Eisenach Batwing (1994 BMW 850Ci), Kronstadt President (2004 Mercedes CL600), Schroder Predator (2002 Porsche 911 Turbo), Eisenach Formula (2007 BMW M5) and Kronstadt Trackster (2009 Mercedes SL65 AMG Black Series). The faces are our own: no badges or makers' grilles.
+- New names: Brutus Widowmaker is Brutus Viper, Strandberg Haymaker is Strandberg Colosso, the old Brutus Pillager (Taurus SHO) is Brutus Matador II, Strandberg Aero is Strandberg Turbo and Mir Cars Sunstrike is Brutus Swinger.
+- Gone, files included: Schroder Adventurer, Berkshire Classico, Schroder Compaque Turbodiesel, Brutus Coupe, Eisenach Lynx, the old Brutus Swinger (Camaro), Kronstadt Suits, Brutus R-1Z, Linetti Shepherd, Linetti Firestorm, Mir Cars Raptor, Bartoli Track Cruiser, Mir Cars Athletic C70 and Kronstadt LeMans.
+- Old saves are carried over once: renamed cars keep their upgrades, a Compaque Turbodiesel becomes the Smokescreen, and the other cars that left pay out their sale price. A copy of the old save is kept next to it (`.old_roster2`).
+- Prices rise from tier to tier. All championships have new entry lists, and every car but the starter is a prize once. The Track Cars championship is gone with its cars.
+- Road Challenge starts with Tiers 1 to 3 open. Old saves keep the matching tiers open.
+- Car select reads its lists, scenes and paints from `Autoload/cars.gd` instead of keeping its own copies. `class_lists` in `Autoload/club_cups.gd` must match the one in `Autoload/cars.gd`.
+
+## Brighter NOS
+- The flames are longer, wider and brighter, glow in the air around the pipes and light up more road, so you see them from the chase camera too.
+- Tuning: `LENGTH`, `WIDTH` and `GLOW_SIZE` in `Cars/exhaust_flames.gd`.

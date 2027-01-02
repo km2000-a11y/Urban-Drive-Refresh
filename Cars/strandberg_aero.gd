@@ -3,7 +3,7 @@ extends CarController
 # 2003 Saab 9-5 Aero: 2.3 L turbo four, 5-speed manual, front-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Strandberg Aero"
+var def_car_name := "Strandberg Turbo"
 var country := "Sweden"
 var engine := "L4 2.3L Turbo"
 var weight_kg := 1560

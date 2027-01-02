@@ -3,7 +3,7 @@ extends CarController
 # 2011 Ford Taurus SHO: 3.5 L EcoBoost twin-turbo V6, 6-speed automatic, four-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Brutus Pillager"
+var def_car_name := "Brutus Matador II"
 var country := "USA"
 var engine := "V6 3.5L Twin-Turbo"
 var weight_kg := 1980

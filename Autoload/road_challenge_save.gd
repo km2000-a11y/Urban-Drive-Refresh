@@ -3,46 +3,33 @@ extends Node
 var save_path := "user://road_challenge.json"
 
 # ============================================================
-# STARTING UNLOCKS
+# TIERS
+# The first three are open from the start; wins in the others open the next one.
 # ============================================================
 
-var unlocked := {
-	"suv": true,
-	"compact": true,
-	"muscle": true,
-
-	"sedans": false,
-	"everyman": false,
-	"urban": false,
-	"sport": false,
-	"sport_racing": false,
-	"supercars": false,
-	"track_cars": false
+const START := {
+	"tier1": true,
+	"tier2": true,
+	"tier3": true,
+	"tier4": false,
+	"tier5": false,
+	"tier6": false,
+	"tier7": false
 }
 
-# ============================================================
-# PROGRESS
-# ============================================================
+const CLASS_ORDER := ["tier3", "tier4", "tier5", "tier6", "tier7"]
 
-var progress := {
-	"sedans": 0,
-	"everyman": 0,
-	"urban": 0,
-	"sport": 0,
-	"sport_racing": 0,
-	"supercars": 0,
-	"track_cars": 0
-}
+# Saves from before the tiers: what was open then opens the tier with the same kind of cars.
+const OLD_CLASSES := {"sedans": "tier4", "urban": "tier5", "sport": "tier6", "sport_racing": "tier6", "supercars": "tier7"}
 
-const CLASS_ORDER := [
-	"sedans",
-	"everyman",
-	"urban",
-	"sport",
-	"sport_racing",
-	"supercars",
-	"track_cars"
-]
+var unlocked := START.duplicate()
+var progress := _no_wins()
+
+static func _no_wins() -> Dictionary:
+	var wins := {}
+	for tier: String in CLASS_ORDER:
+		wins[tier] = 0
+	return wins
 
 # ============================================================
 # SAVE / LOAD
@@ -87,11 +74,13 @@ func load_progress():
 	if data.has("progress"):
 		progress = data["progress"]
 
-	# Saves from before the Everyman class: open it for anyone already past Executive Cars.
-	if not unlocked.has("everyman"):
-		unlocked["everyman"] = unlocked.get("urban", false) == true
-	if not progress.has("everyman"):
-		progress["everyman"] = 0
+	if not unlocked.has("tier1"):
+		var old := unlocked
+		unlocked = START.duplicate()
+		progress = _no_wins()
+		for old_class: String in OLD_CLASSES:
+			if old.get(old_class, false):
+				unlocked[OLD_CLASSES[old_class]] = true
 
 # ============================================================
 # CHALLENGE REQUIREMENTS
@@ -99,7 +88,7 @@ func load_progress():
 
 func get_required_races(class_id: String) -> int:
 
-	if class_id == "sedans":
+	if class_id == "tier3":
 		return 2
 
 	return 3
@@ -162,29 +151,8 @@ func unlock_next_class(class_id: String):
 
 func reset_progress():
 
-	unlocked = {
-		"suv": true,
-		"compact": true,
-		"muscle": true,
-
-		"sedans": false,
-		"everyman": false,
-		"urban": false,
-		"sport": false,
-		"sport_racing": false,
-		"supercars": false,
-		"track_cars": false
-	}
-
-	progress = {
-		"sedans": 0,
-		"everyman": 0,
-		"urban": 0,
-		"sport": 0,
-		"sport_racing": 0,
-		"supercars": 0,
-		"track_cars": 0
-	}
+	unlocked = START.duplicate()
+	progress = _no_wins()
 
 	save_progress()
 

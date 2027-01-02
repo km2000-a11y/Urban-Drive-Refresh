@@ -1,7 +1,7 @@
 """Interiors for the cockpit camera, one per player car, built inside the car's own body (see carbody.py).
 
     python tools/car_generator/interiors.py --godot "C:/path/to/Godot_v4.4-stable_win64.exe"            # all
-    python tools/car_generator/interiors.py --godot godot "Linetti Shepherd"                            # just some
+    python tools/car_generator/interiors.py --godot godot "Schroder Predator"                           # just some
 
 Writes res://Models/Cars/<car>/interior.tscn with its meshes. Cars/interior.gd loads it when the player picks that camera.
 What each cabin looks like is the STYLE table below. No maker's badges anywhere."""
@@ -27,20 +27,17 @@ STYLE = {
  # seats = how many the real car has: 2, 4 (two single rear seats), 5 (rear bench) or 7 (bench and a third row)
  "Colossus Titan Max":    ("truck", CHAR, GREY, TAN, STEEL, dict(seats=4, wheel=3, dials="five", tunnel=.62, shift="auto", low_range=True, screen=False, span="none", grab=True, rivets=True)),
  "Colossus Behemoth":     ("truck", BLACK, GREY, BEIGE, ALU, dict(seats=5, wheel=4, dials="twin", vents="round", shift="auto", grab=True, grabs=True, span="stack", screen=False)),
- "Strandberg Haymaker":   ("modern", CHAR, BEIGE, BEIGE, WALNUT, dict(seats=7, wheel=4, dials="twin", shift="auto", span="stack", vvents=True)),
+ "Strandberg Colosso":   ("modern", CHAR, BEIGE, BEIGE, WALNUT, dict(seats=7, wheel=4, dials="twin", shift="auto", span="stack", vvents=True)),
  "Mir Cars Nightwolf":    ("truck", GREY, GREY, LGREY, CHAR, dict(seats=7, wheel=4, dials="wide", shift="stick", grab=True, span="none", low_range=True, screen=False, lcd="4fd0b0")),
- "Schroder Adventurer":   ("luxury", BLACK, TAN, TAN, WALNUT, dict(seats=5, wheel=4, dials="twin", shift="auto", grab=True, grabs=True, vvents=True, low_range=True)),
- "Brutus Widowmaker":     ("classic", BLACK, BLACK, BLACK, ALU, dict(seats=4, wheel=3, rim=WALNUT, drilled=True, dials="five", console=True, console_row=2, hoop=True, screen=False)),
+ "Brutus Viper":     ("classic", BLACK, BLACK, BLACK, ALU, dict(seats=4, wheel=3, rim=WALNUT, drilled=True, dials="five", console=True, console_row=2, hoop=True, screen=False)),
  "Mir Cars Hutch":        ("classic", BLACK, "1b1b1d", "1b1b1d", PIANO, dict(seats=5, wheel=3, drilled=True, dials="wide", row=2, shift="stick", tall=True, console=True, screen=False, insert="2b2b2e")),
  "Eisenach Margay":       ("sport", BLACK, CHAR, GREY, BLACK, dict(seats=4, wheel=3, dials="twin", red=True, screen=False, stitch="b5342a", cant=True, span="none", lit="d9742b", seat="bucket", insert="3a3d44")),
- "Berkshire Classico":    ("classic", BLACK, "6b3a20", "6b3a20", "26282b", dict(seats=4, wheel=3, drilled=True, dials="twin", row=4, console=True, switches=True, screen=False)),
  "Schroder Compaque":     ("sport", BLACK, BLACK, "5b6068", ALU, dict(seats=5, wheel=3, dials="five", red=True, lit="d0402c", span="stack", seat="bucket", insert="2a2c30", screen=False)),
  "Schroder Atrix Q32":    ("sport", BLACK, "7a3f22", "7a3f22", ALU, dict(seats=2, wheel=3, dials="twin", vents="round", seat="bucket", lit="d0402c", grabs=True, screen=False, span="stack")),
  "Strandberg Fastback":   ("modern", BLACK, NAVY, NAVY, CARBON, dict(seats=5, wheel=3, dials="trio", upright=True, lit="3fae5a", screen=False, cant=True, key=True, span="full", lcd="3fae5a", insert="1c1d20")),
  "Kronstadt Kompressor":  ("luxury", CHAR, GREY, GREY, MAPLE, dict(seats=5, wheel=4, dials="trio", screen=False, shift="jgate", span="stack")),
- "Schroder Compaque Turbodiesel": ("modern", BLACK, CHAR, CHAR, ALU, dict(seats=5, wheel=3, dials="twin", lit="4f7fd6", screen=False, span="stack", insert="4a4d55")),
  "Brutus Miami":          ("luxury", BROWN, CREAM, CREAM, WALNUT, dict(seats=5, wheel=4, dials="wide", shift="auto", screen=False, full_wood=True, lcd="4fd0b0")),
- "Strandberg Aero":       ("modern", BLACK, CHAR, CHAR, CARBON, dict(seats=5, wheel=3, dials="trio", upright=True, lit="3fae5a", cant=True, key=True, span="full", seat="bucket", insert="1c1d20")),
+ "Strandberg Turbo":       ("modern", BLACK, CHAR, CHAR, CARBON, dict(seats=5, wheel=3, dials="trio", upright=True, lit="3fae5a", cant=True, key=True, span="full", seat="bucket", insert="1c1d20")),
  "Schroder 4Terrain":     ("modern", BLACK, GREY, GREY, WALNUT, dict(seats=5, wheel=4, dials="twin", lit="4f7fd6", screen=False, span="stack")),
  "Sochaux Mistral":       ("luxury", CHAR, BEIGE, BEIGE, WALNUT, dict(seats=5, wheel=4, dials="trio", shift="auto", clock=True, screen=True, span="stack")),
  "Brutus Haymaker":       ("modern", CHAR, GREY, CHAR, BLACK, dict(seats=5, wheel=4, dials="five", shift="column", screen=False, span="stack", seat="bucket")),
@@ -50,30 +47,35 @@ STYLE = {
  "Brutus Hustler":        ("luxury", CHAR, TAN, TAN, WALNUT, dict(seats=5, wheel=4, dials="twin", shift="auto", screen=False)),
  "Hoshi Orion":           ("sport", BLACK, BLACK, CHAR, ALU, dict(seats=5, wheel=3, dials="trio", lit="c8372c", seat="bucket", span="stack", screen=False, insert="1b1c1f")),
  "Zenith Trumpet":        ("sport", BLACK, "a99a7e", "a99a7e", ALU, dict(seats=5, wheel=3, dials="twin", clock=True, lit="d9742b", span="full")),
- "Mir Cars Sunstrike":    ("modern", BLACK, RED, RED, ALU, dict(seats=4, wheel=3, dials="trio", face="8e1a1e", vents="round", seat="bucket", screen=False, span="stack")),
+ "Brutus Swinger":    ("modern", BLACK, RED, RED, ALU, dict(seats=4, wheel=3, dials="trio", face="8e1a1e", vents="round", seat="bucket", screen=False, span="stack")),
  "Zenith Horizon":        ("sport", BLACK, BLACK, "a2502a", ALU, dict(seats=2, wheel=3, dials="trio", row=3, seat="bucket", lit="d9742b", screen=False, span="stack", brace=True)),
  "Strandberg Brick":      ("modern", CHAR, CHAR, BLACK, WALNUT, dict(seats=5, wheel=4, dials="trio", upright=True, screen=False, seat="bucket", cant=True, span="stack", insert="55585c")),
- "Brutus Pillager":       ("modern", BLACK, BLACK, CHAR, PIANO, dict(seats=5, wheel=4, dials="single", screen=True, shift="auto", lit="59b4d6", span="stack")),
- "Brutus Coupe":          ("sport", BLACK, CHAR, "5d5f62", ALU, dict(seats=4, wheel=4, dials="five", vents="round", seat="bucket", screen=False, span="stack", insert="34363a")),
- "Eisenach Lynx":         ("luxury", BLACK, "7d2b22", "7d2b22", PIANO, dict(seats=4, wheel=3, dials="twin", shift="auto", hood_screen=True)),
+ "Brutus Matador II":       ("modern", BLACK, BLACK, CHAR, PIANO, dict(seats=5, wheel=4, dials="single", screen=True, shift="auto", lit="59b4d6", span="stack")),
  "Kestrel Seabird":       ("race", BLACK, CHAR, RED, ALU, dict(seats=2, wheel=3, rim="2b2b2d", dials="twin", sill=True, shift="stick", seat="race")),
  "Kuro Serenity":         ("luxury", CHAR, CREAM, CREAM, MAPLE, dict(seats=4, wheel=4, dials="trio", shift="auto", screen=False, cant=True, span="stack")),
  "Kestrel Speedster":     ("classic", GREEN, TAN, TAN, WALNUT, dict(seats=2, wheel=3, rim=WALNUT, drilled=True, dials="twin", centre=True, row=3, console=True, screen=False)),
  "Berkshire Blunt":       ("luxury", CHAR, "d3c6a4", "d3c6a4", WALNUT, dict(seats=5, wheel=4, dials="trio", shift="jgate", seat="bucket", full_wood=True, arch=True, lit="8fd6bd", lcd="8fd6bd", stitch="3a3020", insert="c4b48d", door_wood=True)),
  "Schroder Comet":        ("sport", BLACK, CHAR, "8f6f4e", ALU, dict(seats=4, wheel=3, dials="trio", shift="stick", seat="bucket", insert="7a5d40", screen=False, span="stack")),
  "Berkshire Blunt II":     ("luxury", BLACK, CHAR, CHAR, "3a2a20", dict(seats=5, wheel=3, dials="twin", shift="dial", seat="bucket", lit="8fdcd8", stitch="8a8d90", insert="26282b", start=True)),
- "Berkshire L6-S":        ("luxury", GREEN, TAN, TAN, WALNUT, dict(seats=4, wheel=3, rim=WALNUT, dials="five", row=2, clock=True, shift="stick", screen=False, door_wood=True)),
  "Bartoli Cruiser":       ("luxury", NAVY, "b9854f", "b9854f", WALNUT, dict(seats=4, wheel=3, dials="twin", clock=True, shift="paddle", vents="round", insert="a87443")),
  "Kestrel Battleaxe":     ("race", BLACK, "3a3140", "4b3b66", ALU, dict(seats=2, wheel=3, dials="single", pods=2, cage=True, seat="race", harness="b0262b")),
- "Brutus Swinger":        ("modern", CHAR, GREY, GREY, BLACK, dict(seats=4, wheel=4, dials="five", vents="round", screen=False, seat="bucket", span="none")),
- "Kronstadt Suits":       ("luxury", BLACK, CHAR, BLACK, "2b2622", dict(seats=5, wheel=4, dials="trio", shift="jgate", clock=True, seat="bucket", span="stack", insert="3a3c40")),
- "Brutus R-1Z":           ("sport", BLACK, BLACK, RED, CARBON, dict(seats=2, wheel=3, dials="five", seat="bucket", hud=True, span="stack", insert="1b1b1d")),
- "Linetti Shepherd":      ("sport", BLACK, BLACK, "c4641f", ALU, dict(seats=2, wheel=3, flat=True, dials="five", vents="round", shift="gate", seat="bucket", switches=True, row=3, span="none")),
- "Linetti Firestorm":     ("sport", BLACK, "c9a227", "c9a227", CARBON, dict(seats=2, wheel=3, dials="five", big_box=True, shift="gate", seat="bucket", screen=False, row=2, span="none")),
- "Mir Cars Raptor":       ("race", BLACK, CHAR, TAN, CARBON, dict(seats=2, wheel=3, flat=True, dials="twin", row=3, seat="race", tunnel=.30)),
- "Bartoli Track Cruiser": ("race", BLACK, "1d3a66", "1d3a66", CARBON, dict(seats=2, wheel=3, flat=True, dials="single", clock=True, shift="paddle", seat="race", harness="1d4fa8", start=True)),
- "Mir Cars Athletic C70": ("classic", CARBON, "7a2320", "7a2320", ALU, dict(seats=2, wheel=3, rim=WALNUT, drilled=True, dials="twin", row=4, vents="round", seat="race", harness="7a2320", switches=True, console=True, pods=1, screen=False)),
- "Kronstadt LeMans":      ("race", BLACK, CHAR, CHAR, CARBON, dict(seats=2, wheel=3, flat=True, dials="digital", cage=True, shift="paddle", seat="race", harness="b9bcc0", switches=True)),
+ "Schroder Smokescreen":  ("modern", BLACK, CHAR, CHAR, ALU, dict(seats=5, wheel=3, dials="twin", lit="4f7fd6", screen=False, span="stack", insert="4a4d55")),
+ "Strandberg Artifact":   ("modern", "2a2622", "5b4a38", "6e5a43", BLACK, dict(seats=5, wheel=4, dials="trio", upright=True, screen=False, cant=True, span="stack", insert="5b4a38")),
+ "Brutus Eurocar":        ("sport", CHAR, CHAR, "2c2e33", BLACK, dict(seats=5, wheel=4, dials="trio", face="d9dad6", vents="round", seat="bucket", screen=False, span="stack", insert="3a3d44")),
+ "Berkshire Siamese":     ("luxury", CHAR, "d3c6a4", "d3c6a4", WALNUT, dict(seats=5, wheel=4, dials="twin", shift="stick", full_wood=True, arch=True, lit="8fd6bd", lcd="8fd6bd", screen=False)),
+ "Brutus Matador":        ("modern", CHAR, GREY, GREY, BLACK, dict(seats=5, wheel=4, dials="trio", screen=False, seat="bucket", cant=True, span="stack", lcd="4fd0b0")),
+ "Brutus Pillager":       ("sport", BLACK, "7a1f1c", "7a1f1c", ALU, dict(seats=4, wheel=3, dials="twin", vents="round", seat="bucket", screen=False, span="full", insert="5e1715")),
+ "Brutus Haymaker Mini":  ("modern", BLACK, CHAR, BLACK, BLACK, dict(seats=5, wheel=4, dials="five", shift="auto", screen=False, seat="bucket", span="stack", insert="2b2b2e", lcd="d9742b")),
+ "Brutus Monstertruck":   ("modern", BLACK, CHAR, CHAR, ALU, dict(seats=5, wheel=3, dials="five", face="d9dad6", shift="auto", start=True, screen=False, seat="bucket", span="stack", stitch="b0262b")),
+ "Brutus BR9":            ("luxury", CHAR, BEIGE, BEIGE, WALNUT, dict(seats=5, wheel=4, dials="wide", shift="auto", screen=False, full_wood=True, lcd="4fd0b0")),
+ "Bartoli Serpent":       ("sport", BLACK, BLACK, "8a5a32", ALU, dict(seats=4, wheel=3, dials="twin", pods=3, seat="bucket", lit="d0402c", screen=False, span="stack", insert="744a28")),
+ "Kronstadt Atrocity":    ("luxury", BLACK, GREY, BLACK, MAPLE, dict(seats=5, wheel=4, dials="trio", shift="jgate", seat="bucket", screen=False, span="stack", insert="3a3c40")),
+ "Berkshire L6-S":        ("luxury", GREEN, TAN, TAN, WALNUT, dict(seats=4, wheel=3, rim=WALNUT, dials="five", row=2, clock=True, shift="stick", screen=False, door_wood=True)),
+ "Eisenach Batwing":      ("sport", BLACK, CHAR, LGREY, BLACK, dict(seats=4, wheel=3, dials="twin", red=True, screen=False, cant=True, span="stack", shift="stick", lit="d9742b", seat="bucket", switches=True)),
+ "Kronstadt President":   ("luxury", BLACK, "b9a888", "b9a888", WALNUT, dict(seats=4, wheel=4, dials="trio", shift="jgate", clock=True, screen=True, full_wood=True, door_wood=True)),
+ "Schroder Predator":     ("sport", BLACK, BLACK, CHAR, ALU, dict(seats=4, wheel=3, dials="five", shift="stick", seat="bucket", screen=False, span="stack", insert="26282b")),
+ "Eisenach Formula":      ("sport", BLACK, CHAR, "3b2a24", CARBON, dict(seats=5, wheel=3, dials="twin", red=True, hood_screen=True, hud=True, shift="paddle", lit="d9742b", seat="bucket", stitch="1c4fa8")),
+ "Kronstadt Trackster":   ("race", BLACK, CHAR, BLACK, CARBON, dict(seats=2, wheel=3, flat=True, dials="twin", clock=True, shift="paddle", seat="race", screen=True)),
 }
 
 mat = lambda h: "mat:" + h
@@ -520,8 +522,8 @@ def make(name, tmp):
     cc, cs = np.array(pl["coll_c"]), np.array(pl["coll_s"]); D = np.eye(4); D[:3, 3] = (pl["xc"], cc[1] - cs[1] / 2 - .004, cc[2] - p["L"] / 2)
     root = np.linalg.inv(np.array(pl["Wm"])) @ D
     # the outside without its window glass, simple seats and driver
-    q = dict(p); q["cabin"] = True; q["hoops"] = False; full = Car(q).build().build(crease_deg=p.get("crease", 38))
-    json.dump({"surfaces": gen.export_mesh(full, gen.detail_groups([t for t in full if t != "paint"]), np.linalg.inv(np.array(pl["Wm"])) @ D)}, open(f"{out}/details_open.json", "w"))
+    q = dict(p); q["cabin"] = True; q["hoops"] = False; outside = Car(q); full = outside.build().build(crease_deg=p.get("crease", 38))
+    json.dump({"surfaces": gen.export_mesh(full, gen.detail_groups([t for t in full if t != "paint"]), np.linalg.inv(np.array(pl["Wm"])) @ D), **gen.pipes_json(outside, np.linalg.inv(np.array(pl["Wm"])) @ D)}, open(f"{out}/details_open.json", "w"))
     # the windscreen glass alone, a hair outside the real one: cracks are drawn on it (Cars/damage.gd)
     glass = MB(); src = Car(dict(p)); src = src.build()
     for P, tg, isl in zip(src.P, src.T, src.S):

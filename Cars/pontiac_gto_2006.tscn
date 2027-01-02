@@ -30,7 +30,7 @@ roughness = 0.32
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1, 1, 1.7)
 
-[node name="Sunstrike" type="CharacterBody3D"]
+[node name="Swinger" type="CharacterBody3D"]
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_vrity")

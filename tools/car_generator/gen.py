@@ -6,7 +6,7 @@ import features
 from carbody import Car
 from wheel import build_wheel, STYLES
 
-SUV_SCENES = {"hummer_h1", "hummer_h2", "vw_touareg", "toyota_land_cruiser_80"}
+SUV_SCENES = {"hummer_h1", "hummer_h2", "toyota_land_cruiser_80"}
 K_CAR, K_SUV, WIDTH_F = 0.36, 0.60, 1.08
 
 COL = {"chrome": (0.78, 0.80, 0.83), "skin": (0.86, 0.66, 0.52), "shirt": (0.16, 0.22, 0.38), "hair": (0.18, 0.12, 0.08),
@@ -119,6 +119,11 @@ def get_placement(name, scene):
         json.dump(db, open(PLACEMENT_FILE, "w"), indent=1)
     return db[name]
 
+def pipes_json(car, M):
+    """Where the exhaust pipes end, for the nitrous flames (Cars/exhaust_flames.gd)."""
+    R = M[:3, :3]
+    return dict(exhaust_tips=[(R @ np.array(t, float) + M[:3, 3]).round(5).tolist() for t in car.pipes], exhaust_radius=round(car.pipe_r, 5))
+
 def build_car(name, outdir):
     scene, p = car_params(name)
     pl = get_placement(name, scene)
@@ -135,7 +140,7 @@ def build_car(name, outdir):
     det = export_mesh(built, detail_groups([t for t in built if t != "paint"]), M_mr)
     os.makedirs(f"{outdir}/{scene}", exist_ok=True)
     json.dump({"surfaces": shell}, open(f"{outdir}/{scene}/shell.json", "w"))
-    json.dump({"surfaces": det}, open(f"{outdir}/{scene}/details.json", "w"))
+    json.dump({"surfaces": det, **pipes_json(car, M_mr)}, open(f"{outdir}/{scene}/details.json", "w"))
     ntri = sum(len(s["i"]) // 3 for s in shell + det)
     kits = {}
     if name in KITS:

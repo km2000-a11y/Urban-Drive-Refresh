@@ -39,6 +39,7 @@ def ellipse(cx, cy, w, h, n=10, rot=0.0):
 class Car:
     def __init__(self, p):
         self.p = p
+        self.pipes, self.pipe_r = [], 0.0      # ends of the exhaust pipes (features.exhausts)
         L, H, W = p["L"], p["H"], p["W"]
         self.L, self.H, self.W = L, H, W
         self.r = p["r"]; self.uf = p["uf"]; self.ur = p["ur"]
@@ -329,6 +330,7 @@ class Car:
             elif name == "side_exhaust": features.side_exhaust(self, mb)
             elif name == "scoop": features.hood_scoop(self, mb, "paint", *args)
             elif name == "push_bumper": features.push_bumper(self, mb)
+        if not self.pipes and not p.get("no_exhaust"): features.exhausts(self, mb, 1, .28)
         full = MB(); full.extend(mb); full.extend(mb.mirrored_x())
         self._plate(full)
         if p.get("details", True): features.fuel_flap(self, full)

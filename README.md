@@ -1,6 +1,6 @@
 # Urban Drive
 
-An arcade street racer made in Godot 4.4: city tracks from Bogotá to Chernobyl, 49 fictional-brand cars across 10 classes, and six ways to race — Normal Race, Duel, Elimination, Radar Race, Cop Chase and LAN.
+An arcade street racer made in Godot 4.4: city tracks from Bogotá to Chernobyl, 51 fictional-brand cars in seven tiers, and six ways to race — Normal Race, Duel, Elimination, Radar Race, Cop Chase and LAN.
 
 ![Urban Drive](cover_2560x1920.png)
 
@@ -50,7 +50,7 @@ These only work in debug builds (running from the editor), never in exported gam
 
 - **G** (anywhere): reset all progress
 - **G / M / N** (Championships screen): reset career, complete current cup, unlock all cups
-- **2** (car select): unlock all Road Challenge classes
+- **2** (car select): unlock all Road Challenge tiers
 
 ## Fonts
 

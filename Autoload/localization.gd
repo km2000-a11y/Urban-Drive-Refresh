@@ -7,6 +7,13 @@ signal language_changed
 var TEXT := {
 	# ---------------------------------------------------------------- English
 	"en": {
+		"tier1": "Tier 1",
+		"tier2": "Tier 2",
+		"tier3": "Tier 3",
+		"tier4": "Tier 4",
+		"tier5": "Tier 5",
+		"tier6": "Tier 6",
+		"tier7": "Tier 7",
 		# Menus and modes
 		"road_challenge": "Road Challenge",
 		"free_race": "Free Race",
@@ -109,7 +116,6 @@ var TEXT := {
 		"sport_racing": "Sport Racing",
 		"v12_engines": "V12 Engines",
 		"supercars": "Supercars",
-		"track_cars": "Track Cars",
 		"berkshire_cup": "Berkshire Cup",
 		"kuro_cup": "Kuro Cup",
 		# Championship screens
@@ -125,22 +131,9 @@ var TEXT := {
 		"you_win": "YOU WIN!",
 		"you_lose": "YOU LOSE!",
 		# Car classes
-		"suv_class": "4x4 SUV",
-		"4x4_suv": "4x4 SUV",
-		"compact_class": "Compact Cars",
-		"compact_cars": "Compact Cars",
-		"classic": "Classic",
-		"executive": "Executive Cars",
-		"executive_class": "Executive Cars",
-		"executive_cars": "Executive Cars",
-		"everyman_performance_cars": "Everyman Performance Cars",
 		"urban_performance": "Urban Performance",
 		"urban_performance_class": "Urban Performance Cars",
-		"sport_coupe": "Sport Coupe",
-		"sport_coupe_class": "Sport Coupe",
 		"sport_racing_class": "Sports Racing Cars",
-		"supercars_class": "Supercars",
-		"track_class": "Track Cars",
 		# Car stats
 		"hp": "HP",
 		"weight": "Weight",
@@ -250,6 +243,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- French
 	"fr": {
+		"tier1": "Niveau 1",
+		"tier2": "Niveau 2",
+		"tier3": "Niveau 3",
+		"tier4": "Niveau 4",
+		"tier5": "Niveau 5",
+		"tier6": "Niveau 6",
+		"tier7": "Niveau 7",
 		# Menus and modes
 		"road_challenge": "Défi Routier",
 		"free_race": "Course Libre",
@@ -352,7 +352,6 @@ var TEXT := {
 		"sport_racing": "Course Sportive",
 		"v12_engines": "Moteurs V12",
 		"supercars": "Supercars",
-		"track_cars": "Voitures de Circuit",
 		"berkshire_cup": "Coupe Berkshire",
 		"kuro_cup": "Coupe Kuro",
 		# Championship screens
@@ -368,22 +367,9 @@ var TEXT := {
 		"you_win": "VOUS GAGNEZ !",
 		"you_lose": "VOUS PERDEZ !",
 		# Car classes
-		"suv_class": "4x4 SUV",
-		"4x4_suv": "SUV 4x4",
-		"compact_class": "Voitures Compactes",
-		"compact_cars": "Voitures compactes",
-		"classic": "Classiques",
-		"executive": "Voitures de Direction",
-		"executive_class": "Voitures de Direction",
-		"executive_cars": "Voitures de Direction",
-		"everyman_performance_cars": "Sportives du Quotidien",
 		"urban_performance": "Performance Urbaine",
 		"urban_performance_class": "Performance Urbaine",
-		"sport_coupe": "Coupé Sport",
-		"sport_coupe_class": "Coupé Sport",
 		"sport_racing_class": "Course Sportive",
-		"supercars_class": "Supercars",
-		"track_class": "Voitures de Circuit",
 		# Car stats
 		"hp": "Puissance",
 		"weight": "Poids",
@@ -493,6 +479,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- German
 	"de": {
+		"tier1": "Stufe 1",
+		"tier2": "Stufe 2",
+		"tier3": "Stufe 3",
+		"tier4": "Stufe 4",
+		"tier5": "Stufe 5",
+		"tier6": "Stufe 6",
+		"tier7": "Stufe 7",
 		# Menus and modes
 		"road_challenge": "Straßen-Herausforderung",
 		"free_race": "Freies Rennen",
@@ -595,7 +588,6 @@ var TEXT := {
 		"sport_racing": "Sport Racing",
 		"v12_engines": "V12-Motoren",
 		"supercars": "Supercars",
-		"track_cars": "Track Cars",
 		"berkshire_cup": "Berkshire-Pokal",
 		"kuro_cup": "Kuro-Pokal",
 		# Championship screens
@@ -611,22 +603,9 @@ var TEXT := {
 		"you_win": "DU GEWINNST!",
 		"you_lose": "DU VERLIERST!",
 		# Car classes
-		"suv_class": "4x4 SUV",
-		"4x4_suv": "4x4 SUV",
-		"compact_class": "Kompaktwagen",
-		"compact_cars": "Kompaktwagen",
-		"classic": "Klassiker",
-		"executive": "Obere Mittelklasse",
-		"executive_class": "Obere Mittelklasse",
-		"executive_cars": "Obere Mittelklasse",
-		"everyman_performance_cars": "Sportliche Alltagsautos",
 		"urban_performance": "Urban Performance",
 		"urban_performance_class": "Urban Performance",
-		"sport_coupe": "Sportcoupé",
-		"sport_coupe_class": "Sportcoupé",
 		"sport_racing_class": "Sport Racing",
-		"supercars_class": "Supercars",
-		"track_class": "Track Cars",
 		# Car stats
 		"hp": "PS",
 		"weight": "Gewicht",
@@ -736,6 +715,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- Russian
 	"ru": {
+		"tier1": "Уровень 1",
+		"tier2": "Уровень 2",
+		"tier3": "Уровень 3",
+		"tier4": "Уровень 4",
+		"tier5": "Уровень 5",
+		"tier6": "Уровень 6",
+		"tier7": "Уровень 7",
 		# Menus and modes
 		"road_challenge": "Дорожный вызов",
 		"free_race": "Свободная гонка",
@@ -838,7 +824,6 @@ var TEXT := {
 		"sport_racing": "Спортивные гонки",
 		"v12_engines": "Двигатели V12",
 		"supercars": "Суперкары",
-		"track_cars": "Трековые машины",
 		"berkshire_cup": "Кубок Berkshire",
 		"kuro_cup": "Кубок Kuro",
 		# Championship screens
@@ -854,22 +839,9 @@ var TEXT := {
 		"you_win": "ВЫ ПОБЕДИЛИ!",
 		"you_lose": "ВЫ ПРОИГРАЛИ!",
 		# Car classes
-		"suv_class": "4x4 SUV",
-		"4x4_suv": "Внедорожник 4x4",
-		"compact_class": "Компактные автомобили",
-		"compact_cars": "Компактные",
-		"classic": "Классика",
-		"executive": "Представительские авто",
-		"executive_class": "Представительские авто",
-		"executive_cars": "Представительские авто",
-		"everyman_performance_cars": "Скоростные на каждый день",
 		"urban_performance": "Городские спорткары",
 		"urban_performance_class": "Городские спорткары",
-		"sport_coupe": "Спортивные купе",
-		"sport_coupe_class": "Спортивные купе",
 		"sport_racing_class": "Спортивные гонки",
-		"supercars_class": "Суперкары",
-		"track_class": "Трековые машины",
 		# Car stats
 		"hp": "Л.с.",
 		"weight": "Вес",
@@ -979,6 +951,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- Serbo-Croatian
 	"sh": {
+		"tier1": "Nivo 1",
+		"tier2": "Nivo 2",
+		"tier3": "Nivo 3",
+		"tier4": "Nivo 4",
+		"tier5": "Nivo 5",
+		"tier6": "Nivo 6",
+		"tier7": "Nivo 7",
 		# Menus and modes
 		"road_challenge": "Drumski Izazov",
 		"free_race": "Slobodna Trka",
@@ -1081,7 +1060,6 @@ var TEXT := {
 		"sport_racing": "Sportske Trke",
 		"v12_engines": "V12 Motori",
 		"supercars": "Superautomobili",
-		"track_cars": "Trkaći Automobili",
 		"berkshire_cup": "Berkshire Kup",
 		"kuro_cup": "Kuro Kup",
 		# Championship screens
@@ -1097,22 +1075,9 @@ var TEXT := {
 		"you_win": "POBJEDA!",
 		"you_lose": "PORAZ!",
 		# Car classes
-		"suv_class": "4x4 SUV",
-		"4x4_suv": "4x4 SUV",
-		"compact_class": "Kompaktna Vozila",
-		"compact_cars": "Kompaktna vozila",
-		"classic": "Klasici",
-		"executive": "Poslovna Vozila",
-		"executive_class": "Poslovna Vozila",
-		"executive_cars": "Poslovna Vozila",
-		"everyman_performance_cars": "Brza Svakodnevna Vozila",
 		"urban_performance": "Urbana Performansa",
 		"urban_performance_class": "Urbana Performansa",
-		"sport_coupe": "Sportski Kupe",
-		"sport_coupe_class": "Sportski Kupe",
 		"sport_racing_class": "Sportske Trke",
-		"supercars_class": "Superautomobili",
-		"track_class": "Trkaći Automobili",
 		# Car stats
 		"hp": "HP",
 		"weight": "Težina",
@@ -1222,6 +1187,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- Spanish
 	"es": {
+		"tier1": "Nivel 1",
+		"tier2": "Nivel 2",
+		"tier3": "Nivel 3",
+		"tier4": "Nivel 4",
+		"tier5": "Nivel 5",
+		"tier6": "Nivel 6",
+		"tier7": "Nivel 7",
 		# Menus and modes
 		"road_challenge": "Desafío en Carretera",
 		"free_race": "Carrera Libre",
@@ -1324,7 +1296,6 @@ var TEXT := {
 		"sport_racing": "Carreras Deportivas",
 		"v12_engines": "Motores V12",
 		"supercars": "Superdeportivos",
-		"track_cars": "Coches de Circuito",
 		"berkshire_cup": "Copa Berkshire",
 		"kuro_cup": "Copa Kuro",
 		# Championship screens
@@ -1340,22 +1311,9 @@ var TEXT := {
 		"you_win": "¡GANASTE!",
 		"you_lose": "¡PERDISTE!",
 		# Car classes
-		"suv_class": "SUV 4x4",
-		"4x4_suv": "SUV 4x4",
-		"compact_class": "Coches Compactos",
-		"compact_cars": "Coches Compactos",
-		"classic": "Clásicos",
-		"executive": "Coches Ejecutivos",
-		"executive_class": "Coches Ejecutivos",
-		"executive_cars": "Coches Ejecutivos",
-		"everyman_performance_cars": "Deportivos Cotidianos",
 		"urban_performance": "Coches Urbanos de Alto Rendimiento",
 		"urban_performance_class": "Coches Urbanos de Alto Rendimiento",
-		"sport_coupe": "Cupé Deportivo",
-		"sport_coupe_class": "Cupé Deportivo",
 		"sport_racing_class": "Coches de Carreras Deportivas",
-		"supercars_class": "Superdeportivos",
-		"track_class": "Coches de Circuito",
 		# Car stats
 		"hp": "CV",
 		"weight": "Peso",
@@ -1465,6 +1423,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- Arabic
 	"ar": {
+		"tier1": "الفئة 1",
+		"tier2": "الفئة 2",
+		"tier3": "الفئة 3",
+		"tier4": "الفئة 4",
+		"tier5": "الفئة 5",
+		"tier6": "الفئة 6",
+		"tier7": "الفئة 7",
 		# Menus and modes
 		"road_challenge": "تحدي الطريق",
 		"free_race": "سباق حر",
@@ -1567,7 +1532,6 @@ var TEXT := {
 		"sport_racing": "سباقات رياضية",
 		"v12_engines": "محركات V12",
 		"supercars": "السيارات الخارقة",
-		"track_cars": "سيارات الحلبة",
 		"berkshire_cup": "كأس بيركشاير",
 		"kuro_cup": "كأس كورو",
 		# Championship screens
@@ -1583,22 +1547,9 @@ var TEXT := {
 		"you_win": "لقد فزت!",
 		"you_lose": "لقد خسرت!",
 		# Car classes
-		"suv_class": "دفع رباعي SUV",
-		"4x4_suv": "دفع رباعي SUV",
-		"compact_class": "السيارات المدمجة",
-		"compact_cars": "السيارات المدمجة",
-		"classic": "كلاسيكية",
-		"executive": "السيارات التنفيذية",
-		"executive_class": "السيارات التنفيذية",
-		"executive_cars": "السيارات التنفيذية",
-		"everyman_performance_cars": "سيارات الأداء اليومية",
 		"urban_performance": "سيارات الأداء الحضري",
 		"urban_performance_class": "سيارات الأداء الحضري",
-		"sport_coupe": "كوبيه رياضية",
-		"sport_coupe_class": "كوبيه رياضية",
 		"sport_racing_class": "سيارات السباق الرياضية",
-		"supercars_class": "السيارات الخارقة",
-		"track_class": "سيارات الحلبة",
 		# Car stats
 		"hp": "حصان",
 		"weight": "الوزن",
@@ -1708,6 +1659,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- Turkish
 	"tr": {
+		"tier1": "Kademe 1",
+		"tier2": "Kademe 2",
+		"tier3": "Kademe 3",
+		"tier4": "Kademe 4",
+		"tier5": "Kademe 5",
+		"tier6": "Kademe 6",
+		"tier7": "Kademe 7",
 		# Menus and modes
 		"road_challenge": "Yol Mücadelesi",
 		"free_race": "Serbest Yarış",
@@ -1810,7 +1768,6 @@ var TEXT := {
 		"sport_racing": "Spor Yarışları",
 		"v12_engines": "V12 Motorlar",
 		"supercars": "Süper Arabalar",
-		"track_cars": "Pist Arabaları",
 		"berkshire_cup": "Berkshire Kupası",
 		"kuro_cup": "Kuro Kupası",
 		# Championship screens
@@ -1826,22 +1783,9 @@ var TEXT := {
 		"you_win": "KAZANDIN!",
 		"you_lose": "KAYBETTİN!",
 		# Car classes
-		"suv_class": "4x4 SUV",
-		"4x4_suv": "4x4 SUV",
-		"compact_class": "Kompakt Arabalar",
-		"compact_cars": "Kompakt Arabalar",
-		"classic": "Klasikler",
-		"executive": "Yönetici Arabalar",
-		"executive_class": "Yönetici Arabalar",
-		"executive_cars": "Yönetici Arabalar",
-		"everyman_performance_cars": "Günlük Performans Arabaları",
 		"urban_performance": "Kentsel Performans",
 		"urban_performance_class": "Kentsel Performans",
-		"sport_coupe": "Spor Coupe",
-		"sport_coupe_class": "Spor Coupe",
 		"sport_racing_class": "Spor Yarışları",
-		"supercars_class": "Süper Arabalar",
-		"track_class": "Pist Arabaları",
 		# Car stats
 		"hp": "Beygir Gücü",
 		"weight": "Ağırlık",
@@ -1951,6 +1895,13 @@ var TEXT := {
 	},
 	# ---------------------------------------------------------------- Swahili
 	"sw": {
+		"tier1": "Daraja 1",
+		"tier2": "Daraja 2",
+		"tier3": "Daraja 3",
+		"tier4": "Daraja 4",
+		"tier5": "Daraja 5",
+		"tier6": "Daraja 6",
+		"tier7": "Daraja 7",
 		# Menus and modes
 		"road_challenge": "Changamoto ya Barabarani",
 		"free_race": "Mbio Huru",
@@ -2053,7 +2004,6 @@ var TEXT := {
 		"sport_racing": "Mbio za Michezo",
 		"v12_engines": "Injini za V12",
 		"supercars": "Magari ya Kifahari",
-		"track_cars": "Magari ya Uwanja",
 		"berkshire_cup": "Kombe la Berkshire",
 		"kuro_cup": "Kombe la Kuro",
 		# Championship screens
@@ -2069,22 +2019,9 @@ var TEXT := {
 		"you_win": "UMESHINDA!",
 		"you_lose": "UMESHINDWA!",
 		# Car classes
-		"suv_class": "SUV 4x4",
-		"4x4_suv": "SUV 4x4",
-		"compact_class": "Magari Madogo",
-		"compact_cars": "Magari Madogo",
-		"classic": "Magari ya Zamani",
-		"executive": "Magari ya Watendaji",
-		"executive_class": "Magari ya Watendaji",
-		"executive_cars": "Magari ya Watendaji",
-		"everyman_performance_cars": "Magari ya Kasi ya Kila Siku",
 		"urban_performance": "Magari ya Utendaji wa Juu Mjini",
 		"urban_performance_class": "Magari ya Utendaji wa Juu Mjini",
-		"sport_coupe": "Coupe ya Michezo",
-		"sport_coupe_class": "Coupe ya Michezo",
 		"sport_racing_class": "Magari ya Mbio za Michezo",
-		"supercars_class": "Magari ya Kifahari",
-		"track_class": "Magari ya Uwanja",
 		# Car stats
 		"hp": "HP",
 		"weight": "Uzito",

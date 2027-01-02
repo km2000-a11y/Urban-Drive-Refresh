@@ -17,55 +17,40 @@ layout_mode = 0
 offset_right = 241.0
 offset_bottom = 374.0
 
-[node name="SUV" type="Button" parent="Control/ClassList"]
+[node name="Tier1" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "4x4 SUV"
+text = "Tier 1"
 
-[node name="MuscleCars" type="Button" parent="Control/ClassList"]
+[node name="Tier2" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "Classic"
+text = "Tier 2"
 
-[node name="CompactCars" type="Button" parent="Control/ClassList"]
+[node name="Tier3" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "Compact Cars"
+text = "Tier 3"
 
-[node name="Sedans" type="Button" parent="Control/ClassList"]
+[node name="Tier4" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "Executive Cars"
+text = "Tier 4"
 
-[node name="Everyman" type="Button" parent="Control/ClassList"]
+[node name="Tier5" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "Everyman Performance Cars"
+text = "Tier 5"
 
-[node name="UrbanRacers" type="Button" parent="Control/ClassList"]
+[node name="Tier6" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "Urban Performance"
+text = "Tier 6"
 
-[node name="SportCoupe" type="Button" parent="Control/ClassList"]
+[node name="Tier7" type="Button" parent="Control/ClassList"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
-text = "Sport Coupe"
-
-[node name="SportRacing" type="Button" parent="Control/ClassList"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "Sport Racing"
-
-[node name="Supercars" type="Button" parent="Control/ClassList"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "Supercars"
-
-[node name="TrackCars" type="Button" parent="Control/ClassList"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "Track Cars"
+text = "Tier 7"
 
 [node name="Cars" type="VBoxContainer" parent="Control"]
 layout_mode = 0
@@ -244,16 +229,6 @@ offset_top = 553.0
 offset_right = 1252.0
 offset_bottom = 614.0
 
-[connection signal="pressed" from="Control/ClassList/SUV" to="." method="_on_4x4suv_pressed"]
-[connection signal="pressed" from="Control/ClassList/MuscleCars" to="." method="_on_muscle_cars_pressed"]
-[connection signal="pressed" from="Control/ClassList/CompactCars" to="." method="_on_compact_cars_pressed"]
-[connection signal="pressed" from="Control/ClassList/Sedans" to="." method="_on_sedans_pressed"]
-[connection signal="pressed" from="Control/ClassList/Everyman" to="." method="_on_everyman_pressed"]
-[connection signal="pressed" from="Control/ClassList/UrbanRacers" to="." method="_on_urban_racers_pressed"]
-[connection signal="pressed" from="Control/ClassList/SportCoupe" to="." method="_on_sport_coupe_pressed"]
-[connection signal="pressed" from="Control/ClassList/SportRacing" to="." method="_on_sport_racing_pressed"]
-[connection signal="pressed" from="Control/ClassList/Supercars" to="." method="_on_supercars_pressed"]
-[connection signal="pressed" from="Control/ClassList/TrackCars" to="." method="_on_track_cars_pressed"]
 [connection signal="pressed" from="Control/UpgradesButton" to="." method="_on_upgrades_pressed"]
 [connection signal="pressed" from="Control/BodyKit1Button" to="." method="_on_body_kit_1_button_pressed"]
 [connection signal="pressed" from="Control/BodyKit2Button" to="." method="_on_body_kit_2_button_pressed"]
