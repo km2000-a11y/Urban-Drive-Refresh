@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Four wheel drive"
 	gearbox = "Manual"
+	suspension = "Multi-link"
 	has_turbo = true
 	is_diesel = true
 

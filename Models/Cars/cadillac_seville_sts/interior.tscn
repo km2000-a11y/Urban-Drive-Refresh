@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://df4jr7i15s6w" path="res://Models/Cars/cadillac_seville_sts/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://dsjh16p6y726n" path="res://Models/Cars/cadillac_seville_sts/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://cnjiscas7d0wa" path="res://Models/Cars/cadillac_seville_sts/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://b2gwqeh8tircb" path="res://Models/Cars/cadillac_seville_sts/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm.res" id="8"]

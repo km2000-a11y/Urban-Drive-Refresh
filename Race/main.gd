@@ -953,6 +953,7 @@ func setup_multiplayer_sync(car_node: Node3D):
 	var config = SceneReplicationConfig.new()
 	config.add_property(":sync_transform")
 	config.add_property(":sync_velocity")
+	config.add_property(":nos_flow")
 	sync.replication_config = config
 	car_node.add_child(sync)
 func _apply_bodykit_to_car(car: Node) -> void:

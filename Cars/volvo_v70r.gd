@@ -23,6 +23,7 @@ func _ready():
 
 	transmission = "Front wheel drive"
 	gearbox = "Automatic"
+	suspension = "MacPherson"
 
 	# Northstar V8 + automatic gearbox
 	gear_count = 4

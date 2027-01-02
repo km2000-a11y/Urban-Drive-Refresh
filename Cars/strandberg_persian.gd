@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Four wheel drive"
 	gearbox = "Automatic"
+	suspension = "MacPherson"
 
 	# Tall and heavy: grips everywhere and shoves smaller cars aside, but needs early braking
 	turn_speed = 2.15

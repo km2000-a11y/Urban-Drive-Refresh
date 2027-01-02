@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://co0xkig8gufua" path="res://Models/Cars/maserati_mc12/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://0dddyyaxrbwt" path="res://Models/Cars/maserati_mc12/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://bamix4byy7pf5" path="res://Models/Cars/maserati_mc12/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://dchjhvqg4r5jc" path="res://Models/Cars/maserati_mc12/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r_glove.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l_glove.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm_glove.res" id="8"]

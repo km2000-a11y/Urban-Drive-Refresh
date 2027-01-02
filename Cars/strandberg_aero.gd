@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Front wheel drive"
 	gearbox = "Manual"
+	suspension = "MacPherson"
 	has_turbo = true
 
 	# Big-hearted turbo saloon: a long shove in every gear, and it pulls wide if you ask for too much

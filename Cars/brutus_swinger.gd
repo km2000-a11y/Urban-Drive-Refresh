@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Solid axle"
 
 	# Low, wide pony car on a live axle: grips well, slides happily
 	turn_speed = 2.55

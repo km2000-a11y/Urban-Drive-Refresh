@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.14
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 
 	# Morgan Aero 8-style handling (ultra-light, twitchy, raw RWD)
 	

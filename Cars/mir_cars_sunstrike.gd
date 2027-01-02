@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "MacPherson"
 
 	# Big, quiet coupe with a truckload of torque: stable, but the throttle moves the tail
 	turn_speed = 2.48

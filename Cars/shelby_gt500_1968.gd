@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.06
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Solid axle"
 
 	# Shelby GT500 handling (heavy nose, big torque, classic muscle feel)
 	

@@ -124,7 +124,7 @@ func _process(delta: float) -> void:
 	var foot := clampf(throttle, 0.0, 1.0) * (0.3 if _cut > 0.0 else 1.0)
 	_load = lerpf(_load, foot, 1.0 - exp(-delta * 10.0))
 
-	var on := db_to_linear(lerpf(IDLE_DB, ON_DB, pow(_revs, 0.6)) + sound.loud + (NITRO_DB if _car.nitro_active else 0.0))
+	var on := db_to_linear(lerpf(IDLE_DB, ON_DB, pow(_revs, 0.6)) + sound.loud + NITRO_DB * _car.nos_flow)
 	var off := db_to_linear(lerpf(IDLE_DB, OFF_DB, pow(_revs, 0.6)) + sound.loud)
 	if _loops.size() == _on_rpm.size():
 		_blend(0, _on_rpm, rpm, lerpf(off, on, _load) * db_to_linear(OTHERS_DB))

@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cb74a0erdxo2y" path="res://Models/Cars/morgan_aero_8/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://bhajq1vd5vhrc" path="res://Models/Cars/morgan_aero_8/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://dlnsv7i3rt471" path="res://Models/Cars/morgan_aero_8/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://b6xefmpvbudes" path="res://Models/Cars/morgan_aero_8/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm.res" id="8"]

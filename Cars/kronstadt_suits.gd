@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Automatic"
+	suspension = "Air"
 	has_supercharger = true
 
 	# Heavy but hugely strong: planted at speed, wheelspin if you are greedy

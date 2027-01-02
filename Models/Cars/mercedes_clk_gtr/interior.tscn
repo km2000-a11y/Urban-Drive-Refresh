@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://c2po8y270k5dp" path="res://Models/Cars/mercedes_clk_gtr/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://bys7nwlat4dvx" path="res://Models/Cars/mercedes_clk_gtr/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://douqyon7yj0o3" path="res://Models/Cars/mercedes_clk_gtr/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://b0tscgbwo6haj" path="res://Models/Cars/mercedes_clk_gtr/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r_glove.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l_glove.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm_glove.res" id="8"]

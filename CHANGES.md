@@ -365,3 +365,24 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - In a manual, "Gear up K" appears when you sit on the limiter, and the controls list shows the gear keys. AI cars still shift by themselves.
 - Zenith Trumpet and Strandberg Brick were already set up as manuals, so their cabins now have a gear lever. Bartoli Track Cruiser and Kronstadt LeMans are paddle-shift: manual, hands on the wheel.
 - To change a car, set `gearbox = "Automatic"` or `"Manual"` in its script in `Cars/`; for the lever, set `shift` in `tools/car_generator/interiors.py`.
+
+## New upgrades: gears, gearbox and suspension
+- Three more upgrades in the career garage, three stages each. Gear Ratio Tune pulls harder towards top speed, Racing Gearbox shortens every gear change, and Sport Suspension adds grip and takes lean out of the body. An automatic stays automatic and a manual stays manual.
+- Sport Suspension unlocks a free stiffness setting in five steps. Soft grips better but answers slower; hard turns in quicker and leans less.
+- Every upgrade now has a line saying what it does. Like the old upgrades, they count in the career only. Old saves keep what they have.
+- Tuning: the `GEARS_`, `GEARBOX_`, `SUSPENSION_` and `STIFFNESS_` numbers in `Cars/base_car.gd`, prices in `UPGRADES` in `UI/car_select.gd`.
+
+## Suspension types that drive differently
+- Every car has the suspension type of its real counterpart, shown in car select: 17 MacPherson, 5 multi-link, 17 double wishbone, 3 air and 7 solid axle. Front struts count as MacPherson whatever is at the back; a solid rear axle counts as solid axle.
+- MacPherson is quick to answer but leans and grips a little less. Multi-link is planted, with the calmest tail. Double wishbone is the sharpest and flattest. Air is soft and slow to answer, then grips best at speed. Solid axle leans, grips least and has the loosest tail and the widest drifts.
+- It counts in every mode, and AI cars have the grip of their own type. Sport Suspension and its stiffness setting work on top of it.
+- Tuning: the `SUSPENSIONS` table in `Cars/base_car.gd`. To change a car, set `suspension` in its script in `Cars/`.
+
+## NOS from the real exhaust
+- Flames come out of every exhaust pipe the car has, instead of one blue puff at the same spot on every car. They are blue at the pipe and orange at the tip, flicker, lean with the body and light up the road. Orange bursts come when the NOS opens, at each gear change and when it shuts.
+- All 49 cars have round, hollow pipes. 28 had square frames there; 21 had no exhaust at all. Diesel soot comes out of the same pipes.
+- The NOS only flows with your foot down and closes during a gear change, so lifting off saves the bottle. The push builds up over a moment, is strongest with a full bottle and fades as it empties; on average it is as strong as before.
+- After the NOS you lose the extra top speed gradually instead of at once.
+- The outside cameras get one short kick when it hits instead of shaking all the time.
+- On LAN, other players see your flames. Both need this version.
+- Tuning: the `NITRO_` numbers in `Cars/base_car.gd`, the flames in `Cars/exhaust_flames.gd`. Pipe positions are metadata (`exhaust_tips`, `exhaust_radius`) on each car's `details.res`.

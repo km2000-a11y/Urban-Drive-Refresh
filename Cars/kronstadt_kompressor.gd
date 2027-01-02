@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Automatic"
+	suspension = "Multi-link"
 	has_supercharger = true
 
 	# Solid and light on its feet: even pull from low revs, tidy rear-drive balance

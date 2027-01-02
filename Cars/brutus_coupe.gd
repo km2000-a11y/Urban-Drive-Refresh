@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Solid axle"
 
 	# Plain honest V8 coupe: easy shove, lively tail, happiest a little sideways
 	turn_speed = 2.56

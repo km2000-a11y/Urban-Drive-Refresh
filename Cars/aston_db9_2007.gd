@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 	has_supercharger = true
 
 	# Smooth grand tourer: easy balance, never in a hurry to let go

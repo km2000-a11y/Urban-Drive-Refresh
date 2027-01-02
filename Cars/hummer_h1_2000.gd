@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 0.92
 	transmission = "Four wheel drive"
 	gearbox = "Automatic"
+	suspension = "Double wishbone"
 
 	# H1-style gearing (torque-heavy, low-speed grunt)
 	gear_count = 4

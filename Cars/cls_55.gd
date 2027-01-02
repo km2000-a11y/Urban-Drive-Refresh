@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Front wheel drive"
 	gearbox = "Manual"
+	suspension = "MacPherson"
 	has_turbo = true
 
 	# Square wagon with a big turbo: quick in a straight line, pushes wide when hurried

@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Four wheel drive"
 	gearbox = "Automatic"
+	suspension = "MacPherson"
 	has_turbo = true
 
 	# Big, heavy sedan: planted, not nimble

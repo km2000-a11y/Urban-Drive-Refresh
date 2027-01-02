@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 
 	# Long nose, soft springs, thin tyres: smooth and fast, asks for early braking
 	turn_speed = 2.45

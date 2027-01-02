@@ -24,6 +24,7 @@ func _ready():
 	# DRIVETRAIN
 	transmission = "Four wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 	gear_count = 6
 	gear_ratios = [
 		3.36,  # 1st - strong 4WD launch

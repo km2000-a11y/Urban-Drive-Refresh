@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Automatic"
+	suspension = "Multi-link"
 	has_supercharger = true
 
 	# Quick-witted for its size: sharper to turn than the German saloons, strong from any revs

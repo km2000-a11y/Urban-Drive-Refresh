@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.08
 	transmission = "Rear wheel drive"
 	gearbox = "Automatic"
+	suspension = "Double wishbone"
 
 	# DRIVETRAIN & GEARS
 	gear_count = 5

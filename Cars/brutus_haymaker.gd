@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Four wheel drive"
 	gearbox = "Automatic"
+	suspension = "Solid axle"
 
 	# Lowered street pickup: strong pull and sure feet, but a lot of truck to turn
 	turn_speed = 2.08

@@ -110,6 +110,9 @@ layout_mode = 2
 [node name="GearboxLabel" type="Label" parent="Control/CarStats"]
 layout_mode = 2
 
+[node name="SuspensionLabel" type="Label" parent="Control/CarStats"]
+layout_mode = 2
+
 [node name="TopSpeedLabel" type="Label" parent="Control/CarStats"]
 layout_mode = 2
 

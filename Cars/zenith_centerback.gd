@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Multi-link"
 
 	# Compact rear-drive sports saloon: keen to turn, revs freely, tail can be steered on the throttle
 	turn_speed = 2.68

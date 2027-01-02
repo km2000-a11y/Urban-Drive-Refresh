@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.03       # Good RWD grip for a torque-heavy coupe
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Solid axle"
 
 	# Mir Cars 4-Speed Heavy Muscle Gearbox
 	# Long gears, massive torque, classic UAE street‑brawler character

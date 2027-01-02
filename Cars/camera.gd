@@ -39,7 +39,12 @@ var _outside_near := -1.0
 # --- Rear view toggle ---
 var rear_view := false
 
-# --- Nitro shake ---
+# --- Shake ---
+const NITRO_KICK := 0.045         # the moment the nitrous hits; it is gone in NITRO_KICK_TIME
+const NITRO_KICK_TIME := 0.35
+const NITRO_BUZZ := 0.006         # what stays while it burns
+var _nitro_kick := 0.0
+var _nitro_was_on := false
 var shake_strength := 0.0
 
 # --- Speed feel: FOV widens with speed, extra shake on impacts and nitro ---
@@ -115,17 +120,21 @@ func _physics_process(delta):
 			view = View.INTERIOR
 
 	# ---------------------------------------------------------
-	# NITRO SHAKE (smooth sinusoidal)
+	# SHAKE (smooth sinusoidal)
 	# ---------------------------------------------------------
-	var nitro_on := false
-	if target.has_node("Exhaust/GPUParticles3D"):
-		nitro_on = target.get_node("Exhaust/GPUParticles3D").visible
+	var nitro_on: bool = target is CarController and (target as CarController).nos_flow > 0.5
+	_nitro_kick = maxf(_nitro_kick - delta / NITRO_KICK_TIME, 0.0)
+	if nitro_on and not _nitro_was_on:
+		_nitro_kick = 1.0
+		_nitro_was_on = true
+	elif not nitro_on and not (target is CarController and (target as CarController).nitro_active):
+		_nitro_was_on = false      # a gear change alone is no new hit
 
 	# Base shake: nitro, plus a little at very high speed, plus impacts.
 	var speed_shake := 0.0
 	if target is CarController and (target as CarController).current_speed > 200.0:
 		speed_shake = clampf(((target as CarController).current_speed - 200.0) / 200.0, 0.0, 1.0) * 0.03
-	var wanted_shake := (0.08 if nitro_on else 0.0) + speed_shake + impact_shake
+	var wanted_shake := _nitro_kick * NITRO_KICK + (NITRO_BUZZ if nitro_on else 0.0) + speed_shake + impact_shake
 	if wanted_shake > shake_strength:
 		shake_strength = lerp(shake_strength, wanted_shake, delta * 6.0)
 	else:

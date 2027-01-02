@@ -17,6 +17,7 @@ func _ready():
 	top_speed_kmh = 253               # Gentle GT top speed
 	transmission = "Rear wheel drive"
 	gearbox = "Automatic"
+	suspension = "Double wishbone"
 
 	# HANDLING — Calm GT, but not soggy
 	turn_speed = 2.45                 # Softer than XKR, heavier rotation

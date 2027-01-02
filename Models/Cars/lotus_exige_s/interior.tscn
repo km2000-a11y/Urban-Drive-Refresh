@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dqrktr380ix0p" path="res://Models/Cars/lotus_exige_s/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://b2d4fh4gw1goo" path="res://Models/Cars/lotus_exige_s/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://c1rgb1gj8ki1m" path="res://Models/Cars/lotus_exige_s/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://bw5gjgybjrjt" path="res://Models/Cars/lotus_exige_s/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r_glove.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l_glove.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm_glove.res" id="8"]

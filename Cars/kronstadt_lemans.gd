@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 
 	# Racing car with number plates: huge grip and brakes, sharp steering
 	turn_speed = 3.05

@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 	has_supercharger = true
 
 	# Carbon brakes and wide tyres hold on to a mountain of torque

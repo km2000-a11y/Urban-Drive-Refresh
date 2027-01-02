@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.00
 	transmission = "Four wheel drive"
 	gearbox = "Automatic"
+	suspension = "Solid axle"
 
 	# H2-style gearing (torquey SUV, smoother than H1)
 	gear_count = 5

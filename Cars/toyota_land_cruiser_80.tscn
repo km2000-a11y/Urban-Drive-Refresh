@@ -1,11 +1,11 @@
-[gd_scene load_steps=17 format=3 uid="uid://b1av6pppo6kwq"]
+[gd_scene load_steps=12 format=3 uid="uid://b1av6pppo6kwq"]
 
 [ext_resource type="Script" uid="uid://f2chpmrpwgv6" path="res://Cars/toyota_land_cruiser_80.gd" id="1_tu547"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_2unh6"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_2unh6"]
 [ext_resource type="AudioStream" uid="uid://cpontoff1o0wi" path="res://Audio/SFX/crash.mp3" id="4_s07to"]
 [ext_resource type="AudioStream" uid="uid://dkqrbnoypkxrd" path="res://Audio/SFX/skid.mp3" id="5_idfgx"]
-[ext_resource type="ArrayMesh" uid="uid://cbk3ya3ec0j63" path="res://Models/Cars/toyota_land_cruiser_80/details.res" id="ud_details"]
+[ext_resource type="ArrayMesh" uid="uid://bq8rql03ocgrx" path="res://Models/Cars/toyota_land_cruiser_80/details.res" id="ud_details"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/toyota_land_cruiser_80/shell.res" id="ud_shell"]
 [ext_resource type="ArrayMesh" uid="uid://qucpnktb5jk6" path="res://Models/Cars/Wheels/wheel_spoke5.res" id="ud_wheel"]
 
@@ -17,28 +17,6 @@ roughness = 0.32
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08euy"]
 size = Vector3(1.7, 1.9, 3)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0kf0"]
-albedo_color = Color(0, 0, 1, 1)
-
-[sub_resource type="Gradient" id="Gradient_08euy"]
-offsets = PackedFloat32Array(0, 0.542553, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.766792, 0.989237, 1, 1, 0, 0, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_nfu50"]
-gradient = SubResource("Gradient_08euy")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sibdw"]
-spread = 10.0
-initial_velocity_min = 3.0
-initial_velocity_max = 5.6
-scale_min = 0.25
-scale_max = 0.5
-color = Color(0, 0, 1, 1)
-color_ramp = SubResource("GradientTexture1D_nfu50")
-
-[sub_resource type="QuadMesh" id="QuadMesh_twcfh"]
-size = Vector2(0.5, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2o1hv"]
 
@@ -100,19 +78,6 @@ shape = SubResource("BoxShape3D_08euy")
 
 [node name="ForwardRef" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00341237, 0.00285846, -0.00810623)
-
-[node name="Exhaust" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.142345, -0.236664, 0.501985)
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Exhaust"]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.195621, 0.472343, 1.67595)
-material_override = SubResource("StandardMaterial3D_v0kf0")
-amount = 50
-lifetime = 0.25
-preprocess = 0.1
-explosiveness = 0.2
-process_material = SubResource("ParticleProcessMaterial_sibdw")
-draw_pass_1 = SubResource("QuadMesh_twcfh")
 
 [node name="RevPlayer" type="AudioStreamPlayer3D" parent="."]
 volume_db = -10.0

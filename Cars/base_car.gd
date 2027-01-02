@@ -219,7 +219,42 @@ enum Layout {
 	RR    # Rear engine, rear wheel drive
 }
 var stability_factor:=1.0
-var grip_multiplier := 1.0   # from the Steering upgrade (see apply_stats)
+var grip_multiplier := 1.0   # from the Steering and Suspension upgrades (see apply_stats)
+# How each kind of suspension drives; 1.0 is neutral.
+#   grip      cornering force it lets the tyres hold
+#   fast_grip the same from 200 km/h up (air springs lower the car at speed)
+#   response  how briskly the car answers the wheel
+#   roll      how far the body leans
+#   tail      how much the back steps out on the brakes, under power and in a drift
+const SUSPENSIONS := {
+	# Struts at the front: light and eager, but the tyres lose their footing as it leans.
+	"MacPherson": {"grip": 0.97, "fast_grip": 0.97, "response": 1.05, "roll": 1.15, "tail": 0.90},
+	# Keeps every wheel square to the road: planted and calm.
+	"Multi-link": {"grip": 1.03, "fast_grip": 1.03, "response": 1.00, "roll": 0.90, "tail": 0.70},
+	# The racing car's choice: flat, sharp, the most grip.
+	"Double wishbone": {"grip": 1.04, "fast_grip": 1.04, "response": 1.12, "roll": 0.75, "tail": 1.00},
+	# Soft and slow to answer in town, settles down and grips at speed.
+	"Air": {"grip": 0.99, "fast_grip": 1.06, "response": 0.82, "roll": 1.25, "tail": 0.75},
+	# One beam between the back wheels: a bump on one side upsets both, and the tail is loose.
+	"Solid axle": {"grip": 0.95, "fast_grip": 0.94, "response": 0.90, "roll": 1.20, "tail": 1.45},
+}
+const SUSPENSION_DRIFT_DEG := 6.0      # drift angle a loose tail adds, per 1.0 of "tail"
+const SUSPENSION_NEUTRAL := {"grip": 1.0, "fast_grip": 1.0, "response": 1.0, "roll": 1.0, "tail": 1.0}
+# Career upgrades: each stage of ...
+const GEARS_TOP_PULL := 0.20          # ... the gear ratio tune holds the pull longer towards top speed
+const GEARBOX_SHIFT_TIME := 0.22      # ... the racing gearbox takes this share off a gear change
+const SUSPENSION_GRIP := 0.02         # ... the sport suspension adds this much grip and turn-in
+const SUSPENSION_ROLL := 0.15         # ... and takes this share off the body's lean
+# Each step of the stiffness setting (-2 soft to +2 hard). Hard answers faster and leans less,
+# soft lets the tyres hold on better.
+const STIFFNESS_RESPONSE := 0.13
+const STIFFNESS_ROLL := 0.18
+const STIFFNESS_GRIP := 0.025
+var springs_kind: Dictionary = SUSPENSION_NEUTRAL   # this car's row of SUSPENSIONS
+var top_pull := 0.0
+var shift_time_scale := 1.0
+var body_roll_scale := 1.0
+var spring_response := 1.0
 const GRAVITY := 30.0
 const ENGINE_BRAKE := 0.5
 const DRAG := 0.035
@@ -260,7 +295,13 @@ const GRIP_OVERSHOOT := 0.30      # how much more the tyres give when pushed far
 const GRIP_SCRUB := 3.0           # m/s2 lost while cornering right at the limit
 const SLIDE_SCRUB := 11.0         # m/s2 lost on top when asking for twice the grip
 const NITRO_CHARGE_TIME := 5.0    # 5 sec drift = 1 bottle
-const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while active
+const EXHAUST_FLAMES := preload("res://Cars/exhaust_flames.gd")
+const NITRO_ACCEL_BOOST := 1.35    # nitro adds 35% acceleration while it flows
+const NITRO_PRESSURE := 0.25       # a full bottle pushes this much harder than that, an empty one this much less
+const NITRO_MIN_THROTTLE := 0.3    # the valve only opens with your foot down
+const NITRO_OPEN_TIME := 0.15      # s for the push to build up
+const NITRO_CLOSE_TIME := 0.10
+const NITRO_TOP_SPEED_FADE := 0.3  # how fast the extra top speed bleeds off afterwards, share per second
 const DRIFT_MIN_SPEED_KMH := 35.0
 # --- STEERING (player only: the racing AI keeps its own, simpler steering) ---
 # Gripping and sliding are one model. The car's path turns first, and the body follows at a
@@ -470,6 +511,7 @@ var layout_values := {
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"
+var suspension := ""                    # a key of SUSPENSIONS: set by each car, shown in car select
 var gearbox := "Automatic"             # "Automatic" or "Manual": set by each car, shown in car select
 var is_diesel := false
 # Overpowered front-wheel drive (0 = off; set by the car's own script).
@@ -490,7 +532,10 @@ var _soot_last_gear := 1
 var _soot_ref_speed := 0.0
 var nitro_time: float = 0.0
 var nitro_cooldown: float = 0.0
-var nitro_active: bool = false
+var nitro_active: bool = false      # the switch
+var nos_flow := 0.0                 # what really reaches the engine, 0..1 (sent to the others on LAN)
+var _nos_open := false
+var _nos_top := 0.0                 # share of the extra top speed you still carry
 var ai_dodge_bias: float = 1.0
 
 var horsepower := 150.0
@@ -546,7 +591,6 @@ var controls_enabled: bool = true
 
 @onready var car_model := $ModelRoot
 @onready var forward_ref := $ForwardRef
-@onready var nitro := $Exhaust/GPUParticles3D
 
 # --- OVERTAKING ---
 var ai_overtake_offset: float = 0.0
@@ -554,6 +598,9 @@ var ai_overtake_side: float = 0.0 # -1 left, +1 right
 
 func apply_stats() -> void:
 	var lateral_friction_stock := lateral_friction
+	springs_kind = SUSPENSIONS.get(suspension, SUSPENSION_NEUTRAL)
+	body_roll_scale = springs_kind.roll
+	spring_response = springs_kind.response
 	# --- RESET TO RAW STOCK DEFAULTS FIRST ---
 	# (Ensure you store or reference raw base values if needed, or rely on inspector values)
 	
@@ -589,6 +636,17 @@ func apply_stats() -> void:
 			var b = u["brakes"]
 			brake_strength *= (1.0 + 0.10 * b)
 
+		# Saves from before these upgrades existed don't have them.
+		top_pull = GEARS_TOP_PULL * int(u.get("gears", 0))
+		shift_time_scale = 1.0 - GEARBOX_SHIFT_TIME * int(u.get("gearbox", 0))
+		var springs := int(u.get("suspension", 0))
+		if springs > 0:
+			var stiff := clampi(int(u.get("stiffness", 0)), -2, 2)
+			turn_speed *= 1.0 + SUSPENSION_GRIP * springs
+			lateral_friction *= (1.0 + SUSPENSION_GRIP * springs) * (1.0 - STIFFNESS_GRIP * stiff)
+			body_roll_scale *= (1.0 - SUSPENSION_ROLL * springs) * (1.0 - STIFFNESS_ROLL * stiff)
+			spring_response *= 1.0 + STIFFNESS_RESPONSE * stiff
+
 	# Grip from upgrades, kept as a multiplier because _drive() resets
 	# lateral_friction to its base value every frame.
 	grip_multiplier = lateral_friction / maxf(lateral_friction_stock, 0.01)
@@ -623,7 +681,8 @@ static func power_left(ratio: float) -> float:
 
 ## Most cornering force (m/s2) the tyres hold. The racing AI plans its corners with it too.
 func corner_grip() -> float:
-	return TYRE_GRIP * grip_multiplier * clampf(turn_speed / 2.5, 0.80, 1.12)
+	var springs := lerpf(springs_kind.grip, springs_kind.fast_grip, clampf((current_speed - 80.0) / 120.0, 0.0, 1.0))
+	return TYRE_GRIP * grip_multiplier * springs * clampf(turn_speed / 2.5, 0.80, 1.12)
 
 
 ## Speed lost (m/s2) to a turn that asks for `grip_load` times the grip there is.
@@ -690,7 +749,6 @@ func _ready() -> void:
 	apply_stats()
 	apply_handling_profile()
 
-	nitro.hide()
 	floor_stop_on_slope = false
 	_round_collision_bottom()
 
@@ -790,10 +848,11 @@ func _make_smoke(color: Color, amount: int, life: float, puff_size: float, sprea
 	return p
 
 func _setup_smoke() -> void:
-	if is_diesel or (engine_audio and engine_audio.sound and engine_audio.sound.diesel):
+	if (is_diesel or (engine_audio and engine_audio.sound and engine_audio.sound.diesel)) \
+			and not EXHAUST_FLAMES.tips_of(self).is_empty():
 		_soot = _make_smoke(Color(0.02, 0.02, 0.02, 0.85), 56, 1.2, 0.55, Vector3(0.04, 0.02, 0.02))
-		$Exhaust.add_child(_soot)
-		_soot.position = nitro.position
+		_from_the_pipes(_soot.process_material)
+		add_child(_soot)
 	if fwd_wheelspin > 0.0:
 		_tyre_smoke = _make_smoke(Color(0.85, 0.85, 0.87, 0.45), 32, 0.8, 0.5, Vector3(0.3, 0.02, 0.05))
 		add_child(_tyre_smoke)
@@ -806,6 +865,16 @@ func _setup_smoke() -> void:
 					front = at
 		if front.z < INF:
 			_tyre_smoke.position = Vector3(0.0, front.y - 0.08, front.z + 0.1)
+
+## Makes smoke come out of every exhaust pipe the car has.
+func _from_the_pipes(smoke: ParticleProcessMaterial) -> void:
+	var tips := EXHAUST_FLAMES.tips_of(self)
+	var spots := Image.create(tips.size(), 1, false, Image.FORMAT_RGBF)
+	for i in tips.size():
+		spots.set_pixel(i, 0, Color(tips[i].x, tips[i].y, tips[i].z))
+	smoke.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_POINTS
+	smoke.emission_point_texture = ImageTexture.create_from_image(spots)
+	smoke.emission_point_count = tips.size()
 
 func _setup_drift_smoke() -> void:
 	_drift_smoke = _make_smoke(Color(0.88, 0.88, 0.9, 0.5), 48, 1.1, 0.95, Vector3(0.75, 0.02, 0.1))
@@ -869,7 +938,7 @@ func _read_gear_keys() -> void:
 		return
 	current_gear = wanted
 	shifting = true
-	shift_timer = MECHANICAL_SHIFT_TIME
+	shift_timer = MECHANICAL_SHIFT_TIME * shift_time_scale
 
 
 ## Engine revs at this speed in this gear, as a share of the maximum. The ratios are stretched
@@ -911,7 +980,7 @@ func update_gears(speed_kmh: float) -> void:
 	if rpm > shift_up_rpm and current_gear < gear_count:
 
 		shifting = true
-		shift_timer = shift_delay
+		shift_timer = shift_delay * shift_time_scale
 
 		current_gear += 1
 		rpm *= 0.60
@@ -919,7 +988,7 @@ func update_gears(speed_kmh: float) -> void:
 	elif rpm < shift_down_rpm and current_gear > 1:
 
 		shifting = true
-		shift_timer = shift_delay
+		shift_timer = shift_delay * shift_time_scale
 
 		# Nearly stopped: straight into first instead of one slow change after another.
 		current_gear = 1 if speed_kmh < 15.0 else current_gear - 1
@@ -933,8 +1002,6 @@ func _physics_process(delta: float) -> void:
 	# _ready() never runs. Do the one bit of setup the race needs here.
 	if not _spawn_init_done:
 		_spawn_init_done = true
-		if nitro:
-			nitro.hide()
 		# Race cars were never added to the "cars" group (only police were), so the
 		# AI's car-ahead check, the finish freeze and the mini-map couldn't see them.
 		if not is_in_group("cars"):
@@ -943,6 +1010,7 @@ func _physics_process(delta: float) -> void:
 		engine_audio.setup(self, is_ai or not is_multiplayer_authority())
 		add_child(engine_audio)
 		_setup_smoke()
+		EXHAUST_FLAMES.new().setup(self, not is_ai and is_multiplayer_authority())
 		if not is_ai:
 			_find_axles()
 			mechanical = gearbox == "Manual"
@@ -953,6 +1021,11 @@ func _physics_process(delta: float) -> void:
 			var horn: Node = preload("res://Cars/horn.gd").new()
 			horn.call("setup", mass)
 			add_child(horn)
+	if is_multiplayer_authority():
+		nos_flow = move_toward(nos_flow, 1.0 if _nos_open else 0.0,
+				delta / (NITRO_OPEN_TIME if _nos_open else NITRO_CLOSE_TIME))
+		_nos_open = false       # _drive() opens it again while it should flow
+		_nos_top = maxf(_nos_top - NITRO_TOP_SPEED_FADE * delta, nos_flow)
 	if shift_timer > 0.0:
 		shift_timer -= delta
 
@@ -1150,7 +1223,7 @@ func _can_drift(steer: float) -> bool:
 ## The biggest angle (rad) this car slides at.
 func drift_angle_max() -> float:
 	var wild: float = clampf(oversteer_values.get(car_name, 1.0) / 10.0, 0.0, 1.0)
-	return deg_to_rad(DRIFT_ANGLE_DEG.get(transmission, 33.0) + DRIFT_ANGLE_TAIL_HAPPY * wild) * DRIFT_AMOUNT
+	return deg_to_rad(DRIFT_ANGLE_DEG.get(transmission, 33.0) + DRIFT_ANGLE_TAIL_HAPPY * wild + SUSPENSION_DRIFT_DEG * (springs_kind.tail - 1.0)) * DRIFT_AMOUNT
 
 
 ## One tick of the player's steering, gripping or sliding: turns the car's path and swings the
@@ -1194,9 +1267,9 @@ func _steer_car(delta: float, accel: float, brake: float, speed_kmh: float) -> v
 		turn = signf(ask) * grip / speed * (1.0 + GRIP_OVERSHOOT * (1.0 - 1.0 / grip_load))
 
 	var path_target := turn
-	var path_bite := STEER_BITE
+	var path_bite := STEER_BITE * spring_response
 	var slip_target := 0.0
-	var settle := STEER_SETTLE
+	var settle := STEER_SETTLE * spring_response
 	var scrub := _corner_scrub(grip_load)
 	if _drift_on:
 		# u: 1 = steering into the drift, -1 = full opposite lock.
@@ -1225,6 +1298,7 @@ func _steer_car(delta: float, accel: float, brake: float, speed_kmh: float) -> v
 			tyres += TYRE_SLIP_POWER * accel * minf(oversteer_factor, 5.0)
 		if car_name == "Kestrel Speedster":
 			tyres *= 1.4
+		tyres *= springs_kind.tail
 		slip_target = _path_rate * (tyres - _rear_axle / speed)
 		if drifting:
 			settle = DRIFT_CATCH
@@ -1322,7 +1396,8 @@ func _end_drift_run(lost: bool) -> void:
 func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	
 	var drift_input := false
-	var nitrous := false
+	# A gear change shuts the valve for a moment; lifting off saves what is in the bottle.
+	var nos_wanted := accel > NITRO_MIN_THROTTLE and not reversing
 
 	if not is_ai:
 		if Input.is_action_pressed("drift"):
@@ -1348,7 +1423,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 				if nitro_burn_timer <= 0.0:
 					nitro_burn_timer = NITRO_BURN_TIME
 
-		if nitro_active:
+		if nitro_active and nos_wanted:
 
 			nitro_burn_timer -= delta
 
@@ -1365,12 +1440,14 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		elif not ai_wants_nitro and nitro_active:
 			nitro_active = false
 
-		if nitro_active:
+		if nitro_active and nos_wanted:
 			nitro_burn_timer -= delta
 			if nitro_burn_timer <= 0.0:
 				nitro_active = false
 				nitro_bottles -= 1
 				_ai_nitro_roll = randf()
+
+	_nos_open = nitro_active and nos_wanted and not shifting
 
 	var target_drift := 0.0
 	# A drift needs some speed and some steering; otherwise the button does nothing.
@@ -1419,7 +1496,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	if is_ai:
 		steering = lerp(steering, steer, clampf(delta * 4.0, 0.0, 1.0))
 	else:
-		var swing := lerpf(STEER_RATE_SLOW, STEER_RATE_FAST, clampf(current_speed / 220.0, 0.0, 1.0))
+		var swing := lerpf(STEER_RATE_SLOW, STEER_RATE_FAST, clampf(current_speed / 220.0, 0.0, 1.0)) * spring_response
 		if absf(steer) < absf(steering) or steer * steering < 0.0 or drifting:
 			swing *= STEER_RETURN
 		steering = move_toward(steering, steer, swing * delta)
@@ -1500,7 +1577,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	# The body leans on its springs: outwards, as hard as the tyres are working.
 	var turning := _path_rate if not is_ai else wrapf(rotation.y - _yaw_start, -PI, PI) / delta
 	var lean := clampf(turning * speed / corner_grip(), -1.2, 1.2)
-	car_model.rotation_degrees.z = lerp(car_model.rotation_degrees.z, -lean * BODY_ROLL_DEG, minf(delta * 7.0, 1.0))
+	car_model.rotation_degrees.z = lerp(car_model.rotation_degrees.z, -lean * BODY_ROLL_DEG * body_roll_scale, minf(delta * 7.0 * spring_response, 1.0))
 
 	forward = -transform.basis.z
 	forward.y = 0.0
@@ -1875,20 +1952,11 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 					recovery_time
 				)
 
-		if nitro_active:
-
-			nitro.show()
-			nitro_top_speed_multiplier = 1.10
-
-		else:
-
-			nitro.hide()
-			nitro_top_speed_multiplier = 1.0
+		nitro_top_speed_multiplier = 1.10 if nitro_active else 1.0
 
 		var target_speed := top_speed_kmh * (1.0 + AI_PUSH_TOP_SPEED * ai_push)
 
-		if nitro_active:
-			target_speed *= nitro_top_speed_multiplier
+		target_speed *= 1.0 + 0.10 * nos_flow
 
 		# Base acceleration from 0-100
 
@@ -2052,7 +2120,7 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 	1.0
 )
 
-		accel_kmh_per_sec *= power_left(speed_ratio)
+		accel_kmh_per_sec *= power_left(pow(speed_ratio, 1.0 + top_pull))
 
 
 		# Convert kmh acceleration to m/s acceleration
@@ -2060,8 +2128,10 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 		# Throttle is analog now (it used to be all-or-nothing above 0).
 		accel_ms *= clampf(accel, 0.0, 1.0)
 		# Nitro gives a real push, not just a higher speed cap.
-		if nitro_active and not reversing:
-			accel_ms *= NITRO_ACCEL_BOOST
+		# The bottle pushes hardest when it is full and fades as its pressure drops.
+		if nos_flow > 0.0 and not reversing:
+			var pressure := 1.0 + NITRO_PRESSURE * (2.0 * clampf(nitro_burn_timer / NITRO_BURN_TIME, 0.0, 1.0) - 1.0)
+			accel_ms *= 1.0 + (NITRO_ACCEL_BOOST - 1.0) * pressure * nos_flow
 		accel_ms *= 1.0 + AI_PUSH_ACCEL * ai_push
 		if shifting:
 			accel_ms *= 0.15
@@ -2084,8 +2154,8 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 			if speed_kmh > 30.0:
 				launch_boost = 1.0
-		if nitro_active and not reversing:
-			forward_speed += 4.0 * delta
+		if nos_flow > 0.0 and not reversing:
+			forward_speed += 4.0 * delta * nos_flow
 
 		var desired_speed := forward_speed / 3.6
 
@@ -2155,8 +2225,8 @@ func _drive(delta: float, accel: float, brake: float, steer: float) -> void:
 
 	var flat2 := Vector3(velocity.x, 0, velocity.z)
 	var current_top_speed := top_speed * (1.0 + AI_PUSH_TOP_SPEED * ai_push)
-	if nitro_active:
-		current_top_speed = top_speed * nitro_top_speed_multiplier
+	# Above the car's own top speed the air slows you down again; it isn't cut off at once.
+	current_top_speed *= 1.0 + 0.10 * _nos_top
 
 	if flat2.length() > current_top_speed:
 		flat2 = flat2.normalized() * current_top_speed

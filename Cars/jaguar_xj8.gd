@@ -18,6 +18,7 @@ func _ready():
 	top_speed_kmh = 240
 	transmission = "Rear wheel drive"
 	gearbox = "Automatic"
+	suspension = "MacPherson"
 
 	# Luxury performance sedan
 	turn_speed = 2.35

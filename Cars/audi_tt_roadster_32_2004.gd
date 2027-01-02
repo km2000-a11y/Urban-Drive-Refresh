@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.15
 	transmission = "Four wheel drive"
 	gearbox = "Manual"
+	suspension = "MacPherson"
 
 	
 

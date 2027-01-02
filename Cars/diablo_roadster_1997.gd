@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.10
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 
 	# Diablo Roadster handling (90s exotic, wide stance, heavy V12)
 	

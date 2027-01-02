@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Front wheel drive"
 	gearbox = "Manual"
+	suspension = "MacPherson"
 	has_turbo = true
 	is_diesel = true
 

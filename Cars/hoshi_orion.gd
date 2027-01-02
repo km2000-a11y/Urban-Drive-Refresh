@@ -20,6 +20,7 @@ func _ready():
 
 	transmission = "Four wheel drive"
 	gearbox = "Manual"
+	suspension = "MacPherson"
 	has_turbo = true
 
 	# Light, balanced 4WD sedan: sure-footed and eager

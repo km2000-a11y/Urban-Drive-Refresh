@@ -19,6 +19,7 @@ func _ready():
 	lateral_friction = 1.18        # High grip RWD setup for aggressive cornering
 	transmission = "Rear wheel drive"
 	gearbox = "Manual"
+	suspension = "Double wishbone"
 
 	# Mir Cars 6-Speed Supercar Gearbox
 	# Short lower gears for acceleration, long 6th for top speed

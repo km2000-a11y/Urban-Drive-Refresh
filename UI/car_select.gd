@@ -1389,8 +1389,6 @@ func load_preview_car(path: String):
 	_frame_preview.call_deferred(car)
 
 	car.set_physics_process(false)   # there is no ground here to stand on
-	for flames in car.find_children("*", "GPUParticles3D", true, false):
-		flames.visible = false       # nitro, which that would have switched off
 	car.car_name = car_name
 
 	if car.has_method("apply_stats"):
@@ -1936,12 +1934,15 @@ func _on_upgrades_pressed() -> void:
 	_place_preview()
 	_update_upgrade_menu()
 
-# key in Cars.upgrades -> [text key, price of stage 1]
+# key in Cars.upgrades -> [text key, price of stage 1]. What they do: apply_stats() in Cars/base_car.gd.
 const UPGRADES := {
 	"engine": ["engine_tune", 2500],
 	"weight": ["weight_reduction", 2000],
 	"steering": ["steering", 1500],
 	"brakes": ["brakes", 1800],
+	"gears": ["gear_ratios", 2200],
+	"gearbox": ["racing_gearbox", 3000],
+	"suspension": ["sport_suspension", 2000],
 }
 const MAX_STAGE := 3
 
@@ -1952,38 +1953,82 @@ func _update_upgrade_menu() -> void:
 	var fitted: Dictionary = Cars.upgrades[car_name]
 	var menu: Control = $UpgradeMenu
 	Kit.clear(menu)
-	var box := Kit.vbox(12)
+	var box := Kit.vbox(6)
 	menu.add_child(box)
-	box.position = Vector2(Kit.MARGIN, 100)
-	box.size = Vector2(620, 480)
-	box.add_child(Kit.label(car_name, 34, HudStyle.TEXT, true))
+	box.position = Vector2(Kit.MARGIN, 84)
+	box.size = Vector2(620, 540)
+	box.add_child(Kit.label(car_name, 28, HudStyle.TEXT, true))
 	for key: String in UPGRADES:
 		var stage := int(fitted.get(key, 0))
 		var cost: int = UPGRADES[key][1] * (stage + 1)
-		var card := Kit.card(16)
-		box.add_child(card)
-		var row := Kit.hbox(14)
-		card.add_child(row)
-		var text := Kit.vbox(6)
-		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(text)
-		text.add_child(Kit.label(Localization.translate(UPGRADES[key][0]), 22))
-		var pips := Kit.hbox(6)
-		text.add_child(pips)
+		var pips := []
 		for i in MAX_STAGE:
-			var pip := ColorRect.new()
-			pip.color = HudStyle.ACCENT if i < stage else Kit.BORDER
-			pip.custom_minimum_size = Vector2(54, 8)
-			pips.add_child(pip)
+			pips.append(i < stage)
+		var row := _upgrade_row(box, UPGRADES[key][0], pips)
 		if stage >= MAX_STAGE:
-			row.add_child(Kit.label("MAX", 24, Kit.GOLD, true))
+			row.add_child(Kit.label("MAX", 20, Kit.GOLD, true))
 			continue
-		row.add_child(Kit.label(Kit.money(cost), 24, Kit.GOLD if Cars.player_money >= cost else HudStyle.MUTED, true))
-		var buy := Kit.button(Localization.translate("buy"), _buy_upgrade.bind(key), 20, true)
+		row.add_child(Kit.label(Kit.money(cost), 20, Kit.GOLD if Cars.player_money >= cost else HudStyle.MUTED, true))
+		var buy := Kit.button(Localization.translate("buy"), _buy_upgrade.bind(key), 17, true)
 		buy.name = "Buy_" + key
-		buy.custom_minimum_size = Vector2(130, 48)
+		buy.custom_minimum_size = Vector2(120, 38)
 		buy.disabled = Cars.player_money < cost
 		row.add_child(buy)
+
+	# Stiffness is a free setting that comes with the suspension.
+	var stiff := clampi(int(fitted.get("stiffness", 0)), -MAX_STIFFNESS, MAX_STIFFNESS)
+	var springs := int(fitted.get("suspension", 0)) > 0
+	var marks := []
+	for i in range(-MAX_STIFFNESS, MAX_STIFFNESS + 1):
+		marks.append(springs and i == stiff)
+	var tune := _upgrade_row(box, "stiffness", marks, "stiffness_info" if springs else "stiffness_locked")
+	for step: int in [-1, 1]:
+		var b := Kit.button(Localization.translate("softer" if step < 0 else "harder"), _set_stiffness.bind(stiff + step), 17)
+		b.name = "Softer" if step < 0 else "Harder"
+		b.custom_minimum_size = Vector2(104, 38)
+		b.disabled = not springs or absi(stiff + step) > MAX_STIFFNESS
+		tune.add_child(b)
+
+# One line of the upgrade shop: name, what it does, a bar per stage. Returns the row, for its buttons.
+func _upgrade_row(box: Control, title: String, pips: Array, info := "") -> HBoxContainer:
+	var card := Kit.card(8)
+	box.add_child(card)
+	var row := Kit.hbox(12)
+	card.add_child(row)
+	var text := Kit.vbox(0)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text)
+	var head := Kit.hbox(12)
+	text.add_child(head)
+	var caption := Kit.label(Localization.translate(title), 18)
+	caption.custom_minimum_size.x = 210   # the bars line up
+	head.add_child(caption)
+	var bars := Kit.hbox(5)
+	bars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(bars)
+	for on: bool in pips:
+		var pip := ColorRect.new()
+		pip.color = HudStyle.ACCENT if on else Kit.BORDER
+		pip.custom_minimum_size = Vector2(22, 7)
+		bars.add_child(pip)
+	var what := Kit.label(Localization.translate(info if info else title + "_info"), 13, HudStyle.MUTED)
+	what.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	text.add_child(what)
+	return row
+
+const MAX_STIFFNESS := 2
+
+func _set_stiffness(value: int) -> void:
+	var button := "Harder" if value > int(Cars.upgrades[car_name].get("stiffness", 0)) else "Softer"
+	Cars.upgrades[car_name]["stiffness"] = clampi(value, -MAX_STIFFNESS, MAX_STIFFNESS)
+	Cars.save_upgrades()
+	_update_upgrade_menu()
+	# The menu was rebuilt: keep a gamepad on the same button.
+	for name_: String in [button, "Softer", "Harder"]:
+		var b := $UpgradeMenu.find_child(name_, true, false) as Button
+		if b and not b.disabled:
+			b.grab_focus()
+			return
 
 func get_list_for_class(class_id: String) -> Array:
 	match class_id:
@@ -2165,7 +2210,7 @@ func _restyle() -> void:
 	$Control.move_child(card, 0)
 	_set_rect(card, 924, 100, 308, 484)
 	_set_rect($Control/CarStats, 942, 112, 272, 460)
-	$Control/CarStats.add_theme_constant_override("separation", 2)
+	$Control/CarStats.add_theme_constant_override("separation", 0)
 	for l in $Control/CarStats.get_children():
 		if l is Label:
 			l.add_theme_font_size_override("font_size", 16)
@@ -2302,7 +2347,7 @@ func _stat_ratios(cc) -> Dictionary:
 	return {
 		"speed": _stat_ratio("speed", cc.top_speed_kmh),
 		"acceleration": _stat_ratio("acceleration", cc.zero_to_hundred),
-		"handling": _stat_ratio("handling", cc.turn_speed * drivetrain),
+		"handling": _stat_ratio("handling", cc.turn_speed * drivetrain * cc.springs_kind.grip),
 		"braking": _stat_ratio("braking", cc.brake_strength),
 	}
 
@@ -2372,7 +2417,7 @@ func _compare_entries(all_classes: bool) -> Array:
 # Nodes base_car.gd looks up with @onready; empty stand-ins are enough to read the figures.
 const CAR_NODES := [
 	"ModelRoot/WheelHolder", "ModelRoot/WheelHolder3", "RevPlayer", "BrakePlayer",
-	"CrashPlayer", "SkidPlayer", "ForwardRef", "Exhaust/GPUParticles3D",
+	"CrashPlayer", "SkidPlayer", "ForwardRef",
 ]
 
 # A car's figures, upgrades included, without loading its 3D model. Free it after use.
@@ -2407,6 +2452,10 @@ func _update_live_stats(cc):
 		return
 
 	_update_stat_bars(cc)
+
+	$Control/CarStats/SuspensionLabel.text = \
+		Localization.translate("suspension") + ": " + \
+		Localization.translate("springs_" + Localization.normalize_key(cc.suspension))
 
 	$Control/CarStats/GearboxLabel.text = \
 		Localization.translate("gearbox") + ": " + \

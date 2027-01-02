@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cp3agth34iy17" path="res://Models/Cars/lamborghini_gallardo/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://ctvvoogmf1ir5" path="res://Models/Cars/lamborghini_gallardo/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://tyoqldw5o4yi" path="res://Models/Cars/lamborghini_gallardo/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://ystek5u4swgl" path="res://Models/Cars/lamborghini_gallardo/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm.res" id="8"]

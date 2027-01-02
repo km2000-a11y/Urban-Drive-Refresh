@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cv86tebsmh3vy" path="res://Models/Cars/jaguar_s_type_r/interior.res" id="2"]
 [ext_resource type="ArrayMesh" uid="uid://2c2d5kggto0i" path="res://Models/Cars/jaguar_s_type_r/interior_wheel.res" id="3"]
 [ext_resource type="ArrayMesh" uid="uid://c11meifh8pip" path="res://Models/Cars/needle.res" id="4"]
-[ext_resource type="ArrayMesh" uid="uid://bwx5v1orepm50" path="res://Models/Cars/jaguar_s_type_r/details_open.res" id="5"]
+[ext_resource type="ArrayMesh" uid="uid://cfkobvgshq0ol" path="res://Models/Cars/jaguar_s_type_r/details_open.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm.res" id="8"]
