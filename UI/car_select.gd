@@ -36,25 +36,30 @@ var car_prices := {
 	"Schroder Compaque Turbodiesel": 26000,
 	# Executive Cars
 	"Brutus Miami": 75000,
-	"Zenith Centerback": 58000,
 	"Kuro Vault": 85000,
 	"Zenith Diplomat": 89600,
 	"Brutus Hustler": 60000,
 	"Hoshi Orion": 62000,
+	"Strandberg Aero": 56000,
+	# Everyman Performance Cars
+	"Schroder 4Terrain": 44000,
+	"Zenith Centerback": 58000,
+	"Brutus Haymaker": 78000,
+	"Sochaux Mistral": 52000,
 	# Urban Performance
 	"Zenith Trumpet": 68000,
 	"Mir Cars Sunstrike": 88000,
 	"Zenith Horizon": 65000,
 	"Strandberg Brick": 48000,
 	"Brutus Pillager": 120000,
-	"Brutus Haymaker": 95000,
+	"Brutus Coupe": 62000,
 	# Sport Coupe
 	"Eisenach Lynx": 92000,
 	"Kestrel Seabird": 125000,
 	"Kuro Serenity": 140000,
 	"Kestrel Speedster": 135000,
 	"Berkshire Blunt": 155000,
-	"Schroder Skylight": 92000,
+	"Schroder Comet": 92000,
 	# Sport Racing
 	"Berkshire Blunt II": 172000,
 	"Berkshire L6-S": 160000,
@@ -92,25 +97,30 @@ var car_sell_prices := {
 	"Schroder Compaque Turbodiesel": 19500,
 	# Executive Cars
 	"Brutus Miami": 56250,
-	"Zenith Centerback": 43500,
 	"Kuro Vault": 63750,
 	"Zenith Diplomat": 67200,
 	"Brutus Hustler": 45000,
 	"Hoshi Orion": 46500,
+	"Strandberg Aero": 42000,
+	# Everyman Performance Cars
+	"Schroder 4Terrain": 33000,
+	"Zenith Centerback": 43500,
+	"Brutus Haymaker": 58500,
+	"Sochaux Mistral": 39000,
 	# Urban Performance
 	"Zenith Trumpet": 51000,
 	"Mir Cars Sunstrike": 66000,
 	"Zenith Horizon": 48750,
 	"Strandberg Brick": 36000,
 	"Brutus Pillager": 90000,
-	"Brutus Haymaker": 71250,
+	"Brutus Coupe": 46500,
 	# Sport Coupe
 	"Eisenach Lynx": 69000,
 	"Kestrel Seabird": 93750,
 	"Kuro Serenity": 105000,
 	"Kestrel Speedster": 101250,
 	"Berkshire Blunt": 116250,
-	"Schroder Skylight": 69000,
+	"Schroder Comet": 69000,
 	# Sport Racing
 	"Berkshire Blunt II": 129000,
 	"Berkshire L6-S": 120000,
@@ -268,12 +278,6 @@ var car_colors = {
 		Color8(150,150,170),   # Platinum Mist
 		Color8(0,66,37)        # Emerald Green
 	],
-	"Zenith Centerback":[
-		Color8(255,255,255),   # Pearl White (default)
-		Color8(15,15,15),      # Obsidian Black
-		Color8(95,95,105),     # Gunmetal Grey
-		Color8(125,0,0)        # Deep Burgundy
-	],
 	"Kuro Vault":[
 		Color8(123,3,35),
 		Color8(255,255,255),
@@ -305,6 +309,43 @@ var car_colors = {
 		Color8(235,235,228),   # Satin White Pearl
 		Color8(180,160,120),   # Champagne Gold Opal
 		Color8(90,94,100)      # Diamond Gray
+	],
+	"Strandberg Aero":[
+		Color8(150,154,158),   # Steel Gray (default)
+		Color8(20,20,22),   # Black
+		Color8(170,20,30),   # Laser Red
+		Color8(22,34,66),   # Midnight Blue
+		Color8(205,207,208),   # Silver
+		Color8(150,142,120)   # Parchment
+	],
+	# Everyman Performance Cars
+	"Schroder 4Terrain":[
+		Color8(28,46,84),   # Indigo Blue (default)
+		Color8(178,182,186),   # Reflex Silver
+		Color8(18,18,20),   # Black Magic
+		Color8(40,66,52),   # Fresco Green
+		Color8(110,24,34),   # Colorado Red
+		Color8(228,226,216)   # Candy White
+	],
+	"Zenith Centerback":[
+		Color8(255,255,255),   # Pearl White (default)
+		Color8(15,15,15),      # Obsidian Black
+		Color8(95,95,105),     # Gunmetal Grey
+		Color8(125,0,0)        # Deep Burgundy
+	],
+	"Brutus Haymaker":[
+		Color8(16,16,18),   # Black (default)
+		Color8(168,18,24),   # Victory Red
+		Color8(150,153,157),   # Silver Birch
+		Color8(26,48,98)   # Arrival Blue
+	],
+	"Sochaux Mistral":[
+		Color8(74,76,80),   # Manitoba Grey (default)
+		Color8(18,18,22),   # Obsidian Black
+		Color8(188,191,194),   # Aluminium
+		Color8(26,36,66),   # Montebello Blue
+		Color8(92,28,36),   # Dark Garnet
+		Color8(186,176,150)   # Champagne
 	],
 	# Urban Performance
 	"Zenith Trumpet":[
@@ -353,13 +394,13 @@ var car_colors = {
 		Color8(150,125,95),   # Ginger Ale
 		Color8(30,60,55)      # Atlantis Green
 	],
-	"Brutus Haymaker":[
-		Color8(178,20,24),    # Flame Red (default)
-		Color8(16,16,18),     # Black
-		Color8(178,181,185),  # Bright Silver
-		Color8(236,236,232),  # Bright White
-		Color8(226,182,24),   # Solar Yellow
-		Color8(30,54,112)     # Electric Blue
+	"Brutus Coupe":[
+		Color8(168,24,30),   # Torch Red (default)
+		Color8(18,18,20),   # Black
+		Color8(40,72,136),   # Sonic Blue
+		Color8(178,181,185),   # Silver
+		Color8(84,88,92),   # Mineral Grey
+		Color8(232,230,222)   # Oxford White
 	],
 	# Sport Coupe
 	"Eisenach Lynx":[
@@ -413,7 +454,7 @@ var car_colors = {
 		Color8(40,40,80),
 		Color8(160,160,160)
 	],
-	"Schroder Skylight":[
+	"Schroder Comet":[
 		Color8(176,180,184),   # Arctic Silver (default)
 		Color8(18,18,20),   # Black
 		Color8(168,22,28),   # Guards Red
@@ -574,11 +615,18 @@ var compact_list = [
 
 var sedans_list = [
 	"Brutus Miami",
-	"Zenith Centerback",
 	"Kuro Vault",
 	"Zenith Diplomat",
 	"Brutus Hustler",
-	"Hoshi Orion"
+	"Hoshi Orion",
+	"Strandberg Aero"
+]
+
+var everyman_list = [
+	"Schroder 4Terrain",
+	"Zenith Centerback",
+	"Brutus Haymaker",
+	"Sochaux Mistral"
 ]
 
 var urban_list = [
@@ -587,7 +635,7 @@ var urban_list = [
 	"Zenith Horizon",
 	"Strandberg Brick",
 	"Brutus Pillager",
-	"Brutus Haymaker"
+	"Brutus Coupe"
 ]
 
 var sport_list = [
@@ -596,7 +644,7 @@ var sport_list = [
 	"Kuro Serenity",
 	"Kestrel Speedster",
 	"Berkshire Blunt",
-	"Schroder Skylight"
+	"Schroder Comet"
 ]
 
 var sport_racing_list = [
@@ -725,12 +773,6 @@ var sedans = {
 		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 400 NM",
 		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	],
-	"Zenith Centerback":[
-		"", "Country: Japan", "HP: 265", "WEIGHT: 1475 KG",
-		"0-100 KM/H: 5.9s", "TOP SPEED: 253 KM/H",
-		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
-		"TRANSMISSION: FRONT-WHEEL DRIVE"
-	],
 	"Kuro Vault":[
 		"", "Country: Japan", "HP: 290", "WEIGHT: 1760 KG",
 		"0-100 KM/H: 6.1s", "TOP SPEED: 256 KM/H",
@@ -754,6 +796,39 @@ var sedans = {
 		"0-100 KM/H: 5.9s", "TOP SPEED: 240 KM/H",
 		"ENGINE: H4 2.0L", "ASPIRATION: Turbo", "TORQUE: 343 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Strandberg Aero":[
+		"", "Country: Sweden", "HP: 250", "WEIGHT: 1560 KG",
+		"0-100 KM/H: 6.9s", "TOP SPEED: 250 KM/H",
+		"ENGINE: L4 2.3L", "ASPIRATION: Turbo", "TORQUE: 350 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	]
+}
+
+var everyman = {
+	"Schroder 4Terrain":[
+		"", "Country: Germany", "HP: 180", "WEIGHT: 1625 KG",
+		"0-100 KM/H: 8.6s", "TOP SPEED: 223 KM/H",
+		"ENGINE: V6 2.5L DIESEL", "ASPIRATION: Turbo", "TORQUE: 370 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Zenith Centerback":[
+		"", "Country: Japan", "HP: 265", "WEIGHT: 1475 KG",
+		"0-100 KM/H: 5.9s", "TOP SPEED: 253 KM/H",
+		"ENGINE: V6 3.5L", "ASPIRATION: NA", "TORQUE: 340 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
+	],
+	"Brutus Haymaker":[
+		"", "Country: USA", "HP: 345", "WEIGHT: 2390 KG",
+		"0-100 KM/H: 6.6s", "TOP SPEED: 195 KM/H",
+		"ENGINE: V8 6.0L", "ASPIRATION: NA", "TORQUE: 515 NM",
+		"TRANSMISSION: FOUR-WHEEL DRIVE"
+	],
+	"Sochaux Mistral":[
+		"", "Country: France", "HP: 204", "WEIGHT: 1795 KG",
+		"0-100 KM/H: 8.7s", "TOP SPEED: 230 KM/H",
+		"ENGINE: V6 2.7L DIESEL", "ASPIRATION: Twin-Turbo", "TORQUE: 440 NM",
+		"TRANSMISSION: FRONT-WHEEL DRIVE"
 	]
 }
 
@@ -788,10 +863,10 @@ var urban_racers = {
 		"ENGINE: V6 3.5L", "ASPIRATION: Twin-Turbo", "TORQUE: 475 NM",
 		"TRANSMISSION: FOUR-WHEEL DRIVE"
 	],
-	"Brutus Haymaker":[
-		"", "Country: USA", "HP: 500", "WEIGHT: 2548 KG",
-		"0-100 KM/H: 5.6s", "TOP SPEED: 237 KM/H",
-		"ENGINE: V10 8.3L", "ASPIRATION: NA", "TORQUE: 712 NM",
+	"Brutus Coupe":[
+		"", "Country: USA", "HP: 260", "WEIGHT: 1500 KG",
+		"0-100 KM/H: 5.9s", "TOP SPEED: 232 KM/H",
+		"ENGINE: V8 4.6L", "ASPIRATION: NA", "TORQUE: 410 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	]
 }
@@ -827,7 +902,7 @@ var sport = {
 		"ENGINE: V8 4.2L", "ASPIRATION: Supercharged", "TORQUE: 553 NM",
 		"TRANSMISSION: REAR-WHEEL DRIVE"
 	],
-	"Schroder Skylight":[
+	"Schroder Comet":[
 		"", "Country: Germany", "HP: 285", "WEIGHT: 1400 KG",
 		"0-100 KM/H: 5.5s", "TOP SPEED: 267 KM/H",
 		"ENGINE: H6 3.6L", "ASPIRATION: NA", "TORQUE: 340 NM",
@@ -1063,25 +1138,30 @@ var car_scene_paths = {
 	"Schroder Compaque Turbodiesel":"res://Cars/vw_golf_mk5.tscn",
 	# Executive Cars
 	"Brutus Miami":"res://Cars/cadillac_seville_sts.tscn",
-	"Zenith Centerback":"res://Cars/nissan_maxima_2002.tscn",
 	"Kuro Vault":"res://Cars/lexus_ls400.tscn",
 	"Zenith Diplomat":"res://Cars/infiniti_q45t_1997.tscn",
 	"Brutus Hustler":"res://Cars/lincoln_ls.tscn",
 	"Hoshi Orion":"res://Cars/subaru_legacy_gt.tscn",
+	"Strandberg Aero":"res://Cars/saab_95_aero_2003.tscn",
+	# Everyman Performance Cars
+	"Schroder 4Terrain":"res://Cars/vw_passat_tdi_2003.tscn",
+	"Zenith Centerback":"res://Cars/nissan_maxima_2002.tscn",
+	"Brutus Haymaker":"res://Cars/chevrolet_silverado_ss_2003.tscn",
+	"Sochaux Mistral":"res://Cars/peugeot_607.tscn",
 	# Urban Performance
 	"Zenith Trumpet":"res://Cars/infiniti_g35_2006.tscn",
 	"Mir Cars Sunstrike":"res://Cars/pontiac_gto_2006.tscn",
 	"Zenith Horizon":"res://Cars/nissan_350z.tscn",
 	"Strandberg Brick":"res://Cars/volvo_850r.tscn",
 	"Brutus Pillager":"res://Cars/ford_taurus_sho_2011.tscn",
-	"Brutus Haymaker":"res://Cars/dodge_ram_srt10.tscn",
+	"Brutus Coupe":"res://Cars/ford_mustang_gt_2003.tscn",
 	# Sport Coupe
 	"Eisenach Lynx":"res://Cars/bmw_635d.tscn",
 	"Kestrel Seabird":"res://Cars/lotus_exige_s.tscn",
 	"Kuro Serenity":"res://Cars/lexus_sc400.tscn",
 	"Kestrel Speedster":"res://Cars/morgan_aero_8.tscn",
 	"Berkshire Blunt":"res://Cars/jaguar_s_type_r.tscn",
-	"Schroder Skylight":"res://Cars/porsche_911_targa_1997.tscn",
+	"Schroder Comet":"res://Cars/porsche_911_targa_1997.tscn",
 	# Sport Racing
 	"Berkshire Blunt II":"res://Cars/jaguar_xfr_2010.tscn",
 	"Berkshire L6-S":"res://Cars/aston_martin_db9.tscn",
@@ -1183,6 +1263,8 @@ func get_base_stats_for(name: String) -> Array:
 		return urban_racers[name]
 	if sedans.has(name):
 		return sedans[name]
+	if everyman.has(name):
+		return everyman[name]
 	if sport.has(name):
 		return sport[name]
 	if sport_racing.has(name):
@@ -1456,6 +1538,18 @@ func _on_sedans_pressed():
 	load_preview_car(car_scene_paths[car_name])
 	_reset_color()
 
+func _on_everyman_pressed():
+	car_class = "everyman"
+
+	var list = _get_filtered_list(everyman_list)
+	car_index = 0
+	if list.is_empty(): return
+
+	car_name = list[car_index]
+	update_car_ui(get_base_stats_for(car_name), car_name)
+	load_preview_car(car_scene_paths[car_name])
+	_reset_color()
+
 func _on_sport_coupe_pressed():
 	car_class = "sport"
 
@@ -1524,6 +1618,7 @@ func _input(event):
 		RoadChallengeSave.unlocked["muscle"] = true
 		RoadChallengeSave.unlocked["urban"] = true
 		RoadChallengeSave.unlocked["sedans"] = true
+		RoadChallengeSave.unlocked["everyman"] = true
 		RoadChallengeSave.unlocked["sport"] = true
 		RoadChallengeSave.unlocked["sport_racing"] = true
 		RoadChallengeSave.unlocked["supercars"] = true
@@ -1799,6 +1894,7 @@ func _update_class_locks():
 		$Control/ClassList/MuscleCars.disabled = not RoadChallengeSave.unlocked["muscle"]
 		$Control/ClassList/CompactCars.disabled = not RoadChallengeSave.unlocked["compact"]
 		$Control/ClassList/Sedans.disabled = not RoadChallengeSave.unlocked["sedans"]
+		$Control/ClassList/Everyman.disabled = not RoadChallengeSave.unlocked["everyman"]
 		$Control/ClassList/UrbanRacers.disabled = not RoadChallengeSave.unlocked["urban"]
 		$Control/ClassList/SportCoupe.disabled = not RoadChallengeSave.unlocked["sport"]
 		$Control/ClassList/SportRacing.disabled = not RoadChallengeSave.unlocked["sport_racing"]
@@ -1901,6 +1997,8 @@ func get_list_for_class(class_id: String) -> Array:
 			return urban_list
 		"sedans":
 			return sedans_list
+		"everyman":
+			return everyman_list
 		"sport":
 			return sport_list
 		"sport_racing":
@@ -1992,7 +2090,7 @@ const PREVIEW_GARAGE := Rect2(340, 184, 568, 340)   # leaves room for the garage
 const PREVIEW_UPGRADES := Rect2(690, 150, 560, 420)
 # class id in Cars.class_lists -> button in ClassList
 const CLASS_BUTTONS := {
-	"suv": "SUV", "muscle": "MuscleCars", "compact": "CompactCars", "sedans": "Sedans", "urban": "UrbanRacers",
+	"suv": "SUV", "muscle": "MuscleCars", "compact": "CompactCars", "sedans": "Sedans", "everyman": "Everyman", "urban": "UrbanRacers",
 	"sport": "SportCoupe", "sport_racing": "SportRacing", "supercars": "Supercars", "track_cars": "TrackCars",
 }
 
@@ -2444,16 +2542,20 @@ func car_has_bodykits() -> bool:
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
 		"Hoshi Orion",
+		"Strandberg Aero",
+		"Schroder 4Terrain",
+		"Brutus Haymaker",
+		"Sochaux Mistral",
 		"Zenith Trumpet",
 		"Mir Cars Sunstrike",
 		"Zenith Horizon",
 		"Strandberg Brick",
 		"Brutus Pillager",
-		"Brutus Haymaker",
+		"Brutus Coupe",
 		"Eisenach Lynx",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Berkshire Blunt II",
 		"Brutus Swinger",
 		"Kronstadt Suits"

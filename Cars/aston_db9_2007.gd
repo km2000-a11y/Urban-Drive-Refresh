@@ -1,6 +1,6 @@
 extends CarController
 
-# 1998 Aston Martin DB7: 3.2 L supercharged straight six, 5-speed manual, rear-wheel drive.
+# 1996 Aston Martin DB7: 3.2 L supercharged straight six, 5-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Berkshire L6-S"

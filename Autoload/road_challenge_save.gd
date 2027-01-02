@@ -12,6 +12,7 @@ var unlocked := {
 	"muscle": true,
 
 	"sedans": false,
+	"everyman": false,
 	"urban": false,
 	"sport": false,
 	"sport_racing": false,
@@ -25,6 +26,7 @@ var unlocked := {
 
 var progress := {
 	"sedans": 0,
+	"everyman": 0,
 	"urban": 0,
 	"sport": 0,
 	"sport_racing": 0,
@@ -34,6 +36,7 @@ var progress := {
 
 const CLASS_ORDER := [
 	"sedans",
+	"everyman",
 	"urban",
 	"sport",
 	"sport_racing",
@@ -83,6 +86,12 @@ func load_progress():
 
 	if data.has("progress"):
 		progress = data["progress"]
+
+	# Saves from before the Everyman class: open it for anyone already past Executive Cars.
+	if not unlocked.has("everyman"):
+		unlocked["everyman"] = unlocked.get("urban", false) == true
+	if not progress.has("everyman"):
+		progress["everyman"] = 0
 
 # ============================================================
 # CHALLENGE REQUIREMENTS
@@ -159,6 +168,7 @@ func reset_progress():
 		"muscle": true,
 
 		"sedans": false,
+		"everyman": false,
 		"urban": false,
 		"sport": false,
 		"sport_racing": false,
@@ -168,6 +178,7 @@ func reset_progress():
 
 	progress = {
 		"sedans": 0,
+		"everyman": 0,
 		"urban": 0,
 		"sport": 0,
 		"sport_racing": 0,

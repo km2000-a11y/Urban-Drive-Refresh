@@ -90,11 +90,17 @@ var class_lists: Dictionary = {
 	],
 	"sedans": [
 		"Brutus Miami",
-		"Zenith Centerback",
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Brutus Hustler",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Aero"
+	],
+	"everyman": [
+		"Schroder 4Terrain",
+		"Zenith Centerback",
+		"Brutus Haymaker",
+		"Sochaux Mistral"
 	],
 	"urban": [
 		"Zenith Trumpet",
@@ -102,7 +108,7 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Strandberg Brick",
 		"Brutus Pillager",
-		"Brutus Haymaker"
+		"Brutus Coupe"
 	],
 	"sport": [
 		"Eisenach Lynx",
@@ -110,7 +116,7 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Schroder Skylight"
+		"Schroder Comet"
 	],
 	"sport_racing": [
 		"Berkshire Blunt II",
@@ -154,10 +160,13 @@ var class_lists: Dictionary = {
 	"everyman_open": [
 		"Schroder Compaque",
 		"Schroder Compaque Turbodiesel",
+		"Schroder 4Terrain",
 		"Strandberg Fastback",
 		"Kronstadt Kompressor",
 		"Strandberg Brick",
 		"Zenith Centerback",
+		"Brutus Haymaker",
+		"Sochaux Mistral",
 		"Eisenach Margay"
 	],
 	"goblin_grand_prix": [
@@ -170,11 +179,11 @@ var class_lists: Dictionary = {
 	],
 	"executive_express": [
 		"Brutus Miami",
-		"Zenith Centerback",
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Brutus Hustler",
-		"Hoshi Orion"
+		"Hoshi Orion",
+		"Strandberg Aero"
 	],
 	"luxury_liners": [
 		"Brutus Miami",
@@ -196,6 +205,9 @@ var class_lists: Dictionary = {
 		"Zenith Centerback",
 		"Brutus Pillager",
 		"Hoshi Orion",
+		"Strandberg Aero",
+		"Schroder 4Terrain",
+		"Sochaux Mistral",
 		"Berkshire Blunt II",
 		"Kronstadt Suits"
 	],
@@ -216,7 +228,9 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Zenith Centerback",
 		"Zenith Trumpet",
-		"Brutus Pillager"
+		"Brutus Pillager",
+		"Schroder 4Terrain",
+		"Sochaux Mistral"
 	],
 	"zenith_competition": [
 		"Zenith Trumpet",
@@ -231,6 +245,8 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Brutus Hustler",
 		"Hoshi Orion",
+		"Strandberg Aero",
+		"Sochaux Mistral",
 		"Berkshire Blunt",
 		"Zenith Trumpet",
 		"Brutus Pillager",
@@ -252,6 +268,8 @@ var class_lists: Dictionary = {
 		"Schroder Adventurer",
 		"Mir Cars Nightwolf",
 		"Schroder Compaque Turbodiesel",
+		"Schroder 4Terrain",
+		"Sochaux Mistral",
 		"Eisenach Lynx"
 	],
 	"all_wheel_grip": [
@@ -263,6 +281,8 @@ var class_lists: Dictionary = {
 		"Schroder Compaque",
 		"Schroder Atrix Q32",
 		"Hoshi Orion",
+		"Schroder 4Terrain",
+		"Brutus Haymaker",
 		"Brutus Pillager"
 	],
 	"urban_performance_cars": [
@@ -271,7 +291,7 @@ var class_lists: Dictionary = {
 		"Zenith Horizon",
 		"Strandberg Brick",
 		"Brutus Pillager",
-		"Brutus Haymaker"
+		"Brutus Coupe"
 	],
 	"eisenach_cup": [
 		"Eisenach Margay",
@@ -287,6 +307,8 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Brutus Hustler",
 		"Mir Cars Sunstrike",
+		"Brutus Coupe",
+		"Brutus Haymaker",
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
@@ -304,7 +326,7 @@ var class_lists: Dictionary = {
 	"drop_top_challenge": [
 		"Schroder Atrix Q32",
 		"Kestrel Speedster",
-		"Schroder Skylight"
+		"Schroder Comet"
 	],
 	"under_400_hp": [
 		"Colossus Titan Max",
@@ -327,15 +349,20 @@ var class_lists: Dictionary = {
 		"Zenith Diplomat",
 		"Brutus Hustler",
 		"Hoshi Orion",
+		"Strandberg Aero",
+		"Schroder 4Terrain",
+		"Brutus Haymaker",
+		"Sochaux Mistral",
 		"Zenith Trumpet",
 		"Zenith Horizon",
 		"Strandberg Brick",
 		"Brutus Pillager",
+		"Brutus Coupe",
 		"Eisenach Lynx",
 		"Kestrel Seabird",
 		"Kuro Serenity",
 		"Kestrel Speedster",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
 		"Brutus Swinger"
@@ -353,6 +380,7 @@ var class_lists: Dictionary = {
 	"swedish_cup": [
 		"Strandberg Haymaker",
 		"Strandberg Fastback",
+		"Strandberg Aero",
 		"Strandberg Brick"
 	],
 	"gentleman_racers": [
@@ -361,7 +389,7 @@ var class_lists: Dictionary = {
 		"Kuro Serenity",
 		"Kestrel Speedster",
 		"Berkshire Blunt",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Berkshire Blunt II",
 		"Kronstadt Suits",
 		"Berkshire L6-S",
@@ -376,6 +404,7 @@ var class_lists: Dictionary = {
 		"Brutus Hustler",
 		"Mir Cars Sunstrike",
 		"Brutus Pillager",
+		"Brutus Coupe",
 		"Brutus Haymaker",
 		"Brutus Swinger",
 		"Brutus R-1Z",
@@ -394,7 +423,7 @@ var class_lists: Dictionary = {
 		"Berkshire Classico",
 		"Eisenach Lynx",
 		"Kuro Serenity",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Berkshire L6-S",
 		"Bartoli Cruiser"
 	],
@@ -405,8 +434,9 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
+		"Schroder 4Terrain",
 		"Eisenach Lynx",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Kronstadt Suits"
 	],
 	"kestrel_max": [
@@ -449,8 +479,9 @@ var class_lists: Dictionary = {
 		"Schroder Atrix Q32",
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
+		"Schroder 4Terrain",
 		"Eisenach Lynx",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Kronstadt Suits"
 	],
 	"colin_tribute": [
@@ -465,8 +496,11 @@ var class_lists: Dictionary = {
 		"Schroder Adventurer",
 		"Schroder Compaque",
 		"Strandberg Fastback",
+		"Strandberg Aero",
 		"Kronstadt Kompressor",
 		"Schroder Compaque Turbodiesel",
+		"Schroder 4Terrain",
+		"Sochaux Mistral",
 		"Hoshi Orion",
 		"Strandberg Brick",
 		"Brutus Pillager",
@@ -493,11 +527,12 @@ var class_lists: Dictionary = {
 		"Berkshire Classico",
 		"Zenith Horizon",
 		"Mir Cars Sunstrike",
+		"Brutus Coupe",
 		"Kuro Serenity",
 		"Kestrel Seabird",
 		"Eisenach Margay",
 		"Eisenach Lynx",
-		"Schroder Skylight"
+		"Schroder Comet"
 	],
 	"nineties_heroes": [
 		"Mir Cars Nightwolf",
@@ -506,12 +541,15 @@ var class_lists: Dictionary = {
 		"Kuro Vault",
 		"Zenith Diplomat",
 		"Kuro Serenity",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Strandberg Brick"
 	],
 	"sleeper_showdown": [
 		"Strandberg Brick",
 		"Strandberg Fastback",
+		"Strandberg Aero",
+		"Schroder 4Terrain",
+		"Brutus Haymaker",
 		"Strandberg Haymaker",
 		"Zenith Centerback",
 		"Zenith Trumpet",
@@ -526,11 +564,12 @@ var class_lists: Dictionary = {
 		"Mir Cars Hutch",
 		"Brutus Widowmaker",
 		"Berkshire Blunt",
-		"Schroder Skylight",
+		"Schroder Comet",
 		"Berkshire L6-S",
 		"Bartoli Cruiser",
 		"Berkshire Blunt II",
 		"Mir Cars Sunstrike",
+		"Brutus Coupe",
 		"Brutus Swinger",
 		"Kronstadt Suits"
 	],
@@ -539,6 +578,8 @@ var class_lists: Dictionary = {
 	],
 	"fwd_frenzy": [
 		"Strandberg Fastback",
+		"Strandberg Aero",
+		"Sochaux Mistral",
 		"Schroder Compaque Turbodiesel",
 		"Brutus Miami",
 		"Zenith Centerback",
@@ -551,7 +592,10 @@ var class_lists: Dictionary = {
 		"Schroder Adventurer",
 		"Schroder Atrix Q32",
 		"Strandberg Fastback",
+		"Strandberg Aero",
 		"Schroder Compaque Turbodiesel",
+		"Schroder 4Terrain",
+		"Sochaux Mistral",
 		"Brutus Miami",
 		"Zenith Centerback",
 		"Brutus Hustler",
@@ -559,6 +603,7 @@ var class_lists: Dictionary = {
 		"Zenith Trumpet",
 		"Mir Cars Sunstrike",
 		"Zenith Horizon",
+		"Brutus Coupe",
 		"Brutus Haymaker",
 		"Brutus Pillager",
 		"Eisenach Lynx",
@@ -567,7 +612,6 @@ var class_lists: Dictionary = {
 		"Berkshire Blunt"
 	],
 	"five_hundred_club": [
-		"Brutus Haymaker",
 		"Berkshire Blunt II",
 		"Kronstadt Suits",
 		"Brutus R-1Z",
@@ -597,7 +641,7 @@ var cup_rewards: Dictionary = {
 	"everyman_open": "Strandberg Brick",   # -> FWD Frenzy / Boost Club
 	"goblin_grand_prix": "Eisenach Margay",   # -> Rally Legends / Eisenach Cup
 	"executive_express": "Hoshi Orion",   # -> Japanese Cup / Rally Legends
-	"brute_force": "Brutus Haymaker",   # -> Urban Performance
+	"brute_force": "Brutus Coupe",   # -> Urban Performance
 	"urban_performance_cars": "Zenith Horizon",   # -> Roadster Rally / Coupe Clash
 	"four_door_derby": "Brutus Miami",   # -> Luxury Liners
 	"luxury_liners": "Eisenach Lynx",   # -> Eisenach Cup
@@ -611,8 +655,12 @@ var cup_rewards: Dictionary = {
 	"roadster_rally": "Berkshire Classico",   # -> Coupe Clash
 	"drop_top_challenge": "Mir Cars Sunstrike",   # -> Coupe Clash
 	"kuro_cup": "Brutus Pillager",   # -> Sleeper Showdown
+	"coupe_clash": "Sochaux Mistral",   # -> Under 400 HP
+	"sleeper_showdown": "Strandberg Aero",   # -> Swedish Cup
+	"japan_vs_germany": "Schroder 4Terrain",   # -> German Cup / Schroder Cup
+	"kronstadt_cup": "Brutus Haymaker",   # -> American Thunder / Brutus Brawl
 	"nineties_heroes": "Berkshire Blunt",   # -> British Invasion
-	"sport_coupe_masters": "Schroder Skylight",   # -> German Cup / Nineties Heroes
+	"sport_coupe_masters": "Schroder Comet",   # -> German Cup / Nineties Heroes
 	"british_invasion": "Berkshire L6-S",   # -> Berkshire Cup
 	"berkshire_cup": "Berkshire Blunt II",   # -> England vs Italy
 	"under_400_hp": "Brutus Swinger",   # -> Transatlantic

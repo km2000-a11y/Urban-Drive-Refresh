@@ -3,7 +3,7 @@ extends CarController
 # 1997 Porsche 911 Carrera Targa (993): 3.6 L flat-six behind the rear axle, 6-speed manual, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
-var def_car_name := "Schroder Skylight"
+var def_car_name := "Schroder Comet"
 var country := "Germany"
 var engine := "H6 3.6L"
 var weight_kg := 1400

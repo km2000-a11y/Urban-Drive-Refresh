@@ -1,6 +1,6 @@
 extends CarController
 
-# 2010 Jaguar XFR: 5.0 L supercharged V8, 6-speed automatic, rear-wheel drive.
+# 2009 Jaguar XFR: 5.0 L supercharged V8, 6-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Berkshire Blunt II"

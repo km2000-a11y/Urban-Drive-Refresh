@@ -35,7 +35,6 @@ LAYOUTS = {
     "V8 Yamaha": ("1-5-4-2-6-3-7-8", [90], HALF),
     "V8 Maserati": ("1-8-6-2-7-3-4-5", [90], HALF),
     "V10": ("1-6-5-10-2-7-3-8-4-9", [72], HALF),                     # split crank pins: even
-    "V10 odd": ("1-10-9-4-3-6-5-8-7-2", [90, 54], ODD),              # shared crank pins: uneven
     "V12": ("1-7-5-11-3-9-6-12-2-8-4-10", [60], HALF),
     "V12 M120": ("1-12-5-8-3-10-6-7-2-11-4-9", [60], HALF),
 }
@@ -65,18 +64,23 @@ ENGINES = {
     "vw_golf_mk5": car("I4", 1.17, 0, 0, ((1100, 5),), split=.5, turbo=.7, diesel=True),
     # Executive Cars
     "cadillac_seville_sts": car("V8 Northstar", 0.98, 3, -1, ((440, 3), (1000, 3)), split=.4, loud=-1),
-    "nissan_maxima_2002": car("V6", 1.1, 0, 0, ((1000, 5),), split=.4, loud=-1),
     "lexus_ls400": car("V8 Toyota", 0.88, 2, -4, ((280, 2),), split=.15, headers=0.15, loud=-5, lump=0.02),
     "infiniti_q45t_1997": car("V8 Nissan", 0.95, 2, -2, ((650, 4),), split=.25, loud=-3),
     "lincoln_ls": car("V8 Jaguar", 1.05, 1, -1, ((350, 3), (1300, 2)), split=.35, loud=-2),
     "subaru_legacy_gt": car("H4", 0.97, 5, -1, ((260, 5), (780, 3)), split=1.0, headers=1, turbo=.8),
+    "saab_95_aero_2003": car("I4", 0.96, 5, -2, ((390, 6), (1050, 3)), split=.5, turbo=1.0),
+    # Everyman Performance Cars
+    "vw_passat_tdi_2003": car("V6 Ford", 1.03, 3, -1, ((560, 5),), split=.45, loud=-1, turbo=.6, diesel=True),
+    "nissan_maxima_2002": car("V6", 1.1, 0, 0, ((1000, 5),), split=.4, loud=-1),
+    "chevrolet_silverado_ss_2003": car("V8 GM LS", 0.85, 7, -1, ((290, 5), (1150, 3)), split=.7, headers=0.5, loud=1, lump=0.14),
+    "peugeot_607": car("V6", 0.94, 3, -2, ((430, 4), (900, 2)), split=.25, loud=-2, turbo=.7, diesel=True),
     # Urban Performance
     "infiniti_g35_2006": car("V6", 1.07, 2, 0, ((820, 5), (1800, 3)), split=.55),
     "pontiac_gto_2006": car("V8 GM LS", 0.87, 6, 0, ((400, 4), (1700, 3)), split=.75, loud=1, lump=0.16),
     "nissan_350z": car("V6", 1.07, 1, 1, ((620, 5), (1500, 6)), split=.7, loud=1),
     "volvo_850r": car("I5", 1.11, 1, 0, ((540, 6), (1250, 4)), split=.9, headers=0.7, turbo=.8),
     "ford_taurus_sho_2011": car("V6 Ford", 0.97, 3, -2, ((500, 4),), split=.35, loud=-1, turbo=.7),
-    "dodge_ram_srt10": car("V10 odd", 0.81, 8, -1, ((270, 4), (720, 4)), split=.9, headers=0.6, loud=1),
+    "ford_mustang_gt_2003": car("V8 Ford 351", 0.89, 6, 0, ((350, 5), (1350, 4)), split=.85, headers=0.5, loud=1, lump=0.2),
     # Sport Coupe
     "bmw_635d": car("I6", 1.26, 2, -2, ((850, 4),), split=.15, loud=-1, turbo=.7, diesel=True),
     "lotus_exige_s": car("I4", 1.4, -5, 2, ((1350, 6), (3000, 3)), split=.25, headers=0.2, loud=1, whine=6),

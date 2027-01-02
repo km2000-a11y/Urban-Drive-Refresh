@@ -1,6 +1,6 @@
 extends CarController
 
-# 2004 Mercedes-Benz E55 AMG (W211): 5.4 L supercharged V8, 5-speed automatic, rear-wheel drive.
+# 2006 Mercedes-Benz E55 AMG (W211): 5.4 L supercharged V8, 5-speed automatic, rear-wheel drive.
 
 # COSMETIC INFO (UI only)
 var def_car_name := "Kronstadt Suits"

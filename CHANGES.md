@@ -349,3 +349,12 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 
 ## The game has its own web page
 - https://km2000-a11y.github.io/Urban-Drive-Refresh/ plays the latest version in the browser. GitHub builds and publishes it a few minutes after every push to `master` (`.github/workflows/website.yml`), so no build goes in the repo.
+
+## Everyman Performance Cars, and five new cars
+- New class between Executive Cars and Urban Performance: Schroder 4Terrain, Zenith Centerback (moved from Executive Cars), Brutus Haymaker and Sochaux Mistral. In Road Challenge, three wins there open Urban Performance; saves that already had Urban Performance open get the new class too. That makes 49 cars in 10 classes.
+- Strandberg Aero (2003 Saab 9-5 Aero: 2.3 L turbo four, 250 hp, front-wheel drive, 0-100 6.9 s, 250 km/h) joins Executive Cars.
+- Schroder 4Terrain (2003 VW Passat 2.5 TDI V6: 180 hp, four-wheel drive, 0-100 8.5 s, 227 km/h) and Sochaux Mistral (2005 Peugeot 607 2.7 HDi: twin-turbo V6 diesel, 204 hp, 0-100 8.1 s, 234 km/h) are the diesels of the new class.
+- Brutus Haymaker is now a 2003 Chevrolet Silverado SS (6.0 L V8, 345 hp, four-wheel drive, 0-100 6.2 s, 233 km/h) instead of the Dodge Ram, which is gone. Anyone who owned the Haymaker keeps it, upgrades included. It no longer enters Urban Performance or the 500 Club.
+- Brutus Coupe (2003 Ford Mustang GT: 4.6 L V8, 260 hp, rear-wheel drive, 0-100 5.9 s, 232 km/h) takes the Ram's place in Urban Performance.
+- Each new car has its own body, cabin, engine sound, paints and two body kits, races in the cups it fits and is a prize once. The faces are our own: no badges or makers' grilles.
+- Schroder Skylight is renamed Schroder Comet; owners keep it.

@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=3 uid="uid://b8sphbherc7he"]
 
-[ext_resource type="Script" path="res://Cars/schroder_skylight.gd" id="1_8csix"]
+[ext_resource type="Script" path="res://Cars/schroder_comet.gd" id="1_8csix"]
 [ext_resource type="Script" uid="uid://ffvs8ga7wgmd" path="res://Cars/camera.gd" id="2_8csix"]
 [ext_resource type="Script" uid="uid://bwofciekj08pk" path="res://Cars/glow.gd" id="3_hckqp"]
 [ext_resource type="AudioStream" uid="uid://cbyhxjdmmxqg3" path="res://Audio/SFX/brake.mp3" id="3_pf3kd"]
@@ -120,7 +120,7 @@ func _physics_process(delta: float) -> void:
 		spring_length = lerp(spring_length, target_zoom, delta * 4.0)
 "
 
-[node name="Skylight" type="CharacterBody3D"]
+[node name="Comet" type="CharacterBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00023377, 0.00133637, -2.46167e-05)
 axis_lock_angular_x = true
 axis_lock_angular_z = true
