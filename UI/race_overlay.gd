@@ -16,14 +16,18 @@ var main_scene: Node = null
 var root_control: Control
 var minimap: Control
 var wrong_way_label: Label
+var _controls_label: Label
 var controls_card: PanelContainer
 var drift_label: Label
+var shift_label: Label          # "Gear up  K" when a manual car is held on the limiter
 
 var _minimap_ready := false
 var _last_progress := 0.0
 var _backwards_time := 0.0
 var _controls_counted := false
 var _card_time := 0.0
+var _limiter_time := 0.0
+const SHIFT_HINT_SECONDS := 0.8
 const CONTROLS_CARD_MAX_SECONDS := 8.0   # modes without a countdown (free drive) still hide it
 
 
@@ -54,6 +58,13 @@ func _ready() -> void:
 	HudStyle.place(drift_label, 0.5, 0.0, 640, 56, 0, 150)
 	drift_label.visible = false
 
+	shift_label = Label.new()
+	root_control.add_child(shift_label)
+	HudStyle.style_label(shift_label, 32, HudStyle.WARNING, 10)
+	shift_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	HudStyle.place(shift_label, 0.5, 0.0, 640, 48, 0, 210)
+	shift_label.visible = false
+
 	controls_card = _build_controls_card()
 	root_control.add_child(controls_card)
 	HudStyle.place(controls_card, 0.5, 1.0, 760, 92, 0, 40)
@@ -83,6 +94,8 @@ func _process(delta: float) -> void:
 		minimap.visible = wp_root != null
 		_minimap_ready = true
 
+	if controls_card.visible:
+		_controls_label.text = controls_text()
 	# Controls card: shown only during the countdown.
 	var started: bool = main_scene.get("race_started") == true
 	if started and controls_card.visible:
@@ -93,6 +106,15 @@ func _process(delta: float) -> void:
 
 	_update_wrong_way(player, delta, started)
 	_update_drift(player)
+	_update_shift_hint(player, delta)
+
+
+# A manual does not shift by itself: say so when the driver sits on the limiter.
+func _update_shift_hint(player: CarController, delta: float) -> void:
+	_limiter_time = _limiter_time + delta if player.controls_enabled and player.wants_higher_gear() else 0.0
+	shift_label.visible = _limiter_time > SHIFT_HINT_SECONDS
+	if shift_label.visible:
+		shift_label.text = "%s  %s" % [Localization.translate("ctl_gear_up"), "+" if TouchControls.visible else "K / D-pad +"]
 
 
 # Points climb while sliding, turn gold when banked, red when a wall takes them.
@@ -139,6 +161,7 @@ func _build_controls_card() -> PanelContainer:
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var label := Label.new()
 	label.text = controls_text()
+	_controls_label = label
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 18)
@@ -147,13 +170,14 @@ func _build_controls_card() -> PanelContainer:
 	return card
 
 
-# Also used by the pause menu.
+# Also used by the pause menu. The gear keys only work in a car with a manual gearbox.
 static func controls_text() -> String:
 	var t := func(k: String) -> String: return Localization.translate(k)
 	# Keyboard / gamepad (Xbox layout); see the input map in project.godot.
-	return "%s  W / RT     %s  S / LT     %s  A D / %s     %s  H / X\n%s  Shift / A     %s  Space / B     %s  Z / Y     %s  X / LB     %s  R / View     %s  Esc / Start\n%s  I / R3     %s  K / D-pad +     %s  N / D-pad −" % [
+	var gears := "     %s  K / D-pad +     %s  N / D-pad −" % [t.call("ctl_gear_up"), t.call("ctl_gear_down")] if Global.mechanical else ""
+	return "%s  W / RT     %s  S / LT     %s  A D / %s     %s  H / X\n%s  Shift / A     %s  Space / B     %s  Z / Y     %s  X / LB     %s  R / View     %s  Esc / Start\n%s  I / R3%s" % [
 		t.call("ctl_accelerate"), t.call("ctl_brake"), t.call("ctl_steer"), t.call("ctl_left_stick"), t.call("ctl_horn"),
 		t.call("ctl_nitro"), t.call("ctl_drift"), t.call("ctl_camera"), t.call("ctl_rear_view"),
 		t.call("ctl_reverse"), t.call("ctl_pause"),
-		t.call("ctl_interior"), t.call("ctl_gear_up"), t.call("ctl_gear_down"),
+		t.call("ctl_interior"), gears,
 	]

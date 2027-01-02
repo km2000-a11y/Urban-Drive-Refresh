@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 12.2         # Strong brakes for a 7.1L heavyweight
 	lateral_friction = 1.03       # Good RWD grip for a torque-heavy coupe
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Mir Cars 4-Speed Heavy Muscle Gearbox
 	# Long gears, massive torque, classic UAE street‑brawler character

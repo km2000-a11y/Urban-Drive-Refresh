@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 11.5
 	lateral_friction = 1.02
 	transmission = "Rear wheel drive"
+	gearbox = "Automatic"
 
 	# LS430-style handling (smooth, soft, premium)
 	handling_type="luxury_boat"

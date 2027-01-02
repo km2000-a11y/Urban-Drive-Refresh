@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 320
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Racing car with number plates: huge grip and brakes, sharp steering
 	turn_speed = 3.05

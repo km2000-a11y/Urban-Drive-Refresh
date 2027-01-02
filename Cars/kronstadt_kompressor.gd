@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 239
 
 	transmission = "Rear wheel drive"
+	gearbox = "Automatic"
 	has_supercharger = true
 
 	# Solid and light on its feet: even pull from low revs, tidy rear-drive balance

@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 255
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Big, quiet coupe with a truckload of torque: stable, but the throttle moves the tail
 	turn_speed = 2.48

@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 13.0
 	lateral_friction = 1.12
 	transmission = "Front wheel drive"
+	gearbox = "Manual"
 
 	# 2002 Maxima SE (6-speed manual)
 	# Punchy VQ35DE V6 sport sedan with lighter FWD agility

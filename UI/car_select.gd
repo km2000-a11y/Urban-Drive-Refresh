@@ -2165,7 +2165,7 @@ func _restyle() -> void:
 	$Control.move_child(card, 0)
 	_set_rect(card, 924, 100, 308, 484)
 	_set_rect($Control/CarStats, 942, 112, 272, 460)
-	$Control/CarStats.add_theme_constant_override("separation", 5)
+	$Control/CarStats.add_theme_constant_override("separation", 2)
 	for l in $Control/CarStats.get_children():
 		if l is Label:
 			l.add_theme_font_size_override("font_size", 16)
@@ -2407,6 +2407,10 @@ func _update_live_stats(cc):
 		return
 
 	_update_stat_bars(cc)
+
+	$Control/CarStats/GearboxLabel.text = \
+		Localization.translate("gearbox") + ": " + \
+		Localization.translate("speed_" + cc.gearbox.to_lower()) % cc.gear_count
 
 	$Control/CarStats/HPLabel.text = \
 		Localization.translate("hp") + ": " + str(int(cc.horsepower))

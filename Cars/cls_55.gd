@@ -15,10 +15,11 @@ func _ready():
 	horsepower = 250
 	max_rpm = 6500.0
 	idle_rpm = 750.0
-	zero_to_hundred = 6.7
-	top_speed_kmh = 254
+	zero_to_hundred = 6.5
+	top_speed_kmh = 250
 
 	transmission = "Front wheel drive"
+	gearbox = "Manual"
 	has_turbo = true
 
 	# Square wagon with a big turbo: quick in a straight line, pushes wide when hurried

@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 12.2
 	lateral_friction = 1.14
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Morgan Aero 8-style handling (ultra-light, twitchy, raw RWD)
 	

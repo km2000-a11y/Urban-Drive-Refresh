@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 14.4          # Strong brakes for repeated high-speed runs
 	lateral_friction = 1.18        # High grip RWD setup for aggressive cornering
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Mir Cars 6-Speed Supercar Gearbox
 	# Short lower gears for acceleration, long 6th for top speed

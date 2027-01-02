@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 234
 
 	transmission = "Front wheel drive"
+	gearbox = "Automatic"
 	has_turbo = true
 	is_diesel = true
 

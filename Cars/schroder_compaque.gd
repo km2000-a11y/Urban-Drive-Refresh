@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 238
 
 	transmission = "Four wheel drive"
+	gearbox = "Manual"
 	has_turbo = true
 
 	# Compact and sure-footed: pulls itself out of corners, nose-led at the limit

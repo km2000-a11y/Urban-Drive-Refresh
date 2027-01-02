@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 267
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Engine in the tail: bites hard out of corners, and the back comes round if you lift mid-bend
 	turn_speed = 2.72

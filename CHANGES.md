@@ -358,3 +358,10 @@ New in-engine cover, per-city colour grade and landmarks, sponsor branding on ba
 - Brutus Coupe (2003 Ford Mustang GT: 4.6 L V8, 260 hp, rear-wheel drive, 0-100 5.9 s, 232 km/h) takes the Ram's place in Urban Performance.
 - Each new car has its own body, cabin, engine sound, paints and two body kits, races in the cups it fits and is a prize once. The faces are our own: no badges or makers' grilles.
 - Schroder Skylight is renamed Schroder Comet; owners keep it.
+
+## The car decides the gearbox
+- No more automatic or mechanical choice in the pause menu. Every car has its own gearbox: 18 are automatic and shift by themselves, 31 are manual and only change gear with K and N (D-pad up and down, + and - on touch). K and N do nothing in an automatic. The old saved choice is ignored.
+- Car select, garage and dealership show it under Transmission with the number of gears, such as "Gearbox: 4-speed auto" or "Gearbox: 6-speed manual".
+- In a manual, "Gear up K" appears when you sit on the limiter, and the controls list shows the gear keys. AI cars still shift by themselves.
+- Zenith Trumpet and Strandberg Brick were already set up as manuals, so their cabins now have a gear lever. Bartoli Track Cruiser and Kronstadt LeMans are paddle-shift: manual, hands on the wheel.
+- To change a car, set `gearbox = "Automatic"` or `"Manual"` in its script in `Cars/`; for the lever, set `shift` in `tools/car_generator/interiors.py`.

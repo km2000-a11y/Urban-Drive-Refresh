@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 265   # electronically limited (155 mph)
 
 	transmission = "Four wheel drive"
+	gearbox = "Automatic"
 	has_turbo = true
 
 	# Big, heavy sedan: planted, not nimble

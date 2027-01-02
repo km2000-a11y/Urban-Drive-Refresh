@@ -22,6 +22,7 @@ func _ready():
 	lateral_friction = 1.02
 
 	transmission = "Front wheel drive"
+	gearbox = "Automatic"
 
 	# Northstar V8 + automatic gearbox
 	gear_count = 4

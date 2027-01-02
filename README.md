@@ -20,7 +20,7 @@ Download the latest build from the [Releases](../../releases) page (Windows and 
 | Horn | H | X |
 | Change camera | Z | Y |
 | Interior view | I | R3 |
-| Gear up / down (mechanical gearbox) | K / N | D-pad up / down |
+| Gear up / down (cars with a manual gearbox) | K / N | D-pad up / down |
 | Rear view | X | LB |
 | Reverse toggle | R | View |
 | Pause | Esc | Start |

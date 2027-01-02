@@ -22,6 +22,7 @@ func _ready():
 
 	# DRIVETRAIN — RWD, torque‑biased long gearing
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 	gear_count = 6
 	gear_ratios = [
 		3.10,  # 1st — big V12 launch torque

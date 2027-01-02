@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 330
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 	has_supercharger = true
 
 	# Carbon brakes and wide tyres hold on to a mountain of torque

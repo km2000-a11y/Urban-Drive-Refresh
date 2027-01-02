@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 240
 
 	transmission = "Four wheel drive"
+	gearbox = "Manual"
 	has_turbo = true
 
 	# Light, balanced 4WD sedan: sure-footed and eager

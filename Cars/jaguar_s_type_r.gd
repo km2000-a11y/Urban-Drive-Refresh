@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 12.0
 	lateral_friction = 1.06
 	transmission = "Rear wheel drive"
+	gearbox = "Automatic"
 
 	# Jaguar S-Type R: supercharged sports-sedan handling
 	handling_type = "balanced"

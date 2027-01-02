@@ -23,6 +23,7 @@ func _ready():
 
 	# DRIVETRAIN
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 	gear_count = 5
 	gear_ratios = [
 		3.10,  # 1st - violent launch

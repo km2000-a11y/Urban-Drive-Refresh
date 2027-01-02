@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 250
 
 	transmission = "Front wheel drive"
+	gearbox = "Manual"
 	has_turbo = true
 
 	# Big-hearted turbo saloon: a long shove in every gear, and it pulls wide if you ask for too much

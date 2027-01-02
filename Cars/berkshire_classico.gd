@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 235
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Long nose, soft springs, thin tyres: smooth and fast, asks for early braking
 	turn_speed = 2.45

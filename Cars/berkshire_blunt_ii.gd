@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 265   # limited to 250 when new
 
 	transmission = "Rear wheel drive"
+	gearbox = "Automatic"
 	has_supercharger = true
 
 	# Quick-witted for its size: sharper to turn than the German saloons, strong from any revs

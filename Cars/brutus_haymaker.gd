@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 233
 
 	transmission = "Four wheel drive"
+	gearbox = "Automatic"
 
 	# Lowered street pickup: strong pull and sure feet, but a lot of truck to turn
 	turn_speed = 2.08

@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 235
 
 	transmission = "Four wheel drive"
+	gearbox = "Automatic"
 
 	# Tall and heavy: grips everywhere and shoves smaller cars aside, but needs early braking
 	turn_speed = 2.15

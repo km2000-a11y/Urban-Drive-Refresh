@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 20.0
 	lateral_friction = 1.15
 	transmission = "Four wheel drive"
+	gearbox = "Manual"
 
 	
 

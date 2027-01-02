@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 13.6
 	lateral_friction = 1.10
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Diablo Roadster handling (90s exotic, wide stance, heavy V12)
 	

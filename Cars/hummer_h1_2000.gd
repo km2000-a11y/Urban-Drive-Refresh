@@ -18,6 +18,7 @@ func _ready():
 	brake_strength = 9.0
 	lateral_friction = 0.92
 	transmission = "Four wheel drive"
+	gearbox = "Automatic"
 
 	# H1-style gearing (torque-heavy, low-speed grunt)
 	gear_count = 4

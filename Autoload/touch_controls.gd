@@ -119,7 +119,7 @@ func _usable(id: String) -> bool:
 	if not _driving():
 		return false
 	if _buttons[id].group == "gears":
-		return Global.mechanical             # chosen in the pause menu
+		return Global.mechanical             # only in a car with a manual gearbox
 	if id == "emp":
 		return _player.has_method("_start_emp")
 	return true

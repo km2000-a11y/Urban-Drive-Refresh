@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 250
 
 	transmission = "Front wheel drive"
+	gearbox = "Manual"
 	has_turbo = true
 
 	# Fast, torque-steery turbo hatch: big mid-range shove, front end works hard

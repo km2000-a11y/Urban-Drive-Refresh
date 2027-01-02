@@ -17,6 +17,7 @@ func _ready():
 	zero_to_hundred = 7.3
 	top_speed_kmh = 240
 	transmission = "Rear wheel drive"
+	gearbox = "Automatic"
 
 	# Luxury performance sedan
 	turn_speed = 2.35

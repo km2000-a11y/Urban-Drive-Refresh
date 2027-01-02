@@ -22,7 +22,7 @@ var body_kit := 0
 var shift_timer := 0.0
 var shift_delay := 0.25
 var shifting := false
-var mechanical := false        # player only: change gear with K and N (see MECHANICAL GEARBOX)
+var mechanical := false        # player in a car with a manual gearbox: change gear with K and N (see MANUAL GEARBOX)
 
 var torque_character_values := {
 	# 4x4 SUV
@@ -470,6 +470,7 @@ var layout_values := {
 }
 
 var transmission := "Front wheel drive" # "Front wheel drive", "Rear wheel drive", "Four wheel drive"
+var gearbox := "Automatic"             # "Automatic" or "Manual": set by each car, shown in car select
 var is_diesel := false
 # Overpowered front-wheel drive (0 = off; set by the car's own script).
 var fwd_wheelspin := 0.0      # how badly the front tyres spin under power, 0..1
@@ -844,9 +845,9 @@ func _update_smoke(delta: float, accel: float) -> void:
 		_soot.amount_ratio = clampf(thick, 0.05, 1.0)
 
 # =========================================================
-# MECHANICAL GEARBOX
-# K changes up, N changes down. The first press takes over from the automatic for this
-# race; the pause menu makes it the standard. Every gear has its own reach: hold one too
+# MANUAL GEARBOX
+# Only in cars whose script says gearbox = "Manual": K changes up, N changes down. The
+# others shift by themselves. Every gear has its own reach: hold one too
 # long and the engine hits the limiter, change up too early and it bogs down.
 # =========================================================
 const LIMITER_FADE := 0.04           # share of the revs over which the limiter bites
@@ -856,10 +857,11 @@ const OVERREV_ALLOWED := 1.03        # a change down that would rev past this is
 const MECHANICAL_SHIFT_TIME := 0.16  # s without drive during a change
 
 func _read_gear_keys() -> void:
+	if not mechanical:
+		return
 	var step := int(Input.is_action_just_pressed("gear_up")) - int(Input.is_action_just_pressed("gear_down"))
 	if step == 0:
 		return
-	mechanical = true
 	if reversing or shifting:
 		return
 	var wanted := clampi(current_gear + step, 1, gear_count)
@@ -876,6 +878,11 @@ func _gear_revs(speed_kmh: float, gear: int) -> float:
 	var top_ratio: float = gear_ratios[mini(gear_count, gear_ratios.size()) - 1]
 	var stretch := maxf(1.0, top_speed_kmh * 1.05 * top_ratio * 35.0 / max_rpm)
 	return speed_kmh * float(gear_ratios[clampi(gear - 1, 0, gear_ratios.size() - 1)]) * 35.0 / stretch / max_rpm
+
+
+## True while the engine is held against the limiter and a higher gear is there to take.
+func wants_higher_gear() -> bool:
+	return mechanical and not reversing and current_gear < gear_count and _gear_revs(current_speed, current_gear) > 1.0 - LIMITER_FADE
 
 
 ## Share of the engine's push that reaches the road in the gear you picked.
@@ -938,8 +945,9 @@ func _physics_process(delta: float) -> void:
 		_setup_smoke()
 		if not is_ai:
 			_find_axles()
-			mechanical = SpeedSettings.MECHANICAL
-			Global.mechanical = mechanical
+			mechanical = gearbox == "Manual"
+			if is_multiplayer_authority():
+				Global.mechanical = mechanical
 		if not is_ai and is_multiplayer_authority():
 			_setup_drift_smoke()
 			var horn: Node = preload("res://Cars/horn.gd").new()

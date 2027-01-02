@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 232
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Plain honest V8 coupe: easy shove, lively tail, happiest a little sideways
 	turn_speed = 2.56

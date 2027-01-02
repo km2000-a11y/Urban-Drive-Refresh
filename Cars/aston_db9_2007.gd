@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 266
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 	has_supercharger = true
 
 	# Smooth grand tourer: easy balance, never in a hurry to let go

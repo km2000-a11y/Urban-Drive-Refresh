@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 235
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Touring-car special: light, sharp and happiest near the redline
 	turn_speed = 2.85

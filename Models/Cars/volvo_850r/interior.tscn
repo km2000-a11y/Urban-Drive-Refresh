@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://Cars/interior.gd" id="1"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_850r/interior.res" id="2"]
@@ -8,6 +8,7 @@
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_r.res" id="6"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/hand_l.res" id="7"]
 [ext_resource type="ArrayMesh" path="res://Models/Cars/forearm.res" id="8"]
+[ext_resource type="ArrayMesh" path="res://Models/Cars/volvo_850r/interior_lever.res" id="9"]
 
 [node name="Interior" type="Node3D"]
 transform = Transform3D(-0.909091, 0, 1.37269e-07, 0, 1.33333, 0, -1.11848e-07, 0, -0.740741, 0.0109089, -0.058868, 0.999359)
@@ -17,6 +18,7 @@ unit = 0.36
 wheel_radius = 0.06768
 driver = Vector3(-0.12989, 0.39702, 0.82948)
 seats = 5
+knob_height = 0.05292
 
 [node name="Cabin" type="MeshInstance3D" parent="."]
 cast_shadow = 0
@@ -26,6 +28,11 @@ mesh = ExtResource("2")
 transform = Transform3D(1, 0, 0, 0, 0.913545, 0.406737, 0, -0.406737, 0.913545, -0.129888, 0.276421, 0.660278)
 cast_shadow = 0
 mesh = ExtResource("3")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175745, 0.699714)
+cast_shadow = 0
+mesh = ExtResource("9")
 
 [node name="HandR" type="MeshInstance3D" parent="."]
 cast_shadow = 0

@@ -19,6 +19,7 @@ func _ready():
 	top_speed_kmh = 255
 
 	transmission = "Rear wheel drive"
+	gearbox = "Manual"
 
 	# Low, wide pony car on a live axle: grips well, slides happily
 	turn_speed = 2.55
